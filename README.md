@@ -1,12 +1,43 @@
 # Planeptune Studio
 
-**0.1 Beta** · Windows x64 · English and Russian · [Русский](README.ru.md)
+**[Download 0.1 Beta for Windows x64 · ZIP, 60.8 MiB](https://github.com/Frenodin/planeptune-studio/releases/download/v0.1-beta/Planeptune-Studio-0.1-Beta-Editor.zip)** · [Installation and release notes](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta) · [Русский](README.ru.md)
 
-Planeptune Studio is an unofficial game editor and mod manager for *Neptunia: Sisters VS Sisters*. It targets the Steam PC release, build `11797782`.
+An unofficial game editor and mod manager for *Neptunia: Sisters VS Sisters* on Steam, build `11797782`. Available in English and Russian.
 
-Use the 3D viewport to place an enemy, edit an encounter and export a small `.svsmod` package. In the manager, switch profiles, review conflicting changes and roll back deployments. The editor also includes tools for skills and EXE attacks, quests, dialogue, materials and animation previews. Import support for other Neptunia titles is experimental and requires local copies of the source games.
+[![Moving a Dark Unicorn in the 3D map editor](docs/screenshots/02-Dark-Unicorn.png)](docs/screenshots/02-Dark-Unicorn.png)
 
-This repository contains source code. GitHub's **Download ZIP** gives you the source tree. Players should use the Planeptune Studio 0.1 Beta installer on Nexus Mods. Back up your saves before testing a beta mod.
+| Weapon fitting | Dialogue storyboard | Mod profiles |
+| :---: | :---: | :---: |
+| [![Neptune trying on a sword in the animation viewer](docs/screenshots/01-Neptune.png)](docs/screenshots/01-Neptune.png) | [![A branching conversation about a suspicious save point](docs/screenshots/05-Pudding-Quest.png)](docs/screenshots/05-Pudding-Quest.png) | [![Load order and package contents for an example mod profile](docs/screenshots/18-Mod-Manager.png)](docs/screenshots/18-Mod-Manager.png) |
+
+<details>
+<summary>12 more screenshots · Maps, characters, quests, imports and Lua</summary>
+
+| Virtua Forest | Enemy groups | Quest conditions |
+| :---: | :---: | :---: |
+| [![Bridges, doors and spawn markers in Virtua Forest](docs/screenshots/06-Virtua-Forest.png)](docs/screenshots/06-Virtua-Forest.png) | [![Placing enemy groups on a map](docs/screenshots/11-Enemy-Groups.png)](docs/screenshots/11-Enemy-Groups.png) | [![Quest 1230 with its prerequisite and completion scene](docs/screenshots/15-Quest-Conditions.png)](docs/screenshots/15-Quest-Conditions.png) |
+
+| Hero catalog | Character wizard | EXE skills |
+| :---: | :---: | :---: |
+| [![Neptune’s base stats and starting equipment](docs/screenshots/10-Hero-Catalog.png)](docs/screenshots/10-Hero-Catalog.png) | [![Creating a playable character from a template](docs/screenshots/13-Hero-Wizard.png)](docs/screenshots/13-Hero-Wizard.png) | [![Neptune learning Rampage Shot at level 32](docs/screenshots/14-EXE.png)](docs/screenshots/14-EXE.png) |
+
+| Weapons | HDD materials | Texture viewer |
+| :---: | :---: | :---: |
+| [![Beam Katana B and its stat modifiers](docs/screenshots/12-Weapons.png)](docs/screenshots/12-Weapons.png) | [![Adjusting the weapon material on an HDD model](docs/screenshots/09-Materials.png)](docs/screenshots/09-Materials.png) | [![Previewing a night skyline from a TID texture](docs/screenshots/16-Textures.png)](docs/screenshots/16-Textures.png) |
+
+| Megadimension VII | Re;Birth2 | Lua debugger |
+| :---: | :---: | :---: |
+| [![Browsing Neptune’s forms in Megadimension Neptunia VII](docs/screenshots/03-Megadimension-VII.png)](docs/screenshots/03-Megadimension-VII.png) | [![Browsing Noire’s equipment from Re;Birth2](docs/screenshots/07-ReBirth2.png)](docs/screenshots/07-ReBirth2.png) | [![Testing a Lua script that counts map visits](docs/screenshots/17-Lua.png)](docs/screenshots/17-Lua.png) |
+
+</details>
+
+Click a screenshot to open it at full size. The example profile shows Rouge and Shinku. Neither character mod is included in the editor.
+
+## Getting started
+
+Close the game and back up your saves. Install [SVS Fix 1.0.0](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.0) with its BepInEx loader. Extract the editor ZIP outside the game folder and run `Planeptune Studio Setup 0.1 Beta.exe`.
+
+Open a map, select an enemy and move it in the 3D viewport. Save the encounter and export your changes as a `.svsmod` package. In the manager, switch profiles, review conflicts and roll back deployments. Experimental imports from other Neptunia games require local copies of those titles.
 
 ## For mod authors
 
@@ -29,7 +60,7 @@ This tests and builds the Rust manager and Lua worker, compiles the WPF desktop 
 
 ### Run a development build
 
-The desktop app needs a Python runtime, Unity animation player, game integration plugins and SDK packages. The current build reuses these from a local **Nexus 0.1 Beta** installation. Building the desktop binaries alone does not produce a standalone distribution.
+The desktop app needs a Python runtime, Unity animation player, game integration plugins and SDK packages. The current build reuses these from a local [Planeptune Studio 0.1 Beta](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta) installation. Building the desktop binaries alone does not produce a standalone distribution.
 
 1. Install [SVS Fix 1.0.0](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.0) and Planeptune Studio 0.1 Beta. Close the game and editor.
 2. Locate the installed version directory containing both `Planeptune Studio.exe` and `SHA256SUMS.txt`. Replace the example path below.
@@ -75,4 +106,4 @@ Open an [issue](https://github.com/Frenodin/planeptune-studio/issues) with your 
 
 Original Planeptune Studio code is available under the [MIT License](LICENSE). Third-party libraries and runtimes retain their own licenses. The compatibility tables describe game IDs, record fields and asset paths for the supported build. Game names, trademarks and assets belong to their respective owners.
 
-This is an independent fan project by Frenodin. It is not affiliated with or endorsed by Idea Factory or Compile Heart. The repository excludes game binaries, character mods, extracted artwork and personal projects.
+This is an independent fan project by Frenodin. It is not affiliated with or endorsed by Idea Factory or Compile Heart. Screenshots show the software in use. The repository excludes game binaries, character mods and personal projects.

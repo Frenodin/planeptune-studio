@@ -1,12 +1,43 @@
 # Planeptune Studio 0.1 Beta
 
-[English](README.md) · Windows x64 · Интерфейс на русском и английском
+**[Скачать для Windows x64 · ZIP, 60,8 МиБ](https://github.com/Frenodin/planeptune-studio/releases/download/v0.1-beta/Planeptune-Studio-0.1-Beta-Editor.zip)** · [Установка и примечания](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta) · [English](README.md)
 
-Неофициальный редактор и менеджер модов для *Neptunia: Sisters VS Sisters*. Поддерживается версия Steam для ПК, сборка `11797782`.
+Редактор и менеджер модов для *Neptunia: Sisters VS Sisters* в Steam, сборка `11797782`. Интерфейс на русском и английском.
 
-В редакторе можно расставить противников на 3D-карте, изменить состав встречи, настроить навыки и EXE, редактировать квесты и диалоги. Менеджер позволяет собрать профиль из пакетов `.svsmod`, проверить конфликты и откатить установку. Для экспериментального импорта из других частей нужны локальные копии этих игр.
+[![Перемещение тёмного единорога в 3D-редакторе карты](docs/screenshots/02-Dark-Unicorn.png)](docs/screenshots/02-Dark-Unicorn.png)
 
-На GitHub размещены исходники. Для обычной установки используйте сборку Planeptune Studio 0.1 Beta с Nexus Mods. До проверки модов сохраните резервную копию игровых сохранений.
+| Примерка оружия | Редактор диалогов | Профили модов |
+| :---: | :---: | :---: |
+| [![Примерка меча на Нептун в окне анимации](docs/screenshots/01-Neptune.png)](docs/screenshots/01-Neptune.png) | [![Диалог с выбором у подозрительной точки сохранения](docs/screenshots/05-Pudding-Quest.png)](docs/screenshots/05-Pudding-Quest.png) | [![Порядок загрузки и содержимое пакетов в примере профиля](docs/screenshots/18-Mod-Manager.png)](docs/screenshots/18-Mod-Manager.png) |
+
+<details>
+<summary>Ещё 12 скриншотов · Карты, персонажи, квесты, импорт и Lua</summary>
+
+| Виртуальный лес | Группы врагов | Условия квеста |
+| :---: | :---: | :---: |
+| [![Мосты, двери и точки появления в Виртуальном лесу](docs/screenshots/06-Virtua-Forest.png)](docs/screenshots/06-Virtua-Forest.png) | [![Расстановка групп противников на карте](docs/screenshots/11-Enemy-Groups.png)](docs/screenshots/11-Enemy-Groups.png) | [![Квест №1230 с условиями начала и сценой завершения](docs/screenshots/15-Quest-Conditions.png)](docs/screenshots/15-Quest-Conditions.png) |
+
+| Каталог героев | Мастер персонажей | Навыки EXE |
+| :---: | :---: | :---: |
+| [![Базовые характеристики и экипировка Нептун](docs/screenshots/10-Hero-Catalog.png)](docs/screenshots/10-Hero-Catalog.png) | [![Создание игрового персонажа по шаблону](docs/screenshots/13-Hero-Wizard.png)](docs/screenshots/13-Hero-Wizard.png) | [![Назначение Нептун EXE «Сокрушительный отстрел» на 32-м уровне](docs/screenshots/14-EXE.png)](docs/screenshots/14-EXE.png) |
+
+| Оружие | Материалы HDD | Просмотр текстур |
+| :---: | :---: | :---: |
+| [![Карточка Beam Katana B и бонусы к характеристикам](docs/screenshots/12-Weapons.png)](docs/screenshots/12-Weapons.png) | [![Настройка материала оружия для формы HDD](docs/screenshots/09-Materials.png)](docs/screenshots/09-Materials.png) | [![Предпросмотр текстуры TID с ночной панорамой](docs/screenshots/16-Textures.png)](docs/screenshots/16-Textures.png) |
+
+| Megadimension VII | Re;Birth2 | Отладка Lua |
+| :---: | :---: | :---: |
+| [![Формы Нептун в Megadimension Neptunia VII](docs/screenshots/03-Megadimension-VII.png)](docs/screenshots/03-Megadimension-VII.png) | [![Подбор экипировки Ноар из Re;Birth2](docs/screenshots/07-ReBirth2.png)](docs/screenshots/07-ReBirth2.png) | [![Локальный тест счётчика посещений карты на Lua](docs/screenshots/17-Lua.png)](docs/screenshots/17-Lua.png) |
+
+</details>
+
+Нажмите на снимок, чтобы открыть его в полном размере. Руж и Шинку показаны в примере профиля и в комплект редактора не входят.
+
+## С чего начать
+
+Перед установкой закройте игру и сохраните резервную копию сохранений. Установите [SVS Fix 1.0.0](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.0) с загрузчиком BepInEx. Распакуйте ZIP редактора вне папки игры и запустите `Planeptune Studio Setup 0.1 Beta.exe`.
+
+В редакторе откройте карту, выберите противника и переместите его в 3D. Сохраните встречу и экспортируйте изменения в `.svsmod`. В менеджере можно проверить конфликты, изменить порядок загрузки и откатить установку. Для экспериментального импорта из других частей нужны локальные копии этих игр.
 
 ## Материалы для авторов модов
 
@@ -23,7 +54,7 @@
 ./Build.ps1
 ```
 
-Сценарий запускает тесты Rust и собирает менеджер, обработчик Lua, интерфейс и модуль 3D. Для запуска требуются компоненты установленной версии 0.1 Beta с Nexus Mods и [SVS Fix](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.0). Укажите папку версии, где рядом находятся `Planeptune Studio.exe` и `SHA256SUMS.txt`. Замените путь в примере на свой.
+Сценарий запускает тесты Rust и собирает менеджер, обработчик Lua, интерфейс и модуль 3D. Для запуска требуются компоненты установленной [версии 0.1 Beta](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta) и [SVS Fix](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.0). Укажите папку версии, где рядом находятся `Planeptune Studio.exe` и `SHA256SUMS.txt`. Замените путь в примере на свой.
 
 ```powershell
 $runtime = 'D:\Apps\Planeptune Studio\v-85f9a70b1f5cf0b5'
