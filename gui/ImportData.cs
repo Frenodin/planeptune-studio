@@ -1,0 +1,135 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Markup;
+
+namespace Svs.ModManager {
+    internal sealed partial class CrossGame {
+        sealed class DataLine {
+            public string key {get;set;}
+            public string kind {get;set;}
+            public int offset {get;set;}
+            public string text {get;set;}
+            public string fields {get;set;}
+            public string link {get;set;}
+            public int? parent {get;set;}
+            public string TypeName {get{return kind=="skill"?L("Навык","Skill"):kind=="quest"?L("Квест","Quest"):
+                kind=="camera"?L("Камера","Camera"):kind=="node"?L("Узел","Node"):
+                kind=="material"?L("Материал","Material"):kind=="morph"?L("Мимика","Expression"):kind=="collider"?L("Коллизия","Collider"):kind;}}
+            public string Address {get{return "0x"+offset.ToString("X6");}}
+            public string Title {get{return text.Split('\n')[0];}}
+            public bool Match(string q){
+                if(q.StartsWith("#"))return key==q.Substring(1);
+                return key.Contains(q) || Address.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0 ||
+                    text.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0 ||
+                    (link!=null && link.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0);
+            }
+        }
+
+        bool CanReadData(Row row){
+            int game=title.SelectedIndex+1;
+            if(row==null || sourceRows!=null)return false;
+            if(row.NodesOnly)return true;
+            if(!(game<=5 || game>=15 && game<=17))return false;
+            string path=KeyPath(row).Split('#')[0];
+            return path.EndsWith(".gbin") || path.EndsWith(".gstr") ||
+                (path.Contains("script/") || path.StartsWith("skill/")) && (path.EndsWith(".dat") || path.EndsWith("/main.cl3"));
+        }
+
+        void ShowData(){
+            var row=list.SelectedItem as Row;
+            if(!CanReadData(row))return;
+            timer.Stop();
+            Window dialog;
+            using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("ImportData.xaml"))
+                dialog=(Window)XamlReader.Load(stream);
+            dialog.Owner=w;dialog.MaxWidth=SystemParameters.WorkArea.Width;dialog.MaxHeight=SystemParameters.WorkArea.Height;
+            bool unityData=title.SelectedIndex==18 && row.NodesOnly;
+            dialog.Title=(row.NodesOnly?row.Role:L("Чтение данных","Data viewer"))+" · "+row.Name;
+            ((TextBlock)dialog.FindName("DataHeading")).Text=dialog.Title;
+            ((Button)dialog.FindName("DataBack")).Content=L("← Назад","← Back");
+            ((Label)dialog.FindName("DataHint")).Content=unityData?L("Имя или #ID","Name or #ID"):L("Текст, адрес или #ID","Text, offset or #ID");
+            var entries=(ListView)dialog.FindName("DataList");
+            var status=(TextBlock)dialog.FindName("DataCount");
+            var kind=(ComboBox)dialog.FindName("DataKind");
+            var search=(TextBox)dialog.FindName("DataQuery");
+            var body=(TextBox)dialog.FindName("DataBody");
+            body.VerticalContentAlignment=VerticalAlignment.Top;
+            var caption=(TextBlock)dialog.FindName("DataTitle");
+            var link=(Button)dialog.FindName("DataLink");
+            var cols=((GridView)entries.View).Columns;
+            cols[1].Header=L("Тип","Type");cols[2].Header=L("Смещение","Offset");cols[3].Header=L("Текст","Text");
+            if(row.NodesOnly)cols[3].Header=L("Имя","Name");
+            if(unityData){cols.RemoveAt(2);cols[2].Width=316;}
+            System.Windows.Automation.AutomationProperties.SetName(kind,L("Тип записи","Record type"));
+            DataLine[] records=null;
+            Row target=null;
+            entries.SelectionChanged+=delegate{
+                var item=entries.SelectedItem as DataLine;
+                target=null;
+                if(item!=null && !String.IsNullOrEmpty(item.link)){
+                    var matches=rows.Where(r=>KeyPath(r)==item.link && (r.Archive==row.Archive || !r.Dlc))
+                        .OrderByDescending(r=>r.Archive==row.Archive).Take(2).ToArray();
+                    if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
+                        target=matches[0];
+                }
+                link.Visibility=target!=null?Visibility.Visible:Visibility.Collapsed;
+                link.Content=target!=null?"→  "+target.Name:"";
+                caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
+                body.Text=item==null?"":(item.text.Length>0?item.text+"\n\n":"")+
+                    (target==null && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
+                if(item!=null && item.parent.HasValue){
+                    var parent=records.FirstOrDefault(x=>x.key==item.parent.Value.ToString());
+                    body.Text+="\n\n"+(parent==null?L("Корневой узел","Root node"):
+                        L("Родительский узел","Parent node")+"   #"+parent.key+" · "+parent.text);
+                }
+                body.ScrollToHome();
+            };
+            link.Click+=delegate{if(target!=null)dialog.DialogResult=true;};
+            int game=title.SelectedIndex+1;
+            Action filter=delegate{
+                if(records==null || kind.SelectedIndex<0)return;
+                string term=search.Text.Trim();
+                var view=records.Where(r=>(kind.SelectedIndex==0 || r.TypeName==(string)kind.SelectedItem) && r.Match(term)).ToArray();
+                entries.ItemsSource=view;
+                entries.SelectedItem=(row.NodesOnly?view.FirstOrDefault(r=>r.kind=="camera" || r.kind=="collider" ||
+                    game==12 && r.text=="EYE"):null)??view.FirstOrDefault();
+                if(entries.SelectedItem!=null)entries.ScrollIntoView(entries.SelectedItem);
+                status.Text=view.Length+" / "+records.Length+"   ·   "+row.Id+"   ·   "+
+                    (unityData?L("В пакете нет геометрии · только чтение","This bundle has no mesh · read-only"):
+                    row.NodesOnly && game==12?L("Узлы камеры и эффектов · координаты и смещения в MDL","Camera and effect nodes · coordinates and offsets in the MDL"):
+                    row.NodesOnly && game!=11?L("Узлы и материалы · в файле ISM2 нет геометрии","Nodes and materials · this ISM2 has no mesh"):
+                    row.NodesOnly?L("Исходные координаты · смещения в архиве PCK · в записи нет геометрии","Initial coordinates · offsets in the PCK archive · no mesh in this entry"):
+                    records[0].kind=="OP" || records[0].kind=="CALL"?L("Команды не исполняются","Commands are never executed"):
+                    L("Поля по смещению и типу T","Fields by byte offset and type T"));
+            };
+            search.TextChanged+=delegate{filter();};
+            kind.SelectionChanged+=delegate{filter();};
+            using(var cancel=new CancellationTokenSource()){
+                var token=cancel.Token;
+                dialog.Closed+=delegate{cancel.Cancel();};
+                dialog.Loaded+=async delegate{
+                    search.Focus();
+                    status.Text=L("Чтение…","Reading…");
+                    try{
+                        records=await ReadIndexed<DataLine[]>(row,game,token,"donor_data.py");
+                        if(token.IsCancellationRequested)return;
+                        if(records[0].kind=="OP" || records[0].kind=="CALL")cols[0].Header=L("Код","Opcode");
+                        kind.ItemsSource=new[]{L("Все типы","All types")}.Concat(records.Select(r=>r.TypeName).Distinct()).ToArray();
+                        kind.SelectedIndex=0;
+                    }catch(Exception e){
+                        if(!token.IsCancellationRequested)status.Text=L("Нет подходящей схемы или файл повреждён. ","Unsupported layout or damaged data. ")+e.GetBaseException().Message;
+                    }
+                };
+                if(dialog.ShowDialog()!=true || target==null)return;
+            }
+            Remember(true);
+            Restore(new ViewState{Game=title.SelectedIndex,Scope=scopeAvailable?(target.Dlc?2:1):0,Archive=target.Archive,
+                Query=target.Id,Id=target.Id,Path=target.Name});
+        }
+    }
+}

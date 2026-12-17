@@ -1,0 +1,66 @@
+{
+  "1": {
+    "hero": 1,
+    "form": "HDD",
+    "model": "C0110_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0110/Prefab/C0110_001.prefab",
+    "attachment": 250101,
+    "skeleton": "a28665a07fc8d2e4e58bff851f10f0a63687e6d7a6c863b3494ea1dd060725e1"
+  },
+  "2": {
+    "hero": 2,
+    "form": "HDD",
+    "model": "C0210_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0210/Prefab/C0210_001.prefab",
+    "attachment": 250201,
+    "skeleton": "f975ae82173aa856f052fa192c76ac7f57c354d64864717b4457b0fc1dd737fe"
+  },
+  "3": {
+    "hero": 3,
+    "form": "HDD",
+    "model": "C0310_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0310/Prefab/C0310_001.prefab",
+    "attachment": 250301,
+    "skeleton": "dc58d69de57ade43886ebc3f6c4adb37a01ec46a9be65f879edd5c13885885ee"
+  },
+  "4": {
+    "hero": 4,
+    "form": "HDD",
+    "model": "C0410_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0410/Prefab/C0410_001.prefab",
+    "attachment": 250401,
+    "skeleton": "7cfdb235979bf65a78a93c6dfbfb070dc2075cbe80b5be8dec37e97c1202c0f9"
+  },
+  "5": {
+    "hero": 5,
+    "form": "HDD",
+    "model": "C0510_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0510/Prefab/C0510_001.prefab",
+    "attachment": 250501,
+    "skeleton": "daef46154a476ad2dc8c8adfbe81062ff612dace060444566dafee095a80a2cd"
+  },
+  "6": {
+    "hero": 6,
+    "form": "HDD",
+    "model": "C0610_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0610/Prefab/C0610_001.prefab",
+    "attachment": 250601,
+    "skeleton": "a9bc800986da0129e74c31b0aa25c0058c19a4055fde2087c6d694a387559557"
+  },
+  "7": {
+    "hero": 7,
+    "form": "HDD",
+    "model": "C0710_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0710/Prefab/C0710_001.prefab",
+    "attachment": 250701,
+    "skeleton": "1df02ffdf7a17f4885fd6f8ae57d8815095539c25e3dd4a1da90ae4c80aba24c"
+  },
+  "8": {
+    "hero": 8,
+    "form": "HDD",
+    "model": "C0810_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0810/Prefab/C0810_001.prefab",
+    "attachment": 250801,
+    "skeleton": "0d93230c3b80c2f48b1f085b41a8e3a4a1a8ee269064f89c6bb4664584d553f7"
+  }
+}

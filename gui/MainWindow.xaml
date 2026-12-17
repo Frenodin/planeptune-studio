@@ -1,0 +1,327 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Text.LauncherTitle}" Width="950" Height="735" MinWidth="560" MinHeight="460"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource MenuBackdrop}" Foreground="{DynamicResource Ink}"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <Window.Resources>
+        <Style x:Key="TableHeading" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="ActionButtonStyle" TargetType="Button" BasedOn="{StaticResource Primary}"/>
+    </Window.Resources>
+
+    <Grid>
+    <Grid x:Name="PageBody">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="66"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border Background="{DynamicResource MenuHeader}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="23,0">
+            <DockPanel LastChildFill="True">
+                <Button x:Name="OpenSettings" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource HeaderButton}"
+                        Content="{DynamicResource Text.Settings}" Margin="8,0,0,0"/>
+                <Button x:Name="OpenMods" DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource HeaderButton}"
+                        Content="{DynamicResource Text.Mods}" Margin="8,0,0,0"/>
+                <Button x:Name="RefreshButton" DockPanel.Dock="Right" VerticalAlignment="Center"
+                        AutomationProperties.AutomationId="RefreshButton" AutomationProperties.Name="{DynamicResource Text.LauncherRefresh}"
+                        Style="{StaticResource HeaderButton}" ToolTip="{DynamicResource Text.LauncherReadState}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="16" Height="16" Stretch="Uniform" Stroke="{DynamicResource Ink}" StrokeThickness="1.6"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              Data="M 14.5,6.6 A 6.2,6.2 0 1 0 14.4,11 M 14.5,2.4 L 14.5,6.6 L 10.3,6.6"/>
+                        <TextBlock Margin="9,0,0,0" Text="{DynamicResource Text.LauncherRefresh}" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
+                <DockPanel VerticalAlignment="Center">
+                    <Image x:Name="AppMark" Width="36" Height="36" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                        <TextBlock Text="Planeptune Studio 0.1 Beta" Foreground="{DynamicResource Ink}" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="Neptunia: Sisters VS Sisters" Foreground="{DynamicResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </DockPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="23,16">
+        <Button x:Name="GameEditorButton" AutomationProperties.AutomationId="GameEditorButton" Content="{DynamicResource Text.GameEditor}"
+                HorizontalContentAlignment="Left" ToolTip="{DynamicResource Text.GameEditor}" Margin="0,0,0,13">
+            <Button.Template><ControlTemplate TargetType="Button">
+                <Border x:Name="EntryFrame" BorderThickness="1" BorderBrush="{DynamicResource Line}" CornerRadius="11" Background="{DynamicResource MenuPaper}" Padding="18,14">
+                    <DockPanel>
+                        <Border Background="{DynamicResource MenuPortraitField}" Width="44" Height="44" CornerRadius="11" Margin="0,0,14,0">
+                            <Path Width="23" Height="25" Stretch="Uniform" Stroke="{DynamicResource Accent}" StrokeLineJoin="Round" StrokeThickness="1.7" Data="M 1,7 L 12,1 23,7 23,20 12,26 1,20 Z M 1,7 L 12,13 23,7 M 12,13 V26 M6,4 L17,10"/>
+                        </Border>
+                        <Path DockPanel.Dock="Right" VerticalAlignment="Center" Data="M1,1 L7,7 1,13" Stroke="{DynamicResource Accent}" StrokeThickness="2" StrokeLineJoin="Round" Margin="12,0,3,0"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <ContentPresenter TextElement.FontSize="19" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource Ink}"/>
+                            <TextBlock Text="{DynamicResource Text.EditorEntryHint}" Foreground="{DynamicResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="EntryFrame" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="EntryFrame" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="EntryFrame" Property="BorderBrush" Value="{DynamicResource MenuFocus}"/></Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".58"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Button.Template>
+        </Button>
+        <Button x:Name="FirstStepsButton" Content="{DynamicResource Text.FirstSteps}" HorizontalAlignment="Left" Margin="0,0,0,13" Padding="14,6"/>
+        <Border x:Name="Starter" Visibility="Collapsed" CornerRadius="11" BorderThickness="1" BorderBrush="{DynamicResource Line}" Background="{DynamicResource MenuPaper}" Padding="18,16">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" x:Name="StarterFix" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource Text.StarterTitle}" FontSize="16" FontWeight="SemiBold"/>
+                </DockPanel>
+                <TextBlock Margin="0,6,0,14" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Text="{DynamicResource Text.StarterIntro}"/>
+                <WrapPanel>
+                    <Button x:Name="StarterLesson" Margin="0,0,8,4" Content="{DynamicResource Text.FirstMod}" Style="{StaticResource Primary}"/>
+                    <Button x:Name="StarterScripts" Margin="0,0,8,4" Content="{DynamicResource Text.StarterScripts}"/>
+                    <Button x:Name="StarterModules" Margin="0,0,8,4" Content="{DynamicResource Text.StarterModules}"/>
+                    <Button x:Name="StarterGuide" Margin="0,0,0,4" Content="{DynamicResource Text.StarterGuide}"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+        <Grid x:Name="ProfileContent">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Background="{DynamicResource MenuPaper}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="19,13">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="2*" MaxWidth="200"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{DynamicResource Text.LauncherActive}" Foreground="{DynamicResource Muted}" FontWeight="SemiBold" FontSize="13"/>
+                    <TextBlock Grid.Row="1" x:Name="ProfileValue" AutomationProperties.AutomationId="ProfileValue"
+                               Text="—" Margin="0,3,14,0" FontSize="23" Foreground="{DynamicResource Ink}" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Text}"/>
+                    <Label Grid.Column="1" Content="{DynamicResource Text.LauncherSelect}" Target="{Binding ElementName=ProfileSelector}"
+                           Padding="0" Foreground="{DynamicResource Muted}" FontWeight="SemiBold" FontSize="13"/>
+                    <ComboBox Grid.Row="1" Grid.Column="1" x:Name="ProfileSelector"
+                              AutomationProperties.AutomationId="ProfileSelector" AutomationProperties.Name="{DynamicResource Text.LauncherSelect}"
+                              VerticalAlignment="Center" Height="33" Margin="0,3,0,0"
+                              VerticalContentAlignment="Center" Padding="8,2"
+                              Foreground="{DynamicResource Ink}" Background="{DynamicResource MenuField}" BorderBrush="{DynamicResource Line}" MaxDropDownHeight="260"/>
+                    <Button Grid.Row="1" Grid.Column="2" x:Name="ApplyProfileButton"
+                            AutomationProperties.AutomationId="ApplyProfileButton" Content="{DynamicResource Text.LauncherApply}"
+                            Style="{StaticResource ActionButtonStyle}" IsEnabled="False"
+                            Margin="9,3,0,0" VerticalAlignment="Center" Height="33" Padding="12,3"/>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,16,0,8">
+                <TextBlock Text="{DynamicResource Text.LauncherActivePackages}" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Border CornerRadius="10" Background="{DynamicResource MenuRail}" Padding="9,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="CountValue" AutomationProperties.AutomationId="CountValue"
+                               Text="—" Foreground="{DynamicResource Muted}" FontWeight="SemiBold" FontSize="13"/>
+                </Border>
+            </StackPanel>
+
+            <Border Grid.Row="2" Background="{DynamicResource MenuField}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" MaxHeight="220">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border CornerRadius="9,9,0,0" Background="{DynamicResource MenuFooter}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Right" Width="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}"
+                                    Visibility="{Binding ElementName=PackageScroll, Path=ComputedVerticalScrollBarVisibility}"/>
+                            <Grid Margin="18,9,20,9">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="98"/>
+                                    <ColumnDefinition Width="66"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{DynamicResource Text.LauncherPackageId}" Style="{StaticResource TableHeading}"/>
+                                <TextBlock Grid.Column="1" Text="{DynamicResource Text.LibraryVersion}" Style="{StaticResource TableHeading}"/>
+                                <TextBlock Grid.Column="2" Text="{DynamicResource Text.LibraryFiles}" TextAlignment="Right" Style="{StaticResource TableHeading}"/>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                    <ScrollViewer x:Name="PackageScroll" Grid.Row="1" MinHeight="36" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="PackageList" AutomationProperties.AutomationId="PackageList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="18,7,20,7">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="98"/>
+                                                <ColumnDefinition Width="66"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Id}" AutomationProperties.AutomationId="PackageId"
+                                                       FontFamily="IBM Plex Mono, Consolas" FontSize="15" VerticalAlignment="Center"
+                                                       Margin="0,0,12,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Id}"/>
+                                            <TextBlock Grid.Column="1" AutomationProperties.AutomationId="PackageVersion"
+                                                       Text="{Binding Version}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Version}"
+                                                       Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" AutomationProperties.AutomationId="PackageFiles"
+                                                       Text="{Binding FileCount}" TextAlignment="Right" Foreground="{DynamicResource Muted}"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock Grid.Row="1" x:Name="EmptyPackages" AutomationProperties.AutomationId="EmptyPackages"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               IsHitTestVisible="False" Text="{DynamicResource Text.LauncherEmpty}" Foreground="{DynamicResource Muted}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding ElementName=PackageList, Path=HasItems}" Value="False"/>
+                                            <Condition Binding="{Binding ElementName=PackageList, Path=Tag}" Value="True"/>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Border>
+            <StackPanel Grid.Row="3" Margin="0,16,0,0">
+                <TextBlock Text="{DynamicResource Text.LauncherPlan}" FontSize="21" FontWeight="SemiBold"/>
+                <TextBlock x:Name="PlanSummary" AutomationProperties.AutomationId="PlanSummary"
+                           TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,4,0,8"/>
+                <ItemsControl x:Name="DependencyList" AutomationProperties.AutomationId="DependencyList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource MenuPaper}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8"
+                                    Padding="16,10" Margin="0,0,0,6">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Reason}" AutomationProperties.AutomationId="DependencyReason"
+                                               Foreground="{DynamicResource ErrorInk}" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,6"/>
+                                    <Grid>
+                                        <Grid.Resources>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                                                <Setter Property="Margin" Value="0,2,0,2"/>
+                                                <Setter Property="TextWrapping" Value="Wrap"/>
+                                            </Style>
+                                        </Grid.Resources>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="16"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="{DynamicResource Text.LauncherPackage}"/>
+                                        <TextBlock Grid.Row="1" Text="{DynamicResource Text.LauncherDependency}"/>
+                                        <TextBlock Grid.Row="2" Text="{DynamicResource Text.LauncherRequired}"/>
+                                        <TextBlock Grid.Row="3" Text="{DynamicResource Text.LauncherSelectedVersion}"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Package}" FontFamily="IBM Plex Mono, Consolas"
+                                                   AutomationProperties.AutomationId="DependencyPackage"/>
+                                        <TextBlock Grid.Column="2" Grid.Row="1" Text="{Binding Id}" FontFamily="IBM Plex Mono, Consolas"
+                                                   AutomationProperties.AutomationId="DependencyId"/>
+                                        <TextBlock Grid.Column="2" Grid.Row="2" Text="{Binding Required}" FontFamily="IBM Plex Mono, Consolas"
+                                                   AutomationProperties.AutomationId="DependencyRequired"/>
+                                        <TextBlock Grid.Column="2" Grid.Row="3" Text="{Binding Found}" FontFamily="IBM Plex Mono, Consolas"
+                                                   AutomationProperties.AutomationId="DependencyFound"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl x:Name="ConflictList" AutomationProperties.AutomationId="ConflictList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource MenuPaper}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8"
+                                    Padding="16,10" Margin="0,0,0,6">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Path}" AutomationProperties.AutomationId="ConflictPath"
+                                               TextWrapping="Wrap" Foreground="{DynamicResource ErrorInk}" FontWeight="SemiBold"
+                                               FontFamily="IBM Plex Mono, Consolas" FontSize="14"/>
+                                    <ItemsControl ItemsSource="{Binding Packages}" Margin="0,5,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" AutomationProperties.AutomationId="ConflictPackage"
+                                                           TextWrapping="Wrap" Foreground="{DynamicResource Ink}" Margin="0,2,0,0"
+                                                           FontFamily="IBM Plex Mono, Consolas" FontSize="13"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Border Background="{DynamicResource MenuField}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=PlanList, Path=HasItems}" Value="False">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <ItemsControl x:Name="PlanList" AutomationProperties.AutomationId="PlanList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="18,7" ToolTip="{Binding Details}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="98"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Action}" AutomationProperties.AutomationId="PlanAction"
+                                                   FontWeight="SemiBold" Foreground="{DynamicResource Ink}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Path}" TextWrapping="Wrap"
+                                                   AutomationProperties.AutomationId="PlanPath" AutomationProperties.HelpText="{Binding HashPair}"
+                                                   ToolTip="{Binding Details}" FontFamily="IBM Plex Mono, Consolas" FontSize="13"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+            </StackPanel>
+        </Grid>
+        </StackPanel>
+        </ScrollViewer>
+        <Border x:Name="RecoveryPanel" Grid.Row="2" Visibility="Collapsed" Background="{DynamicResource MenuRail}"
+                BorderBrush="{DynamicResource Accent}" BorderThickness="4,0,0,0" Padding="18,9">
+            <DockPanel>
+                <Button x:Name="RecoveryRetry" DockPanel.Dock="Right" Style="{StaticResource MenuButton}"
+                        Content="{DynamicResource Text.RecoveryRetry}" Margin="12,0,0,0" Visibility="Collapsed"/>
+                <TextBlock x:Name="RecoveryMessage" TextWrapping="Wrap" Foreground="{DynamicResource Accent}"
+                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+        <Border Grid.Row="3" Background="{DynamicResource MenuFooter}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="23,9">
+            <DockPanel><Button x:Name="StudioMonitor" Content="CPU" Margin="4,0,8,0" Padding="6,1" MinHeight="23"/><TextBlock x:Name="StatusMessage" AutomationProperties.AutomationId="StatusMessage" TextWrapping="Wrap"
+                       Foreground="{DynamicResource Muted}" FontSize="13"/></DockPanel>
+        </Border>
+    </Grid>
+    <ContentControl x:Name="SettingsHost" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+    <ContentControl x:Name="ModsHost" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+    </Grid>
+</Window>

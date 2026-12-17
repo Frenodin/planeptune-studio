@@ -1,0 +1,80 @@
+# key | arguments or event fields | example arguments | Russian | English
+on|event,handler||Подписывает функцию на событие. Выберите то же событие для локальной проверки.|Register a handler. Select the same event for a local run.
+log|...|"hello"|Записывает значения в журнал мода.|Write values to the mod log.
+state.get|key|"count"|Читает значение мода. Отсутствующий ключ возвращает nil.|Read a mod value. A missing key returns nil.
+state.set|key,value|"count", 1|Сохраняет число, строку или логическое значение в состоянии мода.|Store a number, string or boolean in mod state.
+hero.get|id?|5|Герой, уровень, HP, характеристики, форма и координаты.|Hero, level, HP, stats, form and position.
+npc.get|handle?||NPC и координаты. Для выбора экземпляра используйте handle.|NPC and position. Use a handle to select an instance.
+enemy.get|handle?|110|Враг, HP и позиция. Для конкретной копии используйте handle из enemy.spawn.|Enemy, HP and position. For a specific copy use the handle from enemy.spawn.
+object.get|id?|1000001|Локатор по ключу, включая тип, имя и позицию.|Locator by key, including type, name and position.
+map.get|id?||Текущая карта, число объектов и триггеров.|Current map, object and trigger counts.
+inventory.get|id?|200502|Количество предметов. Укажите числовой ID прямо в вызове.|Item count. Use a literal numeric ID.
+skill.get|id?|2051|Навык и признак EXE. Укажите числовой ID прямо в вызове.|Skill and EXE flag. Use a literal numeric ID.
+form.get|id?|5|Текущая форма героя в поле name.|Current hero form in the name field.
+quest.get|id?|1230|Доступность, принятие и завершение штатного квеста. Укажите числовой ID.|Availability, acceptance and completion of a built-in quest. Use a numeric ID.
+dialogue.get|id?||Данные текущей реплики в обработчике dialogue.line.|Line data in the dialogue.line handler.
+trigger.get|id?|1000001|Состояние триггера и присутствие игрока в зоне.|Trigger state and player presence in its area.
+battle.get|id?||Состояние боя и время с начала в секундах.|Battle state and elapsed seconds.
+ui.get|id?||Размер экрана и язык интерфейса.|Screen size and UI language.
+camera.get|id?||Позиция основной камеры и угол обзора.|Main camera position and field of view.
+animation.get|id?||Обычно данных нет. Для запуска используйте animation.play.|Usually empty. Use animation.play for playback.
+sound.get|id?||Постоянного снимка звуков нет. Для запуска используйте sound.play.|No persistent audio snapshot. Use sound.play for playback.
+effect.get|id?||Постоянного снимка эффектов нет. Для запуска используйте effect.play.|No persistent effect snapshot. Use effect.play for playback.
+message.get|id?||Сообщение доступно через аргумент обработчика message.|Read a message via the message handler argument.
+mod.get|id?||Снимок мода обычно отсутствует. Для данных мода используйте state.get.|Usually empty. Use state.get for mod data.
+hero.stat|hero,stat,delta|5, "str", 1|Прибавляет значение до перерасчёта характеристик игрой.|Apply a delta until the game recalculates stats.
+hero.heal|hero,amount|5, 10|Восстанавливает HP героя.|Restore hero HP.
+npc.move|handle,x,y,z|20000000, 0, 1, -40|Перемещает NPC в мировых координатах.|Move an NPC to world coordinates.
+enemy.move|handle,x,y,z|e.handle, 0, 1, -40|Перемещает экземпляр врага.|Move an enemy instance.
+npc.route|handle,speed,x1,y1,z1,x2,y2,z2|20000000, 1.5, 0, 1, -40, 2, 1, -40|Задаёт путь NPC через две точки. Скорость от 0,1 до 8.|Set an NPC route via two points. Speed ranges from 0.1 to 8.
+enemy.route|handle,speed,x1,y1,z1,x2,y2,z2|e.handle, 1.5, 0, 1, -40, 2, 1, -40|Задаёт путь врага через две точки. Скорость от 0,1 до 8.|Set an enemy route via two points. Speed ranges from 0.1 to 8.
+npc.resume|handle|20000000|Возвращает NPC обычное управление.|Restore normal NPC control.
+enemy.resume|handle|e.handle|Возвращает врагу обычное управление.|Restore normal enemy control.
+object.move|id,x,y,z|1000001, 0, 1, -40|Перемещает доступный объект по ключу локатора.|Move a loaded object using its locator key.
+inventory.give|item,count|200502, 1|Добавляет предметы при каждом вызове. Учитывайте повторный вход.|Grant items on every call. Account for repeated entry.
+skill.learn|hero,skill,level|1, 2011, 31|Требует назначения навыка герою в DbUnlock и достижения уровня.|Requires a DbUnlock assignment for this hero and the specified level.
+form.set|hero,form|5, "hdd"|Запрашивает normal, hdd или next. Для next нужна установленная форма.|Request normal, hdd or next. The next form must be installed.
+quest.start|id|1230|Принимает доступный штатный квест.|Accept an available built-in quest.
+dialogue.say|speaker,text|"Nepgear", "Hello!"|Выводит имя и реплику как сообщение.|Display a speaker and line as a notification.
+trigger.enable|id,enabled|1000001, true|Включает или выключает триггер.|Enable or disable a trigger.
+battle.damage|handle,amount|e.handle, 1|Уменьшает HP врага только в бою.|Reduce enemy HP during battle only.
+battle.hp|handle,hp|e.handle, 100|Задаёт положительное HP живого врага в бою с учётом максимума.|Set a living enemy’s positive HP in battle, capped at its maximum.
+ui.notify|text|"Hello!"|Показывает короткое уведомление.|Display a brief notification.
+ui.panel|key,ru,en,value,maximum,buttonRu,buttonEn|"post", "Пост", "Post", 0, 2, "Далее", "Next"|Создаёт или обновляет панель с кнопкой. Нажатие вызывает ui.click.|Create or update a panel with a button. Pressing it raises ui.click.
+ui.close|key|"post"|Закрывает свою панель по ключу.|Close an owned panel by key.
+mod.disable|||Отключает текущий скрипт.|Disable the current script.
+camera.focus|x,y,z,seconds|0, 1, -40, 2|Поворачивает камеру к точке на 0,05–60 секунд.|Aim the camera at a point for 0.05–60 seconds.
+animation.play|hero,state|5, "10021_DG_StnbyMotion_Start_C0500"|Запускает существующее состояние аниматора героя.|Play an existing hero animator state.
+sound.play|cue|"DUNGEON_SWITCH"|Воспроизводит системный звук по имени.|Play a system sound by name.
+effect.play|name,x,y,z|"EF_BT_CO_003", 0, 1, -40|Создаёт экземпляр загруженного эффекта.|Play an instance of a loaded effect.
+message.send|recipient,name,value|"local.receiver", "map", "hello"|Отправляет именованное сообщение другому моду.|Send a named message to another mod.
+quest.create|key,ru,en,stages,item,count|"post", "Пост", "Post", 1, 200502, 1|Регистрирует квест мода с наградой за завершение.|Register a mod quest with a completion reward.
+quest.status|key|"post"|Читает этап, цель и флаг получения награды.|Read stage, goal and reward claim flag.
+quest.advance|key,expectedStage|"post", 0|Переходит на следующий этап при совпадении текущего с ожидаемым.|Advance if the current stage matches the expected stage.
+quest.claim|key|"post"|Запрашивает однократную награду после завершения. Проверяйте подтверждение игры.|Request a one-time completion reward. Check game confirmation.
+scene.begin|key|"vista"|Начинает описание сцены. Завершите её через scene.finish в том же обработчике.|Begin a scene. End it with scene.finish in the same handler.
+scene.wait|seconds|1|Добавляет паузу от 0,05 секунды. Сумма пауз до 60 секунд.|Wait at least 0.05 seconds. Total waits may not exceed 60 seconds.
+scene.finish|||Завершает описание сцены последней командой обработчика.|End a scene as the last command in a handler.
+scene.cancel|key|"vista"|Прерывает свою запущенную сцену по ключу.|Cancel an owned running scene by key.
+scene.shot|x,y,z,targetX,targetY,targetZ,seconds|2, 3, 4, 0, 1, 0, 0.4|Переход камеры к позиции с отдельной точкой взгляда за 0,05–10 секунд.|Move the camera to a position with a distinct target over 0.05–10 seconds.
+@game.start|build||Запуск игрового адаптера.|Game adapter started.
+@field.enter|map,previous||Вход на карту.|Entered a map.
+@field.leave|map,next||Выход с карты.|Left a map.
+@hero.changed|id||Смена управляемого героя.|Controlled hero changed.
+@npc.interact|id,handle,map||Взаимодействие с NPC.|Interacted with an NPC.
+@enemy.spawn|id,handle,map||Появление экземпляра врага.|An enemy instance appeared.
+@object.interact|id,number,name,kind,map||Взаимодействие с объектом.|Interacted with an object.
+@inventory.changed|id,delta||Изменение количества предметов.|Item stock changed.
+@skill.used|id,hero,exe||Применение навыка или EXE.|A skill or EXE was used.
+@form.changed|id,form||Смена формы героя.|Hero form changed.
+@quest.changed|id||Изменение штатного квеста.|A built-in quest changed.
+@dialogue.line|text,second||Показ игровой реплики.|A dialogue line appeared.
+@trigger.enter|id,map||Вход в зону триггера.|Entered a trigger.
+@trigger.leave|id,map||Выход из зоны триггера.|Left a trigger.
+@battle.start|map||Начало боя.|Battle started.
+@battle.hit|source,target,hp,before,damage,skill||Изменение HP при попадании.|HP changed on hit.
+@battle.end|map,result||Завершение боя.|Battle ended.
+@message|sender,name,value||Получение сообщения от другого мода.|Received a message from another mod.
+@timer|seconds,map||Периодический вызов примерно раз в секунду.|Periodic tick, about once per second.
+@ui.click|key,value,maximum,slot,map,language||Нажатие кнопки своей панели.|An owned panel button was pressed.
+@scene.end|key,map,reason||Завершение сцены с указанием причины.|Scene ended with a reason.

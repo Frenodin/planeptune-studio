@@ -1,0 +1,928 @@
+Text.Back	← Назад	← Back
+Text.Settings	Настройки	Settings
+Text.General	Общие	General
+Text.ProfileSettings	Профиль	Profile
+Text.Paths	Пути	Folders
+Text.InterfaceLanguage	Язык интерфейса	Interface language
+Text.FpsLimit	Лимит FPS	FPS limit
+Text.FpsHelp	Введите целое число от 0 до 1000. Для неактивного профиля лимит вступит в силу при его включении.	Enter a whole number from 0 to 1000. An inactive profile’s limit takes effect when you activate it.
+Text.FpsInvalid	Лимит FPS должен быть целым числом от 0 до 1000.	The FPS limit must be a whole number from 0 to 1000.
+Text.ReadProfiles	Читаем параметры профилей…	Reading profile settings…
+Text.FpsBase	Исходный лимит стенда · {0} FPS	Stand default · {0} FPS
+Text.FpsUnavailable	Параметры профиля недоступны. Проверьте стенд и папку профилей.	Profile settings are unavailable. Check the stand and profiles folder.
+Text.ResetSettings	Сбросить	Reset
+Text.ResetSection	Вернуть исходные значения на текущей вкладке	Restore defaults on this tab
+Text.BrowseWidth	Ширина списка	List width
+Text.DetailsHeight	Высота свойств	Inspector height
+Text.BySpeaker	По персонажу	By speaker
+Text.RevertInput	Отменить ввод	Revert edits
+Text.RevertHelp	Вернуть значения на момент открытия или последнего сохранения	Restore values from opening or the last save
+Text.CancelSettings	Отмена	Cancel
+Text.RestartPaths	Пути к игре, стендам и профилям применяются после перезапуска менеджера.	Game, stand and profile paths take effect after restarting the manager.
+Text.ProfileStand	Стенд профилей	Profile stand
+Text.PathShared	Общий стенд редактора	Shared editor stand
+Text.PathGame	Папка игры	Game folder
+Text.PathProfiles	Папка профилей	Profiles folder
+Text.PathProjects	Папка проектов	Projects folder
+Text.PathLibrary	Библиотека .svsmod	.svsmod library
+Text.PathExport	Экспорт по умолчанию	Default export folder
+Text.PathMedia	Папка FFmpeg и FFprobe	FFmpeg and FFprobe folder
+Text.MediaOptional	Для звука и видео укажите папку с обеими программами.	For audio and video, select the folder containing both programs.
+Text.MediaLocal	Выберите локальную папку с FFmpeg и FFprobe.	Select a local folder containing FFmpeg and FFprobe.
+Text.PathRb1	Re;Birth1 · папка игры	Re;Birth1 · game folder
+Text.PathRb2	Re;Birth2 · папка игры	Re;Birth2 · game folder
+Text.PathRb3	Re;Birth3 · папка игры	Re;Birth3 · game folder
+Text.PathRb4	Megadimension Neptunia VII · папка игры	Megadimension Neptunia VII · game folder
+Text.PathRb5	Superdimension Neptune VS Sega Hard Girls · папка игры	Superdimension Neptune VS Sega Hard Girls · game folder
+Text.PathRb6	Neptunia Game Maker REvolution · папка игры	Neptunia Game Maker REvolution · game folder
+Text.PathRb7	Neptunia Riders VS Dogoos · папка игры	Neptunia Riders VS Dogoos · game folder
+Text.PathRb8	Hyperdimension Neptunia U: Action Unleashed · папка игры	Hyperdimension Neptunia U: Action Unleashed · game folder
+Text.PathRb9	MegaTagmension Blanc + Neptune VS Zombies · папка игры	MegaTagmension Blanc + Neptune VS Zombies · game folder
+Text.PathRb10	Ninja Wars · папка игры	Ninja Wars · game folder
+Text.PathRb11	Hyperdevotion Noire · папка игры	Hyperdevotion Noire · game folder
+Text.PathRb12	Neptunia Virtual Stars · папка игры	Neptunia Virtual Stars · game folder
+Text.PathRb13	Cyberdimension Neptunia 4 Goddesses Online · папка игры	Cyberdimension Neptunia 4 Goddesses Online · game folder
+Text.PathRb14	Hyperdimension Neptunia (2010) · PS3 · BLUS30701	Hyperdimension Neptunia (2010) · PS3 · BLUS30701
+Text.PathRb15	Hyperdimension Neptunia mk2 · PS3 · BLUS30901	Hyperdimension Neptunia mk2 · PS3 · BLUS30901
+Text.PathRb16	Hyperdimension Neptunia Victory · PS3 · BLUS31150	Hyperdimension Neptunia Victory · PS3 · BLUS31150
+Text.PathRb17	Neptunia ReVerse · PS5 · PPSA02721	Neptunia ReVerse · PS5 · PPSA02721
+Text.PathRb18	Neptunia Sisters VS Sisters · Switch · NSZ	Neptunia Sisters VS Sisters · Switch · NSZ
+Text.PathRb19	Hyperdimension Neptunia Unlimited · Switch · RomFS	Hyperdimension Neptunia Unlimited · Switch · RomFS
+Text.CrossGame	Импорт из других игр	Import from other games
+Text.PathAutomatic	Автоматически	Automatic
+Text.PathManual	Выбрано вручную	Custom
+Text.PathArgument	Параметр запуска	Launch argument
+Text.PathInvalid	Укажите полный путь к существующей папке.	Enter the full path of an existing folder.
+Text.PathMissing	В выбранной папке отсутствует {0}.	The selected folder is missing {0}.
+Text.PathWrongStand	Выберите тестовый клиент сборки 11797782.	Select a test client for build 11797782.
+Text.PathInvalidLibrary	Выберите пустую папку или папку с library.json.	Select an empty folder or one containing library.json.
+Text.PathInvalidProfile	Укажите папку с каталогом профилей формата 1.	Select a folder containing a format 1 profile catalog.
+Text.CheckFolder	Проверить путь	Check folder
+Text.PathValid	Путь проверен	Path verified
+Text.PathReset	Вернуть автоматический выбор	Use automatic selection
+Text.SettingsChanged	Настройки изменились в другом окне. Откройте вкладку заново.	Settings changed in another window. Reopen this tab.
+Text.SettingsReadError	Не удалось прочитать файл настроек. Проверьте его или сбросьте настройки.	Unable to read the settings file. Check the file or reset settings.
+Text.SkillsAndExe	Навыки и EXE	Skills and EXE
+Text.SkillGroup	Навыки	Skills
+Text.SkillRecord	Навык	Skill
+Text.SkillCard	Карточка навыка	Skill card
+Text.SkillEffects	Эффекты	Effects
+Text.EditSkill	Редактировать параметры	Edit parameters
+Text.SkillParams	Параметры навыка	Skill parameters
+Text.SkillStates	Состояния	Status effects
+Text.SkillSave	Сохранить изменения	Save changes
+Text.SkillReset	Исходные значения	Restore original values
+Text.SkillSaved	Сохранено навыков	Saved skills
+Text.SkillExported	Экспорт готов	Export complete
+Text.SkillInvalid	Проверьте значение	Check the value
+Text.SkillType	Тип	Type
+Text.SkillRank	Ранг	Rank
+Text.SkillDuration	Длительность	Duration
+Text.SkillInterval	Интервал	Interval
+Text.SkillLevel	Уровень изучения	Learn level
+Text.AssignSkill	Назначить герою	Assign to hero
+Text.TestAssignedSkill	Проверить в бою	Test in battle
+Text.TrialTitle	Проверка приёма в бою	Battle skill test
+Text.TrialHint	Бой завершится при первом подтверждённом попадании или применении эффекта.	The test ends on the first confirmed hit or applied effect.
+Text.TrialStart	Начать проверку	Start test
+Text.TrialLevel	Уровень для проверки	Test level
+Text.TrialNoHero	Сначала назначьте приём герою и сохраните изменения.	Assign the skill to a hero and save your changes first.
+Text.TrialHit	Попадание подтверждено	Hit confirmed
+Text.TrialEffect	Эффект подтверждён	Effect confirmed
+Text.TrialPreparing	Подготовка тестовой копии игры…	Preparing the test client…
+Text.SkillLearning	Изучение	Learning
+Text.SkillLearningHint	Отметьте героев и укажите уровень, на котором каждый изучит навык.	Select the heroes and enter the level at which each one learns the skill.
+Text.SkillAction	Действие	Action
+Text.SkillTargetFX	Эффект на цели	Target effect
+Text.SkillDirection	Постановка	Sequence
+Text.FittingRoom	Примерка	Try on
+Text.FitApply	Примерить	Try on item
+Text.FitDefault	Стартовый комплект	Default outfit
+Text.FitSearch	Поиск	Search
+Text.FitOptions	Доступная экипировка	Available equipment
+Text.FitHddParts	Штатные детали HDD	Standard HDD parts
+Text.FitHddBody	Базовая модель HDD	Base HDD model
+Text.FitNoWeapon	Без оружия	No weapon
+Text.FitHddAuto	По умолчанию для HDD	HDD default
+Text.FitCostumeAccessory	Из комплекта костюма	From costume
+Text.FitNoAccessory	Без аксессуара	No accessory
+Text.FitAssembling	Сборка комплекта…	Loading outfit…
+Text.FitHddHint	У HDD своё тело и комплект деталей. Выбранный костюм вернётся в обычной форме.	HDD uses its own body and parts. The selected costume returns in normal form.
+Text.FitBone	Крепление для примерки	Preview attachment
+Text.ModelMaterials	Материалы	Materials
+Text.MaterialSurface	Материал поверхности	Surface material
+Text.MaterialSource	Источник и поверхности	Source and surfaces
+Text.CopyMaterialID	Копировать PathID	Copy PathID
+Text.FindMaterialProperty	Поиск свойства	Find property
+Text.ShaderProperty	Свойство шейдера	Shader property
+Text.SelectMaterialColor	Выбрать цвет	Choose color
+Text.MaterialValue	Значение свойства	Property value
+Text.ReplaceMaterialPNG	Заменить текстуру PNG	Replace with PNG
+Text.ResetMaterialProperty	Сбросить свойство	Reset property
+Text.MaterialCompare	Показать оригинал	Show original
+Text.SaveMaterials	Сохранить правки	Save changes
+Text.ExportMaterials	Экспорт .bundle	Export .bundle
+Text.MaterialFolder	Папка экспорта	Export folder
+Text.MaterialDiscard	Отбросить несохранённые правки материалов?	Discard unsaved material changes?
+Text.MaterialBaseColor	Основной цвет	Base color
+Text.MaterialBaseMap	Основная текстура	Base texture
+Text.NativeMaterialValue	В игре	In game
+Text.MaterialInvalid	Проверьте формат и диапазон значения.	Check the value format and range.
+Text.MaterialColorHint	Цвет в 3D · #RRGGBB, #RRGGBBAA или четыре числа RGBA.	3D color · #RRGGBB, #RRGGBBAA or four RGBA numbers.
+Text.MaterialTextureHint	Основная текстура видна на модели в 3D.	The base texture appears on the 3D model.
+Text.MaterialShaderHint	Игровой шейдер использует этот параметр в экспортированном материале.	The game shader uses this property in the exported material.
+Text.MaterialPNGSize	Выберите PNG размером до 8192 пикселей по стороне.	Select a PNG of up to 8192 pixels per side.
+Text.MaterialsOriginal	Игровые материалы	Original game materials
+Text.MaterialsSaved	Сохранено материалов	Saved materials
+Text.MaterialsExported	Экспортировано контейнеров	Exported bundles
+Text.MaterialsWriting	Сохранение материалов…	Saving materials…
+Text.MaterialsExporting	Экспорт материалов…	Exporting materials…
+Text.SpawnCondition	Условие появления	Spawn condition
+Text.EncounterAvailable	Когда встреча доступна	When the encounter is available
+Text.AlwaysAvailable	Всегда	Always
+Text.AfterStory	После завершения события	After the event is completed
+Text.BeforeStory	До завершения события	Before the event is completed
+Text.SearchStory	Поиск по названию, ID задания или сцены	Search by title, quest ID or scene ID
+Text.StoryEvents	Сюжетные события	Story events
+Text.SceneIDLabel	Сцена	Scene
+Text.AlwaysHint	Встреча доступна при любом сюжетном прогрессе.	The encounter is available at any point in the story.
+Text.ApplyCondition	Применить условие	Apply condition
+Text.ConditionBlocked	Условие скрыло встречу. Пакет снят.	The condition hid the encounter. The package was removed.
+Text.ConditionBlockedSummary	В точке встречи нет маркера. Бой не начался.	The marker is absent at the encounter center. No battle started.
+Text.ConditionAllowed	Условие выполнено. Противники появились.	The condition was met and the enemies appeared.
+Text.StoryDone	Завершено	Completed
+Text.StoryPending	Ещё не завершено	Not yet completed
+Text.ConditionTestHint	Стенд подведёт отряд к точке встречи и сверит её доступность с сюжетом тестового сохранения. Если встреча открыта, проверка закончится при появлении противников.	The test client will take the party to the encounter and check its availability against the test save’s story progress. When the encounter is available, the test ends as its enemies spawn.
+Text.MapObjects	Объекты карты	Map objects
+Text.FindMap	Найти карту	Find map
+Text.OpenMap	Открыть карту	Open map
+Text.MapSearchHint	Название локации или ID	Location name or ID
+Text.FindObjectButton	Найти	Find
+Text.FindObjectHint	Показать следующее совпадение на карте	Show next match on the map
+Text.SpawnVariant	Вариант состава	Formation variant
+Text.SpawnFacing	Задать поворот	Set facing
+Text.NativeFacing	Без заданного угла направление при появлении выбирает игра.	The game chooses the spawn direction when no angle is set.
+Text.AutoFacing	Авто	Auto
+Text.MapModels	Игровые модели	Game models
+Text.MissingModels	Для недоступных моделей показаны метки	Markers indicate unavailable models
+Text.CharacterCard	Карточка персонажа	Character card
+Text.ObjectHint	Выберите объект в дереве или на карте.	Select an object in the tree or on the map.
+Text.ObjectCycle	Здесь несколько объектов. Щёлкните ещё раз, чтобы выбрать следующий.	Several objects share this point. Click again to select the next one.
+Text.NativeEncounters	Игровые встречи	Game encounters
+Text.OneProjectEncounter	Встреча проекта	Project encounter
+Text.ObjectLocators	Локаторы	Locators
+Text.Locator.barricade	Баррикада	Barricade
+Text.Locator.block_push	Передвижной блок	Movable block
+Text.Locator.closed_block	Закрытый блок	Closed block
+Text.Locator.destroy_object	Разрушаемый объект	Destructible object
+Text.Locator.door	Дверь	Door
+Text.Locator.enemy	Точка противников	Enemy locator
+Text.Locator.gimmick_camera	Камера механизма	Gimmick camera
+Text.Locator.in	Вход	Entrance
+Text.Locator.ladder	Лестница	Ladder
+Text.Locator.model_control	Управление моделью	Model control
+Text.Locator.npc	Персонаж на карте	NPC
+Text.Locator.npc_walker	Маршрут персонажа	NPC walker
+Text.Locator.order	Точка задания	Order locator
+Text.Locator.photo_point	Точка съёмки	Photo point
+Text.Locator.rail	Рельс	Rail
+Text.Locator.safe_area	Безопасная зона	Safe area
+Text.Locator.skit_event	Сценка	Skit event
+Text.Locator.surveillance_camera	Камера наблюдения	Surveillance camera
+Text.Locator.switch	Переключатель	Switch
+Text.Locator.treasure	Сокровище	Treasure
+Text.Locator.warp	Телепорт	Warp
+Text.ObjectGeometry	Геометрия	Geometry
+Text.GeometryCenter	Центр геометрии	Geometry center
+Text.UnsavedProject	Несохранённый проект	Unsaved project
+Text.DevRoom	Комната разработчика	Developer room
+Text.ProjectEncounters	Встречи проекта	Project encounters
+Text.WhereUsed	Где используется	Where used
+Text.UsesInProject	В текущем проекте	In this project
+Text.UsesNoProject	Откройте проект, чтобы увидеть встречи с копиями этой записи.	Open a project to see encounters that use copies of this record.
+Text.UsesEmpty	В текущем проекте нет копий этой записи.	This project has no copies of this record.
+Text.LocateSpawn3D	Показать точку появления на 3D-карте	Locate the spawn point on the 3D map
+Text.On3DMap	На карте ↗	View on map ↗
+Text.UsesPreviewHint	Просмотр точки. Для редактирования исправьте отмеченные поля противника.	Viewing the spawn point. Fix the highlighted enemy fields to edit placements.
+Text.SceneViewControls	ПКМ — вращать · СКМ — сдвиг · колесо — масштаб	Right-drag to orbit · middle-drag to pan · scroll to zoom
+Text.AddEncounter	Добавить встречу в 3D	Add encounter in 3D
+Text.RemoveEncounter	Удалить встречу	Remove encounter
+Text.RemoveEncounterPrompt	Удалить выбранную встречу из проекта?	Remove the selected encounter from this project?
+Text.DuplicateEncounter	Эта встреча уже есть в проекте.	This encounter already belongs to the project.
+Text.RoomSection	Раздел комнаты	Room section
+Text.RoomArmament	Выбор оружия	Weapon selection
+Text.RoomHddWeapon	Отдельно в HDD	Inspect HDD weapon
+Text.RoomCompare	Закрепить для сравнения	Pin to compare
+Text.RoomUnpin	Снять со сравнения	Unpin
+Text.RoomReset	Сбросить вид	Reset view
+Text.RoomCopy	Копировать ID записи	Copy record ID
+Text.RoomSource	Копировать пути ресурсов	Copy asset paths
+Text.RoomCard	В каталог персонажей	Open character card
+Text.RoomOrbit	ЛКМ — вращение, колесо — масштаб	Drag to rotate, scroll to zoom
+Text.RoomGoddesses	Богини	Goddesses
+Text.RoomNormal	Обычная форма	Normal form
+Text.RoomGuests	Гости	Guests
+Text.HeroWizard	Новый герой	New hero
+Text.RoomParts	Детали HDD	HDD parts
+Text.ExportRoom	Экспорт комнаты	Export room
+Text.RoomEntryGuide	После установки откройте комнату клавишей F8 во время свободного перемещения или влетите в кольцо у начала тропы в локации «Виртуальный лес · У реки». Для выхода нажмите F8 или «Назад».	After installation, press F8 while exploring or fly through the ring near the trailhead in Virtua Forest by the river. Press F8 or Back to return.
+Text.ExportRoomHint	Сохранить архив комнаты и её зависимость	Save the room package and its dependency
+Text.RoomExportDone	Архив комнаты готов. Чтобы открыть комнату в игре, нажмите «Установить в игру».	Room archive built. Choose Install in game to enable the room.
+Text.InstallRoom	Установить в игру	Install in game
+Text.RoomInstalled	Комната установлена. В локации «Виртуальный лес · У реки» влетите в кольцо над началом тропы. Во время свободного перемещения также работает F8.	Room installed. In Virtua Forest by the river, fly into the ring above the start of the path. F8 also opens the room during field exploration.
+Text.RoomEntries	Записей	Entries
+Text.RoomEmpty	Нет совпадений	No matches
+Text.RoomLoading	Загрузка модели	Loading model
+Text.RoomGrid	Сетка	Grid
+Text.RoomClipboard	Скопировано в буфер обмена.	Copied to clipboard.
+Text.Attacks	Атаки	Attacks
+Text.BaseStats	Базовые параметры	Base stats
+Text.CombatProfile	Боевой профиль	Combat profile
+Text.AllRecords	Все записи	All records
+Text.ChooseAProjectOrEnterThe	Выберите проект или введите полный путь к файлу JSON	Choose a project or enter the full path to its JSON file
+Text.Heroes	Герои	Heroes
+Text.HeroesAndEnemies	Герои и противники	Heroes and enemies
+Text.Close	Закрыть	Close
+Text.CloseEsc	Закрыть (Esc)	Close (Esc)
+Text.CloseCatalog	Закрыть каталог	Close catalog
+Text.EnemyHealth	Здоровье противника	Enemy health
+Text.HealthHP	Здоровье, HP	Health, HP
+Text.GameRecordAndAssets	Игровая запись и ресурсы	Game record and assets
+Text.GameModel	Игровая модель	Game model
+Text.GameID	Игровой ID	Game ID
+Text.EnemyGameID	Игровой ID противника	Enemy game ID
+Text.BattleName	Имя в бою	Battle name
+Text.NameOrID	Имя или ID	Name or ID
+Text.RussianJapaneseOrEnglishNameOr	Имя на русском, японском, английском или игровой ID (Ctrl+F)	Russian, Japanese or English name, or game ID (Ctrl+F)
+Text.Record	Карточка	Record
+Text.Catalog	Каталог	Catalog
+Text.CatalogAndSearchCtrlF	Каталог и поиск (Ctrl+F)	Catalog and search (Ctrl+F)
+Text.XCoordinate	Координата X	X coordinate
+Text.ZCoordinate	Координата Z	Z coordinate
+Text.CopyID	Копировать ID	Copy ID
+Text.CopyListedIDs	Копировать ID списка	Copy listed IDs
+Text.VictoryRewards	Награды за победу	Victory rewards
+Text.BackAlt	Назад (Alt+←)	Back (Alt+←)
+Text.MatchingRecords	Найдено записей	Matching records
+Text.BrowseForAProjectFile	Найти файл проекта на диске	Browse for a project file
+Text.StartAnotherProjectFromThisRecord	Начать отдельный проект с исходной карточки	Start another project from this record
+Text.NewClone	Новая копия	New clone
+Text.Browse	Обзор…	Browse…
+Text.OpeningCatalog	Открываем каталог…	Opening catalog…
+Text.Open	Открыть	Open
+Text.ViewIn3D	Открыть в 3D	View in 3D
+Text.OpenFolder	Открыть папку	Open folder
+Text.OpenProject	Открыть проект	Open project
+Text.OpenProjectCtrlO	Открыть проект (Ctrl+O)	Open project (Ctrl+O)
+Text.OpenProjectText	Открыть проект…	Open project…
+Text.Open3DModel	Открыть трёхмерную модель	Open 3D model
+Text.ClearSearch	Очистить поиск	Clear search
+Text.EnemyProperties	Параметры противника	Enemy properties
+Text.ArenaPlanTopView	План арены, вид сверху	Arena plan, top view
+Text.ClonePosition	Позиция копии	Clone position
+Text.SearchByNameOrID	Поиск по имени или ID	Search by name or ID
+Text.ShowTheSourceTableInExplorer	Показать файл таблицы на диске	Show the source table in Explorer
+Text.InGamePortrait	Портрет из игры	In-game portrait
+Text.CheckPlacement	Проверить появление	Check spawns
+Text.PlacementDescription	Стенд загрузит выбранную встречу, сверит модели и точки появления и закроет игру.	The test client will load the selected encounter, verify the models and spawn points, then exit.
+Text.Location	Локация	Location
+Text.Metres	 м	 m
+Text.Slot	Слот	Slot
+Text.OpenPlacementScene	Расставить в 3D	Place in 3D
+Text.SceneTitle	Расстановка в 3D	3D placement
+Text.ApplyPoints	Применить точки	Apply positions
+Text.SceneControls	Щелчок по полу — поставить · ПКМ — вращать · СКМ — сдвиг · колесо — масштаб	Click the floor to place · right-drag to orbit · middle-drag to pan · scroll to zoom
+Text.SceneLoading	Загрузка поверхности локации…	Loading location geometry…
+Text.SceneReady	Выберите противника и укажите точку внутри круга.	Select an enemy and click a point inside the ring.
+Text.SceneModelsLoading	Загрузка моделей…	Loading models…
+Text.ScenePointSet	Точка выбрана.	Position selected.
+Text.SceneNoFloor	Выберите доступный пол на уровне встречи.	Choose a walkable surface on this encounter’s level.
+Text.SceneOutside	Точка за пределами радиуса встречи.	The point is outside the encounter radius.
+Text.SceneMissingModel	Модель не загружена	Character model unavailable
+Text.SceneMismatch	Данные сцены не совпали с выбранной встречей.	The scene data does not match the selected encounter.
+Text.SceneSlotLimit	Для этого состава недостаточно слотов.	Too few free slots for this roster.
+Text.SceneWorld	Мировые координаты	World coordinates
+Text.SceneLocal	От центра встречи	Relative to encounter center
+Text.SceneWalls	Стены	Walls
+Text.InvalidX	Координата X вне арены.	X is outside the arena.
+Text.InvalidZ	Координата Z вне арены.	Z is outside the arena.
+Text.DogooPlaced	Слайну появилась в выбранной точке.	Dogoo appeared at the selected point.
+Text.FullCombatTest	Проверить урон и награды	Test damage and rewards
+Text.FullCombatHint	Два боя до победы со штатным составом лесной встречи, до и после отката пакета.	Play the original forest encounter through to victory twice, with the package installed and after rollback.
+Text.PreparingTestEncounter	Подготовка тестовой встречи…	Preparing the test encounter…
+Text.PlacementPassed	Появление проверено. Пакет снят.	Spawns verified. Package removed.
+Text.PlacementConfirmed	Участники появились вместе со Слайну #110. Точки появления совпали с проектом.	The enemies spawned alongside Dogoo #110 at their configured positions.
+Text.BattleTest	Проверка боя	Battle test
+Text.BattleTestOnTheIsolatedCopy	Проверка на стенде	Battle test on the isolated copy
+Text.Enemy	Противник	Enemy
+Text.Enemies	Противники	Enemies
+Text.AssetPathsAndIdentifiers	Пути и идентификаторы ресурсов	Asset paths and identifiers
+Text.ProjectPath	Путь к проекту	Project path
+Text.EncounterPlacement	Размещение на локации	Encounter placement
+Text.GameEditor	Редактор игры	Game editor
+Text.TestResult	Результат проверки	Test result
+Text.EnemyScreenshotFromTheTestedBattle	Снимок противника в проверенном бою	Enemy screenshot from the tested battle
+Text.BuildPackage	Собрать пакет	Build package
+Text.CompatibleAI	Совместимый ИИ	Compatible AI
+Text.NoMatches	Совпадений нет	No matches
+Text.CreateAnEnemyOrOpenA	Создайте противника или откройте проект	Create an enemy or open a project
+Text.CreateEnemy	Создать противника	Create enemy
+Text.SaveChangesCtrlS	Сохранить изменения (Ctrl+S)	Save changes (Ctrl+S)
+Text.SaveProject	Сохранить проект	Save project
+Text.SaveTheProjectAndBuildSvsmod	Сохранить проект и собрать пакеты .svsmod	Save the project and build .svsmod packages
+Text.ArrowKeysMoveTheCloneBy	Стрелки сдвигают копию на полметра	Arrow keys move the clone by half a meter
+Text.RecordType	Тип записи	Record type
+Text.LevelAndStats	Уровень и характеристики	Level and stats
+Text.ProjectFile	Файл проекта	Project file
+Text.ReadingHeroAndEnemyTables	Читаем таблицы героев и противников.	Reading hero and enemy tables.
+Text.ReadingGameTables	Чтение игровых таблиц…	Reading game tables…
+Text.ClickThePlanOrEnterCoordinates	Щёлкните внутри круга или введите локальные координаты.	Click inside the circle or enter local coordinates.
+Text.ClickToPlaceTheCloneArrow	Щелчок ставит копию в точку. Стрелки сдвигают её на 0,5 м.	Click to place the clone. Arrow keys move it by 0.5 m.
+Text.Equipment	Экипировка	Equipment
+Text.SVSGameEditor	Planeptune Studio 0.1 Beta · Редактор игры	Planeptune Studio 0.1 Beta · Game editor
+Text.XM	X, м	X, m
+Text.ZM	Z, м	Z, m
+Text.PrefabVariant	Вариант префаба	Prefab variant
+Text.AutoRotate	Вращать	Auto-rotate
+Text.ResetView	Исходный вид	Reset view
+Text.Zoom	Масштаб	Zoom
+Text.ModelZoom	Масштаб модели	Model zoom
+Text.Model	Модель	Model
+Text.DragToRotateScrollToZoom	Перетащите модель для поворота. Колесо меняет масштаб.	Drag to rotate. Scroll to zoom.
+Text.Rotation	Поворот	Rotation
+Text.ModelRotation	Поворот модели	Model rotation
+Text.3DModelViewer	Пространственный просмотр модели	3D model viewer
+Text.Asset	Ресурс	Asset
+Text.ReadingModel	Чтение модели…	Reading model…
+Text.Motion	    ·    Движения 	    ·    Motion 
+Text.Battle	    /    Бой 	    /    Battle 
+Text.Locator	    /    Локатор 	    /    Locator 
+Text.TargetHP	 · HP цели #	 · target HP #
+Text.Records	 записей.	 records.
+Text.IsAlreadyInUseChooseAnother	 уже занят. Выберите другой.	 is already in use. Choose another.
+Text.Skill	) · навык 	) · skill 
+Text.NModel	\nМодель    	\nModel    
+Text.BaseAndMaximumActionPoints	Базовые и максимальные очки действий	Base and maximum action points
+Text.BaseLevelOfTheRecord	Базовый уровень записи	Base level of the record
+Text.BattleText	Бой 	Battle 
+Text.Armor	Броня	Armor
+Text.EnterAnEnemyName	Введите имя противника.	Enter an enemy name.
+Text.EnterHPBetween1And2147483647	Введите HP от 1 до 2147483647.	Enter HP between 1 and 2147483647.
+Text.EnterAnIDBetween1And	Введите ID от 1 до 65535.	Enter an ID between 1 and 65535.
+Text.ChooseTheCloneSSpawnPoint	Выберите точку появления копии.	Choose the clone’s spawn point.
+Text.Hero	Герой	Hero
+Text.MentalStrength	Дух	Mental strength
+Text.UnsavedChanges	Есть изменения	Unsaved changes
+Text.Vitality	Живучесть	Vitality
+Text.DiscardTheCurrentUnsavedChanges	Закрыть текущие изменения без сохранения?	Discard the current unsaved changes?
+Text.NoRecordsFound	Записи не найдены	No records found
+Text.GameRecord	Игровая запись  #	Game record  #
+Text.GameIDText	Игровой ID 	Game ID 
+Text.BattleTestInProgress	Идёт проверка на стенде	Battle test in progress
+Text.Intelligence	Интеллект	Intelligence
+Text.EditEnemy	К противнику	Edit enemy
+Text.CatalogOpen	Каталог открыт · 	Catalog open · 
+Text.CatalogOpenBattleScenarioUnavailable	Каталог открыт. Сценарий боя недоступен. 	Catalog open. Battle scenario unavailable. 
+Text.Clone	Копия	Clone
+Text.Costume	Костюм	Costume
+Text.Agility	Ловкость	Agility
+Text.Unsaved	Не сохранён	Unsaved
+Text.CouldNotOpenTheCatalog	Не удалось открыть каталог	Could not open the catalog
+Text.MissingRuntimeFile	Не найден файл среды редактора «{0}». Восстановите папку EditorRuntime рядом с Planeptune Studio.exe.	Editor runtime file missing: {0}. Restore the EditorRuntime folder next to Planeptune Studio.exe.
+Text.MissingEditorScript	Не найден скрипт редактора «{0}».	Editor script missing: {0}.
+Text.RecordNumber	Номер записи	Record number
+Text.BothBattlesPassedRollbackVerified	Оба боя пройдены, откат проверен.	Both battles passed. Rollback verified.
+Text.Weapon	Оружие	Weapon
+Text.OpenTheEditorFromTheSVS	Откройте редактор из рабочего проекта «Моддинг SVS».	Open the editor from the SVS modding workspace.
+Text.OpeningProject	Открываем проект…	Opening project…
+Text.OpenedProject	Открыт проект 	Opened project 
+Text.OpenEditorProject	Открыть проект редактора	Open editor project
+Text.HitPoints	Очки здоровья	Hit points
+Text.Error	Ошибка	Error
+Text.EditorError	Ошибка редактора 	Editor error 
+Text.PackageBuiltAndVerified	Пакет собран и проверен.	Package built and verified.
+Text.BothBattlesWonEnemyRemainingAfter	Победа в обоих боях. После отката во встрече остался противник #	Both battles won. Enemy remaining after rollback: #
+Text.Retry	Повторить загрузку	Retry
+Text.TryAnotherNameGameIDOr	Попробуйте другое имя, игровой ID или группу каталога.	Try another name, game ID or catalog filter.
+Text.ValidatingRecordAndSpawnPoint	Проверка состава и точек появления…	Validating the roster and spawn points…
+Text.BattleTestInterrupted	Проверка прервана	Battle test interrupted
+Text.TheProjectChangedOnDiskReopen	Проект изменён на диске. Откройте его заново.	The project changed on disk. Reopen it to continue.
+Text.TheProjectChangedWhileOpening	Проект изменился во время открытия.	The project changed while opening.
+Text.EnemyProject	Проект противника	Enemy project
+Text.ProjectSaved	Проект сохранён.	Project saved.
+Text.BuildingPackage	Сборка пакета…	Building package…
+Text.SteamBuild	Сборка Steam 	Steam build 
+Text.ResetFilters	Сбросить поиск	Reset filters
+Text.Strength	Сила	Strength
+Text.Speed	Скорость	Speed
+Text.CorrectTheHighlightedEnemyFieldsFirst	Сначала исправьте отмеченные поля противника	Correct the highlighted enemy fields first
+Text.Saved	Сохранён	Saved
+Text.Technique	Техника	Technique
+Text.RemoveMarkupAndControlCharactersFrom	Уберите разметку и управляющие знаки из имени.	Remove markup and control characters from the name.
+Text.Luck	Удача	Luck
+Text.Level	Уровень	Level
+Text.TheSelectedGameIsMissingThe	Файл таблицы отсутствует в выбранной игре.	The selected game is missing the source table file.
+Text.CenterXYZ	Центр (X, Y, Z)   	Center (X, Y, Z)   
+Text.OriginalEnemy	Штатный враг #	Original enemy #
+Text.ArmorID	ID брони	Armor ID
+Text.CostumeID	ID костюма	Costume ID
+Text.WeaponID	ID оружия	Weapon ID
+Text.TheModelContainsNoVisibleSurfaces	В модели нет видимых поверхностей.	The model contains no visible surfaces.
+Text.ModelVertexAndUVCountsDiffer	Количество координат модели и UV не совпадает.	Model vertex and UV counts differ.
+Text.ModelText	Модель · 	Model · 
+Text.ModelLoaded	Модель загружена · 	Model loaded · 
+Text.CouldNotReadTheModel	Не удалось прочитать модель.	Could not read the model.
+Text.InvalidModelTriangleData	Неверная таблица треугольников модели.	Invalid model triangle data.
+Text.InvalidVertexBufferSize	Неверный размер массива координат.	Invalid vertex buffer size.
+Text.ModelPrefabMissingFromTheIndex	Префаб модели не найден в индексе.	Model prefab missing from the index.
+Text.ReadingGeometryAndTextures	Чтение геометрии и текстур…	Reading geometry and textures…
+Text.BaseAP	Базовый AP	Base AP
+Text.MaxAP	Максимум AP	Max AP
+Text.Experience	Опыт	Experience
+Text.Credits	Кредиты	Credits
+Text.DiscCoins	Дисковые монеты	Disc Coins
+Text.ItemID	ID предмета	Item ID
+Text.Source	Источник	Source
+Text.SelectAnAIProfileAndAt	Выберите профиль ИИ и хотя бы одну атаку.	Select an AI profile and at least one attack.
+Text.EnterAnIntegerFrom	Введите целое число от	Enter an integer from
+Text.To	до	to
+Text.EnterAnInGameItemID	Введите ID предмета из игры или 0 для пустой награды.	Enter an in-game item ID, or 0 for no drop.
+Text.CopiedToClipboard	ID скопирован в буфер обмена.	Copied to clipboard.
+Text.OtherIDs	Другие ID	Other IDs
+Text.CloneText	 · двойник	 · clone
+Text.BaseAPCannotExceedMaxAP	Базовый AP не может превышать максимум AP.	Base AP cannot exceed max AP.
+Text.EditorProjectSvsprojectJsonSvsprojectJson	Проект редактора (*.svsproject.json)|*.svsproject.json|Файл JSON (*.json)|*.json	Editor project (*.svsproject.json)|*.svsproject.json|JSON file (*.json)|*.json
+Text.Map	Карта	Map
+Text.LocatorIDLabel	Локатор	Locator
+Text.Attack	Атака	Attack
+Text.CopyIDs	ID встречи	Encounter IDs
+Text.CopyModelID	Копировать ID модели	Copy model ID
+Text.Encounter	Встреча	Encounter
+Text.EncounterRoster	Состав встречи	Encounter roster
+Text.EditingEnemy	Редактируемый противник	Enemy being edited
+Text.AddFromCatalog	Из каталога…	From catalog…
+Text.RemoveMember	Убрать	Remove
+Text.AddToEncounter	Добавить во встречу	Add to encounter
+Text.NewProject	Новый проект	New project
+Text.RosterFull	Все слоты встречи заняты.	All encounter slots are occupied.
+Text.NoFreeCloneID	Нет свободного ID для копии.	No free ID is available for this clone.
+Text.MemberAdded	Добавлен противник	Enemy added
+Text.MemberRemoved	Убран из встречи	Removed from encounter
+Text.CloneSlots	Слоты копий	Clone slots
+Text.CopyRosterIds	Скопировать ID всех копий	Copy all clone IDs
+Text.CustomEncounter3D	Своя встреча в 3D	Custom encounter in 3D
+Text.CustomEncounter	Своя встреча	Custom encounter
+Text.AreaRadius	Радиус арены	Arena radius
+Text.CenterTitle	Центр своей встречи	Custom encounter center
+Text.ConfirmCenter	Выбрать центр	Use this center
+Text.CenterClick	Щёлкните по полу, чтобы выбрать центр встречи.	Click the floor to set the encounter center.
+Text.CenterReady	Центр выбран. Выберите первого противника в каталоге.	Center set. Choose the first enemy from the catalog.
+Text.LoadMapFloor	Загружается поверхность карты…	Loading the map floor…
+Text.OwnRosterAppeared	Все участники своей встречи появились в заданных точках.	All enemies in your encounter appeared at their assigned positions.
+Text.MoveCenter3D	Переместить центр в 3D	Move center in 3D
+Text.NoStartingGear	Стартовая экипировка не указана.	No starting equipment is listed.
+Text.InventoryItems	Предметы	Items
+Text.ItemGameUses	Использование в игре	Used in game
+Text.SearchUses	Поиск по ссылкам	Search references
+Text.NativeFields	Поля игровой таблицы	Game table fields
+Text.ItemCard	Карточка предмета	Item card
+Text.InventoryTool	Расходный предмет	Consumable
+Text.InventoryAccessory	Аксессуар	Accessory
+Text.InventoryDisc	Диск	Disc
+Text.InventorySupport	Материал для дисков	Disc development material
+Text.InventoryKey	Ключевой предмет	Key item
+Text.CanEquip	Подходит персонажу	Can be equipped by
+Text.ItemEffect	Эффект предмета	Item effect
+Text.StartingGear	Стартовая экипировка	Starting equipment
+Text.GuaranteedDrop	Гарантированная добыча	Guaranteed drop
+Text.PossibleDrop	Возможная добыча	Possible drop
+Text.ShopStock	В продаже	Sold in
+Text.ChestContents	Содержимое сундука	Chest contents
+Text.FloorTreasure	Сокровище этажа	Floor treasure
+Text.LootTable	Таблица добычи	Loot table
+Text.OrderObjective	Цель поручения	Request objective
+Text.OrderReward	Награда поручения	Request reward
+Text.ArenaReward	Награда арены	Arena reward
+Text.ItemQuantity	Количество	Quantity
+Text.NoNativeUses	Прямых ссылок в игровых таблицах нет.	No direct references in game tables.
+Text.BuyPrice	Цена покупки	Buy price
+Text.SellPrice	Цена продажи	Sell price
+Text.StockLimit	Максимум в запасе	Inventory limit
+Text.ItemModifiers	Изменения характеристик	Stat modifiers
+Text.Neutral	Без стихии	Non-elemental
+Text.Fire	Огонь	Fire
+Text.Water	Вода	Water
+Text.Wind	Ветер	Wind
+Text.Earth	Земля	Earth
+Text.Light	Свет	Light
+Text.Dark	Тьма	Dark
+Text.GameIcon	Игровая иконка	Game icon
+Text.TextNameId	ID названия	Name text ID
+Text.TextDescId	ID описания	Description text ID
+Text.ReadingInventory	Читаем игровые таблицы.	Reading game tables.
+Text.EnemyLoot	Добыча противника	Enemy drops
+Text.LootRatio	Коэффициент	Ratio
+Text.MotionClip	Анимация	Animation
+Text.MotionPlay	Воспроизвести	Play
+Text.MotionLoop	Повтор	Loop
+Text.MotionTimeline	Время анимации	Animation timeline
+Text.MotionPause	Пауза	Pause
+Text.MotionIdle	Ожидание	Idle
+Text.MotionBattleIdle	Боевая стойка	Battle idle
+Text.MotionWalk	Ходьба	Walk
+Text.MotionRun	Бег	Run
+Text.MotionJump	Прыжок	Jump
+Text.MotionStatic	Исходная поза	Rest pose
+Text.MotionNoController	Для этой модели нет игрового контроллера анимации.	This model has no game animation controller.
+Text.MotionNoClips	В контроллере нет клипов движения.	This controller has no motion clips.
+Text.MotionBusy	Открываем игровые анимации…	Loading game animations…
+Text.MotionOpenError	Не удалось открыть анимации.	Could not open animations.
+Text.MotionSampleError	Не удалось прочитать позу.	Could not read the pose.
+Text.MotionTimeout	Модуль анимации не ответил вовремя.	The animation sampler timed out.
+Text.MotionStartError	Не удалось запустить модуль анимации.	Could not start the animation sampler.
+Text.MotionWrongVertices	Число вершин в позе отличается от модели.	The pose and model have different vertex counts.
+Text.MotionCount	Клипы	Clips
+Text.MotionSeconds	с	s
+Text.MotionForm	Форма персонажа	Character form
+Text.Quests	Квесты	Quests
+Text.QuestCard	Карточка квеста	Quest card
+Text.MainQuest	Сюжетный квест	Main quest
+Text.SubQuest	Побочный квест	Side quest
+Text.MainSkit	Сюжетная зарисовка	Story skit
+Text.SubSkit	Побочная зарисовка	Side skit
+Text.RequestQuest	Поручение	Request
+Text.QuestStart	Условия запуска	Start conditions
+Text.QuestFinish	Условия завершения	Completion conditions
+Text.QuestRewards	Награда	Reward
+Text.QuestSource	Исходный файл	Source file
+Text.LinkedScene	Связанная сцена	Linked scene
+Text.OpenQuestScene	Открыть сцену	Open scene
+Text.MissingScene	Файл сцены отсутствует в этой сборке.	The scene file is missing from this build.
+Text.NoQuestScene	Сцена не назначена.	No scene assigned.
+Text.NoQuestTableReward	В записи квеста награда не указана.	No reward is specified in the quest record.
+Text.NoQuestReward	Награда не указана.	No reward specified.
+Text.LoadScene	Читаем файл сцены…	Reading scene file…
+Text.LoadSceneReward	Читаем награды сцены…	Reading scene rewards…
+Text.SceneRewardError	Не удалось прочитать награды сцены.	Could not read scene rewards.
+Text.BadSceneLink	Неверная ссылка на сцену.	The scene reference does not match.
+Text.RetryScene	Повторить чтение	Retry
+Text.SceneDialogue	Реплики	Dialogue
+Text.SceneCommands	Команды сцены	Scene script
+Text.SceneLine	Строка сцены	Scene row
+Text.GalleryMusic	Музыка в галерее	Gallery music
+Text.LocateSceneSource	Показать файл сцены на диске	Show scene file in Explorer
+Text.DialogueText	Текст реплики	Dialogue text
+Text.RestoreDialogueLine	Вернуть исходный текст	Restore original text
+Text.DialogueVoice	ID озвучки	Voice ID
+Text.DialogueSavedScript	Сохранённые команды	Saved script
+Text.DialogueChanges	Правки реплик в проекте	Edited lines in project
+Text.DialogueDiscard	Закрыть сцену без сохранения правок?	Discard unsaved dialogue changes and close the scene?
+Text.DialogueWriting	Сохранение диалогов…	Saving dialogue…
+Text.DialogueExporting	Экспорт диалогов…	Exporting dialogue…
+Text.DialogueSaved	Изменения сохранены	Changes saved
+Text.OpenLineCommands	К командам	Edit preceding commands
+Text.CommandsBefore	Команды перед	Commands before
+Text.PauseSeconds	Пауза, с	Pause (s)
+Text.InsertPause	Добавить паузу	Add pause
+Text.RestoreCommands	Вернуть исходные команды	Restore original commands
+Text.ScriptPreview	Сохранённый сценарий	Saved script
+Text.SceneEnd	Конец сцены	End of scene
+Text.CommandSyntaxComma	По одной команде в строке. Параметры разделяются запятыми.	Use one command per line and separate its arguments with commas.
+Text.CommandSyntaxSemicolon	По одной команде в строке. Параметры разделяются точкой с запятой.	Use one command per line and separate its arguments with semicolons.
+Text.CommandSecondsError	Введите длительность паузы в секундах.	Enter the pause duration in seconds.
+Text.SceneChangeCount	Правки сцены в проекте	Scene edits in project
+Text.SceneSaving	Сохранение сцены…	Saving scene…
+Text.SceneExporting	Экспорт сцен…	Exporting scenes…
+Text.EditQuestConditions	Изменить условия	Edit conditions
+Text.ConditionSection	Раздел условий	Condition section
+Text.ReloadQuestConditions	Перечитать из проекта	Reload from project
+Text.QuestEditingCount	Изменено квестов в проекте	Edited quests in project
+Text.QuestReading	Читаем условия квеста…	Reading quest conditions…
+Text.QuestSaving	Сохранение условий…	Saving conditions…
+Text.QuestExporting	Экспорт квестов…	Exporting quests…
+Text.QuestConditionDiscard	Отменить несохранённые правки условий квестов?	Discard unsaved quest condition edits?
+Text.QuestWholeNumber	Введите целое число	Enter a whole number
+Text.ConditionQuestId	ID квеста	Quest ID
+Text.ConditionRequestId	ID поручения	Request ID
+Text.ConditionMapId	ID карты	Map ID
+Text.ConditionLocator	Номер точки	Locator number
+Text.ConditionEntrance	Номер входа	Entrance number
+Text.ConditionExit	Номер выхода	Exit number
+Text.ConditionArenaPoints	Очки арены	Arena points
+Text.ConditionDamage	Порог урона, %	Damage threshold (%)
+Text.ConditionOutcome	Маска исхода боя	Battle outcome mask
+Text.ModLibrary	Библиотека модов	Mod library
+Text.LibraryProfile	Профиль модов	Mod profile
+Text.LibraryStand	Общий тестовый стенд	Shared test stand
+Text.RecoveryCheck	Проверяем журнал установки на общем стенде…	Checking the shared stand installation journal…
+Text.RecoveryDone	Прерванная установка «{0}» отменена. Исходные файлы стенда проверены и восстановлены.	Interrupted installation of “{0}” rolled back. Original stand files restored and verified.
+Text.RecoveryDraft	Временные файлы незавершённой подготовки удалены.	Discarded unfinished installation drafts.
+Text.RecoveryError	Не удалось завершить проверку общего стенда. {0}	Shared stand check could not finish. {0}
+Text.RecoveryRetry	Повторить проверку стенда	Retry stand check
+Text.LibraryStandApply	Применить к стенду	Apply to stand
+Text.LibraryStandRollback	Откатить установку	Roll back installation
+Text.LibraryStandRefresh	Обновить состояние стенда	Refresh stand status
+Text.LibraryCleanup	Очистка библиотеки и стенда	Library and stand cleanup
+Text.LibraryCleanHint	Кэш создаётся заново при открытии карт. Последний откат и моды во всех профилях, включая отключённые, сохраняются. Удалённые версии придётся импортировать заново.	Maps rebuild the cache when opened. The latest rollback and all profiles’ active and disabled mods are kept. Removed versions must be imported again.
+Text.LibraryCleanCache	Кэш геометрии карт	Map geometry cache
+Text.LibraryCleanOrphans	Файлы без ссылок	Unreferenced files
+Text.LibraryCleanHistory	Старые точки отката	Old rollback points
+Text.LibraryCleanUnused	Версии вне профилей	Versions outside profiles
+Text.LibraryCleanPreview	Рассчитать объём	Calculate space
+Text.LibraryCleanApply	Удалить перечисленное навсегда	Permanently delete listed items
+Text.LibraryCleanTotal	Можно удалить {0}	{0} can be removed
+Text.LibraryCleanDone	Удалено {0}	Removed {0}
+Text.LibraryCleanRow	{0} · {1:N0} шт. · {2}	{0} · {1:N0} items · {2}
+Text.LibraryCleanStore	Файлы библиотеки	Library files
+Text.LibraryStandIdle	Стенд готов к применению профиля.	The stand is ready to apply a profile.
+Text.LibraryStandRestored	Откат завершён. История последней операции занимает {0}.	Rollback complete. The last transaction uses {0} of history.
+Text.LibraryStandStorage	Вся история — {0}. Общие резервные копии — {1:N0} шт., {2}.	Total history — {0}. Shared backup files — {1:N0} ({2}).
+Text.LibraryStandForeign	Стендом управляет другой профиль установки.	Another installation profile owns the stand.
+Text.LibraryStandInterrupted	Установка профиля «{0}» прервана. Можно выполнить откат.	Installation of profile “{0}” was interrupted. Rollback is available.
+Text.LibraryStandActive	На стенде профиль «{0}». Добавлено файлов — {1}. История операции занимает {2}.	Profile “{0}” is installed on the stand. Files added — {1}. This transaction uses {2} of history.
+Text.LibraryStandUnavailable	Состояние общего стенда недоступно.	Shared stand status is unavailable.
+Text.LibraryStandUnchanged	Этот состав уже проверен и установлен. Новая запись истории не понадобилась.	This package set is already verified and installed. The existing transaction was reused.
+Text.LibraryNew	Новый профиль…	New profile…
+Text.LibraryName	Название нового профиля	New profile name
+Text.LibraryCreate	Создать профиль	Create profile
+Text.LibraryImportHeading	Импорт модов и обновлений	Import mods and updates
+Text.LibraryPathHint	Выберите пакеты .svsmod или одно обновление .svsdelta для активной версии.	Choose .svsmod packages or one .svsdelta update for the active version.
+Text.LibraryDelta	Создать обновление…	Create update…
+Text.LibraryDeltaBase	С версии	From version
+Text.LibraryDeltaPath	Новый файл обновления .svsdelta	New .svsdelta update file
+Text.LibraryDeltaBuild	Собрать .svsdelta	Build .svsdelta
+Text.LibraryDeltaHint	Обновление до {0} {1}. Выберите исходную версию. Файл содержит только новые данные и описание сборки.	Update to {0} {1}. Select the base version. The file contains new data and archive metadata.
+Text.LibraryDeltaMissing	Выберите в списке новый выпуск мода. Для сборки нужна и более ранняя версия этого мода в библиотеке.	Select the newer release in the list. You also need an earlier release of this mod in the library.
+Text.LibraryDeltaInfo	{0}   ·   {1} → {2}   ·   Обновление {3}   ·   Полный пакет {4}   ·   Новых объектов {5}	{0}   ·   {1} → {2}   ·   Update {3}   ·   Full package {4}   ·   New objects {5}
+Text.LibraryDeltaReady	Обновление проверено и сохранено в {0}	Update verified and saved to {0}
+Text.LibraryBrowse	Выбрать пакеты…	Choose packages…
+Text.LibraryPreview	Рассчитать размер	Preview size
+Text.LibraryImport	Импортировать в профиль	Import into profile
+Text.LibraryPackages	Пакеты библиотеки	Library packages
+Text.LibraryId	№ пакета	Package no.
+Text.ModPicture	Выбрать картинку…	Choose image…
+Text.ModResetPicture	Сбросить картинку	Reset image
+Text.CopyNumber	Копировать №	Copy no.
+Text.LibraryVersion	Версия	Version
+Text.LibraryFiles	Файлов	Files
+Text.LibraryMembership	Состояние пакета	Membership
+Text.LibraryEmpty	В библиотеке ещё нет пакетов.	The library is empty.
+Text.LibraryAdd	Добавить в профиль	Add to profile
+Text.LibraryRemove	Убрать из профиля	Remove from profile
+Text.LibraryVerify	Проверить профиль	Verify profile
+Text.LibraryEditFile	Обновить файл…	Update file…
+Text.LibraryFileHint	Выберите файл активной версии. Предыдущая версия останется в библиотеке.	Select a file in the active release. The previous release will remain in the library.
+Text.LibraryFileBrowse	Файл на замену…	Replacement file…
+Text.LibraryVersionLabel	Новая версия	New version
+Text.LibraryFilePublish	Обновить в профиле	Update in profile
+Text.LibraryFileEstimate	{0} → {1}. Новых файлов данных — {2} ({3}). Прирост библиотеки — {4}.	{0} → {1}. New data files — {2} ({3}). Library growth — {4}.
+Text.LibraryFileReady	Проверьте размер и подтвердите обновление в профиле.	Review the size and confirm the profile update.
+Text.LibraryFileDone	Файл обновлён. Прирост библиотеки — {0}. Для возврата выберите предыдущую версию в списке.	File updated. Library growth — {0}. To revert, select the previous version in the list.
+Text.LibrarySwitchRelease	Выбрать эту версию	Use this release
+Text.LibraryOutput	Новая папка для экспорта .svsmod	New folder for .svsmod export
+Text.LibraryChooseFolder	Выбрать каталог…	Choose parent folder…
+Text.LibraryExport	Экспортировать профиль	Export profile
+Text.LibraryShowFolder	Открыть папку экспорта	Open export folder
+Text.LibraryIn	В профиле	In profile
+Text.LibraryOut	В библиотеке	In library
+Text.LibraryCount	Пакетов в профиле · {0}	Packages in profile · {0}
+Text.LibraryEstimate	В профиль войдёт пакетов: {0}. Новых файлов данных: {1} ({2}). Прирост библиотеки с индексом: {3}.	Packages in resulting profile: {0}. New payload files: {1} ({2}). Library growth including the index: {3}.
+Text.LibraryWorking	Библиотека обрабатывает запрос…	Working on the library…
+Text.LibraryReady	Профиль открыт.	Profile opened.
+Text.LibraryCreated	Пустой профиль создан.	Empty profile created.
+Text.LibraryPreviewed	Размер рассчитан. Можно импортировать пакеты.	Size calculated. The packages are ready to import.
+Text.LibraryImported	Импорт завершён. Библиотека выросла на {0}.	Import complete. Library growth was {0}.
+Text.LibraryAdded	Пакет добавлен из общей библиотеки.	Package added from the shared library.
+Text.LibraryRemoved	Пакет убран из профиля и доступен в библиотеке.	Package removed from the profile and available in the library.
+Text.LibraryVerified	Проверены зависимости и SHA-256 всех пакетов профиля ({0}).	Verified dependencies and SHA-256 of every package in the profile ({0}).
+Text.LibraryExported	Экспортировано и сверено по SHA-256 пакетов: {0}.	Packages exported and verified by SHA-256: {0}.
+Text.LibraryFailed	Не удалось выполнить операцию.	Could not complete the operation.
+Text.EditorEntryHint	Каталог, модели и сцены игры	Game catalog, models and scenes
+Text.LauncherCharacters	Персонажи игры	Game characters
+Text.LauncherTitle	Planeptune Studio 0.1 Beta · Мод-менеджер	Planeptune Studio 0.1 Beta · Mod manager
+Text.LauncherRefresh	Обновить	Refresh
+Text.LauncherReadState	Повторно прочитать состояние из CLI	Read the current manager state
+Text.LauncherEnable	Включить	Enable
+Text.LauncherDisable	Выключить	Disable
+Text.LauncherFileConflict	Конфликт файлов DLL. Проверьте папку пакета.	Conflicting DLLs. Check the package folder.
+Text.LauncherEnabled	Включена при следующем запуске	Enabled for the next launch
+Text.LauncherDisabled	Выключена при следующем запуске	Disabled for the next launch
+Text.LauncherMissing	Пакет не установлен	Package not installed
+Text.LauncherActive	Активный профиль	Active profile
+Text.LauncherSelect	Выбрать профиль	Select profile
+Text.LauncherApply	Применить	Apply
+Text.LauncherActivePackages	Активные пакеты	Active packages
+Text.LauncherPackageId	Идентификатор пакета	Package ID
+Text.LauncherEmpty	В этом профиле нет активных пакетов	This profile has no active packages
+Text.LauncherPlan	План смены профиля	Profile switch plan
+Text.LauncherPackage	Пакет	Package
+Text.LauncherDependency	Зависимость	Dependency
+Text.LauncherRequired	Требуемая версия	Required version
+Text.LauncherSelectedVersion	Версия в профиле	Profile version
+Text.Mods	Моды	Mods
+Text.Plugins	Плагины	Plugins
+Text.ModsPlan	План применения	Deployment plan
+Text.ModsTarget	Показать установку	Installation target
+Text.ModsGame	Папка игры · просмотр	Game folder · view only
+Text.ModsSearch	Название, № или ID	Name, no. or ID
+Text.ModsAll	Все пакеты	All packages
+Text.ModsOn	Включённые	Enabled
+Text.ModsOff	Отключённые	Disabled
+Text.ModsHere	Установленные	Installed
+Text.ModsNew	Вне профиля	Outside profile
+Text.ModsLibrary	Импорт и профили…	Import and profiles…
+Text.ModsSort	По приоритету	Reset sort
+Text.ModsUp	Выше в порядке загрузки	Move up in load order
+Text.ModsDown	Ниже в порядке загрузки	Move down in load order
+Text.ModsCount	Включено {0} из {1}	Enabled {0} of {1}
+Text.ModsSaved	Профиль сохранён. Файлы установки не изменились.	Profile saved. Installation files are unchanged.
+Text.ModsReady	Флажки меняют профиль. Для установки откройте «План применения».	Checkboxes edit the profile. Open Deployment plan to install it.
+Text.ModsBad	Сначала нужен {0}. Допустимый порядок — {1}.	{0} is required first. Valid order — {1}.
+Text.ModsRequired	Пакет {0} нужен для {1}. Сначала отключите зависимые моды.	{1} requires {0}. Disable dependent mods first.
+Text.ModsName	Название	Name
+Text.ModsSize	Размер	Size
+Text.ModsState	Установка	Installation
+Text.ModsOwner	Владелец	Owner
+Text.ModsModule	Модуль	Module
+Text.ModsIndex	Индекс	Index
+Text.ModsInstalled	Установлен	Installed
+Text.ModsMissing	Отсутствует	Absent
+Text.ModsDisabled	Отключён	Disabled
+Text.ModsPartial	Частично	Partial
+Text.ModsUnknown	Нет данных	Unavailable
+Text.ModsManual	Не определён	Unconfirmed
+Text.ModsUnique	Уникальные данные	Unique data
+Text.ModsDeps	Зависимости	Dependencies
+Text.ModsUsers	Используется в	Required by
+Text.ModsConflicts	Конфликты	Conflicts
+Text.ModsFieldPending	Осталось решений — {0}. Откройте «Моды → Конфликты» перед применением или экспортом.	{0} choices pending. Open Mods → Conflicts before applying or exporting.
+Text.ModsFieldHelp	Выберите значение или файл. При обновлении профиль сохранит выбор поля, если состав модов и предлагаемые значения не изменились.	Choose a value or a file. Updates keep field choices when the same mods still offer the same values.
+Text.ModsFieldNone	У активных модов нет спорных полей или файлов.	No conflicting fields or files in active mods.
+Text.ModsFieldBase	Исходное значение в игре — {0}	Original game value — {0}
+Text.ModsFieldResult	В профиле выбрано {0}	Selected value in this profile — {0}
+Text.ModsFieldMissing	Нужно выбрать вариант	Choose an option
+Text.ModsFieldReset	Сбросить выбор	Reset selection
+Text.ModsFieldSaved	Выбор сохранён в профиле.	Selection saved in this profile.
+Text.ModsMerged	Итоговые параметры	Effective fields
+Text.ModsMergeEmpty	Для сравнения включите моды, которые меняют параметры героев, врагов, предметов или навыков.	Enable mods that change heroes, enemies, items or skills to compare their fields with the base game.
+Text.ModsMergeSummary	Модов — {0}    ·    Изменено параметров — {1} из {2}    ·    Без изменений — {3}	Mods — {0}    ·    Changed fields — {1} of {2}    ·    Unchanged — {3}
+Text.ModsMergeStat	Характеристика персонажа	Character stat
+Text.ModsMergeFrom	Мод и версия	Mod and version
+Text.ModsMergePending	Выберите на вкладке «Конфликты»	Choose in Conflicts
+Text.ModsMergeLabels	Сила · STR|Здоровье · HP|Защита · VIT|Интеллект · INT|Психика · MEN|Ловкость · AGI|Техника · TEC|Скорость · SPD|Удача · LUK|Базовые AP|Максимум AP	Strength · STR|Health · HP|Defense · VIT|Intelligence · INT|Mentality · MEN|Agility · AGI|Technique · TEC|Speed · SPD|Luck · LUK|Base AP|Maximum AP
+Text.ModsPaths	Файлы пакета	Package files
+Text.ModsPlanTip	Порядок пакетов Rust. Применение и откат доступны для общего стенда в библиотеке.	Rust package order. Apply and roll back on the shared stand from the library.
+Text.ModsLog	Последний запуск · BepInEx	Last session · BepInEx
+Text.ModsActual	Файлы на диске	Files on disk
+Text.ModsLogEmpty	В журнале нет данных о загрузке плагинов.	No plugin loading events in the log.
+Text.ModsDiskTip	Индекс из плана профиля. Владелец подтверждается путём и SHA-256 файла.	Profile plan index. Ownership requires a matching path and SHA-256.
+Text.ModsActions	Применение и откат…	Apply and roll back…
+Text.ModsPlanEmpty	Включите пакеты для просмотра плана.	Enable packages to see a plan.
+Text.ModsReadOnly	Папка игры доступна только для просмотра.	Game folder is read-only.
+Text.ModsNewFiles	Добавить	Create
+Text.ModsExisting	Уже есть	Present
+Text.ModsNoTarget	Папка не задана. Откройте настройки менеджера.	No folder selected. Open manager settings.
+Text.ModsHeader	Порядок загрузки	Load order
+Text.ModsDrag	Перетащите строку или воспользуйтесь стрелками	Drag a row or use the arrows
+Text.ModsExt	Расширитель SVS	SVS Extender
+Text.ModsHeroes	Адаптер героев	Hero Adapter
+Text.ModsLoadEvent	Запись загрузки	Load event
+Text.ModsLogTip	Порядок событий загрузки из журнала. Владельцы показаны для известных модулей с совпадающей версией и проверенной DLL.	Load events in log order. Owners are shown for known modules with a matching version and verified DLL.
+Text.GfxTitle	Графика и производительность	Graphics and performance
+Text.GfxPackage	Открыть модуль в библиотеке…	Preview module in library…
+Text.GfxInstalled	Модуль установлен на общем стенде	Module installed on the shared stand
+Text.GfxMissing	Модуль не установлен на общем стенде	Module absent from the shared stand
+Text.GfxIntro	Импортируйте модуль и примените профиль к общему стенду. Перед импортом уберите из профиля Field Shadows. Изменения настроек вступят в силу при следующем запуске игры.	Import the module and apply the profile to the shared stand. Remove Field Shadows from the profile before importing. Settings take effect the next time you start the game.
+Text.GfxField	Локации · свободное перемещение	Locations · free exploration
+Text.GfxScale	Масштаб рендеринга	Render scale
+Text.GfxShadow	Дальность теней	Shadow distance
+Text.GfxMsaa	Сглаживание геометрии (MSAA)	Multisampling (MSAA)
+Text.GfxAA	Сглаживание после рендеринга	Post-process anti-aliasing
+Text.GfxFps	Ограничение частоты кадров	Frame rate limit
+Text.GfxFsr	AMD FSR 1 · EASU (экспериментально)	AMD FSR 1 · EASU (experimental)
+Text.GfxFsrNote	На DirectX 11 FSR увеличивает изображение до разрешения экрана. При включении с исходным масштабом будет выбрано 77 %. При 100 % FSR отключается.	On DirectX 11, FSR upscales the image to screen resolution. Enabling it at native resolution selects 77%. At 100%, FSR turns off.
+Text.GfxDynamic	Динамическое качество	Dynamic quality
+Text.GfxMinScale	Минимальный масштаб	Minimum render scale
+Text.GfxMinShadow	Минимальная дальность теней	Minimum shadow distance
+Text.GfxDynamicHint	При падении FPS масштаб и тени снижаются, затем возвращаются к значениям выше. Цель задаёт лимит FPS. Без лимита при включении выберется 60 FPS.	Scale and shadow distance drop under load and recover to the values above. The frame limit sets the target. Enabling this without a limit selects 60 FPS.
+Text.TuneDynamic	В этом режиме работало динамическое качество. Для автоподбора запишите сеанс с постоянными параметрами.	Dynamic quality was active in this mode. Record a session with fixed settings for auto-tuning.
+Text.GfxFpsNote	Лимит FPS отключает VSync в выбранном режиме. Если частотой управляет SvsFix, оставьте «Как в игре». Сброс действует только на выбранный режим.	A frame rate limit disables VSync in this mode. If SvsFix controls the frame rate, keep Game default. Reset affects this mode only.
+Text.GfxDefault	Как в игре	Game default
+Text.GfxOff	Выключено	Off
+Text.GfxMeters	{0} м	{0} m
+Text.GfxPreset	Предустановка графики	Graphics preset
+Text.GfxCustom	Свои параметры	Custom settings
+Text.GfxNative	Исходное разрешение · 100 %	Native resolution · 100%
+Text.GfxQuality	Качество · 77 %	Quality · 77%
+Text.GfxBalance	Баланс · 67 %	Balanced · 67%
+Text.GfxFast	Производительность · 59 %	Performance · 59%
+Text.GfxRcas	Резкость RCAS	RCAS sharpness
+Text.GfxRcasHint	Для RCAS включите FSR. При 0 % работает только увеличение EASU. Предустановки сохраняют ваш лимит FPS.	Enable FSR for RCAS. At 0%, only EASU upscaling runs. Presets keep your FPS limit.
+Text.GfxUpdate	Обновите Planeptune Studio Graphics на стенде до версии 1.5.0.	Update Planeptune Studio Graphics on the stand to version 1.5.0.
+Text.GfxMode	Настроить графику для	Configure graphics for
+Text.GfxBattle	Сражения	Battles
+Text.PerfTab	Монитор	Monitor
+Text.PerfTitle	Монитор производительности	Performance monitor
+Text.PerfHelp	Установите модуль Graphics 1.5.0 через библиотеку и примените профиль. Настройки действуют со следующего запуска игры. Ctrl+F10 скрывает и возвращает панель во время игры. Запись продолжается.	Install Graphics 1.5.0 through the library and apply the profile. Settings take effect on the next game launch. Ctrl+F10 hides and restores the overlay while recording continues.
+Text.PerfShow	Показывать показатели в игре	Show in-game overlay
+Text.PerfSave	Записывать отчёт CSV	Record CSV report
+Text.PerfHistory	Отчёты игровых сессий	Game session reports
+Text.PerfFolder	Папка отчётов	Reports folder
+Text.PerfEmpty	Отчётов пока нет. Включите запись и запустите игру с модулем Graphics.	No sessions yet. Enable recording and start the game with Graphics installed.
+Text.PerfWait	Ожидание первых замеров…	Waiting for samples…
+Text.PerfInvalid	Не удалось прочитать отчёт.	Could not read report.
+Text.PerfPhase	Этап игры	Game phase
+Text.PerfDuration	Время, с	Time, s
+Text.PerfFrame	Кадр, мс	Frame, ms
+Text.PerfWorst	Макс., мс	Max, ms
+Text.PerfField	Локации	Exploration
+Text.PerfOther	Переходы	Transitions
+Text.PerfMenu	Меню игры	Game menu
+Text.PerfCount	Замеров за сессию — {0}   ·   Кадров — {1}	Session samples — {0}   ·   Frames — {1}
+Text.PerfNote	Средняя нагрузка процесса игры и время между кадрами. «Макс.» — самый долгий кадр. RAM и VRAM — пиковое использование памяти в МБ. GPU — самый загруженный движок 3D. Прочерк означает, что данные недоступны.	Average game process load and frame interval. Max is the longest frame. RAM and VRAM are peak memory in MB. GPU is the busiest 3D engine. A dash indicates missing data.
+Text.TuneTitle	Автоподбор по выбранному отчёту	Auto-tune from selected report
+Text.TuneTarget	Целевая частота кадров	Target frame rate
+Text.TuneUse	Перенести в настройки	Preview settings
+Text.TuneStart	Включите запись CSV и проведите хотя бы 15 секунд в нужном режиме. Затем обновите отчёты.	Enable CSV recording, play the desired mode for at least 15 seconds, then refresh reports.
+Text.TuneShort	Недостаточно данных. Измерено {0:0.0} с из необходимых 10 с после прогрева. Проверьте режим и оставьте игру в фокусе.	Insufficient data. Measured {0:0.0} of 10 seconds after warm-up. Check the mode and keep the game focused.
+Text.TuneLegacy	Для подбора запишите новый отчёт с Graphics 1.4.0. Старый отчёт доступен в таблице.	Record a new session with Graphics 1.4.0 to tune settings. The previous report remains available below.
+Text.TuneStable	Цель достигнута в этом замере. Можно сохранить качество и ограничить частоту выбранной целью.	This sample meets the target. Keep the image settings and cap FPS at the selected target.
+Text.TuneCap	Частоту ограничивает лимит {0:0.#} FPS. Сначала повысьте его и повторите замер с тем же качеством.	The {0:0.#} FPS cap is limiting the sample. Increase the cap and retest at the same quality.
+Text.TuneSync	Вероятное ограничение VSync · {0:0.#} FPS. Проверьте новый лимит без изменения качества.	VSync likely limits this sample to {0:0.#} FPS. Test the new cap at the same quality.
+Text.TuneGpu	Высокая нагрузка на GPU. Попробуйте снизить стоимость рендеринга и повторите замер.	High GPU load. Try lighter rendering settings and measure again.
+Text.TuneCpu	Основной поток Unity сильно загружен. Уменьшите дальность теней и повторите замер.	High Unity main thread load. Reduce shadow distance and measure again.
+Text.TuneFloor	Дальнейшее снижение параметров в этом режиме маловероятно поможет. Попробуйте меньшую цель.	Further reductions are unlikely to help in this mode. Try a lower target.
+Text.TuneSpikes	Средняя частота достаточна, но есть задержки кадров. Повторите замер в движении.	Average FPS is sufficient, but frames are uneven. Measure again in motion.
+Text.TuneMissing	Нет надёжных данных GPU. Сохраняем качество. Проверьте счётчики Windows.	No reliable GPU data. Keeping quality unchanged. Check Windows counters.
+Text.TuneUnknown	Причина ограничения неясна. Проверьте внешний лимит FPS и повторите замер.	The bottleneck is unclear. Check external FPS limits and measure again.
+Text.TuneFacts	{0}×{1} · {2:0.0} с · {3:0.0} FPS · GPU {4} · основной поток {5} · дольше {6:0.00} мс — {7:0.0}% кадров	{0}×{1} · {2:0.0} s · {3:0.0} FPS · GPU {4} · main thread {5} · over {6:0.00} ms — {7:0.0}% of frames
+Text.TunePlan	{0} FPS · масштаб {1}% · тени {2} м · MSAA {3} · {4} · FSR {5}	{0} FPS · scale {1}% · shadows {2} m · MSAA {3} · {4} · FSR {5}
+Text.TuneHz	Экран работает на {0} Гц.	The display runs at {0} Hz.
+Text.TuneVsync	Лимит отключит VSync в этом режиме.	The cap disables VSync in this mode.
+Text.StudioTheme	Тема интерфейса	Interface theme
+Text.StudioLight	Светлая · День	Light · Day
+Text.StudioDark	Тёмная · Ночь	Dark · Night
+Text.StudioKeys	Горячие клавиши	Shortcuts
+Text.StudioKeysHint	Выберите поле и нажмите Ctrl с буквой, Ctrl+Shift с буквой или F2–F12. Для сброса всех сочетаний используйте «Сбросить».	Select a field and press Ctrl with a letter, Ctrl+Shift with a letter or F2–F12. Use Reset to restore all bindings.
+Text.Station0	Предмет	Item
+Text.Station1	Ресурсы	Resources
+Text.Station2	В описании зависимости не указан пакет или требуемая версия.	The dependency entry is missing a package or required version.
+Text.Station3	Зависимость отсутствует	Missing dependency
+Text.Station4	Несовместимая версия	Incompatible version
+Text.Station5	Неизвестная причина отказа для зависимости 	Unknown reason for dependency failure in 
+Text.Station6	В описании конфликта отсутствуют путь или пакеты.	Missing path or packages in conflict details.
+Text.Station7	Для файла 	File 
+Text.Station8	 не указан пакет или его версия.	 has no package or version.
+Text.Station9	Пустой путь в плане изменений.	Empty path in change plan.
+Text.Station10	Удалить	Remove
+Text.Station11	Заменить	Replace
+Text.Station12	Некорректное изменение в плане CLI: 	Invalid change in CLI plan: 
+Text.Station13	\nSHA-256 до: 	\nSHA-256 before: 
+Text.Station14	файл отсутствует	file missing
+Text.Station15	\nSHA-256 после: 	\nSHA-256 after: 
+Text.Station16	Параметры --stand, --profiles, --cli, --game и --library принимают пути.	Options --stand, --profiles, --cli, --game and --library require paths.
+Text.Station17	Менеджер не ответил на запрос 	The manager did not respond to 
+Text.Station18	 за 60 секунд.	 within 60 seconds.
+Text.Station19	Код выхода CLI 	CLI exit code 
+Text.Station20	В ответе CLI отсутствуют профиль или список активных пакетов.	CLI response missing profile or active packages.
+Text.Station21	Каталог профилей изменился во время чтения. Нажмите «Обновить».	Profile catalog changed during loading. Click Refresh.
+Text.Station22	Неизвестный формат каталога профилей.	Unknown profile catalog format.
+Text.Station23	Каталог содержит пустое или повторное имя профиля.	An empty or duplicate profile name was found.
+Text.Station24	Активный профиль отсутствует в каталоге.	Active profile is missing from the catalog.
+Text.Station25	Выберите другой профиль, чтобы увидеть изменения файлов.	Choose another profile to preview file changes.
+Text.Station26	Расчёт изменений для профиля «	Calculating changes for profile «
+Text.Station27	План не соответствует текущим профилям. Нажмите «Обновить».	Plan does not match the current profiles. Click Refresh.
+Text.Station28	CLI вернул противоречивый план смены профиля.	The CLI returned an inconsistent profile switch plan.
+Text.Station29	Профиль «	Profile «
+Text.Station30	» нельзя применить.	» cannot be applied.
+Text.Station31	 Несколько пакетов занимают один путь.	 Multiple packages target the same path.
+Text.Station32	 Для профиля нет утверждённого плана.	 No approved plan for this profile.
+Text.Station33	CLI не подтвердил возможность применения плана.	The CLI could not confirm the plan.
+Text.Station34	Без профиля	No profile
+Text.Station35	 · Файлов: 	 · Files: 
+Text.Station36	Не удалось получить план. 	Could not obtain plan. 
+Text.Station37	Чтение состояния стенда…	Reading test environment…
+Text.Station38	Переключение на 	Switching to 
+Text.Station39	Не удалось переключить профиль. 	Could not switch profiles. 
+Text.Station40	В списке CLI обнаружена неполная или повторная запись пакета.	Incomplete or duplicate package in the CLI response.
+Text.Station41	Не выбран	None selected
+Text.Station42	Выберите профиль, чтобы увидеть изменения файлов.	Choose a profile to preview file changes.
+Text.Station43	CLI не подтвердил выбор профиля «	The CLI did not confirm the selected profile «
+Text.Station44	Выберите профиль и нажмите «Применить».	Choose a profile and click Apply.
+Text.Station45	Обновлено в 	Updated at 
+Text.Station46	Для расчёта плана обновите состояние стенда.	Refresh the test environment to calculate the plan.
+Text.Station47	Не удалось прочитать состояние. 	Could not read the current state. 
+Text.ModTrust	Подпись мода	Mod signature
+Text.ModUnsigned	Без подписи	Unsigned
+Text.ModOutside	Вне срока	Outside validity
+Text.ModPinned	Ключ знаком	Pinned signer
+Text.ModUnknown	Ключ неизвестен	Unknown signer
+Text.ModSigner	Подписал	Signed by
+Text.ModCardAuthor	Автор в карточке	Card author
+Text.StarterTitle	Скрипты для модов	Mod scripting
+Text.StarterIntro	Откройте пример во вкладке «Скрипты» редактора. Для запуска в игре добавьте в профиль SVS Extender и Planeptune Lua.	Open an example in the editor’s Scripts tab. To run it in the game, add SVS Extender and Planeptune Lua to your profile.
+Text.FirstSteps	Первые шаги · Практический курс	First steps · Hands-on course
+Text.FirstMod	Первый мод	First mod
+Text.StarterScripts	Примеры Lua	Lua examples
+Text.StarterModules	Общие пакеты SDK	Shared SDK packages
+Text.StarterGuide	Справка по скриптам	Scripting guide

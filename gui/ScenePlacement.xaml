@@ -1,0 +1,615 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Text.SceneTitle}" Width="920" Height="680" MinWidth="580" MinHeight="460"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource MenuBackdrop}" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource Ink}" UseLayoutRounding="True">
+    <Grid x:Name="SceneLayout">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Margin="14,9,14,10">
+            <DockPanel Margin="0,0,0,6">
+                <Button x:Name="DetailToggle" DockPanel.Dock="Right" Visibility="Collapsed" Style="{StaticResource Primary}" Margin="8,0,0,0" IsEnabled="False"/>
+                <WrapPanel x:Name="DetailBar" DockPanel.Dock="Right" Visibility="Collapsed">
+                    <Button x:Name="DetailCameraRoutes" Padding="10,3" Margin="4,0" IsEnabled="False"/>
+                    <Button x:Name="DetailExportMap" Padding="10,3" Margin="4,0" ToolTipService.ShowOnDisabled="True" IsEnabled="False"/>
+                </WrapPanel>
+                <TextBlock x:Name="SceneLocation" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Style="{StaticResource BandHeading}" TextAlignment="Left" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <Grid x:Name="SceneToolbar" Height="34">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Button x:Name="SceneBack" Content="{DynamicResource Text.Back}" Padding="9,3" Margin="0,0,8,0"/>
+                <ComboBox x:Name="SceneMap" Grid.Column="1" Visibility="Collapsed" TextSearch.TextPath="MapLabel" HorizontalContentAlignment="Stretch"
+                          VerticalContentAlignment="Center" MaxDropDownHeight="360" MinWidth="0" AutomationProperties.Name="{DynamicResource Text.Location}"
+                          ToolTip="{Binding SelectedItem.MapLabel,RelativeSource={RelativeSource Self}}">
+                    <ComboBox.ItemContainerStyle><Style TargetType="ComboBoxItem"><Setter Property="AutomationProperties.Name" Value="{Binding MapLabel}"/></Style></ComboBox.ItemContainerStyle>
+                    <ComboBox.ItemTemplate><DataTemplate><DockPanel><TextBlock DockPanel.Dock="Left" Text="{Binding MapNumber}" Foreground="{DynamicResource Muted}" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding MapName}" TextTrimming="CharacterEllipsis"/></DockPanel></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock x:Name="SceneEncounter" Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}"/>
+                <Button x:Name="FindSceneMap" Grid.Column="2" Visibility="Collapsed" Margin="8,0,0,0" Padding="8,3" Content="{DynamicResource Text.FindMap}"/>
+                <Button x:Name="SceneResetView" Grid.Column="3" Margin="8,0,0,0" Visibility="Collapsed" Padding="8,3" Content="{DynamicResource Text.RoomReset}"/>
+                <ToggleButton x:Name="SceneObjectMode" Grid.Column="4" Margin="8,0,0,0" Padding="8,3" Content="{DynamicResource Text.MapObjects}" Cursor="Hand">
+                    <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="Face" BorderThickness="1" CornerRadius="6" Background="{DynamicResource MenuField}" BorderBrush="{DynamicResource Line}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource MenuRail}"/></Trigger>
+                            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Face" Property="Background" Value="{DynamicResource MenuRail}"/><Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource MenuFocus}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                        </ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template>
+                </ToggleButton>
+            </Grid>
+            <ScrollViewer x:Name="DetailToolScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <StackPanel>
+            <WrapPanel x:Name="DetailNavigation" Margin="0,6,0,0" Visibility="Collapsed">
+                <TextBlock x:Name="DetailCameraCaption" VerticalAlignment="Center" FontWeight="SemiBold" Width="78"/>
+                <ComboBox x:Name="DetailMode" Width="150" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+                <Button x:Name="DetailTop" Padding="8,3" Margin="0,0,4,0"/>
+                <Button x:Name="DetailFocus" Margin="0,0,4,0" Padding="8,3"/>
+                <Button x:Name="DetailStudy" Padding="10,3" Margin="0,0,14,0" IsEnabled="False"/>
+                <TextBlock x:Name="DetailSpeedCaption" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <Slider x:Name="DetailSpeed" Width="105" Minimum="-3" Maximum="4" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
+                <TextBlock x:Name="DetailRate" Width="78" VerticalAlignment="Center" Margin="6,0"/>
+                <CheckBox x:Name="DetailTags" IsChecked="True" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <CheckBox x:Name="DetailSigns" IsChecked="True" VerticalAlignment="Center"/>
+                <Button x:Name="StudioMonitor" Content="CPU" Margin="4,0,8,0" Padding="6,1" MinHeight="23"/><CheckBox x:Name="DetailGpu" Content="DirectX 11" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                <CheckBox x:Name="DetailEffects" IsEnabled="{Binding IsChecked, ElementName=DetailGpu}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                <CheckBox x:Name="DetailWide" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                <Button x:Name="DetailRemoved" Padding="8,3" Margin="12,0,0,0" Visibility="Collapsed"/>
+            </WrapPanel>
+            <WrapPanel x:Name="DetailTools" Visibility="Collapsed" Margin="0,5,0,0">
+                <TextBlock x:Name="DetailObjectCaption" VerticalAlignment="Center" FontWeight="SemiBold" Width="78"/>
+                <Button x:Name="DetailCameraTool"/>
+                <Button x:Name="DetailMoveTool"/>
+                <Button x:Name="DetailRotateTool"/>
+                <Button x:Name="DetailScaleTool"/>
+                <CheckBox x:Name="DetailFollow" Margin="10,0" VerticalAlignment="Center"/>
+                <Button x:Name="DetailDrop"/>
+                <CheckBox x:Name="DetailGridSnap" VerticalAlignment="Center" Margin="8,0,12,0"/>
+                <CheckBox x:Name="DetailVertexSnap" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <Button x:Name="DetailAreasButton"/>
+                <Button x:Name="DetailLighting"/>
+                <Button x:Name="DetailUndo"/>
+                <Button x:Name="DetailRedo"/>
+                <TextBlock x:Name="DetailToolValue" MaxWidth="305" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="6,0" VerticalAlignment="Center"/>
+            </WrapPanel>
+            </StackPanel>
+            </ScrollViewer>
+            <WrapPanel x:Name="DetailPaneSwitch" Visibility="Collapsed" Margin="0,6,0,0">
+                <WrapPanel.Resources>
+                    <Style TargetType="RadioButton">
+                        <Setter Property="Margin" Value="0,0,5,0"/>
+                        <Setter Property="MinHeight" Value="30"/>
+                        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="RadioButton">
+                                    <Border x:Name="Tab" Padding="10,4" CornerRadius="6" BorderThickness="1" BorderBrush="Transparent">
+                                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="{DynamicResource MenuRail}"/></Trigger>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Tab" Property="Background" Value="{DynamicResource MenuRail}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tab" Property="BorderBrush" Value="{DynamicResource MenuFocus}"/></Trigger>
+                                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Tab" Property="Opacity" Value=".48"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </WrapPanel.Resources>
+                <RadioButton x:Name="DetailPaneLayers" GroupName="MapPanels"/>
+                <RadioButton x:Name="DetailPaneMap" GroupName="MapPanels"/>
+                <RadioButton x:Name="DetailPaneProperties" GroupName="MapPanels"/>
+                <Button x:Name="DetailFoldTools" Padding="8,3" MinHeight="30" Visibility="Collapsed"/>
+            </WrapPanel>
+            <DockPanel x:Name="DetailTourBar" Visibility="Collapsed" Margin="0,6,0,0">
+                <Button x:Name="DetailTourStop" DockPanel.Dock="Right" Padding="9,3" Margin="6,0,0,0" IsEnabled="False"/>
+                <TextBlock x:Name="DetailTourStatus" DockPanel.Dock="Bottom" Margin="2,3,0,0" TextTrimming="CharacterEllipsis" FontSize="12"/>
+                <WrapPanel x:Name="DetailTourCommands">
+                    <ComboBox x:Name="DetailTourList" Width="165" IsEditable="True" IsTextSearchEnabled="False" Margin="0,0,5,0"/>
+                    <ComboBox x:Name="DetailTourPoints" Width="175" Margin="0,0,5,0"/>
+                    <Button x:Name="DetailTourGo" Padding="8,3"/>
+                    <Button x:Name="DetailTourUp" Content="↑" Padding="7,3"/>
+                    <Button x:Name="DetailTourDown" Content="↓" Padding="7,3"/>
+                    <Button x:Name="DetailTourDelete" Padding="8,3" Margin="0,0,10,0"/>
+                    <TextBox x:Name="DetailTourTitle" Width="140" MaxLength="64" VerticalContentAlignment="Center"/>
+                    <Button x:Name="DetailTourAdd" Padding="8,3" Margin="4,0,10,0"/>
+                    <Button x:Name="DetailTourPlay" Padding="8,3"/>
+                    <Button x:Name="DetailTourCapture" Padding="8,3"/>
+                    <Button x:Name="DetailTourCompare" Padding="8,3"/>
+                </WrapPanel>
+            </DockPanel>
+            <Grid x:Name="MapFinder" Visibility="Collapsed" Margin="0,7,0,0">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBox x:Name="MapFinderQuery" AutomationProperties.Name="{DynamicResource Text.MapSearchHint}" ToolTip="{DynamicResource Text.MapSearchHint}" Padding="7,3" VerticalContentAlignment="Center"/>
+                <TextBlock x:Name="MapFinderHint" IsHitTestVisible="False" VerticalAlignment="Center" Margin="8,0" Foreground="{DynamicResource Muted}" Text="{DynamicResource Text.MapSearchHint}"/>
+                <Button x:Name="UseFoundMap" Grid.Column="1" Margin="8,0,0,0" Padding="10,3" Content="{DynamicResource Text.OpenMap}"/>
+                <ListBox x:Name="MapFinderResults" Grid.Row="1" Grid.ColumnSpan="2" MaxHeight="88" Margin="0,4,0,0" DisplayMemberPath="MapLabel" AutomationProperties.Name="{DynamicResource Text.FindMap}"/>
+                <TextBlock x:Name="MapFinderEmpty" Grid.Row="1" Grid.ColumnSpan="2" Margin="7,5" Foreground="{DynamicResource Muted}" Text="{DynamicResource Text.NoMatches}" Visibility="Collapsed"/>
+            </Grid>
+        </StackPanel>
+        <Grid x:Name="DetailBody" Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Border x:Name="DetailLeft" Width="305" Background="{DynamicResource MenuPaper}" Visibility="Collapsed" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="2*" MinHeight="30"/><RowDefinition Height="5"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="3*" MinHeight="35"/></Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,4">
+                    <Button x:Name="DetailAll" DockPanel.Dock="Right" Padding="6,2" FontSize="12"/>
+                    <Button x:Name="DetailSolo" DockPanel.Dock="Right" Padding="6,2" FontSize="12" Margin="0,0,4,0"/>
+                    <TextBlock x:Name="DetailLayersTitle" Style="{StaticResource Heading}" VerticalAlignment="Center"/>
+                </DockPanel>
+                <GridSplitter x:Name="LayerDivider" Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Height="5" Background="{DynamicResource Line}"/>
+                <TreeView x:Name="DetailLayers" Grid.Row="1" Background="Transparent" BorderThickness="0"/>
+                <TextBlock Grid.Row="3" x:Name="DetailCount" Style="{StaticResource BandHeading}" Margin="0,6,0,4"/>
+                <DockPanel Grid.Row="4" Margin="0,0,0,5">
+                    <Button x:Name="DetailFind" DockPanel.Dock="Right" Content="{DynamicResource Text.FindObjectButton}" Padding="7,2" Margin="4,0,0,0"/>
+                    <Grid>
+                        <TextBox x:Name="DetailQuery" AutomationProperties.Name="{DynamicResource Text.SearchByNameOrID}" Padding="5,3"/>
+                        <TextBlock x:Name="DetailHint" Margin="7,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}" IsHitTestVisible="False" VerticalAlignment="Center"/>
+                    </Grid>
+                </DockPanel>
+                <ListView x:Name="DetailRows" Grid.Row="5" SelectionMode="Single" VirtualizingPanel.IsVirtualizing="True"
+                          VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" BorderThickness="0" Background="Transparent">
+                    <ListView.ItemContainerStyle><Style TargetType="ListViewItem" BasedOn="{StaticResource StudioGridRow}">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Title}"/>
+                        <Setter Property="ToolTip" Value="{Binding Title}"/>
+                    </Style></ListView.ItemContainerStyle>
+                    <ListView.View><GridView AllowsColumnReorder="False">
+                        <GridViewColumn Header="ID" Width="74" DisplayMemberBinding="{Binding Id}"/>
+                        <GridViewColumn Header="{DynamicResource Text.MapObjects}" Width="188">
+                            <GridViewColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/></DataTemplate></GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView></ListView.View>
+                </ListView>
+            </Grid>
+        </Border>
+        <Border x:Name="DetailRight" Grid.Column="2" Width="268" Background="{DynamicResource MenuPaper}" Visibility="Collapsed" Padding="10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                <TextBlock x:Name="DetailName" Style="{StaticResource Heading}" MaxHeight="48" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+                <TextBlock x:Name="DetailType" Foreground="{DynamicResource Accent}" TextWrapping="Wrap" Margin="0,3,0,6"/>
+                </StackPanel>
+                <ScrollViewer x:Name="DetailScroll" VerticalScrollBarVisibility="Auto"><StackPanel>
+                <StackPanel x:Name="DetailInstancePanel" Visibility="Collapsed" Margin="0,0,0,6">
+                    <WrapPanel>
+                        <Button x:Name="DetailAdd" Padding="6,3" Margin="0,0,4,0"/>
+                        <Button x:Name="DetailDuplicate" Padding="6,3" Margin="0,0,4,0" ToolTip="Ctrl+D" ToolTipService.ShowOnDisabled="True"/>
+                        <Button x:Name="DetailDelete" Padding="6,3" Foreground="{DynamicResource ErrorInk}" ToolTip="Del"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="DetailInstanceHint" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,4,0,0"/>
+                    <StackPanel x:Name="DetailAddBox" Visibility="Collapsed" Margin="0,5,0,0">
+                        <TextBox x:Name="DetailPrototypeSearch" Padding="5,3"/>
+                        <ListBox x:Name="DetailPrototypes" Height="128" Margin="0,3,0,4" DisplayMemberPath="Label"/>
+                        <StackPanel x:Name="DetailBrushBox" Visibility="Collapsed">
+                            <CheckBox x:Name="DetailBrush" Margin="0,3"/>
+                            <StackPanel x:Name="DetailBrushOptions" Visibility="Collapsed">
+                                <UniformGrid Columns="2">
+                                    <StackPanel Margin="0,0,3,2"><TextBlock x:Name="DetailBrushRadiusLabel"/><TextBox x:Name="DetailBrushRadius" Text="3"/></StackPanel>
+                                    <StackPanel><TextBlock x:Name="DetailBrushGapLabel"/><TextBox x:Name="DetailBrushGap" Text="0.8"/></StackPanel>
+                                    <StackPanel Margin="0,0,3,2"><TextBlock x:Name="DetailBrushSlopeLabel"/><TextBox x:Name="DetailBrushSlope" Text="35"/></StackPanel>
+                                    <StackPanel><TextBlock x:Name="DetailBrushCountLabel"/><TextBox x:Name="DetailBrushCount" Text="10"/></StackPanel>
+                                    <StackPanel Margin="0,0,3,2"><TextBlock x:Name="DetailBrushSeedLabel"/><TextBox x:Name="DetailBrushSeed" Text="42"/></StackPanel>
+                                    <StackPanel><TextBlock x:Name="DetailBrushSizeLabel"/><TextBox x:Name="DetailBrushSize" Text="15"/></StackPanel>
+                                </UniformGrid>
+                                <CheckBox x:Name="DetailBrushZones" IsChecked="True" Margin="0,4"/>
+                                <CheckBox x:Name="DetailBrushBlock" Margin="0,3"/>
+                                <Button x:Name="DetailBrushClear" Padding="5,3" Margin="0,3"/>
+                                <Button x:Name="DetailBrushRepeat" Padding="5,3" Margin="0,3" IsEnabled="False"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock x:Name="DetailPlaceHint" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
+                    </StackPanel>
+                </StackPanel>
+                <WrapPanel>
+                    <Button x:Name="DetailEdit" Style="{StaticResource Primary}" Padding="9,3" Margin="0,0,5,0"/>
+                    <Button x:Name="DetailCopy" Content="{DynamicResource Text.CopyID}" Padding="9,3"/>
+                </WrapPanel>
+                <TextBlock x:Name="DetailEditState" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0" Foreground="{DynamicResource Accent}"/>
+                <Expander x:Name="DetailSnapping" Margin="0,3">
+                    <StackPanel Margin="1,4">
+                        <UniformGrid Columns="3">
+                            <StackPanel><TextBlock x:Name="DetailStepMoveLabel"/><ComboBox x:Name="DetailStepMove"/></StackPanel>
+                            <StackPanel Margin="3,0"><TextBlock x:Name="DetailStepTurnLabel"/><ComboBox x:Name="DetailStepTurn"/></StackPanel>
+                            <StackPanel><TextBlock x:Name="DetailStepScaleLabel"/><ComboBox x:Name="DetailStepScale"/></StackPanel>
+                        </UniformGrid>
+                        <TextBlock x:Name="DetailSnapHelp" TextWrapping="Wrap" FontSize="12" Margin="0,5"/>
+                        <Button x:Name="DetailSnapNow" Padding="5,3"/>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="DetailHierarchy" Margin="0,3" Visibility="Collapsed">
+                    <StackPanel Margin="1,4">
+                        <TextBlock x:Name="DetailParentName" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                        <TreeView x:Name="DetailNodeTree" Margin="0,5" Height="178" VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling"/>
+                        <TextBlock x:Name="DetailParentHint" TextWrapping="Wrap" FontSize="12" Margin="0,2,0,4"/>
+                        <DockPanel>
+                            <Button x:Name="DetailReparent" DockPanel.Dock="Right" Padding="6,3" Margin="5,0,0,0"/>
+                            <TextBox x:Name="DetailParentId" Padding="5,3"/>
+                        </DockPanel>
+                        <WrapPanel Margin="0,4,0,0">
+                            <Button x:Name="DetailGoNode" Padding="5,3" Margin="0,0,4,0"/>
+                            <Button x:Name="DetailResetParent" Padding="5,3"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="DetailParentError" Foreground="{DynamicResource ErrorInk}" TextWrapping="Wrap" FontSize="12"/>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="DetailComponents" Margin="0,4">
+                    <StackPanel Margin="1,4">
+                        <TextBlock x:Name="DetailComponentStatus" TextWrapping="Wrap" FontSize="12" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="DetailComponentChoice" DisplayMemberPath="title" MinWidth="0" HorizontalContentAlignment="Stretch"/>
+                        <Button x:Name="DetailComponentEdit" Visibility="Collapsed" Padding="6,3" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="DetailComponentMode" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource Accent}" Margin="0,5"/>
+                        <ScrollViewer MaxHeight="132" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="DetailComponentLinks"/>
+                        </ScrollViewer>
+                        <TextBox x:Name="DetailComponentFields" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="208" VerticalScrollBarVisibility="Auto" FontSize="12" Padding="4" Margin="0,4"/>
+                        <TextBox x:Name="DetailComponentSource" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="96" VerticalScrollBarVisibility="Auto" FontSize="12" Padding="4"/>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="DetailGroups" Margin="0,3" Visibility="Collapsed">
+                    <StackPanel Margin="1,4">
+                        <TextBlock x:Name="DetailGroupHelp" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                        <CheckBox x:Name="DetailGroupPivot" IsChecked="True" Margin="0,2,0,5"/>
+                        <ComboBox x:Name="DetailGroupList"/>
+                        <TextBox x:Name="DetailGroupName" Margin="0,3"/>
+                        <WrapPanel>
+                            <Button x:Name="DetailGroupJoin" Margin="0,0,3,3" Padding="5,3"/>
+                            <Button x:Name="DetailGroupSelect" Margin="0,0,3,3" Padding="5,3"/>
+                            <Button x:Name="DetailGroupDetach" Margin="0,0,3,3" Padding="5,3"/>
+                            <Button x:Name="DetailGroupRename" Margin="0,0,3,3" Padding="5,3"/>
+                            <Button x:Name="DetailGroupDrop" Margin="0,0,3,3" Padding="5,3"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="DetailGroupOffset" FontSize="12" TextWrapping="Wrap"/>
+                        <UniformGrid Columns="3" Margin="0,3">
+                            <TextBox x:Name="DetailGroupX" Text="0"/>
+                            <TextBox x:Name="DetailGroupY" Text="0"/>
+                            <TextBox x:Name="DetailGroupZ" Text="0"/>
+                        </UniformGrid>
+                        <UniformGrid Columns="2">
+                            <StackPanel>
+                                <TextBlock x:Name="DetailGroupTurn" FontSize="12"/>
+                                <TextBox x:Name="DetailGroupAngle" Text="0"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock x:Name="DetailGroupSize" FontSize="12"/>
+                                <TextBox x:Name="DetailGroupScale" Text="1"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <Button x:Name="DetailGroupApply" Style="{StaticResource Primary}" Margin="0,4" HorizontalAlignment="Left" Padding="8,3"/>
+                        <TextBlock x:Name="DetailGroupMessage" TextWrapping="Wrap" FontSize="12"/>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="DetailPhysics" Margin="0,3" Visibility="Collapsed" IsExpanded="True">
+                    <StackPanel Margin="1,4">
+                        <ComboBox x:Name="DetailPropMode" Margin="0,0,0,4"/>
+                        <StackPanel x:Name="DetailPropSettings">
+                            <TextBlock x:Name="DetailPropSize" FontSize="12" TextWrapping="Wrap"/>
+                            <UniformGrid Columns="3" Margin="0,3">
+                                <TextBox x:Name="DetailPropX"/>
+                                <TextBox x:Name="DetailPropY"/>
+                                <TextBox x:Name="DetailPropZ"/>
+                            </UniformGrid>
+                            <StackPanel x:Name="DetailPropDynamics">
+                                <TextBlock x:Name="DetailPropWeight" FontSize="12"/>
+                                <TextBox x:Name="DetailPropMass" Margin="0,2,0,4"/>
+                                <CheckBox x:Name="DetailPropGravity"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button x:Name="DetailPropSave" Style="{StaticResource Primary}" Margin="0,4" HorizontalAlignment="Left" Padding="8,3"/>
+                        <TextBlock x:Name="DetailPropMessage" TextWrapping="Wrap" FontSize="12"/>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="DetailRoute" Margin="0,3" Visibility="Collapsed" IsExpanded="True">
+                    <StackPanel Margin="1,4">
+                        <ComboBox x:Name="DetailRouteMode" Margin="0,0,0,4"/>
+                        <WrapPanel>
+                            <CheckBox x:Name="DetailRouteLoop" Margin="0,0,8,2"/>
+                            <CheckBox x:Name="DetailRouteCurve" Margin="0,0,0,2"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="DetailRouteSpeeds" FontSize="12" TextWrapping="Wrap"/>
+                        <UniformGrid Columns="2" Margin="0,2,0,4">
+                            <TextBox x:Name="DetailRouteMin"/>
+                            <TextBox x:Name="DetailRouteMax"/>
+                        </UniformGrid>
+                        <ComboBox x:Name="DetailRouteList" Margin="0,1,0,3"/>
+                        <TextBlock x:Name="DetailRouteLocal" TextWrapping="Wrap" FontSize="12"/>
+                        <UniformGrid Columns="3" Margin="0,3">
+                            <TextBox x:Name="DetailRouteX"/>
+                            <TextBox x:Name="DetailRouteY"/>
+                            <TextBox x:Name="DetailRouteZ"/>
+                        </UniformGrid>
+                        <WrapPanel>
+                            <Button x:Name="DetailRouteSave" Style="{StaticResource Primary}" Margin="0,3,3,0" Padding="6,3"/>
+                            <Button x:Name="DetailRoutePick" Margin="0,3,3,0" Padding="6,3"/>
+                            <Button x:Name="DetailRouteInsert" Margin="0,3,3,0" Padding="6,3"/>
+                            <Button x:Name="DetailRouteDelete" Margin="0,3,3,0" Padding="6,3"/>
+                            <Button x:Name="DetailRouteFocus" Margin="0,3,3,0" Padding="6,3"/>
+                            <Button x:Name="DetailRouteReset" Margin="0,3,3,0" Padding="6,3"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="DetailRouteMessage" TextWrapping="Wrap" Margin="0,3" FontSize="12"/>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="DetailPassage" Margin="0,3" Visibility="Collapsed" IsExpanded="True">
+                    <StackPanel Margin="1,4">
+                        <ComboBox x:Name="DetailPassMode" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="DetailPassMapTitle" TextWrapping="Wrap" FontSize="12"/>
+                        <ComboBox x:Name="DetailPassMap" Margin="0,3" MaxDropDownHeight="320"/>
+                        <TextBlock x:Name="DetailPassPointTitle" TextWrapping="Wrap" FontSize="12"/>
+                        <ComboBox x:Name="DetailPassPoint" Margin="0,3"/>
+                        <WrapPanel>
+                            <Button x:Name="DetailPassSave" Style="{StaticResource Primary}" Margin="0,3,4,0" Padding="8,3"/>
+                            <Button x:Name="DetailPassReset" Margin="0,3,0,0" Padding="8,3"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="DetailPassMessage" TextWrapping="Wrap" Margin="0,3" FontSize="12"/>
+                    </StackPanel>
+                </Expander>
+                <StackPanel x:Name="DetailMeshCollision" Margin="0,3" Visibility="Collapsed">
+                    <TextBlock x:Name="DetailMeshNotice" TextWrapping="Wrap" FontSize="12" Margin="0,2,0,4"/>
+                    <Button x:Name="DetailMeshToggle" Padding="6,3" HorizontalAlignment="Left"/>
+                </StackPanel>
+                <Expander x:Name="DetailVolumes" Margin="0,3" Visibility="Collapsed">
+                    <StackPanel Margin="1,4">
+                        <ComboBox x:Name="DetailVolumeChoice" Margin="0,0,0,4"/>
+                        <CheckBox x:Name="DetailPassable" Margin="0,2,0,4" Visibility="Collapsed"/>
+                        <TextBlock x:Name="DetailVolumeCenter" TextWrapping="Wrap" FontSize="12"/>
+                        <UniformGrid Columns="3" Margin="0,3">
+                            <TextBox x:Name="DetailZoneX" Padding="4,3"/>
+                            <TextBox x:Name="DetailZoneY" Padding="4,3" Margin="3,0"/>
+                            <TextBox x:Name="DetailZoneZ" Padding="4,3"/>
+                        </UniformGrid>
+                        <TextBlock x:Name="DetailVolumeSize" FontSize="12"/>
+                        <UniformGrid Columns="3" Margin="0,3">
+                            <TextBox x:Name="DetailZoneW" Padding="4,3"/>
+                            <TextBox x:Name="DetailZoneH" Padding="4,3" Margin="3,0"/>
+                            <TextBox x:Name="DetailZoneD" Padding="4,3"/>
+                        </UniformGrid>
+                        <WrapPanel>
+                            <Button x:Name="DetailZoneSave" Style="{StaticResource Primary}" Padding="6,3" Margin="0,3,4,0"/>
+                            <Button x:Name="DetailZoneAdd" Padding="6,3" Margin="0,3,4,0"/>
+                            <Button x:Name="DetailZoneDelete" Padding="6,3" Margin="0,3,4,0"/>
+                            <Button x:Name="DetailZoneFocus" Padding="6,3" Margin="0,3,4,0"/>
+                            <Button x:Name="DetailZoneReset" Padding="6,3" Margin="0,3,4,0"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="DetailVolumeMessage" TextWrapping="Wrap" FontSize="12" Margin="0,4" Foreground="{DynamicResource Accent}"/>
+                    </StackPanel>
+                </Expander>
+                <Expander x:Name="DetailLoot" Margin="0,3,0,6" Visibility="Collapsed">
+                    <StackPanel Margin="1,5">
+                        <TextBlock x:Name="DetailLootHelp" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,1,0,3"/>
+                        <DockPanel Margin="0,2">
+                            <TextBox x:Name="DetailQty0" Width="38" Padding="4,3" DockPanel.Dock="Right" VerticalContentAlignment="Center"/>
+                            <TextBlock Text="×" DockPanel.Dock="Right" Margin="4,0" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="DetailLoot0" IsEditable="True" MaxDropDownHeight="240" IsTextSearchEnabled="True"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                            <TextBox x:Name="DetailQty1" Width="38" Padding="4,3" DockPanel.Dock="Right" VerticalContentAlignment="Center"/>
+                            <TextBlock Text="×" DockPanel.Dock="Right" Margin="4,0" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="DetailLoot1" IsEditable="True" MaxDropDownHeight="240" IsTextSearchEnabled="True"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,2">
+                            <TextBox x:Name="DetailQty2" Width="38" Padding="4,3" DockPanel.Dock="Right" VerticalContentAlignment="Center"/>
+                            <TextBlock Text="×" DockPanel.Dock="Right" Margin="4,0" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="DetailLoot2" IsEditable="True" MaxDropDownHeight="240" IsTextSearchEnabled="True"/>
+                        </DockPanel>
+                        <UniformGrid Columns="2" Margin="0,4">
+                            <StackPanel Margin="0,0,3,0"><TextBlock x:Name="DetailCreditTitle"/><TextBox x:Name="DetailCredits" Padding="4,3"/></StackPanel>
+                            <StackPanel Margin="3,0,0,0"><TextBlock x:Name="DetailCoinTitle"/><TextBox x:Name="DetailCoins" Padding="4,3"/></StackPanel>
+                        </UniformGrid>
+                        <WrapPanel>
+                            <Button x:Name="DetailSaveLoot" Style="{StaticResource Primary}" Padding="6,3" Margin="0,4,6,0"/>
+                            <Button x:Name="DetailResetLoot" Padding="6,3" Margin="0,4,0,0"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="DetailLootMessage" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource Accent}"/>
+                    </StackPanel>
+                </Expander>
+                <Border x:Name="DetailEditBox" Visibility="Collapsed" Padding="7" Margin="0,4" Background="{DynamicResource MenuField}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="4">
+                    <StackPanel>
+                        <TextBlock x:Name="DetailEditTitle" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                        <UniformGrid Columns="3" Margin="0,4">
+                            <StackPanel><TextBlock Text="X"/><TextBox x:Name="DetailX" AutomationProperties.Name="X" Padding="3,4"/></StackPanel>
+                            <StackPanel Margin="3,0"><TextBlock Text="Y"/><TextBox x:Name="DetailY" AutomationProperties.Name="Y" Padding="3,4"/></StackPanel>
+                            <StackPanel><TextBlock Text="Z"/><TextBox x:Name="DetailZ" AutomationProperties.Name="Z" Padding="3,4"/></StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Columns="2">
+                            <StackPanel><TextBlock x:Name="DetailAngleLabel" FontSize="12"/><TextBox x:Name="DetailAngle" Padding="3,4"/></StackPanel>
+                            <StackPanel Margin="4,0,0,0"><TextBlock x:Name="DetailScaleLabel" FontSize="12"/><TextBox x:Name="DetailScale" Padding="3,4"/></StackPanel>
+                        </UniformGrid>
+                        <TextBlock x:Name="DetailEditHint" FontSize="12" TextWrapping="Wrap" Margin="0,5"/>
+                        <Expander x:Name="DetailAxes" Margin="0,0,0,6">
+                            <StackPanel>
+                                <UniformGrid Columns="2" Margin="0,4">
+                                    <StackPanel><TextBlock Text="X °"/><TextBox x:Name="DetailTiltX" Padding="3,4"/></StackPanel>
+                                    <StackPanel Margin="4,0,0,0"><TextBlock Text="Z °"/><TextBox x:Name="DetailTiltZ" Padding="3,4"/></StackPanel>
+                                </UniformGrid>
+                                <UniformGrid Columns="3">
+                                    <StackPanel><TextBlock Text="X ×"/><TextBox x:Name="DetailStretchX" Padding="3,4"/></StackPanel>
+                                    <StackPanel Margin="3,0"><TextBlock Text="Y ×"/><TextBox x:Name="DetailStretchY" Padding="3,4"/></StackPanel>
+                                    <StackPanel><TextBlock Text="Z ×"/><TextBox x:Name="DetailStretchZ" Padding="3,4"/></StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Expander>
+                        <TextBlock x:Name="DetailEditError" Foreground="{DynamicResource ErrorInk}" TextWrapping="Wrap" FontSize="12"/>
+                        <WrapPanel>
+                            <Button x:Name="DetailSave" Style="{StaticResource Primary}" Padding="7,3" Margin="0,0,5,0"/>
+                            <Button x:Name="DetailCancel" Padding="7,3"/>
+                        </WrapPanel>
+                        <Button x:Name="DetailRestore" HorizontalAlignment="Left" Padding="6,3" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                <TextBlock x:Name="DetailWorld" TextWrapping="Wrap" Margin="0,9"/>
+                <TextBlock x:Name="DetailInfo" TextWrapping="Wrap"/>
+                <StackPanel x:Name="DetailLinks" Margin="0,4,0,6"/>
+                <TextBlock Text="{DynamicResource Text.Source}" Style="{StaticResource BandHeading}"/>
+                <TextBox x:Name="DetailSource" IsReadOnly="True" TextWrapping="Wrap" FontSize="12" Padding="4" MaxHeight="160" VerticalScrollBarVisibility="Auto"/>
+                <TextBox x:Name="DetailFields" IsReadOnly="True" FontFamily="Consolas" TextWrapping="Wrap" FontSize="12" Padding="4" Margin="0,6,0,0" MaxHeight="265" VerticalScrollBarVisibility="Auto"/>
+                </StackPanel></ScrollViewer>
+            </DockPanel>
+        </Border>
+        <Border x:Name="SceneObjectPanel" Visibility="Collapsed" Width="282" Background="{DynamicResource MenuPaper}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,1,1" Padding="12,9">
+            <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <StackPanel><Label Content="{DynamicResource Text.SearchByNameOrID}" Target="{Binding ElementName=SceneObjectSearch}" Padding="0,0,0,3" Foreground="{DynamicResource Muted}"/>
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBox x:Name="SceneObjectSearch" Padding="5,3" VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource Text.SearchByNameOrID}"/>
+                        <Button x:Name="FindSceneObject" Grid.Column="1" Content="{DynamicResource Text.FindObjectButton}" ToolTip="{DynamicResource Text.FindObjectHint}" Margin="5,0,0,0" Padding="8,3"/>
+                    </Grid></StackPanel>
+                <Grid Grid.Row="1" Margin="0,7,0,6">
+                    <TreeView x:Name="SceneObjectTree" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{DynamicResource Text.MapObjects}"/>
+                    <TextBlock x:Name="SceneObjectEmpty" Foreground="{DynamicResource Muted}" Margin="4,2" Text="{DynamicResource Text.NoMatches}" Visibility="Collapsed"/>
+                </Grid>
+                <Border x:Name="SceneObjectDetails" Grid.Row="2" Visibility="Collapsed" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="0,7,0,0">
+                    <ScrollViewer x:Name="SceneDetailsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel><TextBlock x:Name="SceneObjectName" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="SceneObjectIdentity" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="SceneObjectWorld" Margin="0,4,0,4" TextWrapping="Wrap"/>
+                        <DockPanel x:Name="VariantBox" Margin="0,2,0,5" Visibility="Collapsed"><Label Target="{Binding ElementName=SceneVariant}" Content="{DynamicResource Text.SpawnVariant}" Padding="0,0,6,0" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="SceneVariant" AutomationProperties.Name="{DynamicResource Text.SpawnVariant}"/></DockPanel>
+                        <Expander x:Name="SceneObjectSourceDetails" Header="{DynamicResource Text.Source}" Foreground="{DynamicResource Accent}">
+                            <TextBox x:Name="SceneObjectSource" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="86" FontSize="12"
+                                     VerticalScrollBarVisibility="Auto" Padding="4" AutomationProperties.Name="{DynamicResource Text.Source}"/></Expander>
+                        <Grid Margin="0,6,0,0" Height="29"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <Button x:Name="SceneObjectCopy" Content="{DynamicResource Text.CopyID}" Padding="5,2" FontSize="12" MinHeight="26"/>
+                            <Button x:Name="SceneObjectCard" Grid.Column="1" Content="{DynamicResource Text.CharacterCard}" Padding="4,2" FontSize="12" MinHeight="26" Margin="5,0,0,0"/>
+                        </Grid>
+                    </StackPanel></ScrollViewer>
+                </Border>
+            </Grid>
+        </Border>
+        <Border x:Name="DetailSky" Grid.Column="1" Background="#21343D" ClipToBounds="True">
+            <UserControl x:Name="SceneSurface" Focusable="True" AutomationProperties.Name="{DynamicResource Text.SceneTitle}" Cursor="Cross">
+                <Grid Background="Transparent">
+                <Image x:Name="GpuMap" Stretch="Fill" IsHitTestVisible="False"/>
+                <Viewport3D x:Name="SceneViewport" ClipToBounds="True">
+                    <Viewport3D.Camera><PerspectiveCamera x:Name="SceneCamera" FieldOfView="48" UpDirection="0,1,0" NearPlaneDistance="0.05" FarPlaneDistance="500"/></Viewport3D.Camera>
+                    <ModelVisual3D x:Name="DetailLights"><ModelVisual3D.Content><Model3DGroup><AmbientLight Color="#9DAAAD"/><DirectionalLight Direction="-.45,-.9,-.35" Color="#F4F5F3"/></Model3DGroup></ModelVisual3D.Content></ModelVisual3D>
+                    <ModelVisual3D x:Name="SurfaceMesh"/><ModelVisual3D x:Name="ArenaGuides"/><ModelVisual3D x:Name="SpawnObjects"/>
+                    <ModelVisual3D x:Name="DetailGeometry"/><ModelVisual3D x:Name="DetailPrefabs"/>
+                    <ModelVisual3D x:Name="ObjectMarkers"/><ModelVisual3D x:Name="ActorModels"/><ModelVisual3D x:Name="ObjectHighlight"/><ModelVisual3D x:Name="WallsMesh"/>
+                    <ModelVisual3D x:Name="DetailSymbols"/><ModelVisual3D x:Name="DetailZones"/><ModelVisual3D x:Name="DetailAreas"/>
+                </Viewport3D>
+                <Grid x:Name="DetailOverlay" IsHitTestVisible="False"/>
+                <Canvas x:Name="DetailBrushPreview" IsHitTestVisible="False" ClipToBounds="True"/>
+                </Grid>
+            </UserControl>
+        </Border>
+        <Border x:Name="DetailAreaPanel" Grid.Column="1" Visibility="Collapsed" Background="{DynamicResource MenuPaper}"
+                Width="308" Padding="10" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <DockPanel>
+                        <Button x:Name="DetailAreaClose" DockPanel.Dock="Right" Content="×" Padding="8,2"/>
+                        <TextBlock x:Name="DetailAreaTitle" FontSize="17" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <ComboBox x:Name="DetailAreaChoice" Margin="0,4"/>
+                    <TextBox x:Name="DetailAreaName"/>
+                    <CheckBox x:Name="DetailAreaRoof" Margin="0,4"/>
+                    <TextBlock x:Name="DetailAreaDimensions" FontSize="12" TextWrapping="Wrap"/>
+                    <DockPanel Margin="0,2">
+                        <Button x:Name="DetailAreaResize" DockPanel.Dock="Right" Padding="5,2"/>
+                        <UniformGrid Columns="4">
+                            <TextBox x:Name="DetailAreaCols"/><TextBox x:Name="DetailAreaRows"/>
+                            <TextBox x:Name="DetailAreaCell"/><TextBox x:Name="DetailAreaHeight"/>
+                        </UniformGrid>
+                    </DockPanel>
+                    <ComboBox x:Name="DetailAreaBrush" Margin="0,3"/>
+                    <UniformGrid x:Name="DetailAreaPlan" Height="155" Background="#263450" Margin="0,2"/>
+                    <TextBlock x:Name="DetailAreaGateTitle" FontSize="12" TextWrapping="Wrap"/>
+                    <DockPanel Margin="0,2">
+                        <Button x:Name="DetailAreaPick" DockPanel.Dock="Right" Padding="5,2"/>
+                        <UniformGrid Columns="3">
+                            <TextBox x:Name="DetailGateX"/><TextBox x:Name="DetailGateY"/><TextBox x:Name="DetailGateZ"/>
+                        </UniformGrid>
+                    </DockPanel>
+                    <TextBlock x:Name="DetailAreaCenterTitle" FontSize="12" TextWrapping="Wrap"/>
+                    <UniformGrid Columns="3" Margin="0,2">
+                        <TextBox x:Name="DetailAreaX"/><TextBox x:Name="DetailAreaY"/><TextBox x:Name="DetailAreaZ"/>
+                    </UniformGrid>
+                    <WrapPanel>
+                        <Button x:Name="DetailAreaPreview" Margin="0,2,4,0" Padding="6,3"/>
+                        <Button x:Name="DetailAreaSave" Style="{StaticResource Primary}" Margin="0,2,4,0" Padding="6,3"/>
+                        <Button x:Name="DetailAreaRemove" Margin="0,2,4,0" Padding="6,3"/>
+                        <Button x:Name="DetailAreaGate" Margin="0,2,4,0" Padding="6,3"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="DetailAreaStatus" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        <Border x:Name="DetailLightPanel" Grid.Column="1" Visibility="Collapsed" Background="{DynamicResource MenuPaper}"
+                Width="274" Margin="8" Padding="12" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <DockPanel>
+                        <Button x:Name="DetailLightClose" DockPanel.Dock="Right" Content="×" Padding="8,2"/>
+                        <TextBlock x:Name="DetailLightTitle" FontSize="17" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <ComboBox x:Name="DetailLightPreset" Margin="0,6"/>
+                    <DockPanel Margin="0,2">
+                        <TextBox x:Name="DetailLightSky" Width="85" DockPanel.Dock="Right"/>
+                        <TextBlock x:Name="DetailLightSkyLabel" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBox x:Name="DetailLightAmbient" Width="85" DockPanel.Dock="Right"/>
+                        <TextBlock x:Name="DetailLightAmbientLabel" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBox x:Name="DetailLightSun" Width="85" DockPanel.Dock="Right"/>
+                        <TextBlock x:Name="DetailLightSunLabel" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBox x:Name="DetailLightIntensity" Width="85" DockPanel.Dock="Right"/>
+                        <TextBlock x:Name="DetailLightIntensityLabel" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBox x:Name="DetailLightYaw" Width="85" DockPanel.Dock="Right"/>
+                        <TextBlock x:Name="DetailLightYawLabel" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBox x:Name="DetailLightElevation" Width="85" DockPanel.Dock="Right"/>
+                        <TextBlock x:Name="DetailLightElevationLabel" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBox x:Name="DetailLightFog" Width="85" DockPanel.Dock="Right"/>
+                        <TextBlock x:Name="DetailLightFogLabel" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,2">
+                        <TextBox x:Name="DetailLightDensity" Width="85" DockPanel.Dock="Right"/>
+                        <TextBlock x:Name="DetailLightDensityLabel" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <WrapPanel Margin="0,6,0,0">
+                        <Button x:Name="DetailLightPreview" Margin="0,2,4,0" Padding="6,3"/>
+                        <Button x:Name="DetailLightSave" Style="{StaticResource Primary}" Margin="0,2,4,0" Padding="6,3"/>
+                        <Button x:Name="DetailLightReset" Margin="0,2,4,0" Padding="6,3"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="DetailLightStatus" TextWrapping="Wrap" Margin="0,5,0,0" FontSize="12"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border></Grid>
+        <Grid x:Name="PlacementControls" Grid.Row="2" Margin="16,10,16,6">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel x:Name="MemberBox" Margin="0,0,14,0"><Label Target="{Binding ElementName=SceneMember}" Content="{DynamicResource Text.Enemy}" Padding="0,0,0,3"/><ComboBox x:Name="SceneMember" VerticalContentAlignment="Center"/></StackPanel>
+            <StackPanel x:Name="RadiusBox" Visibility="Collapsed" Margin="0,0,14,0"><Label x:Name="RadiusLabel" Target="{Binding ElementName=SceneRadius}" Content="{DynamicResource Text.AreaRadius}" Padding="0,0,0,3"/>
+                <Slider x:Name="SceneRadius" Minimum="3" Maximum="30" Value="12" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock x:Name="SceneCoords" FontWeight="SemiBold"/><TextBlock x:Name="SceneWorld" Foreground="{DynamicResource Muted}"/></StackPanel>
+            <CheckBox x:Name="SceneWalls" Grid.Column="2" VerticalAlignment="Center" IsChecked="True" Content="{DynamicResource Text.SceneWalls}"/>
+            <StackPanel x:Name="FacingPanel" Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,6,0,0" VerticalAlignment="Center">
+                <CheckBox x:Name="UseSpawnYaw" VerticalAlignment="Center" Content="{DynamicResource Text.SpawnFacing}" ToolTip="{DynamicResource Text.NativeFacing}"/>
+                <Slider x:Name="SpawnYaw" Width="170" Margin="10,0" Minimum="0" Maximum="359" TickFrequency="1" SmallChange="1" LargeChange="15" IsSnapToTickEnabled="True"
+                        VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource Text.SpawnFacing}"/>
+                <TextBlock x:Name="SpawnYawValue" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Grid>
+        <Border Grid.Row="3" Background="{DynamicResource MenuFooter}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="16,5,16,8">
+        <DockPanel>
+            <Button x:Name="SceneLabReset" DockPanel.Dock="Right" Visibility="Collapsed" Padding="12,5"/>
+            <Button x:Name="SceneApply" DockPanel.Dock="Right" Style="{StaticResource Primary}" Padding="14,6" Margin="12,0,0,0" Content="{DynamicResource Text.ApplyPoints}" IsEnabled="False"/>
+            <StackPanel>
+                <DockPanel x:Name="DetailExportResult" Visibility="Collapsed" Margin="0,0,0,4">
+                    <Button x:Name="DetailExportFolder" DockPanel.Dock="Right" Margin="8,0,0,0" Padding="9,3" Visibility="Collapsed"/>
+                    <TextBlock x:Name="DetailExportStatus" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+                <TextBlock x:Name="SceneStatus" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" TextTrimming="CharacterEllipsis" Text="{DynamicResource Text.SceneLoading}" TextWrapping="Wrap"/>
+                <TextBlock x:Name="SceneModelStatus" FontSize="12" Foreground="{DynamicResource Muted}" Visibility="Collapsed"/>
+                <TextBlock x:Name="SceneControls" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" TextTrimming="CharacterEllipsis" Text="{DynamicResource Text.SceneControls}" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap"/></StackPanel>
+        </DockPanel>
+        </Border>
+    </Grid>
+</Window>

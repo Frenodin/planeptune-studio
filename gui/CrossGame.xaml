@@ -1,0 +1,203 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="{DynamicResource Text.CrossGame}" AutomationProperties.AutomationId="CrossGameWindow"
+    Width="1360" Height="820" MinWidth="880" MinHeight="460" WindowStartupLocation="CenterOwner" Background="{DynamicResource MenuBackdrop}"
+    Foreground="{DynamicResource Ink}" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource MenuButton}"><Setter Property="Margin" Value="6,0,0,0"/><Setter Property="Padding" Value="10,4"/></Style>
+    </Window.Resources>
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Background="{DynamicResource MenuHeader}">
+            <Button x:Name="CrossBack" Margin="12,9" IsCancel="True"/>
+            <Button x:Name="CrossStop" DockPanel.Dock="Right" Margin="6,9,12,9"/>
+            <Button x:Name="CrossScan" DockPanel.Dock="Right" Margin="6,9,0,9"/>
+            <Button x:Name="CrossWizard" DockPanel.Dock="Right" Margin="6,9,0,9" IsEnabled="False"/>
+            <Button x:Name="CrossNeptune" DockPanel.Dock="Right" Margin="6,9,0,9" IsEnabled="False"/>
+            <TextBlock Text="{DynamicResource Text.CrossGame}" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" FontSize="20" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <Grid DockPanel.Dock="Top" Margin="14,12,14,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.25*" MinWidth="175" MaxWidth="334"/>
+                <ColumnDefinition Width="138"/>
+                <ColumnDefinition Width="180"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*" MinWidth="140"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="CrossTitle" Height="32" Margin="0,0,8,0" ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}"/>
+            <ComboBox Grid.Column="1" x:Name="CrossScope" Height="32" Margin="0,0,8,0"/>
+            <ComboBox Grid.Column="2" x:Name="CrossCategory" Height="32" Margin="0,0,10,0" AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <TextBlock Grid.Column="3" x:Name="CrossHint" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <Grid Grid.Column="4">
+                <TextBox x:Name="CrossQuery" Height="32" Padding="7,3,31,3" VerticalContentAlignment="Center"/>
+                <Button x:Name="CrossClearSearch" Width="24" MinHeight="24" Margin="0,3,4,3" Padding="0" HorizontalAlignment="Right" FontSize="16" BorderThickness="0" Background="Transparent"/>
+            </Grid>
+        </Grid>
+        <ScrollViewer x:Name="CrossOptions" DockPanel.Dock="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+        <DockPanel Margin="14,0,14,9" x:Name="CrossPeopleBar">
+            <Button x:Name="CrossItems" Margin="0,0,8,0"/>
+            <Button x:Name="CrossBanks" Margin="0,0,8,0"/>
+            <Button x:Name="CrossPeople" Margin="0,0,8,0"/>
+            <ComboBox x:Name="CrossPerson" MinWidth="250" Height="31" IsEnabled="False"/>
+            <TextBlock x:Name="CrossForms" Margin="12,0,0,0" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </DockPanel>
+        <WrapPanel x:Name="CrossMotionBar" DockPanel.Dock="Top" Margin="14,0,14,9" Visibility="Collapsed">
+            <ComboBox x:Name="CrossSlot" Width="140" Height="30"/>
+            <TextBlock x:Name="CrossMotionTitle" Margin="12,0,6,0" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CrossMotion" Width="235" Height="30"/>
+            <Button x:Name="CrossWatch" Height="30" Margin="8,0,0,0" IsEnabled="False"/>
+            <Button x:Name="CrossBones" Height="30" Margin="8,0,0,0" Visibility="Collapsed"/>
+            <Button x:Name="CrossMoves" Height="30" Margin="8,0,0,0"/>
+            <TextBlock x:Name="CrossFaceTitle" Margin="12,0,6,0" VerticalAlignment="Center"/>
+            <TextBox x:Name="CrossPose" Width="48" MaxLength="3" Height="30" VerticalContentAlignment="Center"/>
+            <CheckBox x:Name="CrossExpressive" Margin="12,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="CrossMotionHint" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="12"/>
+        </WrapPanel>
+        <WrapPanel x:Name="CrossBattleBar" DockPanel.Dock="Top" Margin="14,0,14,9" Visibility="Collapsed">
+            <CheckBox x:Name="CrossBattle" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CrossAction" Width="175" Margin="10,0" Height="30"/>
+            <TextBlock x:Name="CrossFxLabel" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CrossFx" Width="202" Margin="6,0,12,0" Height="30"/>
+            <TextBlock x:Name="CrossTimeLabel" VerticalAlignment="Center"/>
+            <TextBox x:Name="CrossTime" Width="36" Margin="6,0" Height="30" MaxLength="2" VerticalContentAlignment="Center"/>
+        </WrapPanel>
+        <CheckBox x:Name="CrossProgression" DockPanel.Dock="Top" Margin="14,0,6,9" Visibility="Collapsed"/>
+        <UniformGrid x:Name="CrossGear" DockPanel.Dock="Top" Columns="3" Margin="14,0,6,9" Visibility="Collapsed">
+            <DockPanel Margin="0,0,8,0"><TextBlock x:Name="CrossCostumeLabel" VerticalAlignment="Center" Margin="0,0,6,0"/><ComboBox x:Name="CrossCostume" Height="30"/></DockPanel>
+            <DockPanel Margin="0,0,8,0"><TextBlock x:Name="CrossAccessoryLabel" VerticalAlignment="Center" Margin="0,0,6,0"/><ComboBox x:Name="CrossAccessory" Height="30"/></DockPanel>
+            <DockPanel Margin="0,0,8,0"><TextBlock x:Name="CrossWeaponLabel" VerticalAlignment="Center" Margin="0,0,6,0"/><ComboBox x:Name="CrossWeapon" Height="30"/></DockPanel>
+        </UniformGrid>
+        <DockPanel x:Name="CrossFitting" DockPanel.Dock="Top" Margin="14,0,14,7" Visibility="Collapsed">
+            <Button x:Name="CrossPinPart" DockPanel.Dock="Left" Margin="0,0,8,0"/>
+            <Button x:Name="CrossClearParts" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+            <Button x:Name="CrossImportParts" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+            <Button x:Name="CrossTryParts" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+            <TextBlock x:Name="CrossPartList" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+          </StackPanel>
+        </ScrollViewer>
+        <Border Background="{DynamicResource MenuFooter}" DockPanel.Dock="Bottom" Padding="14,9">
+            <StackPanel>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" x:Name="CrossOpenWorld"/>
+                    <Button DockPanel.Dock="Right" x:Name="CrossNewWorld"/>
+                    <Button DockPanel.Dock="Right" x:Name="CrossLocation" Visibility="Collapsed"/>
+                    <Button DockPanel.Dock="Right" x:Name="CrossWorld" Visibility="Collapsed"/>
+                    <Button DockPanel.Dock="Right" x:Name="CrossMediaPath" Visibility="Collapsed"/>
+                    <Button DockPanel.Dock="Right" x:Name="CrossMedia" Visibility="Collapsed"/>
+                    <TextBlock x:Name="CrossSelected" MaxHeight="38" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" VerticalAlignment="Center" TextWrapping="Wrap" FontFamily="Consolas"/>
+                </DockPanel>
+                <TextBlock x:Name="CrossInfo" MaxHeight="40" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Margin="0,7,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+        <ProgressBar DockPanel.Dock="Top" Height="4" x:Name="CrossProgress" Margin="14,0,14,4"/>
+        <Grid Margin="14,4,14,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="21*" MinWidth="185" MaxWidth="320"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="55*" MinWidth="300"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="24*" MinWidth="205" MaxWidth="460"/>
+            </Grid.ColumnDefinitions>
+            <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="7" Background="{DynamicResource MenuHeader}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="10,8,7,5">
+                        <Button x:Name="CrossPrevious" DockPanel.Dock="Right" FontSize="16" Padding="8,1" Content="←" IsEnabled="False"/>
+                        <TextBlock x:Name="CrossLibraryLabel" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <TreeView x:Name="CrossTree" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Ink}" Padding="0,3" 
+                              VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling">
+                        <TreeView.Resources>
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                                <Setter Property="Padding" Value="4,5"/>
+                                <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True"/>
+                            </Style>
+                        </TreeView.Resources>
+                    </TreeView>
+                </DockPanel>
+            </Border>
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Center" Background="Transparent"/>
+            <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Center" Background="Transparent"/>
+            <Border Grid.Column="4" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="7" Background="{DynamicResource MenuHeader}">
+                <ScrollViewer x:Name="CrossPreviewScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="12">
+                    <StackPanel>
+                        <TextBlock x:Name="CrossPreviewTitle" TextWrapping="Wrap" FontSize="16" FontWeight="SemiBold"/>
+                        <Border x:Name="CrossCanvas" CornerRadius="6" Background="{DynamicResource MenuPortraitField}" Margin="0,10">
+                            <Grid>
+                                <TextBlock x:Name="CrossMark" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Segoe MDL2 Assets" FontSize="36" Foreground="{DynamicResource Accent}"/>
+                                <Image x:Name="CrossPreviewImage" Stretch="Uniform" Margin="5" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <ContentControl x:Name="CrossMediaHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                            </Grid>
+                        </Border>
+                        <StackPanel x:Name="CrossStreamPanel" Visibility="Collapsed">
+                            <ComboBox x:Name="CrossTrack" Visibility="Collapsed" DisplayMemberPath="Value" SelectedValuePath="Key" Margin="0,0,0,6"/>
+                            <WrapPanel>
+                                <Button x:Name="CrossPlay" Style="{StaticResource Primary}" Margin="0,0,4,4"/>
+                                <Button x:Name="CrossStopMedia" Margin="0,0,0,4"/>
+                            </WrapPanel>
+                            <Slider x:Name="CrossSeek" IsMoveToPointEnabled="True" Margin="0,3" Minimum="0"/>
+                            <WrapPanel Margin="0,0,0,6">
+                                <TextBlock x:Name="CrossClock" Margin="0,0,10,0"/>
+                                <TextBlock x:Name="CrossLanguage" Foreground="{DynamicResource Muted}"/>
+                            </WrapPanel>
+                            <DockPanel Margin="0,0,0,6">
+                                <TextBlock x:Name="CrossVolumeLabel" Margin="0,0,8,0"/>
+                                <Slider x:Name="CrossVolume" IsMoveToPointEnabled="True" Minimum="0" Maximum="1" Value="0.35" SmallChange="0.05" LargeChange="0.1"/>
+                            </DockPanel>
+                            <TextBlock x:Name="CrossStreamStatus" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                        </StackPanel>
+                        <TextBlock x:Name="CrossPreviewHint" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,0,0,6"/>
+                        <WrapPanel Margin="-6,0,0,8">
+                            <Button x:Name="CrossData" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
+                            <Button x:Name="CrossCell" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
+                            <Button x:Name="CrossClip" Margin="6,0,0,4" Visibility="Collapsed"/>
+                            <Button x:Name="CrossModel" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
+                            <Button x:Name="CrossPicture" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
+                            <Button x:Name="CrossCopy" Margin="6,0,0,4" IsEnabled="False"/>
+                        </WrapPanel>
+                        <Button x:Name="CrossLinks" Margin="0,0,0,6" HorizontalAlignment="Stretch" IsEnabled="False"/>
+                        <StackPanel x:Name="CrossFacts"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <ListView Grid.Column="2" x:Name="CrossList" ItemContainerStyle="{StaticResource StudioGridRow}" Margin="0" BorderThickness="1" BorderBrush="{DynamicResource Line}"
+             ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListView.View><GridView>
+                <GridViewColumn Header="ID" Width="72" DisplayMemberBinding="{Binding Index}"/>
+                <GridViewColumn Width="350"><GridViewColumn.CellTemplate><DataTemplate>
+                    <DockPanel Margin="0,2">
+                    <Border Background="{DynamicResource MenuPortraitField}" Width="42" Height="42" CornerRadius="5" Margin="0,0,9,0">
+                        <Grid>
+                            <TextBlock Text="{Binding Icon}" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource Accent}" FontSize="17" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock.Style><Style TargetType="TextBlock">
+                                    <Style.Triggers><DataTrigger Binding="{Binding HasThumbnail}" Value="True"><Setter Property="Visibility" Value="Hidden"/></DataTrigger></Style.Triggers>
+                                </Style></TextBlock.Style>
+                            </TextBlock>
+                            <Image Source="{Binding Thumbnail}" Width="40" Height="40" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Grid>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ModelLabel}" ToolTip="{Binding ModelSearch}" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Style><Style TargetType="TextBlock">
+                                <Style.Triggers><DataTrigger Binding="{Binding ModelLabel}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers>
+                            </Style></TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                    </StackPanel>
+                    </DockPanel>
+                </DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                <GridViewColumn Width="92" DisplayMemberBinding="{Binding Size}"/>
+                <GridViewColumn Width="106" DisplayMemberBinding="{Binding Packed}"/>
+                <GridViewColumn Width="158"><GridViewColumn.CellTemplate><DataTemplate>
+                    <DockPanel Margin="0,3" ToolTip="{Binding Role}">
+                        <TextBlock Text="{Binding Icon}" Foreground="{DynamicResource Accent}" FontFamily="Segoe MDL2 Assets" Width="25" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Role}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                <GridViewColumn Width="136" DisplayMemberBinding="{Binding CategoryLabel}"/>
+                <GridViewColumn Width="174" DisplayMemberBinding="{Binding Archive}"/>
+            </GridView></ListView.View>
+            </ListView>
+        </Grid>
+    </DockPanel>
+</Window>

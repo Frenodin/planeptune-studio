@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="870" Height="600" MinWidth="540" MinHeight="410" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14" Background="{DynamicResource MenuBackdrop}" Foreground="{DynamicResource Ink}">
+    <DockPanel>
+        <Border Background="{DynamicResource MenuHeader}" Padding="16,12" DockPanel.Dock="Top">
+            <DockPanel>
+                <Button x:Name="PracticeBack" DockPanel.Dock="Left" IsCancel="True" Margin="0,0,14,0"/>
+                <TextBlock x:Name="PracticeCount" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+                <TextBlock x:Name="PracticeTitle" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+        <Border Background="{DynamicResource MenuFooter}" DockPanel.Dock="Bottom" Padding="16,12">
+            <DockPanel>
+                <Button x:Name="PracticeNext" DockPanel.Dock="Right" Margin="10,0,0,0" Style="{StaticResource Primary}" IsDefault="True"/>
+                <TextBlock x:Name="PracticeStatus" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" AutomationProperties.LiveSetting="Polite"/>
+            </DockPanel>
+        </Border>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="0.33*" MaxWidth="244"/><ColumnDefinition Width="0.67*"/></Grid.ColumnDefinitions>
+            <Border Background="{DynamicResource MenuRail}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="12,20">
+                        <StackPanel x:Name="PracticeList"/>
+                        <Button x:Name="PracticeFolder" Margin="0,20,0,0" Visibility="Collapsed"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="22,20">
+                    <DockPanel>
+                        <Border Background="{DynamicResource MenuPortraitField}" Width="68" Height="68" CornerRadius="10" Margin="0,0,14,0">
+                            <Image x:Name="PracticeHero" Stretch="Uniform"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="PracticeName" FontWeight="SemiBold" FontSize="21" TextWrapping="Wrap"/>
+                            <TextBlock Text="DbCharaPlayer / 1 / param_.str_" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock x:Name="PracticeTask" FontWeight="SemiBold" FontSize="17" TextWrapping="Wrap" Margin="0,18,0,6"/>
+                    <TextBlock x:Name="PracticeHint" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,0,0,16"/>
+                    <Border Style="{StaticResource Panel}" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="PracticeBaseLabel" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                                <TextBlock x:Name="PracticeBase" FontSize="24" FontWeight="SemiBold" Margin="0,7,0,0"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="→" Foreground="{DynamicResource Muted}" FontSize="21" VerticalAlignment="Center" Margin="12,0,20,0"/>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock x:Name="PracticeCopyLabel" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                                <TextBox x:Name="PracticeValue" HorizontalContentAlignment="Left" AutomationProperties.Name="STR" FontSize="19" Margin="0,4,0,0" MaxLength="3"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <TextBlock x:Name="PracticeDiff" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="PracticeProfile" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="PracticeFiles" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Muted}" Margin="0,6,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>

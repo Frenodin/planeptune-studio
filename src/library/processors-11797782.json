@@ -1,0 +1,90 @@
+{
+  "1": {
+    "LOC_T01": {"model": "A1000_001", "emission": true, "side": 0, "kind": "head", "parent": "Character1_Head"},
+    "LOC_T02": {"model": "A1001_001", "emission": true, "side": 1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T03": {"model": "A1002_001", "emission": true, "side": -1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T04": {"model": "A1003_001", "emission": true, "side": 1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T05": {"model": "A1004_001", "emission": true, "side": -1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T06": {"model": "A1005_001", "emission": true, "side": 1, "kind": "foot", "parent": "Character1_RightFoot"},
+    "LOC_T07": {"model": "A1006_001", "emission": true, "side": -1, "kind": "foot", "parent": "Character1_LeftFoot"},
+    "LOC_T08": {"model": "A1007_001", "emission": true, "side": 1, "kind": "wing", "parent": "Character1_Reference"},
+    "LOC_T09": {"model": "A1008_001", "emission": true, "side": -1, "kind": "wing", "parent": "Character1_Reference"}
+  },
+  "2": {
+    "LOC_T01": {"model": "A1200_001", "emission": false, "side": 0, "kind": "head", "parent": "Character1_Head"},
+    "LOC_T02": {"model": "A1201_001", "emission": false, "side": 1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T03": {"model": "A1202_001", "emission": false, "side": -1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T04": {"model": "A1203_001", "emission": true, "side": 1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T05": {"model": "A1204_001", "emission": true, "side": -1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T06": {"model": "A1205_001", "emission": true, "side": 1, "kind": "foot", "parent": "Character1_Reference"},
+    "LOC_T07": {"model": "A1206_001", "emission": true, "side": -1, "kind": "foot", "parent": "Character1_Reference"},
+    "LOC_T08": {"model": "A1207_001", "emission": true, "side": 1, "kind": "wing", "parent": "Character1_Reference"},
+    "LOC_T09": {"model": "A1208_001", "emission": true, "side": -1, "kind": "wing", "parent": "Character1_Reference"}
+  },
+  "3": {
+    "LOC_T01": {"model": "A1400_001", "emission": true, "side": 0, "kind": "head", "parent": "Character1_Head"},
+    "LOC_T02": {"model": "A1401_001", "emission": true, "side": 1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T03": {"model": "A1402_001", "emission": true, "side": -1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T04": {"model": "A1403_001", "emission": true, "side": 1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T05": {"model": "A1404_001", "emission": true, "side": -1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T06": {"model": "A1405_001", "emission": true, "side": 1, "kind": "foot", "parent": "Character1_RightFoot"},
+    "LOC_T07": {"model": "A1406_001", "emission": true, "side": -1, "kind": "foot", "parent": "Character1_LeftFoot"},
+    "LOC_T08": {"model": "A1407_001", "emission": true, "side": 1, "kind": "wing", "parent": "Character1_Reference"},
+    "LOC_T09": {"model": "A1408_001", "emission": true, "side": -1, "kind": "wing", "parent": "Character1_Reference"}
+  },
+  "4": {
+    "LOC_T01": {"model": "A1600_001", "emission": true, "side": 0, "kind": "head", "parent": "Character1_Head"},
+    "LOC_T02": {"model": "A1601_001", "emission": true, "side": 1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T03": {"model": "A1602_001", "emission": true, "side": -1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T04": {"model": "A1603_001", "emission": true, "side": 1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T05": {"model": "A1604_001", "emission": true, "side": -1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T06": {"model": "A1605_001", "emission": true, "side": 1, "kind": "foot", "parent": "Character1_RightFoot"},
+    "LOC_T07": {"model": "A1606_001", "emission": true, "side": -1, "kind": "foot", "parent": "Character1_LeftFoot"},
+    "LOC_T08": {"model": "A1608_001", "emission": true, "side": -1, "kind": "wing", "parent": "Character1_Reference"},
+    "LOC_T09": {"model": "A1607_001", "emission": true, "side": 1, "kind": "wing", "parent": "Character1_Reference"}
+  },
+  "5": {
+    "LOC_T01": {"model": "A3000_001", "emission": true, "side": 0, "kind": "head", "parent": "Character1_Reference"},
+    "LOC_T02": {"model": "A3001_001", "emission": true, "side": 1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T03": {"model": "A3002_001", "emission": true, "side": -1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T04": {"model": "A3003_001", "emission": true, "side": 1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T05": {"model": "A3004_001", "emission": true, "side": -1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T06": {"model": "A3005_001", "emission": true, "side": 1, "kind": "foot", "parent": "Character1_Reference"},
+    "LOC_T07": {"model": "A3006_001", "emission": true, "side": -1, "kind": "foot", "parent": "Character1_Reference"},
+    "LOC_T08": {"model": "A3007_001", "emission": true, "side": 1, "kind": "wing", "parent": "Character1_Reference"},
+    "LOC_T09": {"model": "A3008_001", "emission": true, "side": -1, "kind": "wing", "parent": "Character1_Reference"}
+  },
+  "6": {
+    "LOC_T01": {"model": "A3200_001", "emission": true, "side": 0, "kind": "head", "parent": "Character1_Reference"},
+    "LOC_T02": {"model": "A3201_001", "emission": true, "side": 1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T03": {"model": "A3202_001", "emission": true, "side": -1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T04": {"model": "A3203_001", "emission": true, "side": 1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T05": {"model": "A3204_001", "emission": true, "side": -1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T06": {"model": "A3205_001", "emission": true, "side": 1, "kind": "foot", "parent": "Character1_Reference"},
+    "LOC_T07": {"model": "A3206_001", "emission": true, "side": -1, "kind": "foot", "parent": "Character1_Reference"},
+    "LOC_T08": {"model": "A3207_001", "emission": true, "side": 1, "kind": "wing", "parent": "Character1_Reference"},
+    "LOC_T09": {"model": "A3208_001", "emission": true, "side": -1, "kind": "wing", "parent": "Character1_Reference"}
+  },
+  "7": {
+    "LOC_T01": {"model": "A3400_001", "emission": false, "side": 0, "kind": "head", "parent": "Character1_Reference"},
+    "LOC_T02": {"model": "A3401_001", "emission": true, "side": 1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T03": {"model": "A3402_001", "emission": true, "side": -1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T04": {"model": "A3403_001", "emission": true, "side": 1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T05": {"model": "A3404_001", "emission": true, "side": -1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T06": {"model": "A3405_001", "emission": false, "side": 1, "kind": "foot", "parent": "Character1_Reference"},
+    "LOC_T07": {"model": "A3406_001", "emission": false, "side": -1, "kind": "foot", "parent": "Character1_Reference"},
+    "LOC_T08": {"model": "A3407_001", "emission": false, "side": 1, "kind": "wing", "parent": "Character1_Reference"},
+    "LOC_T09": {"model": "A3408_001", "emission": false, "side": -1, "kind": "wing", "parent": "Character1_Reference"}
+  },
+  "8": {
+    "LOC_T01": {"model": "A3600_001", "emission": false, "side": 0, "kind": "head", "parent": "Character1_Head"},
+    "LOC_T02": {"model": "A3601_001", "emission": true, "side": 1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T03": {"model": "A3602_001", "emission": true, "side": -1, "kind": "arm", "parent": "Character1_Reference"},
+    "LOC_T04": {"model": "A3603_001", "emission": true, "side": 1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T05": {"model": "A3604_001", "emission": true, "side": -1, "kind": "hip", "parent": "Character1_Reference"},
+    "LOC_T06": {"model": "A3605_001", "emission": false, "side": 1, "kind": "foot", "parent": "Character1_RightFoot"},
+    "LOC_T07": {"model": "A3606_001", "emission": false, "side": -1, "kind": "foot", "parent": "Character1_LeftFoot"},
+    "LOC_T08": {"model": "A3607_001", "emission": false, "side": 1, "kind": "wing", "parent": "Character1_Reference"},
+    "LOC_T09": {"model": "A3608_001", "emission": false, "side": -1, "kind": "wing", "parent": "Character1_Reference"}
+  }
+}

@@ -1,0 +1,24 @@
+"""Read the material slots of a single indexed ISM2 without decoding its images."""
+import json
+from pathlib import Path
+import sys
+
+
+def slots(view):
+    surfaces = view.get("surfaces", {})
+    return [dict(name=name, triangles=len(indices), images=list(dict.fromkeys(surfaces.get(name, ()))))
+            for name, indices in view["parts"].items()]
+
+
+def read(root, cli, game, archive, name, index):
+    from donor_model import ism_layout
+    from rebirth_build import open_donor
+    if game not in (1, 2, 3, 4, 5, 15, 16, 17) or not name.split("#")[0].lower().endswith(".ism2"):
+        raise ValueError("ISM2")
+    source = open_donor(dict(game=game, folder=root), Path(cli).parent)
+    return slots(ism_layout(source, archive, name, index)[0])
+
+
+if __name__ == "__main__":
+    root, cli, game, archive, name, index = sys.argv[1:]
+    print(json.dumps(read(root, cli, int(game), archive, name, int(index))))

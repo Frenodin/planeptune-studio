@@ -1,0 +1,208 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{DynamicResource MenuBackdrop}">
+    <Grid.Resources>
+        <DataTemplate x:Key="ModThumbnail"><Border Width="32" Height="32" Margin="2" Background="{DynamicResource MenuRail}" CornerRadius="5" ToolTip="{Binding id}">
+                                    <Grid><Image Source="{Binding Preview}" Stretch="UniformToFill" ClipToBounds="True"/>
+                                        <TextBlock Text="{Binding Initial}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Accent}"/></Grid>
+                                </Border></DataTemplate>
+        <Style TargetType="Button" BasedOn="{StaticResource MenuButton}">
+            <Setter Property="Margin" Value="0,2,7,2"/><Setter Property="Padding" Value="11,4"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/><Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserReorderColumns" Value="False"/><Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="Background" Value="{DynamicResource MenuField}"/><Setter Property="AlternatingRowBackground" Value="{DynamicResource MenuRail}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="RowHeight" Value="39"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="ColumnHeaderHeight" Value="31"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource MenuRail}"/><Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+            <Setter Property="Padding" Value="8,4"/><Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers><Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{DynamicResource MenuPortraitField}"/><Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+            </Trigger></Style.Triggers>
+        </Style>
+        <Style x:Key="Cell" TargetType="TextBlock">
+            <Setter Property="Margin" Value="8,0"/><Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+        </Style>
+        <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource Subtle}">
+            <Setter Property="Margin" Value="0,0,0,3"/>
+        </Style>
+    </Grid.Resources>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Background="{DynamicResource MenuHeader}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="16,10">
+        <DockPanel>
+            <Button x:Name="ModsBack" Content="{DynamicResource Text.Back}" Style="{StaticResource HeaderButton}" Margin="0,0,14,0"/>
+            <Button x:Name="ModsRefresh" DockPanel.Dock="Right" Content="{DynamicResource Text.LauncherRefresh}" Style="{StaticResource HeaderButton}"/>
+            <Button x:Name="ModsLibrary" DockPanel.Dock="Right" Content="{DynamicResource Text.ModsLibrary}" Margin="0,0,8,0" Style="{StaticResource HeaderButton}"/>
+            <TextBlock Text="{DynamicResource Text.Mods}" Foreground="{DynamicResource Ink}" FontFamily="{StaticResource MenuDisplayFont}" FontWeight="SemiBold" FontSize="20" VerticalAlignment="Center"/>
+        </DockPanel>
+    </Border>
+    <Grid Grid.Row="1" Margin="15,9,15,10">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+        <Grid Margin="0,0,0,9">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,10,0"><TextBlock Style="{StaticResource Caption}" Text="{DynamicResource Text.LibraryProfile}"/>
+                <ComboBox x:Name="ModsProfiles" AutomationProperties.Name="{DynamicResource Text.LibraryProfile}"/></StackPanel>
+            <StackPanel Grid.Column="1" Margin="0,0,10,0"><TextBlock Style="{StaticResource Caption}" Text="{DynamicResource Text.ModsTarget}"/>
+                <ComboBox x:Name="ModsTarget" SelectedIndex="0">
+                    <ComboBoxItem Content="{DynamicResource Text.LibraryStand}"/><ComboBoxItem Content="{DynamicResource Text.ModsGame}"/>
+                </ComboBox></StackPanel>
+            <StackPanel Grid.Column="2" Margin="0,0,10,0"><TextBlock Style="{StaticResource Caption}" Text="{DynamicResource Text.ModsSearch}"/>
+                <TextBox x:Name="ModsSearch" Height="30" AutomationProperties.Name="{DynamicResource Text.ModsSearch}"/></StackPanel>
+            <StackPanel Grid.Column="3"><TextBlock Style="{StaticResource Caption}" Text="{DynamicResource Text.LibraryMembership}"/>
+                <ComboBox x:Name="ModsFilter" SelectedIndex="0">
+                    <ComboBoxItem Content="{DynamicResource Text.ModsAll}"/><ComboBoxItem Content="{DynamicResource Text.ModsOn}"/>
+                    <ComboBoxItem Content="{DynamicResource Text.ModsOff}"/><ComboBoxItem Content="{DynamicResource Text.ModsHere}"/>
+                    <ComboBoxItem Content="{DynamicResource Text.ModsNew}"/>
+                </ComboBox></StackPanel>
+        </Grid>
+        <TabControl x:Name="ModsTabs" Grid.Row="1" Background="{DynamicResource MenuPaper}" BorderBrush="{DynamicResource Line}" Padding="9">
+            <TabItem x:Name="ModsListTab" Header="{DynamicResource Text.Mods}">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*" MinHeight="76"/><RowDefinition Height="6"/><RowDefinition Height="0.62*" MinHeight="42"/></Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,6">
+                        <TextBlock x:Name="ModsCount" DockPanel.Dock="Right" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" FontWeight="SemiBold" Margin="6,0"/>
+                        <WrapPanel>
+                            <Button x:Name="ModsUp" Content="↑" FontWeight="Bold" ToolTip="{DynamicResource Text.ModsUp}"/>
+                            <Button x:Name="ModsDown" Content="↓" FontWeight="Bold" ToolTip="{DynamicResource Text.ModsDown}"/>
+                            <ComboBox x:Name="ModsLabels" Width="177" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <Button x:Name="ModsCard"/>
+                            <Button x:Name="ModsOptions"/>
+                            <Button x:Name="ModsCollection"/>
+                            <Button x:Name="ModsSnapshots"/>
+                            <Button x:Name="ModsSaves"/>
+                            <Button x:Name="ModsSort" Content="{DynamicResource Text.ModsSort}"/>
+                            <Button x:Name="ModsAudit"/>
+                            <Button x:Name="ModsVerify" Content="{DynamicResource Text.LibraryVerify}"/>
+                            <Button x:Name="ModsRemove" Content="{DynamicResource Text.LibraryRemove}"/>
+                        </WrapPanel>
+                    </DockPanel>
+                    <DataGrid Grid.Row="1" x:Name="ModsRows" AllowDrop="True">
+                        <DataGrid.RowStyle><Style TargetType="DataGridRow">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding id}"/>
+                            <Setter Property="AutomationProperties.ItemStatus" Value="{Binding Rank}"/>
+                            <Setter Property="ToolTip" Value="{Binding SignatureDetails}"/>
+                        </Style></DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="38" CanUserSort="False">
+                                <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                    <CheckBox IsChecked="{Binding active, Mode=OneWay}" HorizontalAlignment="Center" VerticalAlignment="Center" Focusable="True"
+                                              AutomationProperties.AutomationId="{Binding ToggleId}" AutomationProperties.Name="{Binding Title}" ToolTip="{Binding Membership}"/>
+                                </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="ModsEmpty" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,28,0,0" Foreground="{DynamicResource Muted}"/>
+                    <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" Background="Transparent" ResizeDirection="Rows"/>
+                    <Grid Grid.Row="3" x:Name="ModsDetails">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.35*"/></Grid.ColumnDefinitions>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="4,4,10,0">
+                            <TextBlock x:Name="ModsTitle" TextWrapping="Wrap" Style="{StaticResource Heading}"/>
+                            <DockPanel Margin="0,6,0,3">
+                                <Button x:Name="ModsUseVersion" DockPanel.Dock="Right" FontSize="12" Margin="6,0,0,0" Padding="8,3"/>
+                                <ComboBox x:Name="ModsVersions" DisplayMemberPath="version" AutomationProperties.Name="{DynamicResource Text.LibraryVersion}"/>
+                            </DockPanel>
+                            <TextBlock x:Name="ModsVersionHint" Style="{StaticResource Subtle}"/>
+                            <TextBlock x:Name="ModsSignature" Margin="0,4,0,0" TextWrapping="Wrap" FontSize="12" TextOptions.TextFormattingMode="Display"/>
+                            <TextBlock x:Name="ModsInfo" Style="{StaticResource Subtle}" Margin="0,5"/>
+                            <WrapPanel><Button x:Name="ModsPicture" Content="{DynamicResource Text.ModPicture}"/><Button x:Name="ModsResetPicture" Content="{DynamicResource Text.ModResetPicture}"/></WrapPanel>
+                            <WrapPanel><Button x:Name="ModsNumber" Content="{DynamicResource Text.CopyNumber}" Margin="0,0,6,0"/><Button x:Name="ModsCopy" HorizontalAlignment="Left" Content="{DynamicResource Text.CopyID}"/></WrapPanel>
+                        </StackPanel></ScrollViewer>
+                        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"><TextBlock x:Name="ModsRelations" TextWrapping="Wrap" Margin="8,6" FontSize="13"/></ScrollViewer>
+                        <DockPanel Grid.Column="2" Margin="10,2,0,0">
+                            <TextBlock Text="{DynamicResource Text.ModsPaths}" DockPanel.Dock="Top" Style="{StaticResource BandHeading}" Margin="0,0,0,4"/>
+                            <ListBox x:Name="ModsFiles" FontSize="12" BorderThickness="0" Background="Transparent"/>
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="ModsPluginsTab" Header="{DynamicResource Text.Plugins}">
+                <DockPanel>
+                    <ComboBox DockPanel.Dock="Top" x:Name="ModsSource" SelectedIndex="0" Width="270" HorizontalAlignment="Left" Margin="0,0,0,8">
+                        <ComboBoxItem Content="{DynamicResource Text.ModsActual}"/><ComboBoxItem Content="{DynamicResource Text.ModsLog}"/>
+                    </ComboBox>
+                    <TextBlock DockPanel.Dock="Bottom" x:Name="ModsPluginInfo" Style="{StaticResource Subtle}" Margin="0,8,0,0"/>
+                    <DataGrid x:Name="ModsPlugins">
+                        <DataGrid.RowStyle><Style TargetType="DataGridRow">
+                            <Setter Property="ToolTip" Value="{Binding path}"/>
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+                            <Setter Property="AutomationProperties.ItemStatus" Value="{Binding owner}"/>
+                        </Style></DataGrid.RowStyle>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+            <TabItem x:Name="ModsPlanTab" Header="{DynamicResource Text.ModsPlan}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Bottom" x:Name="ModsActions" HorizontalAlignment="Right" Style="{StaticResource Primary}" Content="{DynamicResource Text.ModsActions}" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="ModsPlanInfo" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="3,3,3,9"/>
+                    <Border DockPanel.Dock="Top" Background="{DynamicResource MenuRail}" CornerRadius="7" Padding="12,9" Margin="0,0,0,6">
+                        <TextBlock x:Name="ModsImpact" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                    </Border>
+                    <TreeView x:Name="ModsPreview" BorderThickness="0" Background="Transparent"/>
+                </DockPanel>
+            </TabItem>
+            <TabItem x:Name="ModsFieldsTab" Header="{DynamicResource Text.ModsConflicts}">
+                <DockPanel Margin="5">
+                    <TextBlock DockPanel.Dock="Top" x:Name="ModsFieldsInfo" TextWrapping="Wrap" Margin="4,3,4,12"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="ModsFieldRows"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+            <TabItem x:Name="ModsMergedTab" Header="{DynamicResource Text.ModsMerged}">
+                <DockPanel Margin="4">
+                    <ComboBox x:Name="ModsMergedRecord" DockPanel.Dock="Top" DisplayMemberPath="Title"
+                              SelectedValuePath="Key" MaxWidth="520" HorizontalAlignment="Left" MinWidth="320"/>
+                    <TextBlock x:Name="ModsMergedSummary" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="4,9,4,10"/>
+                    <DataGrid x:Name="ModsMergedRows" RowHeight="32">
+                        <DataGrid.RowStyle><Style TargetType="DataGridRow">
+                            <Setter Property="AutomationProperties.AutomationId" Value="{Binding Key}"/>
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Description}"/>
+                            <Setter Property="ToolTip" Value="{Binding Detail}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Changed}" Value="True">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Effective}" Value="{x:Null}">
+                                    <Setter Property="Foreground" Value="{DynamicResource ErrorInk}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style></DataGrid.RowStyle>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+            <TabItem x:Name="ModsGraphTab">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" x:Name="ModsGraphHint" TextWrapping="Wrap" Margin="8"/>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <Canvas x:Name="ModsGraph" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+            <TabItem x:Name="ModsLooksTab" Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="ModsLooksRows" Margin="9,5,12,10"/>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource MenuFooter}" Padding="16,9">
+        <DockPanel>
+            <Button x:Name="ModsReview" DockPanel.Dock="Right" Style="{StaticResource Primary}" Margin="8,0,0,0"/>
+            <Button x:Name="ModsIssues" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+            <ScrollViewer MaxHeight="58" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <TextBlock x:Name="ModsStatus" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</Grid>

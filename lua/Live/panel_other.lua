@@ -1,0 +1,7 @@
+svs.on("field.enter",function(e)
+    svs.ui.panel("route","Заметки","Notes",0,1,"Отметить","Mark")
+end)
+svs.on("ui.click",function(e)
+    print("notes",e.slot,e.language,e.value)
+    svs.ui.close("route")
+end)

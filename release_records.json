@@ -1,0 +1,15 @@
+{
+  "archspec-0.2.8.dist-info": "e9302ce22db937929a62554221770412793aeacc8ae378e436cdaebbdc594417",
+  "astc_encoder_py-0.1.12.dist-info": "cfcc8aa22d3effecb3868c4b74ddc904fac1649db6017cfe2e345bbd642ae183",
+  "attrs-26.1.0.dist-info": "a5151f0461f45abf44fdc57c2ccdb73151bb54a0abfd22133f7ea7ad48f8dc23",
+  "brotli-1.2.1.dist-info": "b39c0dd0393362580b1c0be2d96b8d2c17a63ec4ffc1a01c35278f3749e3c755",
+  "etcpak-0.9.15.dist-info": "ecef7570144f6013e7f917163291a24de575920cadb879de2040251618d3ece2",
+  "fsspec-2026.9.0.dist-info": "ad06cc55ee7a2f52c7799fbd41788af9edbc1eba223e1df398998d44874924db",
+  "lz4-4.4.5.dist-info": "6c7831b72681cb1a36b433678aa19dd9ae8c61c417edcb183993fd8b85a3f6e9",
+  "numpy-2.3.5.dist-info": "59877c5cd40683e0ff35ae733887068a136d6d87f771d839aaa2bf1f63f67960",
+  "pillow-13.0.0.dist-info": "2e49b5a233102e8c86f93084d773634151278db85da56db998928ea268d64629",
+  "texture2ddecoder-1.0.6.dist-info": "367d72f5ca66c127e3a1529d6bc9f02d015e486915cf4a20ca562f6b7aea4233",
+  "tpk_ar-0.2.4.dist-info": "19f06a4f72470f2774bd0754b5ffc07527773cd511969c50d62b995121127a8a",
+  "unitypy-1.25.4.dist-info": "b45e2cdb2ae58a78a893bef28bdae30fc4510fddfef675ce753ca3f49e3971f5",
+  "zstandard-0.25.0.dist-info": "b30a0e6b436a36d83cfb4ddd309a38d5624d1323da08fd808d9df0495541cb9f"
+}

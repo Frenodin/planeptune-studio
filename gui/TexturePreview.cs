@@ -1,0 +1,253 @@
+using System;
+using System.IO;
+using System.Diagnostics;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+
+namespace Svs.ModManager {
+    internal static class TexturePreview {
+        internal static string Describe(string message,bool en) {
+            string[] parts=message.Split(new[]{" · "},2,StringSplitOptions.None);
+            if(parts.Length!=2)return message;
+            string label;
+            switch(parts[0]){
+                case "damaged":label=en?"Damaged texture data":"Данные текстуры повреждены";break;
+                case "unknown":label=en?"Unsupported format or layout":"Неизвестный формат или вариант файла";break;
+                case "missing":label=en?"Missing texture reference":"Не найдена текстура по ссылке";break;
+                case "limit":label=en?"Preview size limit":"Превышен размер для просмотра";break;
+                case "read":label=en?"Cannot read texture":"Не удалось прочитать текстуру";break;
+                case "unresolved":label=en?"No texture matched":"Текстура не подобрана";break;
+                default:return message;
+            }
+            return label+" · "+parts[1];
+        }
+        internal sealed class Map {
+            public string path {get;set;}
+            public string archive {get;set;}
+            public string role {get;set;}
+            public string original {get;set;}
+            public int index {get;set;}
+            public int game {get;set;}
+            internal string slot,embedded;
+            public override string ToString(){
+                bool en=EditorText.English;
+                string use=role=="colour"?(en?"Base colour":"Основной цвет"):
+                    role=="ramp"?(en?"Shading ramp · same folder":"Градации тени · та же папка"):
+                    role=="reference"?(en?"Material reference":"Ссылка материала"):
+                    role=="missing"?(en?"Missing file":"Файл отсутствует"):
+                    role=="render"?(en?"Rendered texture":"Текстура из просмотра"):"";
+                return (slot==null?"":slot+"  ·  ")+(use.Length==0?"":use+"  ·  ")+Path.GetFileName(path);
+            }
+        }
+
+        sealed class Level {
+            public string codec {get;set;}
+            public int width {get;set;}
+            public int height {get;set;}
+            public int levels {get;set;}
+            public int alphaMin {get;set;}
+            public int alphaMax {get;set;}
+            public string pixels {get;set;}
+            internal byte[] bgra;
+
+            internal static Level Embedded(string png){
+                using(var stream=new MemoryStream(Convert.FromBase64String(png))){
+                    var image=BitmapFrame.Create(stream,BitmapCreateOptions.PreservePixelFormat,BitmapCacheOption.OnLoad);
+                    var rgba=new FormatConvertedBitmap(image,PixelFormats.Bgra32,null,0);
+                    var data=new Level{width=image.PixelWidth,height=image.PixelHeight,codec="PNG",levels=1,alphaMin=255};
+                    data.bgra=new byte[checked(data.width*data.height*4)];
+                    rgba.CopyPixels(data.bgra,data.width*4,0);
+                    for(int i=3;i<data.bgra.Length;i+=4){
+                        data.alphaMin=Math.Min(data.alphaMin,data.bgra[i]);
+                        data.alphaMax=Math.Max(data.alphaMax,data.bgra[i]);
+                    }
+                    return data;
+                }
+            }
+
+            internal BitmapSource Draw(int channel,CancellationToken cancel){
+                byte[] output=bgra;
+                if(channel>0){
+                    output=new byte[bgra.Length];
+                    int component=channel==5?3:4-channel;
+                    for(int i=0;i<output.Length;i+=4){
+                        if((i&65535)==0)cancel.ThrowIfCancellationRequested();
+                        if(channel==1){
+                            output[i]=bgra[i];output[i+1]=bgra[i+1];output[i+2]=bgra[i+2];
+                        }else output[i]=output[i+1]=output[i+2]=bgra[i+component];
+                        output[i+3]=255;
+                    }
+                }
+                var bitmap=BitmapSource.Create(width,height,96,96,PixelFormats.Bgra32,null,output,width*4);
+                bitmap.Freeze();
+                return bitmap;
+            }
+        }
+
+        static Level Read(ProcessStartInfo start,CancellationToken cancel){
+            cancel.ThrowIfCancellationRequested();
+            using(var child=Process.Start(start))
+            using(cancel.Register(delegate{try{if(!child.HasExited)child.Kill();}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}})){
+                var errors=child.StandardError.ReadToEndAsync();
+                var raw=child.StandardOutput.ReadToEnd();
+                child.WaitForExit();cancel.ThrowIfCancellationRequested();
+                if(child.ExitCode!=0)throw new InvalidDataException(errors.Result.Trim());
+                var data=new System.Web.Script.Serialization.JavaScriptSerializer{MaxJsonLength=100*1024*1024}.Deserialize<Level>(raw);
+                data.bgra=Convert.FromBase64String(data.pixels);
+                data.pixels=null;
+                if(data.width<1 || data.height<1 || (long)data.width*data.height*4!=data.bgra.Length ||
+                   data.levels<1 || data.levels>14)throw new InvalidDataException("RGBA");
+                return data;
+            }
+        }
+
+        internal static void Show(Window owner,string title,string python,string script,string folder,string cli,Map[] maps,int selected=0){
+            new Inspector(owner,title,python,script,folder,cli,maps,selected).window.ShowDialog();
+        }
+
+        sealed class Inspector {
+            internal readonly Window window;
+            readonly string python,script,folder,cli;
+            readonly ComboBox map,channel,level;
+            readonly ScrollViewer canvas;
+            readonly Image image;
+            readonly WrapPanel tools;
+            readonly bool en=EditorText.English;
+            Button versions;
+            Level data;
+            BitmapSource bitmap;
+            CancellationTokenSource loading,painting;
+            bool updating,closed,auto=true;
+            double scale=1;
+            T UI<T>(string name) where T:class{return (T)window.FindName("Texture"+name);}
+            void Hint(string text){
+                UI<Border>("Progress").Visibility=text==null?Visibility.Collapsed:Visibility.Visible;
+                UI<TextBlock>("Hint").Text=text??"";
+            }
+
+            internal Inspector(Window owner,string title,string python,string script,string folder,string cli,Map[] maps,int selected){
+                this.python=python;this.script=script;this.folder=folder;this.cli=cli;
+                using(var stream=typeof(TexturePreview).Assembly.GetManifestResourceStream("TexturePreview.xaml"))
+                    window=(Window)System.Windows.Markup.XamlReader.Load(stream);
+                window.Owner=owner;window.Title=title;
+                window.MaxWidth=SystemParameters.WorkArea.Width;window.MaxHeight=SystemParameters.WorkArea.Height;
+                UI<TextBlock>("Title").Text=title;
+                map=UI<ComboBox>("Map");channel=UI<ComboBox>("Channel");level=UI<ComboBox>("Level");
+                canvas=UI<ScrollViewer>("Canvas");image=UI<Image>("Image");tools=UI<WrapPanel>("Tools");
+                foreach(var name in new[]{"Map","Channel","Level","Size","Image","Back","Fit","Actual","In","Out","Background"})
+                    AutomationProperties.SetAutomationId(UI<FrameworkElement>(name),"Texture"+name);
+                AutomationProperties.SetName(map,en?"Material and texture":"Материал и текстура");
+                AutomationProperties.SetName(channel,en?"Channel":"Канал");
+                AutomationProperties.SetName(level,en?"Mip level":"Уровень детализации");
+                AutomationProperties.SetName(UI<Button>("Out"),en?"Zoom out":"Уменьшить");
+                AutomationProperties.SetName(UI<Button>("In"),en?"Zoom in":"Увеличить");
+                map.ItemsSource=maps;map.SelectedIndex=selected;
+                channel.ItemsSource=en?new[]{"RGBA","RGB · opaque","R · Red","G · Green","B · Blue","A · Alpha"}:
+                    new[]{"RGBA","RGB · без альфы","R · Красный","G · Зелёный","B · Синий","A · Альфа"};
+                channel.SelectedIndex=0;
+                UI<Button>("Back").Content=en?"← Back":"← Назад";
+                UI<Button>("Fit").Content=en?"Fit":"Вписать";
+                UI<Button>("Background").Content=en?"Background":"Фон";
+                UI<Button>("Fit").Click+=delegate{auto=true;Frame();};
+                UI<Button>("Actual").Click+=delegate{auto=false;scale=1;Frame();};
+                UI<Button>("In").Click+=delegate{Zoom(1.25);};
+                UI<Button>("Out").Click+=delegate{Zoom(.8);};
+                var pattern=canvas.Background;
+                UI<Button>("Background").Click+=delegate{
+                    canvas.Background=canvas.Background==pattern?Brushes.White:canvas.Background==Brushes.White?Brushes.Black:pattern;
+                };
+                canvas.SizeChanged+=delegate{if(auto)Frame();};
+                window.DpiChanged+=delegate{Frame();};
+                canvas.PreviewMouseWheel+=delegate(object sender,MouseWheelEventArgs e){
+                    if(Keyboard.Modifiers!=ModifierKeys.Control)return;
+                    Zoom(e.Delta>0?1.25:.8);e.Handled=true;
+                };
+                window.Closed+=delegate{closed=true;if(loading!=null)loading.Cancel();if(painting!=null)painting.Cancel();};
+                window.Loaded+=delegate{Load(true);};
+                map.SelectionChanged+=delegate{Load(true);};
+                level.SelectionChanged+=delegate{if(!updating && level.SelectedIndex>=0)Load(false);};
+                channel.SelectionChanged+=delegate{Paint();};
+            }
+
+            void Zoom(double factor){
+                auto=false;scale=Math.Max(.01,Math.Min(64,scale*factor));Frame();
+            }
+
+            void Frame(){
+                if(bitmap==null)return;
+                var dpi=VisualTreeHelper.GetDpi(canvas);
+                double x=bitmap.PixelWidth/dpi.DpiScaleX,y=bitmap.PixelHeight/dpi.DpiScaleY;
+                if(auto)scale=Math.Max(.001,Math.Min((canvas.ActualWidth-6)/x,(canvas.ActualHeight-6)/y));
+                image.Width=x*scale;image.Height=y*scale;
+                RenderOptions.SetBitmapScalingMode(image,scale>=1?BitmapScalingMode.NearestNeighbor:BitmapScalingMode.HighQuality);
+                UI<TextBlock>("Size").Text=data.width+" × "+data.height+"   ·   "+data.codec+"   ·   "+
+                    (data.alphaMin==255?(en?"Opaque":"Непрозрачная"):"A "+data.alphaMin+"–"+data.alphaMax)+"   ·   "+scale.ToString("P0");
+            }
+
+            async void Load(bool first){
+                if(closed)return;
+                if(loading!=null)loading.Cancel();
+                if(painting!=null)painting.Cancel();
+                var request=loading=new CancellationTokenSource();
+                var chosen=(Map)map.SelectedItem;
+                int index=first?0:level.SelectedIndex;
+                if(first){updating=true;level.Items.Clear();updating=false;auto=true;}
+                data=null;bitmap=null;image.Source=null;
+                tools.IsEnabled=false;
+                UI<TextBlock>("Size").Text="";
+                UI<TextBlock>("Origin").Text=(chosen.original==null?"":chosen.original+" → ")+chosen.path+
+                    (chosen.archive==null?"":"   ·   "+chosen.archive+"  #"+chosen.index);
+                Hint(en?"Loading texture…":"Загрузка текстуры…");
+                try{
+                    if(chosen.role=="missing")throw new InvalidDataException("missing · "+chosen.path);
+                    Level loaded;
+                    if(chosen.embedded!=null)loaded=await Task.Run(()=>Level.Embedded(chosen.embedded),request.Token);
+                    else{
+                        var args=new[]{folder,cli,chosen.game.ToString(),chosen.archive,chosen.path,chosen.index.ToString(),index.ToString()};
+                        var start=EditorRuntime.Command(python,script,"--level "+String.Join(" ",Array.ConvertAll(args,StatusScreen.Argument)));
+                        loaded=await Task.Run(()=>Read(start,request.Token),request.Token);
+                    }
+                    if(request.IsCancellationRequested)return;
+                    data=loaded;
+                    if(first){
+                        updating=true;
+                        try{
+                            for(int i=0;i<data.levels;i++)level.Items.Add("Mip "+i+"  ·  "+Math.Max(1,data.width>>i)+" × "+Math.Max(1,data.height>>i));
+                            level.SelectedIndex=0;
+                        }finally{updating=false;}
+                    }
+                    Paint();
+                }catch(Exception e){
+                    if(!request.IsCancellationRequested)Hint(Describe(e.GetBaseException().Message,en));
+                }
+            }
+
+            async void Paint(){
+                if(closed || data==null)return;
+                if(painting!=null)painting.Cancel();
+                var request=painting=new CancellationTokenSource();
+                var pixels=data;
+                int mode=channel.SelectedIndex;
+                tools.IsEnabled=false;
+                try{
+                    var rendered=await Task.Run(()=>pixels.Draw(mode,request.Token),request.Token);
+                    if(request.IsCancellationRequested)return;
+                    image.Source=bitmap=rendered;
+                    if(versions!=null)tools.Children.Remove(versions);
+                    versions=ModelPreview.TextureVersions(window,map.SelectedItem+" · mip "+level.SelectedIndex+" · "+channel.SelectedItem,rendered);
+                    tools.Children.Add(versions);
+                    tools.IsEnabled=true;
+                    Hint(null);Frame();
+                }catch(Exception e){
+                    if(!request.IsCancellationRequested)Hint(e.GetBaseException().Message);
+                }
+            }
+        }
+    }
+}

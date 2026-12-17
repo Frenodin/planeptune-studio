@@ -1,0 +1,153 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Text.ModLibrary}" AutomationProperties.AutomationId="ModLibraryWindow"
+        Width="940" Height="760" MinWidth="590" MinHeight="460" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource Ink}" Background="{DynamicResource MenuBackdrop}" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource MenuButton}"><Setter Property="Margin" Value="0,2,7,2"/><Setter Property="Padding" Value="10,4"/></Style>
+        <Style x:Key="Card" TargetType="Border" BasedOn="{StaticResource Panel}"><Setter Property="Margin" Value="0,0,0,8"/></Style>
+    </Window.Resources>
+    <DockPanel>
+        <Border Background="{DynamicResource MenuHeader}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="16,11" DockPanel.Dock="Top">
+            <DockPanel><Button x:Name="LibraryBack" DockPanel.Dock="Left" VerticalAlignment="Center" Content="{DynamicResource Text.Back}" Margin="0,0,12,0"/>
+                <TextBlock Text="{DynamicResource Text.ModLibrary}" FontFamily="{StaticResource MenuDisplayFont}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource MenuFooter}" Padding="16,9">
+            <TextBlock x:Name="LibraryStatus" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="LibraryBody" Margin="15,11">
+                <Border Style="{StaticResource Card}"><StackPanel>
+                    <WrapPanel VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource Text.LibraryProfile}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                        <ComboBox x:Name="LibraryProfiles" MinWidth="160" MaxWidth="300" Padding="5,3" Margin="0,2,9,2" AutomationProperties.Name="{DynamicResource Text.LibraryProfile}"/>
+                        <Button x:Name="LibraryNew" Content="{DynamicResource Text.LibraryNew}"/>
+                        <TextBlock x:Name="LibraryCount" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" Margin="4,0,0,0"/>
+                    </WrapPanel>
+                    <WrapPanel x:Name="LibraryNewForm" Visibility="Collapsed" Margin="0,5,0,1">
+                        <TextBox x:Name="LibraryName" Width="220" MaxLength="80" Margin="0,2,7,2" AutomationProperties.Name="{DynamicResource Text.LibraryName}"/>
+                        <Button x:Name="LibraryCreate" Content="{DynamicResource Text.LibraryCreate}"/>
+                    </WrapPanel>
+                </StackPanel></Border>
+                <Border Style="{StaticResource Card}"><StackPanel>
+                    <TextBlock Text="{DynamicResource Text.LibraryImportHeading}" Style="{StaticResource BandHeading}" Margin="0,0,0,5"/>
+                    <Label Target="{Binding ElementName=LibraryPaths}" Padding="0,0,0,4" FontSize="12" Foreground="{DynamicResource Muted}" Content="{DynamicResource Text.LibraryPathHint}"/>
+                    <TextBox x:Name="LibraryPaths" AcceptsReturn="True" Height="55" VerticalContentAlignment="Top" HorizontalScrollBarVisibility="Auto"
+                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{DynamicResource Text.LibraryPathHint}"/>
+                    <WrapPanel Margin="0,5,0,0">
+                        <Button x:Name="LibraryBrowse" Content="{DynamicResource Text.LibraryBrowse}"/>
+                        <Button x:Name="LibraryPreview" Content="{DynamicResource Text.LibraryPreview}"/>
+                        <Button x:Name="LibraryQueue"/>
+                        <Button x:Name="LibraryImport" Content="{DynamicResource Text.LibraryImport}" Style="{StaticResource Primary}" Margin="0,2,7,2"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="LibraryEstimate" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Accent}" Margin="0,3,0,0" Visibility="Collapsed"/>
+                </StackPanel></Border>
+                <Border Style="{StaticResource Card}"><StackPanel>
+                    <TextBlock Text="{DynamicResource Text.LibraryPackages}" Style="{StaticResource BandHeading}" Margin="0,0,0,5"/>
+                    <Grid>
+                        <ListView x:Name="LibraryPackages" MinHeight="90" MaxHeight="220" BorderThickness="0" SelectionMode="Single"
+                                  AutomationProperties.Name="{DynamicResource Text.LibraryPackages}">
+                            <ListView.ItemContainerStyle><Style TargetType="ListViewItem" BasedOn="{StaticResource StudioGridRow}">
+                                <Setter Property="AutomationProperties.AutomationId" Value="{Binding id}"/>
+                                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}"/>
+                            </Style></ListView.ItemContainerStyle>
+                            <ListView.View><GridView AllowsColumnReorder="False">
+                                <GridViewColumn Width="48"><GridViewColumn.CellTemplate><DataTemplate><Border Width="32" Height="32" Margin="2" Background="{DynamicResource MenuRail}" CornerRadius="5" ToolTip="{Binding id}">
+                                    <Grid><Image Source="{Binding Preview}" Stretch="UniformToFill" ClipToBounds="True"/>
+                                        <TextBlock Text="{Binding Initial}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Accent}"/></Grid>
+                                </Border></DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                                <GridViewColumn Width="100" Header="{DynamicResource Text.LibraryId}" DisplayMemberBinding="{Binding Number}"/>
+                                <GridViewColumn Width="180" Header="{DynamicResource Text.ModsName}"><GridViewColumn.CellTemplate><DataTemplate>
+                                    <TextBlock Text="{Binding Title}" ToolTip="{Binding id}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                </DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                                <GridViewColumn Width="80" Header="{DynamicResource Text.LibraryVersion}" DisplayMemberBinding="{Binding version}"/>
+                                <GridViewColumn Width="75" Header="{DynamicResource Text.LibraryFiles}" DisplayMemberBinding="{Binding files}"/>
+                                <GridViewColumn Width="138" Header="{DynamicResource Text.ModTrust}"><GridViewColumn.CellTemplate><DataTemplate>
+                                    <TextBlock Text="{Binding ProfileTrustLabel}" ToolTip="{Binding SignatureDetails}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                </DataTemplate></GridViewColumn.CellTemplate></GridViewColumn>
+                                <GridViewColumn Width="162" Header="{DynamicResource Text.LibraryMembership}" DisplayMemberBinding="{Binding Membership}"/>
+                            </GridView></ListView.View>
+                        </ListView>
+                        <TextBlock x:Name="LibraryEmpty" Margin="4,38,4,0" TextWrapping="Wrap" IsHitTestVisible="False" Foreground="{DynamicResource Muted}"
+                                   Text="{DynamicResource Text.LibraryEmpty}"/>
+                    </Grid>
+                    <TextBlock x:Name="LibrarySignature" Margin="3,4" TextWrapping="Wrap" FontSize="12" Text="{Binding SelectedItem.SignatureDetails,ElementName=LibraryPackages}"/>
+                    <WrapPanel Margin="0,5,0,0">
+                        <Button x:Name="LibraryAdd" Content="{DynamicResource Text.LibraryAdd}"/>
+                        <Button x:Name="LibraryRemove" Content="{DynamicResource Text.LibraryRemove}"/>
+                        <Button x:Name="LibraryTrust"/>
+                        <Button x:Name="LibraryVerify" Content="{DynamicResource Text.LibraryVerify}"/>
+                        <Button x:Name="LibraryPicture" Content="{DynamicResource Text.ModPicture}"/><Button x:Name="LibraryResetPicture" Content="{DynamicResource Text.ModResetPicture}"/>
+                        <Button x:Name="LibraryNumber" Content="{DynamicResource Text.CopyNumber}"/>
+                        <Button x:Name="LibraryCopy" Content="{DynamicResource Text.CopyID}"/>
+                        <Button x:Name="LibraryEditFile" Content="{DynamicResource Text.LibraryEditFile}"/>
+                        <Button x:Name="LibraryDelta" Content="{DynamicResource Text.LibraryDelta}"/>
+                    </WrapPanel>
+                    <StackPanel x:Name="LibraryDeltaForm" Visibility="Collapsed" Margin="0,8,0,4">
+                        <TextBlock x:Name="LibraryDeltaHint" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,0,0,5"/>
+                        <DockPanel x:Name="LibraryDeltaControls">
+                            <Label Target="{Binding ElementName=LibraryDeltaFrom}" Content="{DynamicResource Text.LibraryDeltaBase}" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="LibraryDeltaFrom" MinWidth="100" MaxWidth="180" DisplayMemberPath="version" Margin="0,0,8,0"/>
+                            <Button x:Name="LibraryDeltaBuild" DockPanel.Dock="Right" Content="{DynamicResource Text.LibraryDeltaBuild}" Style="{StaticResource Primary}" Margin="6,0,0,0"/>
+                            <Button x:Name="LibraryDeltaBrowse" DockPanel.Dock="Right" Content="…" ToolTip="{DynamicResource Text.LibraryDeltaPath}" AutomationProperties.Name="{DynamicResource Text.LibraryDeltaPath}" Margin="5,0,0,0"/>
+                            <TextBox x:Name="LibraryDeltaOutput" AutomationProperties.Name="{DynamicResource Text.LibraryDeltaPath}" VerticalContentAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock x:Name="LibraryDeltaResult" Margin="0,6,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                    <StackPanel x:Name="LibraryFileForm" Visibility="Collapsed" Margin="0,6,0,2">
+                        <TextBlock Text="{DynamicResource Text.LibraryFileHint}" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="LibraryFilePath" AutomationProperties.Name="{DynamicResource Text.LibraryFileHint}"/>
+                        <DockPanel Margin="0,6,0,0">
+                            <Button DockPanel.Dock="Right" x:Name="LibraryFileBrowse" Content="{DynamicResource Text.LibraryFileBrowse}" Margin="5,0,0,0"/>
+                            <TextBox x:Name="LibraryReplacement" AutomationProperties.Name="{DynamicResource Text.LibraryFileBrowse}"/>
+                        </DockPanel>
+                        <WrapPanel Margin="0,5,0,0">
+                            <Label Target="{Binding ElementName=LibraryVersion}" Content="{DynamicResource Text.LibraryVersionLabel}" VerticalAlignment="Center"/>
+                            <TextBox x:Name="LibraryVersion" Width="110" Margin="0,2,7,2" AutomationProperties.Name="{DynamicResource Text.LibraryVersionLabel}"/>
+                            <Button x:Name="LibraryFilePreview" Content="{DynamicResource Text.LibraryPreview}"/>
+                            <Button x:Name="LibraryFilePublish" Content="{DynamicResource Text.LibraryFilePublish}" Style="{StaticResource Primary}"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="LibraryFileEstimate" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </StackPanel></Border>
+                <Border x:Name="LibraryStandPanel" Style="{StaticResource Card}"><StackPanel>
+                    <TextBlock Text="{DynamicResource Text.LibraryStand}" Style="{StaticResource BandHeading}" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="LibraryStandInfo" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                    <TextBlock x:Name="LibraryStandSpace" TextWrapping="Wrap" Margin="0,6,0,2" Visibility="Collapsed"/>
+                    <WrapPanel Margin="0,5,0,0">
+                        <Button x:Name="LibrarySpaceCheck"/>
+                        <Button x:Name="LibraryDiagnose" ToolTipService.ShowOnDisabled="True"/>
+                        <Button x:Name="LibraryStandApply" ToolTipService.ShowOnDisabled="True" Content="{DynamicResource Text.LibraryStandApply}"/>
+                        <Button x:Name="LibraryStandRollback" Content="{DynamicResource Text.LibraryStandRollback}"/>
+                        <Button x:Name="LibraryStandRefresh" Content="{DynamicResource Text.LibraryStandRefresh}"/>
+                    </WrapPanel>
+                    <Expander x:Name="LibraryCleanup" Header="{DynamicResource Text.LibraryCleanup}" Margin="0,10,0,0">
+                        <StackPanel Margin="4,6,0,0">
+                            <TextBlock Text="{DynamicResource Text.LibraryCleanHint}" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                            <WrapPanel Margin="0,6">
+                                <CheckBox x:Name="LibraryCleanCache" Content="{DynamicResource Text.LibraryCleanCache}" IsChecked="True" Margin="0,3,14,3"/>
+                                <CheckBox x:Name="LibraryCleanOrphans" Content="{DynamicResource Text.LibraryCleanOrphans}" IsChecked="True" Margin="0,3,14,3"/>
+                                <CheckBox x:Name="LibraryCleanHistory" Content="{DynamicResource Text.LibraryCleanHistory}" IsChecked="True" Margin="0,3,14,3"/>
+                                <CheckBox x:Name="LibraryCleanUnused" Content="{DynamicResource Text.LibraryCleanUnused}" IsChecked="False" Margin="0,3,14,3"/>
+                            </WrapPanel>
+                            <TextBox x:Name="LibraryCleanList" IsReadOnly="True" TextWrapping="Wrap" Visibility="Collapsed" MaxHeight="160" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{DynamicResource Text.LibraryCleanup}"/>
+                            <WrapPanel Margin="0,5,0,0">
+                                <Button x:Name="LibraryCleanPreview" Content="{DynamicResource Text.LibraryCleanPreview}"/>
+                                <Button x:Name="LibraryCleanApply" Content="{DynamicResource Text.LibraryCleanApply}" Visibility="Collapsed"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel></Border>
+                <Border Style="{StaticResource Card}"><StackPanel>
+                    <Label Target="{Binding ElementName=LibraryOutput}" Padding="0,0,0,5" FontWeight="SemiBold" Content="{DynamicResource Text.LibraryOutput}"/>
+                    <TextBox x:Name="LibraryOutput" AutomationProperties.Name="{DynamicResource Text.LibraryOutput}"/>
+                    <WrapPanel Margin="0,5,0,0">
+                        <Button x:Name="LibraryChooseFolder" Content="{DynamicResource Text.LibraryChooseFolder}"/>
+                        <Button x:Name="LibraryExport" Content="{DynamicResource Text.LibraryExport}"/>
+                        <Button x:Name="LibraryShowFolder" Content="{DynamicResource Text.LibraryShowFolder}" Visibility="Collapsed"/>
+                    </WrapPanel>
+                </StackPanel></Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

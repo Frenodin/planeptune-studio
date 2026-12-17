@@ -1,0 +1,86 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="1080" Height="750" MinWidth="780" MinHeight="500" WindowStartupLocation="CenterOwner" Background="{DynamicResource MenuBackdrop}"
+    Foreground="{DynamicResource Ink}" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource MenuButton}"><Setter Property="Margin" Value="0,0,6,0"/><Setter Property="Padding" Value="10,4"/></Style>
+    </Window.Resources>
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Background="{DynamicResource MenuHeader}">
+            <Button x:Name="RecordBack" Margin="12,9" IsCancel="True"/>
+            <Button x:Name="RecordExport" DockPanel.Dock="Right" Margin="6,9,12,9"/>
+            <Button x:Name="RecordFieldsMod" DockPanel.Dock="Right" Margin="6,9,0,9"/>
+            <TextBlock x:Name="RecordTitle" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" FontSize="20"/>
+        </DockPanel>
+        <Border Background="{DynamicResource MenuFooter}" DockPanel.Dock="Bottom" Padding="12,8">
+            <StackPanel>
+                <TextBlock x:Name="RecordStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                <TextBox x:Name="RecordPath" IsReadOnly="True" BorderThickness="0" Background="Transparent" FontSize="12" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+        <Grid Margin="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="3*" MinWidth="260"/><ColumnDefinition Width="12"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+            <Border Background="{DynamicResource MenuPaper}" Padding="12">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <ComboBox x:Name="RecordKind" Height="32" Margin="0,0,0,6"/>
+                        <ComboBox x:Name="RecordGroup" Height="30" Margin="0,0,0,8"/>
+                        <DockPanel>
+                            <Button x:Name="RecordFind" DockPanel.Dock="Right" Margin="5,0,0,0"/>
+                            <TextBox x:Name="RecordQuery" Padding="4" VerticalContentAlignment="Center"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,8">
+                            <CheckBox x:Name="RecordChanges" DockPanel.Dock="Right"/>
+                            <TextBlock x:Name="RecordCount"/>
+                        </DockPanel>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Bottom" x:Name="RecordTable" Content="CSV / TSV…" Margin="0,8,0,0" IsEnabled="False"/>
+                    <ListBox x:Name="RecordRows" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="3,4">
+                                    <TextBlock Text="{Binding Code}" Width="82" FontSize="13" Foreground="{DynamicResource Accent}"/>
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="2" Background="{DynamicResource MenuPaper}" Padding="14">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock x:Name="RecordName" TextWrapping="Wrap" FontSize="19" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="RecordSource" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,10"/>
+                        <WrapPanel x:Name="RecordTools">
+                            <Button x:Name="RecordClone"/>
+                            <Button x:Name="RecordRelated"/>
+                            <Button x:Name="RecordReset"/>
+                            <Button x:Name="RecordRecover" Visibility="Collapsed"/>
+                        </WrapPanel>
+                        <StackPanel x:Name="NewRow" Margin="0,8,0,0" Visibility="Collapsed">
+                            <WrapPanel>
+                                <TextBlock x:Name="NewIdLabel" VerticalAlignment="Center"/>
+                                <TextBox x:Name="RecordNewId" Width="100" Padding="5,3" Margin="0,0,8,0" VerticalContentAlignment="Center"/>
+                                <WrapPanel x:Name="IdActions">
+                                    <Button x:Name="RecordSuggest"/>
+                                    <Button x:Name="RecordReserve"/>
+                                    <Button x:Name="RecordRelease"/>
+                                </WrapPanel>
+                            </WrapPanel>
+                            <TextBox x:Name="RecordRegister" Margin="0,6,0,0" BorderThickness="0" Background="Transparent"
+                                IsReadOnly="True" TextWrapping="Wrap" MaxHeight="88" VerticalScrollBarVisibility="Auto" FontSize="13"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <Button x:Name="RecordSave" DockPanel.Dock="Right" Padding="16,6"/>
+                        <Button x:Name="RecordCancel" DockPanel.Dock="Right" Margin="0,0,6,0" ToolTip="{DynamicResource Text.RevertHelp}"/>
+                        <TextBlock x:Name="RecordHint" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    </DockPanel>
+                    <ScrollViewer x:Name="RecordScroll" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                        <StackPanel x:Name="RecordFields"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

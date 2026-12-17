@@ -1,0 +1,183 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="1080" Height="780" MinWidth="400" MinHeight="450"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="14" Background="{DynamicResource MenuBackdrop}" UseLayoutRounding="True">
+    <Grid Margin="12">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Background="{DynamicResource MenuHeader}">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Button x:Name="SceneBack" Margin="7" Content="{DynamicResource Text.Back}" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="1" Margin="12,0">
+                <TextBlock x:Name="QuestSceneTitle" Foreground="{DynamicResource Ink}" FontFamily="{StaticResource MenuDisplayFont}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="SceneQuestName" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+                <TextBlock x:Name="CourseSceneHint" Foreground="{DynamicResource Accent}" Visibility="Collapsed" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,6"/>
+            </StackPanel>
+            <WrapPanel Grid.Column="2" VerticalAlignment="Center">
+            <Button x:Name="PlayStory" Margin="4"/>
+            <Button x:Name="CopySceneId" Margin="7" Content="{DynamicResource Text.CopyID}" VerticalAlignment="Center"/>
+            </WrapPanel>
+        </Grid>
+        <Expander Grid.Row="1" x:Name="SceneSourceExpander" Header="{DynamicResource Text.QuestSource}" Margin="0,12,0,10">
+            <StackPanel Margin="0,4,0,0">
+                <TextBox x:Name="SceneSourcePath" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" FontSize="12"/>
+                <Button x:Name="LocateSceneSource" Content="{DynamicResource Text.LocateSceneSource}" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Expander>
+        <TabControl Grid.Row="2" x:Name="ScenePages">
+            <TabItem x:Name="SceneDialogueTab" Header="{DynamicResource Text.SceneDialogue}">
+                <Grid x:Name="DialogueWorkspace">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="185" MinWidth="125"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <DockPanel x:Name="SpeakerBrowser" Margin="4">
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Text.BySpeaker}" Foreground="{DynamicResource Ink}" FontWeight="SemiBold" Margin="4,6"/>
+                    <TreeView x:Name="SpeakerTree" BorderThickness="0" Background="{DynamicResource MenuField}" AutomationProperties.Name="{DynamicResource Text.BySpeaker}"/>
+                </DockPanel>
+            <GridSplitter x:Name="SpeakerDivider" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Stretch" Width="6" Background="{DynamicResource Line}" ShowsPreview="True" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" AutomationProperties.Name="{DynamicResource Text.BrowseWidth}"/>
+                <Grid Grid.Column="2"><Grid.RowDefinitions><RowDefinition Height="3*" MinHeight="50"/><RowDefinition Height="9"/><RowDefinition Height="2*" MinHeight="85"/></Grid.RowDefinitions>
+                <GridSplitter x:Name="LineDivider" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="6" Background="{DynamicResource Line}" ShowsPreview="True" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" AutomationProperties.Name="{DynamicResource Text.DetailsHeight}"/>
+                <ListBox x:Name="SceneLines" BorderThickness="0" Background="{DynamicResource MenuField}" HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True">
+                    <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="8,5,8,6">
+                        <TextBlock Text="{Binding Speaker}" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
+                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    </StackPanel></DataTemplate></ListBox.ItemTemplate>
+                </ListBox>
+                <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Background="{DynamicResource MenuPaper}" Padding="12,7,12,10">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+                        <WrapPanel Margin="0,0,0,5">
+                            <TextBlock x:Name="DialogueLineLabel" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,14,0"/>
+                            <Button x:Name="OpenLineCommands" Content="{DynamicResource Text.OpenLineCommands}" Padding="8,2" MinHeight="26" Margin="0,0,6,0"/>
+                            <Button x:Name="UndoLine" Content="{DynamicResource Text.RevertInput}" ToolTip="{DynamicResource Text.RevertHelp}" Margin="0,0,6,0" Padding="8,2" MinHeight="26"/>
+                            <Button x:Name="RestoreDialogueLine" Content="{DynamicResource Text.RestoreDialogueLine}" Padding="8,2" MinHeight="26"/>
+                        </WrapPanel>
+                        <TextBox x:Name="DialogueText" AutomationProperties.Name="{DynamicResource Text.DialogueText}" AcceptsReturn="True" TextWrapping="Wrap" MinLines="2" MaxLines="4" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"/>
+                        <WrapPanel Margin="0,6,0,0" x:Name="VoiceBar">
+                        <TextBlock x:Name="DialogueVoice" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,4,10,0" TextWrapping="Wrap"/>
+                            <Button x:Name="VoicePlay" Margin="0,0,4,0" Padding="8,2"/>
+                            <Button x:Name="VoiceStop" Margin="0,0,4,0" Padding="8,2"/>
+                            <Button x:Name="VoiceOriginal" Margin="0,0,4,0" Padding="8,2"/>
+                            <Button x:Name="VoiceTools" Margin="0,0,4,0" Padding="8,2"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="VoiceState" FontSize="12" TextWrapping="Wrap" Margin="0,3"/>
+                        <StackPanel x:Name="VoiceEdit" Visibility="Collapsed">
+                            <DockPanel>
+                                <Button x:Name="VoiceChoose" Content="…" DockPanel.Dock="Right" Margin="5,0,0,0"/>
+                                <TextBox x:Name="VoicePath" Padding="5,3"/>
+                            </DockPanel>
+                            <WrapPanel Margin="0,5,0,0">
+                                <Button x:Name="VoiceAssign" Margin="0,0,5,0"/>
+                                <Button x:Name="VoiceReset" Margin="0,0,5,0"/>
+                                <Button x:Name="VoiceExport"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </StackPanel></ScrollViewer>
+                </Border>
+                </Grid></Grid>
+            </TabItem>
+            <TabItem x:Name="SceneCommandsTab" Header="{DynamicResource Text.SceneCommands}">
+                <Grid Margin="12,9">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <Label Content="{DynamicResource Text.CommandsBefore}" Target="{Binding ElementName=CommandTarget}" Padding="0,0,0,4" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="CommandTarget" DisplayMemberPath="Label" AutomationProperties.Name="{DynamicResource Text.CommandsBefore}" HorizontalContentAlignment="Stretch"/>
+                        <TextBlock x:Name="CommandSyntax" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,9,0,5"/>
+                    </StackPanel>
+                    <TextBox Grid.Row="1" x:Name="CommandText" AutomationProperties.Name="{DynamicResource Text.SceneCommands}" AcceptsReturn="True" SpellCheck.IsEnabled="False"
+                             VerticalContentAlignment="Top" FontFamily="Consolas" FontSize="14" Padding="9,5"
+                             HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+                    <WrapPanel Grid.Row="2" Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,8,3">
+                            <Label Content="{DynamicResource Text.PauseSeconds}" Target="{Binding ElementName=PauseSeconds}" Padding="0" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                            <TextBox x:Name="PauseSeconds" AutomationProperties.Name="{DynamicResource Text.PauseSeconds}" Width="60" VerticalContentAlignment="Center" Margin="0,0,6,0"/>
+                            <Button x:Name="InsertPause" Content="{DynamicResource Text.InsertPause}"/>
+                        </StackPanel>
+                        <Button x:Name="RestoreCommands" Content="{DynamicResource Text.RestoreCommands}" Margin="0,0,0,3"/>
+                    </WrapPanel>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="SceneScriptTab" Header="{DynamicResource Text.ScriptPreview}">
+                <TextBox x:Name="SceneScript" IsReadOnly="True" AcceptsReturn="True" VerticalContentAlignment="Top"
+                         FontFamily="Consolas" FontSize="13" Padding="8" BorderThickness="0"
+                         HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+            </TabItem>
+            <TabItem x:Name="CoveragePage">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="CoverageSummary" FontWeight="SemiBold" Margin="0,2,0,9" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                    <WrapPanel Grid.Row="1">
+                        <ComboBox x:Name="CoverageFilter" MinWidth="178" Height="32" Margin="0,0,8,6"/>
+                        <Button x:Name="CoverageJump" Margin="0,0,6,6" Padding="10,4"/>
+                        <Button x:Name="CoverageEdit" Margin="0,0,6,6" Padding="10,4"/>
+                    </WrapPanel>
+                    <ListBox Grid.Row="2" x:Name="CoverageRows" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="4,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="46"/><ColumnDefinition Width="4*"/><ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="49"/><ColumnDefinition Width="5*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Number, StringFormat='#{0}'}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Command}" FontFamily="Consolas" TextTrimming="CharacterEllipsis" ToolTip="{Binding Command}"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Result}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Visits, StringFormat='× {0}'}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding Report}" TextTrimming="CharacterEllipsis"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBox Grid.Row="3" x:Name="CoverageDetail" FontFamily="Consolas" FontSize="13" TextWrapping="Wrap" MaxHeight="86" MinHeight="52" Padding="6,4" IsReadOnly="True" Margin="0,6,0,0" VerticalScrollBarVisibility="Auto"/>
+                    <TextBlock Grid.Row="4" x:Name="CoverageHint" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,6,0,0"/>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="LayoutPage">
+                <Grid Margin="9,7">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel>
+                        <ComboBox x:Name="LayoutFilter" MinWidth="152" Margin="0,0,6,6" Height="32"/>
+                        <ComboBox x:Name="LayoutFrame" MinWidth="130" Margin="0,0,6,6" Height="32"/>
+                        <Button x:Name="LayoutCheck" Padding="9,3" Margin="0,0,6,6"/>
+                        <Button x:Name="LayoutJump" Padding="9,3" Margin="0,0,6,6"/>
+                        <Button x:Name="LayoutPreview" Padding="9,3" Margin="0,0,6,6" Style="{DynamicResource Primary}"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="LayoutSummary" Grid.Row="1" TextWrapping="Wrap" FontWeight="SemiBold" Margin="1,2,1,7"/>
+                    <ListBox Grid.Row="2" x:Name="LayoutRows" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             HorizontalContentAlignment="Stretch" VirtualizingPanel.IsVirtualizing="True">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="3,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="61"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Number}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                        <TextBlock Text="{Binding RuLabel}" Foreground="{Binding RuInk}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding RuText}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{Binding EnLabel}" Foreground="{Binding EnInk}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding EnText}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBox x:Name="LayoutDetails" Grid.Row="3" Padding="7,5" Margin="0,6,0,0" TextWrapping="Wrap"
+                             MaxHeight="132" MinHeight="52" IsReadOnly="True" VerticalScrollBarVisibility="Auto"/>
+                    <TextBlock x:Name="LayoutHint" Grid.Row="4" TextWrapping="Wrap" FontSize="12" Margin="0,5,0,0" Foreground="{DynamicResource Muted}"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <StackPanel Grid.Row="3" Margin="0,9,0,0">
+            <WrapPanel>
+                <Button x:Name="RecoverDialogue" Visibility="Collapsed" Margin="0,0,6,3"/>
+                <Button x:Name="SaveDialogue" Content="{DynamicResource Text.SkillSave}" Style="{DynamicResource Primary}" Margin="0,0,6,3"/>
+                <Button x:Name="ExportDialogue" Content="{DynamicResource Text.ExportMaterials}" Margin="0,0,6,3"/>
+                <Button x:Name="DialogueFolder" Content="{DynamicResource Text.MaterialFolder}" Visibility="Collapsed" Margin="0,0,0,3"/>
+            </WrapPanel>
+            <TextBlock x:Name="DialogueState" FontSize="12" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+        </StackPanel>
+    </Grid>
+</Window>

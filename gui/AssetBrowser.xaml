@@ -1,0 +1,56 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="1110" Height="735" MinWidth="610" MinHeight="390" WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{DynamicResource MenuHeader}" Padding="12,9">
+            <DockPanel>
+                <Button x:Name="Up" Style="{StaticResource HeaderButton}" Content="↑" Margin="0,0,8,0"/>
+                <ComboBox x:Name="Source" Width="172" Margin="0,0,14,0"/>
+                <TextBlock x:Name="Breadcrumb" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+        <DockPanel DockPanel.Dock="Top" Margin="12,10">
+            <Button DockPanel.Dock="Right" x:Name="Reset" Content="×" Margin="5,0,0,0"/>
+            <TextBlock DockPanel.Dock="Right" x:Name="Total" VerticalAlignment="Center" Margin="10,0" FontWeight="SemiBold"/>
+            <TextBlock x:Name="QueryLabel" VerticalAlignment="Center" Margin="0,0,9,0"/>
+            <TextBox x:Name="Query"/>
+        </DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource MenuFooter}" Padding="12,8">
+            <DockPanel>
+                <Button x:Name="Open" DockPanel.Dock="Right" Style="{StaticResource Primary}"/>
+                <Button x:Name="Copy" DockPanel.Dock="Right" Margin="8,0"/>
+                <TextBlock x:Name="Note" TextWrapping="Wrap" FontSize="12" VerticalAlignment="Center" MaxHeight="57" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+        <Grid Margin="12,0,12,10">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*" MinWidth="240"/><ColumnDefinition Width="9"/><ColumnDefinition Width="*" MinWidth="215"/></Grid.ColumnDefinitions>
+            <ListBox x:Name="Files" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                <ListBox.ItemTemplate><DataTemplate>
+                    <Grid MinHeight="52">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="54"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <Border Background="{DynamicResource MenuRail}" Margin="0,2,6,2" CornerRadius="3">
+                            <Grid Height="48"><TextBlock Text="{Binding Symbol}" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="11"/>
+                                <Image Source="{Binding Thumb}" RenderOptions.BitmapScalingMode="HighQuality"/></Grid>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Label}" TextWrapping="NoWrap" ToolTip="{Binding Label}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Detail}" TextWrapping="NoWrap" ToolTip="{Binding Detail}" TextTrimming="CharacterEllipsis" Style="{StaticResource Subtle}"/>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate></ListBox.ItemTemplate>
+            </ListBox>
+            <GridSplitter Grid.Column="1" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" Margin="3,0"/>
+            <Border Grid.Column="2" Margin="0" Style="{StaticResource Panel}" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Border Background="{DynamicResource MenuPortraitField}" Padding="12"><Grid>
+                        <TextBlock x:Name="Glyph" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Accent}" FontWeight="Bold" FontSize="24"/>
+                        <Image x:Name="Preview" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Grid></Border>
+                    <TextBlock x:Name="Name" Grid.Row="1" Style="{StaticResource Heading}" TextWrapping="Wrap" MaxHeight="64" Margin="0,10,0,4"/>
+                    <TextBlock x:Name="Info" Grid.Row="2" TextWrapping="Wrap" MaxHeight="115" TextTrimming="CharacterEllipsis" Style="{StaticResource Subtle}"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

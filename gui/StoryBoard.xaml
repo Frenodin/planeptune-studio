@@ -1,0 +1,84 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Width="1080" Height="750" MinWidth="780" MinHeight="480" WindowStartupLocation="CenterOwner" Background="{DynamicResource MenuBackdrop}"
+    Foreground="{DynamicResource Ink}" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource MenuButton}"><Setter Property="Margin" Value="0,0,6,0"/><Setter Property="Padding" Value="10,4"/></Style>
+        <Style TargetType="TextBox"><Setter Property="Padding" Value="5,4"/></Style>
+    </Window.Resources>
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Background="{DynamicResource MenuHeader}">
+            <Button x:Name="StageBack" Margin="12,9" IsCancel="True"/>
+            <Button x:Name="StageApply" DockPanel.Dock="Right" Margin="6,9,12,9"/>
+            <TextBlock x:Name="StageTitle" Foreground="{DynamicResource Ink}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="20"/>
+        </DockPanel>
+        <Border Background="{DynamicResource MenuFooter}" DockPanel.Dock="Bottom" Padding="12,9">
+            <TextBlock x:Name="StageStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+        <Grid Margin="12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="3*" MinWidth="245"/><ColumnDefinition Width="12"/><ColumnDefinition Width="5*" MinWidth="310"/></Grid.ColumnDefinitions>
+            <Border Background="{DynamicResource MenuPaper}" Padding="12">
+                <DockPanel>
+                    <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                        <Button x:Name="StageUp" Content="↑"/><Button x:Name="StageDown" Content="↓"/>
+                        <Button x:Name="StageRemove"/>
+                    </WrapPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock x:Name="StageCondition" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <Button x:Name="Lane0"/>
+                        <TextBlock Text="↙                       ↘" HorizontalAlignment="Center"/>
+                        <UniformGrid Columns="2">
+                            <Button x:Name="Lane1"/><Button x:Name="Lane2"/>
+                        </UniformGrid>
+                        <TextBlock Text="↘                       ↙" HorizontalAlignment="Center"/>
+                        <Button x:Name="Lane3"/>
+                        <Button x:Name="StageParent" Margin="0,6,0,0" Visibility="Collapsed"/>
+                        <DockPanel Margin="0,14,0,8">
+                            <Button x:Name="StageAdd" DockPanel.Dock="Right" Margin="6,0,0,0"/>
+                            <ComboBox x:Name="StageKind" Height="30"/>
+                        </DockPanel>
+                    </StackPanel>
+                    <ListBox x:Name="StageSteps" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                </DockPanel>
+            </Border>
+            <GridSplitter x:Name="StageDivider" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Stretch" Width="6" Background="{DynamicResource Line}" ShowsPreview="True" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" AutomationProperties.Name="{DynamicResource Text.BrowseWidth}"/>
+            <Border Grid.Column="2" Background="{DynamicResource MenuPaper}" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="2*" MinHeight="95"/><RowDefinition Height="8"/><RowDefinition Height="1*" MinHeight="110"/></Grid.RowDefinitions>
+                    <Border Background="#1B2140" ClipToBounds="True">
+                        <Grid ClipToBounds="True">
+                            <Image x:Name="StageBackground" Stretch="UniformToFill" RenderTransformOrigin=".5,.5"/>
+                            <Border x:Name="StageTalk" VerticalAlignment="Bottom" Margin="16" Background="#DD191B40" CornerRadius="5" Padding="15,8">
+                                <StackPanel>
+                                    <TextBlock x:Name="StageName" Foreground="#A1F3FF" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="StageCaption" Foreground="White" FontSize="16" MaxHeight="90" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                <GridSplitter x:Name="StagePropsDivider" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Height="6" Background="{DynamicResource Line}" ShowsPreview="True" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" AutomationProperties.Name="{DynamicResource Text.DetailsHeight}"/>
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,10,0,0">
+                            <StackPanel x:Name="StageLine">
+                                <TextBlock x:Name="StageSpeakerLabel"/>
+                                <TextBox x:Name="StageSpeaker" MaxLength="48" Margin="0,3,0,6"/>
+                                <TextBlock x:Name="StageTextLabel"/>
+                                <TextBox x:Name="StageText" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="75" MaxLength="1000" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <StackPanel x:Name="StageFork" Visibility="Collapsed">
+                                <DockPanel Margin="0,4"><Button x:Name="StageLeft" DockPanel.Dock="Right" MinWidth="100"/><TextBox x:Name="StageAnswerA" MaxLength="80" Margin="0,0,8,0"/></DockPanel>
+                                <DockPanel Margin="0,4"><Button x:Name="StageRight" DockPanel.Dock="Right" MinWidth="100"/><TextBox x:Name="StageAnswerB" MaxLength="80" Margin="0,0,8,0"/></DockPanel>
+                                <TextBlock x:Name="StageJoin" TextWrapping="Wrap" Margin="0,8"/>
+                            </StackPanel>
+                            <UniformGrid x:Name="StageNumbers" Columns="2">
+                                <StackPanel Margin="0,0,8,7"><TextBlock x:Name="StageLabel0"/><TextBox x:Name="StageValue0"/></StackPanel>
+                                <StackPanel Margin="0,0,8,7"><TextBlock x:Name="StageLabel1"/><TextBox x:Name="StageValue1"/></StackPanel>
+                                <StackPanel Margin="0,0,8,7"><TextBlock x:Name="StageLabel2"/><TextBox x:Name="StageValue2"/></StackPanel>
+                                <StackPanel Margin="0,0,8,7"><TextBlock x:Name="StageLabel3"/><TextBox x:Name="StageValue3"/></StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

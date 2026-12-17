@@ -1,0 +1,89 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Planeptune Studio" Width="682" Height="578" MinWidth="580" MinHeight="480" WindowStartupLocation="CenterScreen"
+    Background="#F5F5F7" Foreground="#1D1D1F" FontFamily="Segoe UI" FontSize="14" TextOptions.TextFormattingMode="Display"
+    UseLayoutRounding="True" ResizeMode="CanResize">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#ECEEF2"/>
+            <Setter Property="Foreground" Value="#202124"/>
+            <Setter Property="Padding" Value="14,7"/>
+            <Setter Property="MinHeight" Value="33"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value><ControlTemplate TargetType="Button">
+                    <Border x:Name="Tile" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="Opacity" Value=".81"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Tile" Property="Opacity" Value=".63"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Tile" Property="Opacity" Value=".42"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="BorderBrush" Value="#D2D4D9"/>
+            <Setter Property="Background" Value="#FAFAFB"/>
+            <Setter Property="Foreground" Value="#27272A"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value><ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="6" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+                        <ScrollViewer x:Name="PART_ContentHost"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#0069D5"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="32,23,32,22">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,22">
+            <Button x:Name="Language" DockPanel.Dock="Right" VerticalAlignment="Top" Background="#E7E8ED" MinHeight="28" Padding="12,4" FontSize="13"/>
+            <Image x:Name="Logo" Width="62" Height="62" Margin="0,0,15,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Planeptune Studio" FontWeight="SemiBold" FontSize="26"/>
+                <TextBlock x:Name="Edition" Foreground="#64646B" FontSize="13" Margin="1,3,0,0"/>
+            </StackPanel>
+        </DockPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <TextBlock x:Name="Title" FontSize="20" FontWeight="SemiBold" Margin="1,0,0,4"/>
+                <TextBlock x:Name="Intro" Foreground="#55555D" Margin="1,0,0,16" TextWrapping="Wrap"/>
+                <Border Background="White" CornerRadius="14" Padding="18,14,18,16" BorderBrush="#E4E4E9" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock x:Name="GameLabel" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <DockPanel>
+                            <Button x:Name="BrowseGame" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+                            <TextBox x:Name="Game" AutomationProperties.LabeledBy="{Binding ElementName=GameLabel}"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,7,0,10">
+                            <Button x:Name="Retry" DockPanel.Dock="Right" Padding="6,3" MinHeight="24" FontSize="13" Background="Transparent" Foreground="#005CBF"/>
+                            <TextBlock x:Name="Fix" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Button x:Name="InstallFix" Visibility="Collapsed" HorizontalAlignment="Left" Margin="0,0,0,12"
+                                Background="#E5F0FF" Foreground="#0056B2" FontWeight="SemiBold"/>
+                        <Border Background="#E4E4E9" Height="1"/>
+                        <TextBlock x:Name="RootLabel" Margin="0,13,0,8" FontWeight="SemiBold"/>
+                        <DockPanel>
+                            <Button x:Name="BrowseRoot" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+                            <TextBox x:Name="Root" AutomationProperties.LabeledBy="{Binding ElementName=RootLabel}"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+                <TextBlock x:Name="Result" Margin="2,12,2,6" Foreground="#55555D" FontSize="13" TextWrapping="Wrap"/>
+                <ProgressBar x:Name="Meter" Height="5" Minimum="0" Maximum="100" Foreground="#0069D5" Visibility="Collapsed"/>
+            </StackPanel>
+        </ScrollViewer>
+        <DockPanel Grid.Row="2" LastChildFill="False" Margin="0,14,0,0">
+            <Button x:Name="Go" DockPanel.Dock="Right" FontWeight="SemiBold" MinWidth="121" MinHeight="38" Foreground="White" Background="#0067D5" Margin="10,0,0,0" IsDefault="True"/>
+            <Button x:Name="Cancel" DockPanel.Dock="Right" Background="#E6E7EC"/>
+            <Button x:Name="Back" DockPanel.Dock="Left" Background="Transparent" Foreground="#005CBF" Padding="0,8,6,8"/>
+        </DockPanel>
+    </Grid>
+</Window>

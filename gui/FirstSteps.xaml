@@ -1,0 +1,57 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="860" Height="600" MinWidth="560" MinHeight="410" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14" Background="{DynamicResource MenuBackdrop}" Foreground="{DynamicResource Ink}">
+    <DockPanel>
+        <Border Background="{DynamicResource MenuHeader}" Padding="16,12" DockPanel.Dock="Top">
+            <DockPanel>
+                <Button x:Name="CourseBack" DockPanel.Dock="Left" IsCancel="True" Margin="0,0,14,0"/>
+                <TextBlock x:Name="CourseCount" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+                <TextBlock x:Name="CourseTitle" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+        <Border Background="{DynamicResource MenuFooter}" DockPanel.Dock="Bottom" Padding="16,12">
+            <DockPanel>
+                <Button x:Name="CourseStart" DockPanel.Dock="Right" Margin="10,0,0,0" Style="{StaticResource Primary}" IsDefault="True"/>
+                <Button x:Name="CourseRestart" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+                <TextBlock x:Name="CourseStatus" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="0.36*" MaxWidth="265"/><ColumnDefinition Width="0.64*"/></Grid.ColumnDefinitions>
+            <Border Background="{DynamicResource MenuRail}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+                <ListBox x:Name="CourseLessons" Margin="10,14" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Template">
+                                <Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="Tile" CornerRadius="8" Padding="12" Margin="0,0,0,5" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+                                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="Tile" Property="Background" Value="{DynamicResource MenuPaper}"/><Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate></Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </Border>
+            <ScrollViewer Grid.Column="1" x:Name="CourseScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,18">
+                    <TextBlock x:Name="CourseHeading" FontWeight="SemiBold" FontSize="22" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="CourseSummary" Margin="0,6,0,14" FontSize="15" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                    <Border Background="{DynamicResource MenuPaper}" BorderBrush="{DynamicResource Line}" CornerRadius="10" BorderThickness="1" Padding="12,10">
+                        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center">
+                            <StackPanel x:Name="CourseDiagram" Orientation="Horizontal"/>
+                        </Viewbox>
+                    </Border>
+                    <StackPanel x:Name="CourseOutline" Margin="0,12,0,0"/>
+                    <TextBlock x:Name="CourseHint" Margin="0,10,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>
