@@ -74,7 +74,7 @@ def _insert(db,container,tables):
             db.executemany("insert into "+table+" values("+marks+")",rows)
     db.execute("insert into containers values(?,?,?,?,?)",container)
 
-VERSION=2
+VERSION=3
 SCHEMA="""
 create table if not exists containers(id integer primary key,path text unique,family text,sha256 text,status text);
 create table if not exists members(c integer,member integer,name text,output text,nbytes integer,sha256 text,primary key(c,member));
@@ -142,12 +142,12 @@ def progress(message):
 
 def _read_container(job):
     """Workers return only rows, never Unity objects or the uncompressed asset data."""
-    from catalog import sha,localized_bundle
+    from catalog import sha,supported_variant,unknown_bundle
     c,rel,expected,path=job
     check_cancelled()
     actual=sha(path)
-    if actual!=expected and not localized_bundle(rel,expected,actual):
-        raise ValueError(tr("Неизвестная версия файла","Unknown file version")+" · "+rel)
+    if actual!=expected and not supported_variant(rel,expected,actual):
+        raise unknown_bundle(rel,actual)
     cpk=path.suffix.lower()==".cpk"
     with closing(sqlite3.connect(":memory:")) as mem:
         mem.executescript(SCHEMA)
@@ -155,7 +155,7 @@ def _read_container(job):
         tables=("cpk",) if cpk else ("members","externals","aliases","objects")
         rows={t:mem.execute("select * from "+t).fetchall() for t in tables}
     if c%12==0 or path.stat().st_size>32000000:gc.collect()
-    return (c,rel,"CPK" if cpk else "Unity",expected,"ok"),rows
+    return (c,rel,"CPK" if cpk else "Unity",actual,"ok"),rows
 
 def _bake_atlas(kind,game,target,stage_index):
     # The parent owns first-run.lock and has committed the verified index.
@@ -325,7 +325,7 @@ def _previous(stack,state):
     return None
 
 def _reuse_plan(game,checks,files,state,old):
-    from catalog import sha,LOCALIZED_TALK,localized_bundle
+    from catalog import sha,LOCALIZED_TALK,STOCK,supported_variant,unknown_bundle
     by_hash={}
     known={}
     if old is not None:
@@ -339,7 +339,7 @@ def _reuse_plan(game,checks,files,state,old):
     for c,(rel,expected) in enumerate(checks,1):
         if rel not in files:continue
         family="CPK" if rel.lower().endswith(".cpk") else "Unity"
-        if rel not in LOCALIZED_TALK and (family,expected) not in by_hash:continue
+        if rel not in LOCALIZED_TALK and rel not in STOCK and (family,expected) not in by_hash:continue
         if rel in known and files[rel]==state.get("files",{}).get(rel):
             actual=known[rel]
         else:
@@ -348,8 +348,8 @@ def _reuse_plan(game,checks,files,state,old):
             if not path.resolve().is_relative_to(root):raise ValueError(rel)
             actual=sha(path)
         if actual!=expected:
-            if not localized_bundle(rel,expected,actual):
-                raise ValueError(tr("Неизвестная версия файла","Unknown file version")+" · "+rel)
+            if not supported_variant(rel,expected,actual):
+                raise unknown_bundle(rel,actual)
             localized[rel]=actual
         source=by_hash.get((family,actual))
         if source:reuse[c]=source
@@ -414,6 +414,9 @@ def ensure(game):
             with ExitStack() as stack:
                 previous=_previous(stack,old)
                 reuse,localized=_reuse_plan(game,checks,files,old,previous)
+                # Bind the search cache, atlas keys and export metadata to the
+                # installed bytes, even if the release manifest used a translation.
+                checks=[(rel,localized.get(rel,digest)) for rel,digest in checks]
                 stage_index=index(game,checks,key,staged=True,previous=previous,reuse=reuse)
             state={"version":VERSION,"key":key,"index.sqlite":stage_index.stat().st_size,
                    "indexDigest":sha(stage_index),"files":files,"localized":localized,

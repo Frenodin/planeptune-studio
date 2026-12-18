@@ -1,19 +1,20 @@
 #requires -Version 7.4
 # Runs the official local SvS Fix wizard against an empty, temporary game fixture.
-# Use Test-FixDownload.ps1 -Online to check the GitHub asset separately.
+# The release link is user-initiated. This smoke test stays offline.
 param([Parameter(Mandatory)][string]$File,[Parameter(Mandatory)][string]$Fix,[Parameter(Mandatory)][string]$Case)
 $ErrorActionPreference='Stop'
-if((Get-FileHash -LiteralPath $Fix).Hash -ne 'A7429CEC9A2B019AC90A9187832420EA58C77B1C8430FD57100C6AA37F8494E6') {throw 'Expected SvS Fix 1.0.0'}
+if((Get-FileHash -LiteralPath $Fix).Hash -ne '9E32AD0955E8094082F81758EF82766D0087DF23E3B1CC6E9E9C208AABFA222C') {throw 'Expected SVS Fix Setup 1.0.1'}
 $casePath=[IO.Directory]::CreateDirectory($Case).FullName
-. "$PSScriptRoot/../fixtures/Test-GuiProfileSwitch.ps1" -Gui $File -Cli $File -Profiles $Case -Output $Case -Stand $Case -LoadHelpers
-Add-Type -TypeDefinition @'
-using System;
-using System.Runtime.InteropServices;
-public static class FixConsentTest {
-    [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hwnd,uint msg,IntPtr wParam,IntPtr lParam);
-    public static bool Decline(IntPtr dialog) { return PostMessage(dialog,0x111,(IntPtr)7,IntPtr.Zero); } // WM_COMMAND, IDNO
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+function Get-AppWindow($app){
+    $limit=[DateTime]::UtcNow.AddSeconds(25)
+    do{
+        Start-Sleep -Milliseconds 150
+        $app.Refresh()
+        if($app.HasExited -or [DateTime]::UtcNow -gt $limit){throw "Missing window for $($app.Id)"}
+    }while($app.MainWindowHandle -eq [IntPtr]::Zero)
+    [Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
 }
-'@
 function Find-Element($w,$key){
     $w.FindFirst([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::AutomationIdProperty,$key))
 }
@@ -25,9 +26,13 @@ function Set-Field($w,$key,$value){
 function Invoke-Control($w,$key){
     (Find-Element $w $key).GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
 }
-function Save-Shot($name){
+function Save-Check($name){
     Start-Sleep -Milliseconds 350
-    $null=Save-Window $setup.MainWindowHandle "$casePath/$name.png"
+    $report=foreach($key in 'Intro','Fix','InstallFix','Go'){
+        $field=Find-Element $view $key
+        if($field){"$key $($field.Current.Name)"}
+    }
+    $report|Set-Content -LiteralPath "$casePath/$name.txt" -Encoding utf8
 }
 $temp=[IO.Directory]::CreateTempSubdirectory("studio-empty-game-").FullName
 try{
@@ -41,31 +46,15 @@ try{
     Start-Sleep -Milliseconds 500
     Set-Field $view 'Root' (Join-Path $temp 'Editor')
     Set-Field $view 'Game' $game
-    Save-Shot 'Fix-RU'
-    if((Find-Element $view 'Go').Current.IsEnabled -or (Find-Element $view 'InstallFix').Current.Name -ne 'Установить SvS Fix с GitHub…'){throw 'Missing Russian Fix download'}
-    Invoke-Control $view 'Language'
-    Save-Shot 'Fix-EN'
-    if((Find-Element $view 'InstallFix').Current.Name -ne 'Install SvS Fix from GitHub…'){throw 'Missing English Fix download'}
-    'Both languages offered the download'
-    Invoke-Control $view 'InstallFix'
-    $where=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::ProcessIdProperty,$setup.Id)
-    $limit=[DateTime]::UtcNow.AddSeconds(12)
-    do{
-        Start-Sleep -Milliseconds 120
-        $modal=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children,$where)|
-            Where-Object {$_.Current.Name -eq 'Planeptune Studio · SvS Fix'} |Select-Object -First 1
-        if(!$modal){$modal=$view.FindAll([Windows.Automation.TreeScope]::Children,$where)|Where-Object {$_.Current.Name -eq 'Planeptune Studio · SvS Fix'}|Select-Object -First 1}
-        if([DateTime]::UtcNow -gt $limit){throw 'Consent window missing'}
-    }until($modal)
-    $null=Save-Window ([IntPtr]$modal.Current.NativeWindowHandle) "$casePath/Consent.png"
-    if($modal.Current.ClassName -ne '#32770' -or $modal.Current.ProcessId -ne $setup.Id -or
-       ![FixConsentTest]::Decline([IntPtr]$modal.Current.NativeWindowHandle)){throw 'Cannot decline Fix download'}
-    Start-Sleep -Milliseconds 350
-    if(!(Find-Element $view 'InstallFix').Current.IsEnabled -or (Test-Path -LiteralPath "$game/BepInEx")){throw 'Ignored refusal'}
-    'Declining left the game fixture unchanged'
-    # Keep the verified file locked through shell launch, matching the online workflow.
+    foreach($lang in 'RU','EN'){
+        Save-Check "Fix-$lang"
+        if((Find-Element $view 'Go').Current.IsEnabled -or (Find-Element $view 'InstallFix').Current.Name -notlike '*Frenodin*GitHub*' -or
+           (Find-Element $view 'Intro').Current.Name -notlike '*SVS-Fix-1.0.1-Setup-x64.exe*'){throw "Missing $lang setup guidance"}
+        if($lang -eq 'RU'){Invoke-Control $view 'Language'}
+    }
+    if(Test-Path "$game/BepInEx"){throw 'Unexpected installation'}
     $readLock=[IO.File]::OpenRead($Fix)
-    if((Get-FileHash -InputStream $readLock).Hash -ne 'A7429CEC9A2B019AC90A9187832420EA58C77B1C8430FD57100C6AA37F8494E6') {throw 'Installer changed'}
+    if((Get-FileHash -InputStream $readLock).Hash -ne '9E32AD0955E8094082F81758EF82766D0087DF23E3B1CC6E9E9C208AABFA222C'){throw 'Installer changed'}
     $wizard=Start-Process -WindowStyle Hidden -FilePath $Fix -WorkingDirectory (Split-Path $Fix -Parent) -PassThru
     $dialog=Get-AppWindow $wizard
     Set-Field $dialog 'Folder' $game
@@ -85,10 +74,10 @@ try{
     $null=$wizard.CloseMainWindow()
     if(!$wizard.WaitForExit(6000)){throw 'Fix wizard still running'}
     Invoke-Control $view 'Retry'
-    Save-Shot 'Fix-Verified'
+    Save-Check 'Fix-Verified'
     if(!(Find-Element $view 'Go').Current.IsEnabled -or (Find-Element $view 'Fix').Current.Name -notmatch '1\.0\.0'){throw 'Not detected'}
     $download=Find-Element $view 'InstallFix'
-    if($download -and !$download.Current.IsOffscreen){throw 'Downloader offered over installed Fix'}
+    if($download -and !$download.Current.IsOffscreen){throw 'Setup link offered over installed Fix'}
     'Official installer completed in fixture. Studio accepted SvS Fix 1.0.0'
 }finally{
     if($readLock){$readLock.Dispose()}

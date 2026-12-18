@@ -13,8 +13,15 @@ Test-Detection $Stand '0.16.12'
 $temp=[IO.Directory]::CreateTempSubdirectory("studio-fix-check-").FullName
 try{
     $plugins="$temp/BepInEx/plugins"
-    $null=New-Item -ItemType Directory -Path "$plugins/SvsFix","$temp/BepInEx/core"
-    $null=New-Item -ItemType File -Path "$temp/neptunia-sisters-vs-sisters.exe","$temp/BepInEx/core/BepInEx.Unity.IL2CPP.dll"
+    $null=New-Item -ItemType Directory -Path "$plugins/SvsFix","$temp/BepInEx/core","$temp/dotnet"
+    $null=New-Item -ItemType File -Path "$temp/neptunia-sisters-vs-sisters.exe"
+    Test-Detection $temp 'Install SVS Fix'
+    Set-Content "$temp/winhttp.dll" 'test'
+    $partial=Test-Detection $temp 'Incomplete loader'
+    if($partial -notmatch 'doorstop_config.ini' -or $partial -notmatch 'coreclr.dll' -or $partial -notmatch 'BepInEx.Unity.IL2CPP.dll'){throw $partial}
+    foreach($part in 'doorstop_config.ini','dotnet/coreclr.dll','BepInEx/core/BepInEx.Unity.IL2CPP.dll'){
+        Set-Content "$temp/$part" 'test'
+    }
     Test-Detection $temp 'Install SvS Fix'
     Set-Content "$plugins/SvsFix.dll" 'unknown'
     Test-Detection $temp 'Unrecognized SvS Fix'

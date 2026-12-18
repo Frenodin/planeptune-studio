@@ -10,10 +10,10 @@ using Microsoft.Win32.SafeHandles;
 namespace Studio.Setup {
     internal static class FixDownload {
         // Keep this release and the supported DLL in FixRequirement in sync.
-        internal const string Name = "SVS-Fix-1.0.0-Setup-x64.exe";
-        internal const string Source = "https://github.com/Frenodin/neptunia-svs-fix/releases/download/v1.0.0/" + Name;
-        internal const long Bytes = 71473664;
-        const string Expected = "A7429CEC9A2B019AC90A9187832420EA58C77B1C8430FD57100C6AA37F8494E6";
+        internal const string Name = FixRequirement.SetupName;
+        internal const string Source = "https://github.com/Frenodin/neptunia-svs-fix/releases/download/v1.0.1/" + Name;
+        internal const long Bytes = 71474176;
+        const string Expected = "9E32AD0955E8094082F81758EF82766D0087DF23E3B1CC6E9E9C208AABFA222C";
 
         internal static bool Missing(string game) {
             try {

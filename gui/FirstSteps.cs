@@ -263,7 +263,7 @@ namespace Svs.ModManager {
         bool Show(Window owner){
             using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("FirstSteps.xaml"))
                 center=(Window)XamlReader.Load(stream);
-            center.Owner=owner;center.Title="Planeptune Studio 0.1 Beta · "+Title;
+            center.Owner=owner;center.Title="Planeptune Studio 0.1 Beta.1 · "+Title;
             UI<TextBlock>("Title").Text=Title;
             UI<Button>("Back").Content=T("← Назад","← Back");
             UI<Button>("Restart").Content=T("Сначала","Restart");

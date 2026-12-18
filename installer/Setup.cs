@@ -47,6 +47,10 @@ namespace Studio.Setup {
             B("BrowseGame").Click+=delegate{Choose(game);};B("BrowseRoot").Click+=delegate{Choose(root);};
             B("Language").Click+=delegate{en=!en;Labels();};
             B("Retry").Click+=delegate{Check();};
+            B("InstallFix").Click+=delegate{
+                try{Process.Start(new ProcessStartInfo(FixRequirement.Release){UseShellExecute=true});}
+                catch(Exception){MessageBox.Show(win,FixRequirement.Release,"SVS Fix · Frenodin");}
+            };
 
             B("Cancel").Click+=delegate{if(busy)CancelWork();else win.Close();};
             game.TextChanged+=delegate{Check();};root.TextChanged+=delegate{Check();};
@@ -66,12 +70,13 @@ namespace Studio.Setup {
             }
         }
         void Labels(){
-            win.Title=L("Установка Planeptune Studio 0.1 Beta","Planeptune Studio 0.1 Beta Setup");
+            win.Title=L("Установка Planeptune Studio 0.1 Beta.1","Planeptune Studio 0.1 Beta.1 Setup");
             B("Language").Content=L("English","Русский");
             Text("Title").Text=L("Установка редактора и менеджера модов","Install the editor and mod manager");
-            Text("Edition").Text=L("Бета-версия 0.1   ·   Windows x64   ·   Локальная сборка","0.1 Beta   ·   Windows x64   ·   Local build");
-            B("InstallFix").Visibility=Visibility.Collapsed;
-            Text("Intro").Text=L("Перед установкой установите BepInEx IL2CPP и SvS Fix.","Install BepInEx IL2CPP and SvS Fix first. This installer works offline.");
+            Text("Edition").Text=L("Бета-версия 0.1.1   ·   Windows x64   ·   Локальная сборка","0.1 Beta.1   ·   Windows x64   ·   Local build");
+            B("InstallFix").Content=L("Открыть SVS Fix от Frenodin на GitHub ↗","Open Frenodin’s SVS Fix on GitHub ↗");
+            B("InstallFix").ToolTip=FixRequirement.Release;
+            Text("Intro").Text=FixRequirement.Guide(en);
 
 
             Text("GameLabel").Text="Neptunia: Sisters VS Sisters";
@@ -87,6 +92,8 @@ namespace Studio.Setup {
             string version;
             var reason=FixRequirement.Inspect(game.Text.Trim(),en,out version);
             valid=reason==null;
+            B("InstallFix").Visibility=valid?Visibility.Collapsed:Visibility.Visible;
+            Text("Intro").Visibility=valid?Visibility.Collapsed:Visibility.Visible;
 
             Text("Fix").Text=reason??("✓  SvS Fix "+version+L(" установлен"," installed"));
             Text("Fix").Foreground=valid?Brushes.SeaGreen:Brushes.Firebrick;
@@ -128,11 +135,11 @@ namespace Studio.Setup {
             meter.Value=0;meter.Visibility=Visibility.Visible;
             Text("Result").Foreground=Brushes.DimGray;
             Text("Result").Text=L("Проверяем файлы…","Verifying files…");
-            IProgress<int> progress=new Progress<int>(p=>{meter.Value=p;if(p>=8 && !rollback && busy)Text("Result").Text=L("Подготовка бета-версии 0.1","Preparing 0.1 Beta")+"   "+p+"%";});
+            IProgress<int> progress=new Progress<int>(p=>{meter.Value=p;if(p>=8 && !rollback && busy)Text("Result").Text=L("Подготовка бета-версии 0.1.1","Preparing 0.1 Beta.1")+"   "+p+"%";});
             try{
                 run=await Task.Run(()=>Install.Run(destination,folder,en,rollback,progress.Report,()=>cancelled));
                 Text("Title").Text=rollback?L("Предыдущая версия восстановлена","Previous version restored"):L("Всё готово","Ready to use");
-                Text("Intro").Text=L("Можно открыть Planeptune Studio. Установка модов доступна во вкладке «Моды».","Open Planeptune Studio. Use the Mods tab to manage packages.");
+                Text("Intro").Visibility=Visibility.Visible;Text("Intro").Text=L("Можно открыть Planeptune Studio. Установка модов доступна во вкладке «Моды».","Open Planeptune Studio. Use the Mods tab to manage packages.");
                 Text("Result").Text=run;meter.Value=100;go.Content=L("Открыть","Open");go.IsEnabled=true;go.Focus();
                 B("Cancel").Content=L("Закрыть","Close");back.Visibility=Visibility.Collapsed;
             }catch(Exception e){

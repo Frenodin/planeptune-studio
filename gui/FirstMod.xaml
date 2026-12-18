@@ -10,7 +10,7 @@
                 <Button x:Name="Language" DockPanel.Dock="Right" VerticalAlignment="Center"/>
                 <Image x:Name="AppMark" Width="36" Height="36" Margin="0,0,11,0" RenderOptions.BitmapScalingMode="HighQuality"/>
                 <StackPanel>
-                    <TextBlock Text="Planeptune Studio 0.1 Beta" FontWeight="SemiBold" FontSize="18"/>
+                    <TextBlock Text="Planeptune Studio 0.1 Beta.1" FontWeight="SemiBold" FontSize="18"/>
                     <TextBlock x:Name="Progress" Foreground="{DynamicResource Muted}" FontSize="13"/>
                 </StackPanel>
             </DockPanel>

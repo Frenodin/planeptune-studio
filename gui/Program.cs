@@ -535,8 +535,14 @@ namespace Svs.ModManager
                     string ver;
                     string reason=FixRequirement.Inspect(paths.Game,EditorText.English,out ver);
                     if(reason!=null){
-                        MessageBox.Show(reason+"\n\n"+(paths.Game??"")+"\n"+(EditorText.English?"Restart setup to change the game folder.":"Для смены папки игры откройте установщик повторно."),
-                            "Planeptune Studio · SvS Fix",MessageBoxButton.OK,MessageBoxImage.Warning);
+                        bool en=EditorText.English;
+                        if(MessageBox.Show(reason+"\n"+(paths.Game??"")+"\n\n"+FixRequirement.Guide(en)+"\n"+FixRequirement.Release+
+                            (en?"\nRestart Studio Setup to change the game folder.\n\nOpen the GitHub release page?":
+                            "\nДля смены папки игры откройте установщик Studio повторно.\n\nОткрыть страницу релиза на GitHub?"),
+                            "Planeptune Studio · SVS Fix",MessageBoxButton.YesNo,MessageBoxImage.Warning)==MessageBoxResult.Yes){
+                            try{System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(FixRequirement.Release){UseShellExecute=true});}
+                            catch(Exception){MessageBox.Show(FixRequirement.Release,"SVS Fix · Frenodin");}
+                        }
                         return 2;
                     }
                 }

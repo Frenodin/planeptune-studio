@@ -5,6 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SUMS = "b45466a5d370ca8257b99eace795e48682dd4f96ee91769989c1476bd4f5c490"
+HOTFIX_SUMS = "c238f0ad37555872598793b559f5713aba77c5fde91b5d68cfed2a950d814434"
 COMPILED = {"Planeptune Studio.exe", "Planeptune Studio.exe.config", "svs-mod-manager.exe",
             "svs-lua.exe", "SceneGpu.dll"}
 
@@ -25,10 +26,15 @@ def stage(base, dest):
     if dest != (ROOT / "build/Studio").resolve() or dest == base or base in dest.parents or dest in base.parents:
         raise ValueError("Use separate source, runtime and build directories.")
     sums = (base / "SHA256SUMS.txt").read_bytes()
-    if hashlib.sha256(sums).hexdigest() != SUMS:
-        raise ValueError("Expected the version folder of the Nexus Mods 0.1 Beta installer.")
+    manifest = hashlib.sha256(sums).hexdigest()
+    if manifest not in (SUMS, HOTFIX_SUMS):
+        raise ValueError("Expected the version folder of Planeptune Studio 0.1 Beta or 0.1 Beta.1.")
     paths = []
-    for line in sums.decode("utf8").splitlines():
+    entries = sums.decode("utf8").splitlines()
+    if manifest == SUMS:
+        # This source module did not ship with the original runtime.
+        entries.append("  Tools/ModManager/editor/steam_11797782.py")
+    for line in entries:
         digest, name = line.split("  ", 1)
         if name in COMPILED:
             continue

@@ -11,6 +11,7 @@ from functools import cached_property
 from pathlib import PurePosixPath
 
 from editor_text import tr
+from steam_11797782 import STOCK
 from stand import RESOURCE_CACHE, BUILD, DATA, MOD, TOOLS, PORTABLE
 
 
@@ -38,6 +39,21 @@ LOCALIZED_TALK = {
 
 def localized_bundle(relative, expected, actual):
     return BUILD == "11797782" and LOCALIZED_TALK.get(relative) == (expected, actual)
+
+
+def supported_variant(relative, expected, actual):
+    return localized_bundle(relative, expected, actual) or (
+        BUILD == "11797782" and STOCK.get(relative) == (expected, actual))
+
+
+def unknown_bundle(relative, actual):
+    return ValueError(tr(
+        f"Неизвестная версия файла · {relative}\nSHA-256 {actual}\n"
+        f"Нужна сборка Steam {BUILD}. Сохраните копию модов и проверьте файлы игры в Steam. "
+        "Если ошибка останется, сообщите имя файла и SHA-256.",
+        f"Unknown file version · {relative}\nSHA-256 {actual}\n"
+        f"Expected Steam build {BUILD}. Back up your mods and verify game files in Steam. "
+        "If the issue persists, report the file name and SHA-256."))
 
 
 def sha(path):
@@ -88,9 +104,8 @@ class GameAssets:
         path = self.game / relative
         if path not in self.verified:
             actual = sha(path)
-            if actual != checksum and not localized_bundle(relative, checksum, actual):
-                raise ValueError(tr(f"Ресурс отличается от проиндексированной сборки {BUILD}: {path}",
-                                    f"Asset differs from indexed build {BUILD}: {path}"))
+            if actual != checksum and not supported_variant(relative, checksum, actual):
+                raise unknown_bundle(relative, actual)
             self.verified.add(path)
         return path
 

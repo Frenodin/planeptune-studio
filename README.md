@@ -1,6 +1,8 @@
 # Planeptune Studio
 
-**[Download 0.1 Beta for Windows x64 · ZIP, 60.8 MiB](https://github.com/Frenodin/planeptune-studio/releases/download/v0.1-beta/Planeptune-Studio-0.1-Beta-Editor.zip)** · [Installation and release notes](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta) · [Русский](README.ru.md)
+**[Download 0.1 Beta.1 for Windows x64 · ZIP](https://github.com/Frenodin/planeptune-studio/releases/download/v0.1-beta.1/Planeptune-Studio-0.1-Beta.1-Editor.zip)** · [Installation and release notes](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1) · [Русский](README.ru.md)
+
+**Required for a fresh installation** · [SVS Fix Setup 1.0.1 by Frenodin](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1) includes BepInEx Unity IL2CPP. Skip this step if Setup already recognizes your working plug-in.
 
 An unofficial game editor and mod manager for *Neptunia: Sisters VS Sisters* on Steam, build `11797782`. Available in English and Russian.
 
@@ -35,7 +37,13 @@ Click a screenshot to open it at full size. The example profile shows Rouge and 
 
 ## Getting started
 
-Close the game and back up your saves. Install [SVS Fix 1.0.0](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.0) with its BepInEx loader. Extract the editor ZIP outside the game folder and run `Planeptune Studio Setup 0.1 Beta.exe`.
+1. Close the game and Studio. Back up your saves, mods and projects.
+2. Use **SVS-Fix-1.0.1-Setup-x64.exe** from [Frenodin's release](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1). Select the folder containing `neptunia-sisters-vs-sisters.exe`. No separate BepInEx download is needed. The plug-in still reports 1.0.0.
+3. Extract the Studio ZIP outside the game folder. Run `Planeptune Studio Setup 0.1 Beta.exe`. Select the same game and a separate Studio folder. For an update, choose the existing Studio folder. Click **Check again** if you just installed the Fix.
+
+**Incomplete loader** · Run the new SVS Fix installer. If it identifies a conflicting file, back up your mods and use the original loader's installer to repair or remove it. Keep your BepInEx folder intact.
+
+**Unknown file version** · Beta.1 recognizes the stock Steam files and the supported Russian translation. Allow time for the first catalog rebuild. If an unknown file remains, report its relative path, SHA-256 and Steam build.
 
 Open a map, select an enemy and move it in the 3D viewport. Save the encounter and export your changes as a `.svsmod` package. In the manager, switch profiles, review conflicts and roll back deployments. Experimental imports from other Neptunia games require local copies of those titles.
 
@@ -60,9 +68,9 @@ This tests and builds the Rust manager and Lua worker, compiles the WPF desktop 
 
 ### Run a development build
 
-The desktop app needs a Python runtime, Unity animation player, game integration plugins and SDK packages. The current build reuses these from a local [Planeptune Studio 0.1 Beta](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta) installation. Building the desktop binaries alone does not produce a standalone distribution.
+The desktop app needs a Python runtime, Unity animation player, game integration plugins and SDK packages. The current build reuses these from a local [Planeptune Studio 0.1 Beta.1](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1) installation. Building the desktop binaries alone does not produce a standalone distribution.
 
-1. Install [SVS Fix 1.0.0](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.0) and Planeptune Studio 0.1 Beta. Close the game and editor.
+1. Install [SVS Fix Setup 1.0.1](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1) and Planeptune Studio 0.1 Beta.1. Close the game and editor.
 2. Locate the installed version directory containing both `Planeptune Studio.exe` and `SHA256SUMS.txt`. Replace the example path below.
 3. Build and launch the development copy.
 

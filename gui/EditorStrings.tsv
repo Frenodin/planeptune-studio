@@ -339,7 +339,7 @@ Text.ReadingGameTables	Чтение игровых таблиц…	Reading game 
 Text.ClickThePlanOrEnterCoordinates	Щёлкните внутри круга или введите локальные координаты.	Click inside the circle or enter local coordinates.
 Text.ClickToPlaceTheCloneArrow	Щелчок ставит копию в точку. Стрелки сдвигают её на 0,5 м.	Click to place the clone. Arrow keys move it by 0.5 m.
 Text.Equipment	Экипировка	Equipment
-Text.SVSGameEditor	Planeptune Studio 0.1 Beta · Редактор игры	Planeptune Studio 0.1 Beta · Game editor
+Text.SVSGameEditor	Planeptune Studio 0.1 Beta.1 · Редактор игры	Planeptune Studio 0.1 Beta.1 · Game editor
 Text.XM	X, м	X, m
 Text.ZM	Z, м	Z, m
 Text.PrefabVariant	Вариант префаба	Prefab variant
@@ -699,7 +699,7 @@ Text.LibraryExported	Экспортировано и сверено по SHA-256
 Text.LibraryFailed	Не удалось выполнить операцию.	Could not complete the operation.
 Text.EditorEntryHint	Каталог, модели и сцены игры	Game catalog, models and scenes
 Text.LauncherCharacters	Персонажи игры	Game characters
-Text.LauncherTitle	Planeptune Studio 0.1 Beta · Мод-менеджер	Planeptune Studio 0.1 Beta · Mod manager
+Text.LauncherTitle	Planeptune Studio 0.1 Beta.1 · Мод-менеджер	Planeptune Studio 0.1 Beta.1 · Mod manager
 Text.LauncherRefresh	Обновить	Refresh
 Text.LauncherReadState	Повторно прочитать состояние из CLI	Read the current manager state
 Text.LauncherEnable	Включить	Enable

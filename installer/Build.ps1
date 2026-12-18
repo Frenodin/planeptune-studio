@@ -33,7 +33,7 @@ try{
     $dist=New-Item -ItemType Directory -Path "$work\Output"
     $name='Planeptune Studio Setup 0.1 Beta.exe'
     $setup=Join-Path $dist.FullName $name
-    & "$framework/csc.exe" @common "/out:$setup" "/resource:$($zip.FullName),Studio.zip" "/resource:$app,Launcher.exe" "/resource:$ico,Logo.ico" "/resource:$PSScriptRoot\Setup.xaml,Setup.xaml" "$PSScriptRoot\Install.cs" "$PSScriptRoot\..\StudioVersion.cs" "$PSScriptRoot\Setup.cs" "$PSScriptRoot\FixRequirement.cs" "$PSScriptRoot\FixDownload.cs" "$work\Build.cs"
+    & "$framework/csc.exe" @common "/out:$setup" "/resource:$($zip.FullName),Studio.zip" "/resource:$app,Launcher.exe" "/resource:$ico,Logo.ico" "/resource:$PSScriptRoot\Setup.xaml,Setup.xaml" "$PSScriptRoot\Install.cs" "$PSScriptRoot\..\StudioVersion.cs" "$PSScriptRoot\Setup.cs" "$PSScriptRoot\FixRequirement.cs" "$work\Build.cs"
     if($LASTEXITCODE){throw 'Installer'}
     & "$root/signing/Sign-Files.ps1" -Directory $dist.FullName -Pin $Pin
     $null=[IO.Directory]::CreateDirectory($Output)
