@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/profile-schema.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/profile-schema.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Добавьте настройки в свой мод · Planeptune Studio"><meta property="og:description" content="Соберём guide.radio, учебный пакет с тремя элементами управления. Менеджер сможет проверять длительность, сохранять переключатель и выбирать положение отдельно для каждого профиля. Пакет содержит только схему данных. Чтобы появилось что-то в игре, вашему модулю ещё нужно читать её значения.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/schema-example.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -141,7 +141,7 @@ with zipfile.ZipFile(&#39;guide.radio-1.0.0.svsmod&#39;, &#39;x&#39;, zipfile.ZI
 <li>Введите 8, выберите <code>right</code> и сохраните. Откройте форму ещё раз. В проверенном примере сохранились оба значения.</li>
 <li>Нажмите <strong>По умолчанию</strong>. До сохранения можно вернуться кнопкой <strong>Отмена</strong>. Убедитесь, что в другом профиле этот же архив открывается с исходными настройками.</li>
 </ol>
-<h2 id="s4"><a href="#s4">Подключите чтение на стороне мода</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Пакет guide.radio выбран в профиле Radio. Отсюда открывается форма с параметрами мода."><img width="1080" height="780" loading="lazy" decoding="async" src="../wiki/media/ru/schema-example.png" alt="Пакет guide.radio выбран в профиле Radio. Отсюда открывается форма с параметрами мода."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Пакет guide.radio выбран в профиле Radio. Отсюда открывается форма с параметрами мода.</span></figcaption></figure><h2 id="s4"><a href="#s4">Подключите чтение на стороне мода</a></h2>
 <p>При применении выбранного профиля проверьте <code>BepInEx/plugins/StudioSettings/guide.radio.svssettings.json</code> на стенде. Потребитель данных читает раздел <code>values</code> этого файла. В исходном архиве остаются значения автора. Храните в схеме только общедоступные параметры, без паролей и личных путей.</p>
 <p>Если кнопка неактивна, проверьте участие версии в профиле. Убедитесь, что в архиве ровно один файл схемы в правильной папке и он проходит <a href="commands.html">проверку менеджера</a>. Для полноценного мода добавьте свои ресурсы и определите, как он использует каждый ключ. См. также <a href="profiles-data.html">настройки профиля и сохранения</a>.</p>
 </article>

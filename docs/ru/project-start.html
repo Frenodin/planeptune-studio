@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/project-start.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/project-start.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Первый проект мода с несколькими ресурсами · Planeptune Studio"><meta property="og:description" content="Соберём «Северный патруль». У проекта будет отдельная папка, общая история изменений и два документа. В первом живёт разведчица Вега, во втором — новая винтовка Юни и строка магазина. На этом примере удобно проверить, какие данные попадают в сборку и как вернуться к прежней версии.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/pair-project.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -54,7 +54,7 @@
 <li>Вернитесь в «Проект мода» → «Состав». Ищите <code>Heroes/46.svshero.json</code> и <code>Records.svsdata.json</code>. Винтовка и строка магазина находятся в одном документе. Если ID в вашей установке отличаются, везде используйте фактически выданные номера.</li>
 </ol>
 <p>У «Поляриса» сохранена привязка к Юни. Создание Веги на её основе само по себе не даёт Веге эту винтовку. Проверяем три вещи по отдельности — нового героя, параметры предмета и ссылку магазина на его ID.</p>
-<h2 id="s3"><a href="#s3">Сохраните точку возврата</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Пример состава «Северного патруля» после работы с шаблоном. Каждая героиня хранится в своём документе."><img width="994" height="562" loading="lazy" decoding="async" src="../wiki/media/ru/pair-project.png" alt="Пример состава «Северного патруля» после работы с шаблоном. Каждая героиня хранится в своём документе."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Пример состава «Северного патруля» после работы с шаблоном. Каждая героиня хранится в своём документе.</span></figcaption></figure><h2 id="s3"><a href="#s3">Сохраните точку возврата</a></h2>
 <p>Откройте <a href="project-versions.html">«Версии»</a>, задайте имя <code>До испытаний</code> и нажмите «Сохранить версию». Затем на вкладке <a href="project-review.html">«Проверка проекта»</a> нажмите «Сравнить с игрой» и «Проверить экспорт». После исправления ошибок нажмите <a href="project-build.html">«Собрать проект»</a> и «Открыть сборку». До этого шага запускать игру не требуется.</p>
 <p>Сохранение в отдельном редакторе записывает его документ. Проект собирает сохранённые документы вместе. Подключение пакетов выполняется отдельно, в <a href="profiles.html">профиле модов</a>. Если цель — подготовить файлы, остановитесь на проверке сборки.</p>
 <h2 id="s4"><a href="#s4">Где продолжить работу</a></h2>

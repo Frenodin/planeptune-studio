@@ -39,3 +39,13 @@ A separate two-document example was checked in Studio 0.1 Beta.1. Vega #46 uses 
 The test returned two lines and zero errors. The encounter produced three packages and the hero four. Both use `local.svs.extender`, so `Packages` contained six files. All six checksums matched `project-output.json` in both the Russian and English builds. Verification required no package deployment or game launch.
 
 If there are no errors, proceed to [building and checking the output](project-build.md). For your own encounter, use the actual numbers from the [encounter editor](world-encounter.md).
+
+## Two errors after importing a map
+
+After importing [Game Maker map 1110](import-maps.md) into a project with record edits, the review showed six lines and two errors. The `.svsworld` file already had a check mark. The missing files ended in `.010.svsnav` and `.020.svsnav`.
+
+1. In the import window choose **Open map…** and select the saved `.svsworld`.
+2. Select `010`. Expand **Walkability · NavMesh** and click **Build and save NavMesh**. Wait for the triangle count. Repeat for `020`.
+3. Return to **Project review** and click **Test export** again. In this example the result was six lines and zero errors. Both navigation files appeared next to the map.
+
+An “Editor only” label means the source document is checked separately. To package the prepared section, use [export in the map window](world-sections.md).

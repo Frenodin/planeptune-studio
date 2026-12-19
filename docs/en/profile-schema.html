@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/profile-schema.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/profile-schema.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Add settings to your own mod · Planeptune Studio"><meta property="og:description" content="Build guide.radio, a teaching package with three controls. The manager will validate the duration, store a switch and select a position independently for each profile. This package contains just a data schema. To display anything in the game, your own module must read those values.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/schema-example.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -141,7 +141,7 @@ with zipfile.ZipFile(&#39;guide.radio-1.0.0.svsmod&#39;, &#39;x&#39;, zipfile.ZI
 <li>Enter 8, choose <code>right</code> and save. Reopen the form. Both values persisted in the verified example.</li>
 <li>Click <strong>Defaults</strong>. Until you save, <strong>Cancel</strong> will keep your previous choices. Check that the same package opens with its original settings in another fresh profile.</li>
 </ol>
-<h2 id="s4"><a href="#s4">Read the values from a mod</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The guide.radio package selected in the Radio profile. Open its settings from this row."><img width="1080" height="780" loading="lazy" decoding="async" src="../wiki/media/en/schema-example.png" alt="The guide.radio package selected in the Radio profile. Open its settings from this row."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The guide.radio package selected in the Radio profile. Open its settings from this row.</span></figcaption></figure><h2 id="s4"><a href="#s4">Read the values from a mod</a></h2>
 <p>After deploying the selected profile, look for <code>BepInEx/plugins/StudioSettings/guide.radio.svssettings.json</code> on the stand. Your code reads the <code>values</code> section of this file. The archive retains the author’s defaults. Keep the schema limited to public settings. Leave out passwords and personal paths.</p>
 <p>If the button is disabled, check that the release belongs to the profile. Confirm the archive contains exactly one schema at the expected path and passes <a href="commands.html">manager verification</a>. For a functional mod, add your own resources and define how each key is used. See also <a href="profiles-data.html">profile settings and saves</a>.</p>
 </article>

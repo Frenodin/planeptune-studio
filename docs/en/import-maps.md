@@ -49,3 +49,16 @@ A source collision layer comes from the game. If data is missing, Studio can gen
 Studio also looks for layouts in Game Maker, Riders and both Switch games. Several sets of objects may use the same section. Check IDs and assignments before export. Some mechanisms support a direct switch-to-door link. The door may appear as a simple obstacle. Original scripts, vehicles and complex conditions require separate setup.
 
 If a file with the same generated name has been edited, keep a working copy under a different name before importing again. The converter source documents the [project format and read checks](https://github.com/Frenodin/planeptune-studio/blob/v0.1-beta.1/editor/world_project.py).
+
+## Why a route may fail after import
+
+Return to `1110` and select sections `010` and `020` in turn. Expand **Walkability · NavMesh** on each. Keep the 45° slope, 0.3 m step, 0.25 m radius, 1.8 m height and upward normals. Click **Build and save NavMesh**. Check the counts separately for each section.
+
+| Section | Triangles | Portals | Connected regions | What to look for in 3D |
+| --- | --- | --- | --- | --- |
+| 010 | 193 | 28 | 165 | Many disconnected patches without a continuous floor |
+| 020 | 56 | 56 | 1 | A ring with an open center |
+
+Open **Walkable surface · NavMesh**. On `020` place the start and end on opposite sides of the track. The center has no floor. On `010` choose two points of the same color first, then points on separate islands. If the route fails, compare [build parameters and collision surfaces](world-navigation.md). Two islands may remain disconnected even after a successful [file check](project-review.md).
+
+In **Source layouts** two bindings are missing in the first section and one in the second. In `020` select the enemy row and assign an SvS enemy. [Review the mechanisms and their targets](world-actors.md) before export.

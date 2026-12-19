@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/project-versions.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/project-versions.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Именованные версии и восстановление копии · Planeptune Studio"><meta property="og:description" content="Именованная версия позволяет сохранить целый этап проекта. Попробуем две цены винтовки «Полярис», сравним их в отчёте и вернём ранний вариант в отдельный проект, сохранив поздний для дальнейшей работы.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/project-version.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -45,7 +45,7 @@
 <li>Вернитесь в редактор. Поменяйте цену на 920, сохраните запись и создайте версию «После испытаний». Теперь в двух списках доступны оба сохранения. Сверьте время UTC, количество файлов и ресурсов.</li>
 </ol>
 <p>Studio фиксирует сохранённые документы, шаблоны и ресурсы, на которые ссылаются поддерживаемые документы. Сюда могут входить модели, портреты, голос, анимации, эффекты героя, детали облика и замены медиа. Незаконченный ввод и файлы из <code>.drafts</code> останутся вне версии.</p>
-<h2 id="s2"><a href="#s2">Сравните A с B</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Версия проекта в списках сравнения. Чтобы увидеть разницу, выберите разные состояния."><img width="994" height="582" loading="lazy" decoding="async" src="../wiki/media/ru/project-version.png" alt="Версия проекта в списках сравнения. Чтобы увидеть разницу, выберите разные состояния."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Версия проекта в списках сравнения. Чтобы увидеть разницу, выберите разные состояния.</span></figcaption></figure><h2 id="s2"><a href="#s2">Сравните A с B</a></h2>
 <p>Выберите «До испытаний» в A и «После испытаний» в B. Нажмите «Сравнить A → B». Если кнопка неактивна, проверьте, что выбраны две разные версии.</p>
 <p>В отчёте найдите <code>Δ Records.svsdata.json</code>. Для этого примера ищите <code>/changes/item/603106/fields/buy</code> и переход <code>&quot;880&quot; → &quot;920&quot;</code>. Знак <code>+</code> означает появление файла в B, <code>−</code> — его отсутствие в B. Если поменять A и B местами, направление сравнения развернётся.</p>
 <p>Для изменённых файлов показаны начала контрольных сумм. Для JSON выводятся до 200 различий полей на файл. Индексы списков идут по порядку, поэтому перестановка элементов может дать много строк. Бинарные ресурсы сравниваются по содержимому. Для визуальной проверки моделей и текстур используйте <a href="hero-viewer.html">сравнение в окне 3D</a>.</p>

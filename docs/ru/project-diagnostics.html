@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/project-diagnostics.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/project-diagnostics.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Диагностика проекта и проверка игры · Planeptune Studio"><meta property="og:description" content="Если после обновления перестала открываться запись или сборка завершилась ошибкой, сначала выясните, где возникла проблема. В «Проект мода» → «Диагностика» можно прочитать журнал Studio и сверить файлы установленной игры.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/ops-log.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -46,7 +46,7 @@
 <li>Нажмите «Папка журналов». Файлы <code>studio.jsonl</code> и <code>previous.jsonl</code> хранятся в <code>Diagnostics</code> под корневой папкой проектов. В окне отображаются до 500 последних событий. Среди них могут быть другие проекты.</li>
 </ol>
 <p>Каждая строка файла журнала — отдельный JSON с временем, действием, проектом, признаком ошибки и деталями. Когда текущий журнал превышает 2 МиБ, при очередной записи он заменяет предыдущий. Длинные детали ограничены 2048 знаками. При повторяемой ошибке сохраните и сообщение из самого редактора.</p>
-<h2 id="s2"><a href="#s2">Сверьте файлы игры</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · После проверки экспорта и сравнения новые операции появились наверху журнала."><img width="994" height="562" loading="lazy" decoding="async" src="../wiki/media/ru/ops-log.png" alt="После проверки экспорта и сравнения новые операции появились наверху журнала."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>После проверки экспорта и сравнения новые операции появились наверху журнала.</span></figcaption></figure><h2 id="s2"><a href="#s2">Сверьте файлы игры</a></h2>
 <p>Нажмите «Сверить файлы игры» и дождитесь итоговой строки. Полный проход читает индексированные контейнеры, <code>GameAssembly.dll</code> и <code>global-metadata.dat</code>. Он занимает больше времени, чем автоматическая проверка изменённых файлов. Само действие не восстанавливает и не заменяет файлы игры.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>
@@ -73,7 +73,7 @@
 </tr>
 </tbody></table></div>
 <p>Состояние сверки записывается в <code>Diagnostics/compatibility.json</code>. Перед восстановлением игры сохраните резервную копию пользовательских изменений. Если работали с профилем, сначала проверьте его <a href="deployment.html">применение и откат</a>. Затем повторите сверку и <a href="project-review.html">тест экспорта</a>.</p>
-<h2 id="s3"><a href="#s3">Выберите следующий шаг</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · В проверенной установке Steam 11797782 сверка завершилась без ошибок. Сверяйте итог для своей копии."><img width="994" height="562" loading="lazy" decoding="async" src="../wiki/media/ru/files-ok.png" alt="В проверенной установке Steam 11797782 сверка завершилась без ошибок. Сверяйте итог для своей копии."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>В проверенной установке Steam 11797782 сверка завершилась без ошибок. Сверяйте итог для своей копии.</span></figcaption></figure><h2 id="s3"><a href="#s3">Выберите следующий шаг</a></h2>
 <ul>
 <li>В отчёте указан отсутствующий ресурс героя или облика — откройте <a href="project-relink.html">«Найти ресурсы…»</a>.</li>
 <li>Два документа пишут разные значения в одно поле — разберите <a href="project-build.html">конфликт сборки</a>.</li>

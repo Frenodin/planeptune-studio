@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/deployment.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/deployment.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Deployment plan and installation rollback · Planeptune Studio"><meta property="og:description" content="Applying a profile copies selected files to the shared test client. Rolling back removes that installation and keeps the profile in the library. Keep the game closed for both operations. To see which files would reach the stand, stop at the plan.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/deploy-preview.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -46,7 +46,7 @@
 <li>Click <strong>Verify profile</strong>. After a successful check open the <strong>Deployment plan</strong> tab or the button with the same name and a count.</li>
 </ol>
 <p>If the path is missing or the client is unavailable, check <a href="stand.html">shared stand setup</a>. To return to a previous selection of versions and profile decisions, take a <a href="snapshots.html">snapshot</a> first.</p>
-<h2 id="s2"><a href="#s2">2. Read the file tree</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Armory in game folder view. The deployment action is disabled for this target."><img width="1080" height="780" loading="lazy" decoding="async" src="../wiki/media/en/deploy-preview.png" alt="Armory in game folder view. The deployment action is disabled for this target."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Armory in game folder view. The deployment action is disabled for this target.</span></figcaption></figure><h2 id="s2"><a href="#s2">2. Read the file tree</a></h2>
 <p>The summary shows enabled and unsigned packages. When a plan is available, <strong>Create</strong> and <strong>Present</strong> count files separately. Expand the package rows. The order starts at <code>00</code>. For each package check its ID, version, card author and signer. A <code>+</code> next to a path means a new file will be created. A <code>✓</code> means a file with matching contents is already present.</p>
 <p>Our test preview with an empty plugin directory gave the following result. We inspected the plan without installing or starting the game.</p>
 <div class="twrap" tabindex="0"><table>

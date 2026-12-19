@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/snapshots.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/snapshots.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Снимки профиля и сравнение · Planeptune Studio"><meta property="og:description" content="Снимок — именованное состояние одного профиля в библиотеке. Он удерживает точные версии пакетов, порядок, отключённые позиции, параметры и решения конфликтов. Снимок подходит для сравнения двух сборок перед установкой.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/relay.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -44,11 +44,11 @@
 <li>Нажмите <strong>Снимки…</strong>, задайте имя <code>Shelf A</code> и выберите <strong>Сохранить текущий профиль</strong>. Можно оставить предложенные дату и время. Внутри профиля имена снимков уникальны.</li>
 <li>Проверьте появление имени в списке. Дополнительные байты, указанные после сохранения, относятся к записи в библиотеке. Пакеты хранятся по ссылкам на уже имеющиеся файлы.</li>
 </ol>
-<h2 id="s2"><a href="#s2">Сравните два состояния</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Текущая конфигурация и Relay A. Включён показ совпадающих строк."><img width="918" height="590" loading="lazy" decoding="async" src="../wiki/media/ru/relay.png" alt="Текущая конфигурация и Relay A. Включён показ совпадающих строк."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Текущая конфигурация и Relay A. Включён показ совпадающих строк.</span></figcaption></figure><h2 id="s2"><a href="#s2">Сравните два состояния</a></h2>
 <p>Вернитесь в <strong>Моды</strong>, поменяйте местами две правки цен и выберите 690 в конфликте. Снова откройте снимки. Слева выберите <strong>Текущий профиль</strong>, справа <code>Shelf A</code> и нажмите <strong>Сравнить</strong>.</p>
 <p>В нашем примере появились изменения позиций, режима порядка, выбора источника и цены. У строки <code>DbItem/200602/money_buy_</code> текущий результат равен <strong>690</strong>, у снимка — <strong>640</strong>. Чтобы проверить, что адаптер не обновлялся, включите <strong>Показать и совпадающие строки</strong>.</p>
 <p>Для сравнения двух старых сборок выберите их имена с обеих сторон. Ничего восстанавливать для этого не нужно. Если хотите сохранить новый вариант, создайте <code>Shelf B</code>.</p>
-<h2 id="s3"><a href="#s3">Верните состав</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Текущая цена 690 сравнивается с 640 в Shelf A. Выше видны две переставленные строки."><img width="918" height="590" loading="lazy" decoding="async" src="../wiki/media/ru/shelf-state.png" alt="Текущая цена 690 сравнивается с 640 в Shelf A. Выше видны две переставленные строки."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Текущая цена 690 сравнивается с 640 в Shelf A. Выше видны две переставленные строки.</span></figcaption></figure><h2 id="s3"><a href="#s3">Верните состав</a></h2>
 <ol>
 <li>Выберите слева <strong>Текущий профиль</strong> и справа нужный снимок. Сравните их ещё раз.</li>
 <li>Сохраните текущий эксперимент отдельным снимком, если он ещё понадобится.</li>

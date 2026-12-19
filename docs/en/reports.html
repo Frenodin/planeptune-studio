@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/reports.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/reports.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Logs and issue reports · Planeptune Studio"><meta property="og:description" content="A useful report lets someone else reproduce the failure. Start with a short sequence of actions, the Studio version and your Steam build. Then choose the technical details that help explain this particular problem.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/report-json.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -45,7 +45,7 @@
 <li>Review <strong>Full report</strong> and click <strong>Copy</strong>. The <code>planeptune.issue.v1</code> format includes the Studio build ID, language, area and problem type. Add your steps, expected result and error text separately.</li>
 </ol>
 <p>Areas cover the manager, profiles, catalog, import, 3D preview, projects, export, scripts and battle tests. For a display issue, attach a screenshot with personal paths removed.</p>
-<h2 id="s2"><a href="#s2">When to use a local ZIP</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · A minimal report with Catalog and Invalid data selected."><img width="648" height="623" loading="lazy" decoding="async" src="../wiki/media/en/report-json.png" alt="A minimal report with Catalog and Invalid data selected."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>A minimal report with Catalog and Invalid data selected.</span></figcaption></figure><h2 id="s2"><a href="#s2">When to use a local ZIP</a></h2>
 <p>Click <strong>Local ZIP…</strong>. Select each file on the left and preview its contents on the right. Clear the active package versions option if you do not need it. <code>packages.json</code> will disappear from the list.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>
@@ -76,7 +76,7 @@
 </tr>
 </tbody></table></div>
 <p>Click <strong>Location…</strong>, choose a new <code>.zip</code> filename and click <strong>Save ZIP</strong>. Existing archives are preserved. Including package information makes it possible to match particular versions by hash. Our test with the box cleared produced four files. Studio saves the report locally. You choose whether to send it.</p>
-<h2 id="s3"><a href="#s3">Where to find details</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Local diagnostic preview. Active package details are excluded in the last step."><img width="828" height="515" loading="lazy" decoding="async" src="../wiki/media/en/report-zip.png" alt="Local diagnostic preview. Active package details are excluded in the last step."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/report-zip.png" data-gif="../wiki/media/en/report-zip.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>Local diagnostic preview. Active package details are excluded in the last step.</span></figcaption></figure><h2 id="s3"><a href="#s3">Where to find details</a></h2>
 <ul>
 <li><a href="project-diagnostics.html">Project diagnostics</a> covers the operation log, UTC timestamps, game file checks and the logs folder.</li>
 <li><a href="deployment.html">Profile deployment</a> covers installation state, conflicting paths, archives and rollback decisions.</li>

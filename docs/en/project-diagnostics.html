@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/project-diagnostics.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/project-diagnostics.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Project diagnostics and game verification · Planeptune Studio"><meta property="og:description" content="If a record stops opening after an update or a build fails, first locate the source of the problem. Mod project → Diagnostics gives you the Studio journal and a check of the installed game files.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/ops-log.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -46,7 +46,7 @@
 <li>Click <strong>Log folder</strong>. The files <code>studio.jsonl</code> and <code>previous.jsonl</code> live under <code>Diagnostics</code> in the projects root. The panel shows up to 500 recent events. They may include other projects.</li>
 </ol>
 <p>Each journal line is a separate JSON object with time, action, project, error state and details. When the current journal exceeds 2 MiB, the next write rotates it over the previous file. Long details are limited to 2,048 characters. For a recurring issue, also keep the message from the editor itself.</p>
-<h2 id="s2"><a href="#s2">Verify the game files</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The latest preflight and comparison appear at the top of the log."><img width="994" height="562" loading="lazy" decoding="async" src="../wiki/media/en/ops-log.png" alt="The latest preflight and comparison appear at the top of the log."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The latest preflight and comparison appear at the top of the log.</span></figcaption></figure><h2 id="s2"><a href="#s2">Verify the game files</a></h2>
 <p>Click <strong>Verify game files</strong> and wait for the summary. A full pass reads indexed containers, <code>GameAssembly.dll</code> and <code>global-metadata.dat</code>. It takes longer than the automatic check of changed files. This action does not restore or replace game files.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>
@@ -73,7 +73,7 @@
 </tr>
 </tbody></table></div>
 <p>The verification state is stored in <code>Diagnostics/compatibility.json</code>. Back up your changes before repairing the game. If using a profile, first review <a href="deployment.html">deployment and rollback</a>. Then repeat verification and <a href="project-review.html">test export</a>.</p>
-<h2 id="s3"><a href="#s3">Choose the next step</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The tested Steam 11797782 installation passed verification. Check the result for your own copy."><img width="994" height="562" loading="lazy" decoding="async" src="../wiki/media/en/files-ok.png" alt="The tested Steam 11797782 installation passed verification. Check the result for your own copy."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The tested Steam 11797782 installation passed verification. Check the result for your own copy.</span></figcaption></figure><h2 id="s3"><a href="#s3">Choose the next step</a></h2>
 <ul>
 <li>For a missing hero or look asset, open <a href="project-relink.html">Find resources…</a>.</li>
 <li>For two documents writing different values to one field, resolve the <a href="project-build.html">build conflict</a>.</li>

@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/reports.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/reports.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Журналы и обращение об ошибке · Planeptune Studio"><meta property="og:description" content="Хороший отчёт даёт другому человеку способ повторить сбой. Начните с короткой последовательности действий, версии Studio и номера сборки Steam. Дальше выберите, какие технические данные действительно понадобятся.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/report-json.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -45,7 +45,7 @@
 <li>Проверьте поле <strong>Весь текст отчёта</strong> и нажмите <strong>Копировать</strong>. Формат <code>planeptune.issue.v1</code> содержит идентификатор сборки Studio, язык, область и тип проблемы. Действия, ожидаемый результат и текст ошибки добавьте отдельно.</li>
 </ol>
 <p>Поля охватывают менеджер, профили, каталог, импорт, просмотр 3D, проект, экспорт, скрипты и проверку боя. Для сообщения о визуальной ошибке приложите снимок окна без личных путей.</p>
-<h2 id="s2"><a href="#s2">Когда полезен локальный ZIP</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Пример короткого отчёта. Выбраны «Каталог» и «Неверные данные»."><img width="648" height="623" loading="lazy" decoding="async" src="../wiki/media/ru/report-json.png" alt="Пример короткого отчёта. Выбраны «Каталог» и «Неверные данные»."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Пример короткого отчёта. Выбраны «Каталог» и «Неверные данные».</span></figcaption></figure><h2 id="s2"><a href="#s2">Когда полезен локальный ZIP</a></h2>
 <p>Откройте <strong>Локальный ZIP…</strong>. Выбирайте файлы в списке слева и просматривайте содержание справа. Снимите отметку о версиях активных пакетов, если она не нужна. Файл <code>packages.json</code> исчезнет из списка.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>
@@ -76,7 +76,7 @@
 </tr>
 </tbody></table></div>
 <p>Нажмите <strong>Куда…</strong>, задайте новое имя с расширением <code>.zip</code>, затем <strong>Сохранить ZIP</strong>. Существующий архив не заменяется. Включение сведений о пакетах позволяет связать конкретные версии по контрольным суммам. В тесте со снятой отметкой в архиве осталось четыре файла. Studio сохраняет отчёт локально. Отправку выполняете вы.</p>
-<h2 id="s3"><a href="#s3">Где искать подробности</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Предпросмотр локальной диагностики. На последнем шаге отключены сведения об активных пакетах."><img width="828" height="515" loading="lazy" decoding="async" src="../wiki/media/ru/report-zip.png" alt="Предпросмотр локальной диагностики. На последнем шаге отключены сведения об активных пакетах."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/ru/report-zip.png" data-gif="../wiki/media/ru/report-zip.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Смотреть GIF</span></button><span>Предпросмотр локальной диагностики. На последнем шаге отключены сведения об активных пакетах.</span></figcaption></figure><h2 id="s3"><a href="#s3">Где искать подробности</a></h2>
 <ul>
 <li><a href="project-diagnostics.html">Диагностика проекта</a> — журнал операций, время UTC, проверка версии игровых файлов и папка журналов.</li>
 <li><a href="deployment.html">Применение профиля</a> — состояние установки, конфликтующие пути, архивы и решения отката.</li>

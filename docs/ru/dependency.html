@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/dependency.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/dependency.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Зависимости, граф и загруженные плагины · Planeptune Studio"><meta property="og:description" content="Если в моде только несколько строк Lua, игре всё равно нужен модуль, который их прочитает. В Studio зависимости записаны в пакете. У каждой зависимости есть ID и допустимый диапазон версий.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/sdk-graph.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -66,7 +66,7 @@
 </tr>
 </tbody></table></div>
 <p>Синяя стрелка идёт от обязательного пакета к тому, кто им пользуется. Красная пометка означает конфликт, зелёная — сохранённое решение. Для отключения расширителя сначала проверьте, как это повлияет на обе нижние строки. Прочитайте отчёт о зависимых пакетах до подтверждения.</p>
-<h2 id="s2"><a href="#s2">Когда открывается подбор версий</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Цепочка от расширителя через Lua к обработчику приветствия в профиле Lastation."><img width="1080" height="780" loading="lazy" decoding="async" src="../wiki/media/ru/sdk-graph.png" alt="Цепочка от расширителя через Lua к обработчику приветствия в профиле Lastation."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Цепочка от расширителя через Lua к обработчику приветствия в профиле Lastation.</span></figcaption></figure><h2 id="s2"><a href="#s2">Когда открывается подбор версий</a></h2>
 <p>Окно <strong>Зависимости</strong> появляется, когда запрошенный состав требует выбора. Для каждого варианта проверьте список «сейчас → после», диапазоны, включение отключённых пакетов и замены. Обратите внимание на предупреждение о сбросе настроек и решений конфликтов.</p>
 <ul>
 <li>Для уже сохранённого пакета <strong>Применить к профилю</strong> меняет состав выбранного профиля.</li>

@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/project-versions.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/project-versions.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Named versions and recovery copies · Planeptune Studio"><meta property="og:description" content="A named version captures a project milestone. Try two prices for the Polaris rifle, compare them in the report and restore the earlier price to a separate project while retaining the later one.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/project-version.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -45,7 +45,7 @@
 <li>Return to the editor. Change the price to 920, save the record and capture <strong>After trials</strong>. Both lists now contain both versions. Check their UTC timestamps, file counts and asset counts.</li>
 </ol>
 <p>Studio captures saved documents, templates and the assets referenced by supported documents. These can include models, portraits, voice, animations, hero effects, look parts and media replacements. Pending input and files under <code>.drafts</code> stay outside the version.</p>
-<h2 id="s2"><a href="#s2">Compare A with B</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · A project revision in the comparison lists. Pick two different revisions to see changes."><img width="994" height="582" loading="lazy" decoding="async" src="../wiki/media/en/project-version.png" alt="A project revision in the comparison lists. Pick two different revisions to see changes."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>A project revision in the comparison lists. Pick two different revisions to see changes.</span></figcaption></figure><h2 id="s2"><a href="#s2">Compare A with B</a></h2>
 <p>Choose <strong>Before trials</strong> for A and <strong>After trials</strong> for B. Click <strong>Compare A → B</strong>. If the button is disabled, make sure you selected two different versions.</p>
 <p>Find <code>Δ Records.svsdata.json</code> in the report. For this example look for <code>/changes/item/603106/fields/buy</code> and the change <code>&quot;880&quot; → &quot;920&quot;</code>. A <code>+</code> marks a file added in B and <code>−</code> a file missing in B. Swap A and B to reverse the comparison.</p>
 <p>Changed files show the first digits of their checksums. For JSON, the report lists up to 200 field differences per file. Lists are compared by index, so reordering them may produce many lines. Binary assets are compared by content. For a visual check of models and textures, use <a href="hero-viewer.html">3D viewer comparison</a>.</p>

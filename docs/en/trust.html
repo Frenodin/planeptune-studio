@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/trust.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/trust.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Review code and trust a mod · Planeptune Studio"><meta property="og:description" content="A.svsmod can include tables, Lua, DLLs and other executable code. Check the source of a file before installing it. Importing into a library and running the game are separate steps.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/adapter-code.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -41,14 +41,14 @@
 <h2 id="s1"><a href="#s1">Understand a warning</a></h2>
 <p>Import your <a href="first-mod.html">greeting</a> and check <strong>Review executable files</strong>. Expect <code>local.welcome</code>, its version and <code>BepInEx/plugins/StudioLua/Mods/local.welcome/main.lua</code>. That path should point to your script. Field edits use another path, <code>BepInEx/plugins/StudioFields/StudioFields.dll</code>. This adapter reads changes prepared by the editor.</p>
 <p>If an unexpected plugin appears, click <strong>Cancel</strong>. Ask the author to describe its purpose and provide a source link or a published checksum. Compare that information with your copy. Installation can show another code review that includes dependencies.</p>
-<h2 id="s2"><a href="#s2">Check the selected package</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The field export warning shows the exact path to StudioFields.dll."><img width="578" height="345" loading="lazy" decoding="async" src="../wiki/media/en/adapter-code.png" alt="The field export warning shows the exact path to StudioFields.dll."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The field export warning shows the exact path to StudioFields.dll.</span></figcaption></figure><h2 id="s2"><a href="#s2">Check the selected package</a></h2>
 <ol>
 <li>Open <strong>Mods → Import and profiles…</strong>. Select the profile and a specific version, then click <strong>Trust…</strong>.</li>
 <li>Compare the ID, version and <strong>package</strong> SHA-256 with what you expect. The <strong>certificate</strong> fingerprint identifies the signer and has a different purpose. Check the dependencies separately.</li>
 <li>Select each file on the left. The right pane shows its path, class, size and checksum. You can read Lua source without executing it, up to 64 KiB of UTF-8 text per package. If the preview is unavailable, inspect the source separately.</li>
 <li>Compare your <code>main.lua</code> with the project source. Click <strong>Back</strong> to leave the existing rule unchanged.</li>
 </ol>
-<h2 id="s3"><a href="#s3">Interpret the status</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Select the Lua source, then the descriptor in the same archive."><img width="868" height="527" loading="lazy" decoding="async" src="../wiki/media/en/trust-lua.png" alt="Select the Lua source, then the descriptor in the same archive."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/trust-lua.png" data-gif="../wiki/media/en/trust-lua.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>Select the Lua source, then the descriptor in the same archive.</span></figcaption></figure><h2 id="s3"><a href="#s3">Interpret the status</a></h2>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>

@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/snapshots.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/snapshots.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Profile snapshots and comparisons · Planeptune Studio"><meta property="og:description" content="A snapshot is a named state of one library profile. It pins exact package versions, ordering, disabled entries, settings and conflict decisions. Use it to compare two setups before deploying anything.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/relay.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -44,11 +44,11 @@
 <li>Choose <strong>Snapshots…</strong>, enter <code>Shelf A</code> and click <strong>Save current profile</strong>. You can keep the proposed date and time instead. Names must be unique within the profile.</li>
 <li>Check that the name appears in the list. The byte count after saving is the added library metadata. The snapshot references packages already in storage.</li>
 </ol>
-<h2 id="s2"><a href="#s2">Compare two states</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Current configuration and Relay A with matching rows visible."><img width="918" height="590" loading="lazy" decoding="async" src="../wiki/media/en/relay.png" alt="Current configuration and Relay A with matching rows visible."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Current configuration and Relay A with matching rows visible.</span></figcaption></figure><h2 id="s2"><a href="#s2">Compare two states</a></h2>
 <p>Return to <strong>Mods</strong>, swap the two price edits and select 690 under Conflicts. Open snapshots again. Select <strong>Current profile</strong> on the left and <code>Shelf A</code> on the right, then click <strong>Compare</strong>.</p>
 <p>Our comparison showed changes to the positions, ordering mode, selected provider and price. On the <code>DbItem/200602/money_buy_</code> row, the current result is <strong>690</strong> and the snapshot has <strong>640</strong>. Check <strong>Include unchanged rows</strong> to confirm the adapter version stayed the same.</p>
 <p>To compare two saved setups, select a snapshot on each side. You can do this without restoring either one. Save the new setup as <code>Shelf B</code> if you want to keep it.</p>
-<h2 id="s3"><a href="#s3">Restore a setup</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The current price of 690 compared with 640 in Shelf A. Two packages have changed places above it."><img width="918" height="590" loading="lazy" decoding="async" src="../wiki/media/en/shelf-state.png" alt="The current price of 690 compared with 640 in Shelf A. Two packages have changed places above it."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The current price of 690 compared with 640 in Shelf A. Two packages have changed places above it.</span></figcaption></figure><h2 id="s3"><a href="#s3">Restore a setup</a></h2>
 <ol>
 <li>Select <strong>Current profile</strong> on the left and your snapshot on the right. Run the comparison again.</li>
 <li>Save your current experiment to a separate snapshot if you might need it.</li>
