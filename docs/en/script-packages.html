@@ -55,7 +55,7 @@
   &quot;events&quot;: [&quot;enemy.spawn&quot;]
 }
 </code></pre></div>
-<p>The <code>enabled</code> flag controls script loading. <code>order</code> is a signed 32-bit integer. The game processes lower values first, then orders ties by ID. The editor preserves existing values and adds <code>target</code> or <code>enemy</code> for <a href="script-graph.html">bindings created in the editor</a>.</p>
+<p>The <code>enabled</code> flag controls script loading. <code>order</code> is a signed 32-bit integer. The game processes lower values first, then orders ties by ID. For <a href="script-graph.html#s2">object bindings</a>, include <code>target</code> in the <code>script.json</code> next to <code>main.lua</code>. Studio preserves this information and adds <code>enemy</code> when <a href="script-graph.html#s3">converting a battle graph</a>.</p>
 <p>When saving, Studio searches for direct registrations such as <code>svs.on(&quot;enemy.spawn&quot;, handler)</code>. Use a literal event name. A function alias or event variable can leave the subscription out of <code>events</code>. A commented call can remain in the list. Check that the list is nonempty after editing subscriptions. A package with an unknown event is rejected.</p>
 <h2 id="s2"><a href="#s2">Work in an external editor</a></h2>
 <p>Open a saved file and enable <strong>Watch file</strong>. On the active tab Studio checks the modification time about every 850 ms while idle. Valid text loads without execution. If a syntax error is found, the window keeps the last working version.</p>

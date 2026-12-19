@@ -35,7 +35,7 @@ Click **Examples** in the reference. Filter by task, level and environment. Sear
 | Environment | What Studio creates |
 |---|---|
 | Lua · F5, 40 examples | **Open copy** creates a draft with an ID such as `local.lessonNN` and selects the event. For paired mods, check the recipient ID after copying |
-| Graph, 4 examples | **Create copy** saves JSON for the [battle graph](script-graph.md) |
+| Graph, 4 examples | **Create copy** saves JSON for the [battle graph](script-graph.md#s3) |
 | Python SDK, 4 examples | A separate folder with `lesson.py` and `planeptune.py`. Running Python creates data to [import into the graph](world-rules.md) |
 | Catalog filter, 2 examples | A separate JSON file. Move it to the [catalog extensions](script-filters.md) folder and reopen the window |
 

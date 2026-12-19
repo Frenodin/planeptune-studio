@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Привязка скрипта к объекту и схеме боя · Planeptune Studio Wiki</title>
-<meta name="description" content="Редактор может создать черновик Lua из выбранного локатора или правил противника. В первом случае у черновика есть цель и карта. Во втором он содержит копию алгоритма боя и ID врага. После создания у скрипта собственный жизненный цикл.">
+<meta name="description" content="Для объекта на карте понадобятся ID карты, ключ локатора и тип события. Для схемы боя Studio копирует правила и ID противника в новый документ. У каждого из этих скриптов своя версия.">
 <link rel="canonical" href="https://frenodin.github.io/planeptune-studio/ru/script-graph.html">
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/script-graph.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/script-graph.html">
-<meta property="og:type" content="article"><meta property="og:title" content="Привязка скрипта к объекту и схеме боя · Planeptune Studio"><meta property="og:description" content="Редактор может создать черновик Lua из выбранного локатора или правил противника. В первом случае у черновика есть цель и карта. Во втором он содержит копию алгоритма боя и ID врага. После создания у скрипта собственный жизненный цикл.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Привязка скрипта к объекту и схеме боя · Planeptune Studio"><meta property="og:description" content="Для объекта на карте понадобятся ID карты, ключ локатора и тип события. Для схемы боя Studio копирует правила и ID противника в новый документ. У каждого из этих скриптов своя версия.">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/chest-lookup.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -37,26 +37,17 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s14">Скрипты Lua</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Объекты и схема боя</span></div>
 <article><h1>Привязка скрипта к объекту и схеме боя</h1>
-<p>Редактор может создать черновик Lua из выбранного локатора или правил противника. В первом случае у черновика есть цель и карта. Во втором он содержит копию алгоритма боя и ID врага. После создания у скрипта собственный жизненный цикл.</p>
-<h2 id="s1"><a href="#s1">Привязать сообщение к сундуку в Башне Планептуна</a></h2>
+<p>Для объекта на карте понадобятся ID карты, ключ локатора и тип события. Для схемы боя Studio копирует правила и ID противника в новый документ. У каждого из этих скриптов своя версия.</p>
+<h2 id="s1"><a href="#s1">Найдите сундук в Башне Планептуна</a></h2>
 <ol>
-<li>Откройте в 3D карту <code>108001</code>, <strong>Башня Планептуна · Вестибюль</strong>. В списке объектов найдите <code>MapLocator_TREASURE_3</code>. У него номер <code>3</code>, тип <code>10</code> и примерная позиция <code>(-49.19, 8, -10.96)</code>.</li>
-<li>Выберите строку самого локатора. Если выбрать его зону, получится обработчик входа в триггер. Нажмите <strong>Скрипт Lua для объекта</strong>. Кнопка сменится на <strong>Откроется после выхода из 3D</strong> с номером <code>11000003</code>.</li>
-<li>Закройте окно 3D. В <strong>Скрипты</strong> откроется черновик с привязкой. Если скрипт с этим ID уже сохранён, Studio откроет его. В одном окне карты ожидает открытия только последняя выбранная привязка.</li>
-<li>Для проверки оставьте созданную привязку и замените код этим обработчиком.</li>
+<li>Откройте <strong>Объекты карты</strong> → <code>108001</code>, <strong>Башня Планептуна · Вестибюль</strong>. В детальном режиме найдите <code>MapLocator_TREASURE_3</code>. У него номер <code>3</code>, тип <code>10</code> и примерная позиция <code>(-49.19, 8, -10.96)</code>.</li>
+<li>Выберите строку самого локатора. Другая строка, с <code>collider_interact_</code>, относится к зоне. Прокрутите свойства справа до кнопки <strong>Скрипт Lua для объекта</strong>.</li>
+<li>Нажмите кнопку. Запишите номер <code>11000003</code>, который появится рядом с надписью <strong>Откроется после выхода из 3D</strong>. Закройте карту кнопкой <strong>Назад</strong>.</li>
 </ol>
-<div class="sample"><button class="copy" aria-label="Копировать"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Копировать</span></button><pre><code class="language-lua">svs.on(&quot;object.interact&quot;, function(e)
-    if e.map ~= 108001 or e.id ~= 11000003 then return end
-    local chest = svs.object.get(e.id)
-    if type(chest) == &quot;table&quot; then
-        print(&quot;target&quot;, chest.name, e.id)
-    end
-end)
-</code></pre></div>
-<ol start="5">
-<li>Выберите <code>object.interact</code> и нажмите <code>F5</code>. В журнале ожидается <code>target MapLocator_TREASURE_3 11000003</code>. Обычный пустой документ без <code>target</code> использует <a href="script-local.html">стандартные тестовые данные</a> и пропустит условие.</li>
-</ol>
-<p>Номер ключа рассчитывается как <code>(locatorType + 1) × 1000000 + number</code>. Сверяйте его с номером карты. Один и тот же ключ может повторяться в другой локации. Сохранённый проект получает ID вида <code>local.map108001.object11000003.object.interact</code>.</p>
+<blockquote>
+<p><strong>Ограничение 0.1 Beta.1.</strong> В окне «Объекты карты» надпись меняется, но после выхода может остаться прежний документ. Редактор скрывает это окно для повторного использования, а передачу объекта запускает при его закрытии. Сверьте ID документа перед правкой. Для воспроизводимой проверки используйте два файла ниже.</p>
+</blockquote>
+<p>Ключ рассчитывается как <code>(locatorType + 1) × 1000000 + number</code>. Для этого сундука получаем <code>(10 + 1) × 1000000 + 3 = 11000003</code>. Проверяйте и номер карты. Такой же ключ может встретиться в другой локации.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -86,7 +77,43 @@ end)
 <td><code>e.map</code>, затем явный запрос объекта</td>
 </tr>
 </tbody></table></div>
-<h2 id="s2"><a href="#s2">Перенести два правила в Lua</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Сундук в вестибюле. После нажатия кнопки справа появляется ключ 11000003. Проверьте его перед выходом из окна."><img width="1080" height="920" loading="lazy" decoding="async" src="../wiki/media/ru/chest-lookup.png" alt="Сундук в вестибюле. После нажатия кнопки справа появляется ключ 11000003. Проверьте его перед выходом из окна."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/ru/chest-lookup.png" data-gif="../wiki/media/ru/chest-lookup.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Смотреть GIF</span></button><span>Сундук в вестибюле. После нажатия кнопки справа появляется ключ 11000003. Проверьте его перед выходом из окна.</span></figcaption></figure><h2 id="s2"><a href="#s2">Откройте готовую привязку и проверьте F5</a></h2>
+<ol>
+<li>В <a href="settings.html">папке проектов</a> создайте отдельную пустую папку <code>Scripts/guide.chest</code>. Если она уже занята, сохраните копию своей работы отдельно и не заменяйте файлы.</li>
+<li>Скачайте в неё <a download href="../wiki/examples/script.json">script.json</a> и <a download href="../wiki/examples/main.lua">main.lua</a>. Проверьте имена и расширения. Studio читает <code>target</code> из соседнего <code>script.json</code>, когда открыт именно <code>main.lua</code>.</li>
+<li>На вкладке <strong>Скрипты</strong> раскройте <strong>В проекте</strong> и выберите <code>guide.chest</code>. Можно и напрямую открыть <code>main.lua</code> через <strong>Открыть…</strong>. Снимите флажок <strong>Стенд</strong>, выберите <code>object.interact</code> и нажмите <strong>Сброс</strong>, затем <code>F5</code>.</li>
+<li>В журнале должна появиться строка <code>target MapLocator_TREASURE_3 11000003</code>. При экспорте получается <code>Export/Lua/guide.chest-1.0.0.svsmod</code> с двумя файлами. Для загрузки в игре нужен <a href="script-packages.html">модуль Lua</a>.</li>
+</ol>
+<h3>Что передаёт script.json</h3>
+<p>Объект <code>target</code> задаёт данные для локальной проверки. Имя в журнале берётся из этого объекта. Такой тест проверяет условие и вызов API. Он не подтверждает, что взаимодействие с сундуком уже произошло в игре.</p>
+<div class="sample"><button class="copy" aria-label="Копировать"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Копировать</span></button><pre><code class="language-json">{
+  &quot;format&quot;: 1,
+  &quot;id&quot;: &quot;guide.chest&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;enabled&quot;: true,
+  &quot;order&quot;: 0,
+  &quot;events&quot;: [
+    &quot;object.interact&quot;
+  ],
+  &quot;target&quot;: {
+    &quot;map&quot;: 108001,
+    &quot;id&quot;: 11000003,
+    &quot;name&quot;: &quot;MapLocator_TREASURE_3&quot;,
+    &quot;event&quot;: &quot;object.interact&quot;
+  }
+}
+</code></pre></div>
+<h3>Как работает main.lua</h3>
+<div class="sample"><button class="copy" aria-label="Копировать"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Копировать</span></button><pre><code class="language-lua">svs.on(&quot;object.interact&quot;, function(e)
+    if e.map ~= 108001 or e.id ~= 11000003 then return end
+    local chest = svs.object.get(e.id)
+    if type(chest) == &quot;table&quot; then
+        print(&quot;target&quot;, chest.name, e.id)
+    end
+end)
+</code></pre></div>
+<p>В <a href="script-local.html">новом документе без привязки</a> редактор передаёт в <code>e.id</code> число <code>110</code>. Если вставить только текст из <code>main.lua</code>, условие завершит обработчик до <code>print</code>. Чтобы привязаться к другому сундуку, сделайте копию проекта с новым ID и сверьте карту, ключ и имя в <code>target</code>, а затем оба числа в условии Lua.</p>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Проект guide.chest передаёт локатор из script.json. В журнале видны имя сундука и ключ."><img width="1080" height="850" loading="lazy" decoding="async" src="../wiki/media/ru/chest-test.png" alt="Проект guide.chest передаёт локатор из script.json. В журнале видны имя сундука и ключ."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/ru/chest-test.png" data-gif="../wiki/media/ru/chest-test.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Смотреть GIF</span></button><span>Проект guide.chest передаёт локатор из script.json. В журнале видны имя сундука и ключ.</span></figcaption></figure><h2 id="s3"><a href="#s3">Перенести два правила в Lua</a></h2>
 <p>В <strong>Встреча → Свои механики → Схема логики</strong> используйте для примера Слайну <code>#110</code>. Начните с пустой схемы. Нажмите <strong>+ Правило</strong> дважды, соедините <strong>Выход</strong> первого узла со входом второго и заполните поля.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>
@@ -128,13 +155,13 @@ end)
 <li>Изучите обработчики <code>battle.start</code>, <code>battle.hit</code> и <code>timer</code>. Первый сбрасывает предыдущую выборку и счётчики. Остальные сравнивают фактическое HP с предыдущим и обновляют таймеры. Когда итог меняется, уходит одна команда <code>svs.battle.hp</code>.</li>
 <li>На <code>F5</code> враг остаётся со здоровьем 288 и временем 0. Для проверки на своих данных используйте <a href="script-worker.html">исполнитель</a>. В последовательности с максимумом 288, падением до 144 на первой секунде и без дальнейших ударов ожидаются команды изменения HP до 196 и затем 179.</li>
 </ol>
-<h2 id="s3"><a href="#s3">Ограничения преобразования</a></h2>
+<h2 id="s4"><a href="#s4">Ограничения преобразования</a></h2>
 <p>Схема допускает до 12 правил. Сгенерированный скрипт ищет врага по ID. При нескольких экземплярах одного врага проверьте выбор цели и используйте <a href="script-snapshots.html">ключ экземпляра</a> для самостоятельной доработки. Обновления через событие попадания и секундный таймер отличаются по частоте от встроенной механики встречи.</p>
 <p>Сохраните исходную схему через <strong>В файл…</strong> до преобразования. Обратный импорт произвольного Lua в узлы не предусмотрен. Чтобы не назначить одну механику дважды, проверьте активные правила встречи и отдельный пакет Lua. Подробности обмена JSON и Python есть в <a href="world-rules.html">редакторе схемы</a>.</p>
 </article>
 <div class="pager"><a href="script-profile.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><div><small>Назад</small>Профилировщик</div></a><a href="script-packages.html"><div><small>Далее</small>Проекты и пакеты</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 <footer>Planeptune Studio · 0.1 Beta.1 <a href="script-graph.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Скачать Markdown</a></footer></main>
-<aside aria-label="На этой странице"><h3>На этой странице</h3><a href="#s1">Привязать сообщение к сундуку в Башне Планептуна</a><a href="#s2">Перенести два правила в Lua</a><a href="#s3">Ограничения преобразования</a>
+<aside aria-label="На этой странице"><h3>На этой странице</h3><a href="#s1">Найдите сундук в Башне Планептуна</a><a href="#s2">Откройте готовую привязку и проверьте F5</a><a href="#s3">Перенести два правила в Lua</a><a href="#s4">Ограничения преобразования</a>
 <div class="extras"><a href="script-graph.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Скачать Markdown</a><a href="contents.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg> Все статьи</a></div></aside></div>
 <dialog id="find" aria-label="Поиск по Wiki"><div class="query"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" aria-label="Поиск по Wiki" autocomplete="off" placeholder="Например, #6043 или enemy.spawn"><button class="mini close" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="results"></div><div class="helpkeys"><span>↑ ↓ &nbsp;Выбрать</span><span>Enter &nbsp;Открыть</span><span>Esc &nbsp;Закрыть</span></div></dialog>
 <dialog id="zoom" aria-label="Изображение"><div class="viewer"><div><span id="caption"></span><button aria-label="Закрыть" class="mini close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><img id="shot" alt=""></div></dialog></body></html>

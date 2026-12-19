@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-stage.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-stage.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Frame a shot and check the cast · Planeptune Studio"><meta property="og:description" content="In scene playback, separate commands control the backdrop, models, text and effects. If you see the line but no character, find the command that creates the model and check its trace. You can move the camera to inspect the composition without changing the project.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/stage-flat.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -46,7 +46,7 @@
 <li>Click <strong>Camera</strong> to restore the initial 3D view with a 48° field of view. The wheel adjusts it between 14° and 75°. Resetting the camera leaves playback and the backdrop&#39;s own offset in place.</li>
 </ol>
 <p>Mouse adjustments last only for this preview. To save a move, edit <a href="story-commands.html">commands in an existing scene</a> or add a shot to <a href="story-board.html">your storyboard</a>.</p>
-<h2 id="s2"><a href="#s2">Identify the right model</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Scene #10020, second line. With 3D off, you can still inspect the backdrop, text and portrait."><img width="914" height="551" loading="lazy" decoding="async" src="../wiki/media/en/stage-flat.png" alt="Scene #10020, second line. With 3D off, you can still inspect the backdrop, text and portrait."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Scene #10020, second line. With 3D off, you can still inspect the backdrop, text and portrait.</span></figcaption></figure><h2 id="s2"><a href="#s2">Identify the right model</a></h2>
 <p>In the original script of <code>10020</code>, row 9 creates Histoire&#39;s model <code>1500</code>. On row 18, <code>eCHARA_CREATE</code> creates Nepgear under key <code>500</code>. The next rows set her offset, order and initial position. Nepgear speaks on row 22, or 24 after you add the pause.</p>
 <p>Key <code>500</code> identifies the model. For commands that take her hero ID, such as a voice override, Nepgear is <code>5</code>. Check which ID the first argument expects. The player searches the catalogue for hero models and their prefab variants. It can display up to six models at once. Creating a model under a key already in use replaces the previous model.</p>
 <div class="twrap" tabindex="0"><table>
@@ -86,7 +86,7 @@
 </tr>
 </tbody></table></div>
 <p>If the trace says “No model”, find the preceding <code>eCHARA_CREATE</code> with the same key. Check your route through the choices, model deletion and any loading message. Facial expressions with <code>eCHARA_SET_EXPR</code> and custom animations with <code>eCHARA_ANIMATION</code> have no dedicated playback. The former appears on original row 32 of scene <code>10020</code>.</p>
-<h2 id="s3"><a href="#s3">Follow the backdrop</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The same line with Nepgear’s model after a camera reset. The counter at the bottom shows row 22 of the original scene."><img width="914" height="551" loading="lazy" decoding="async" src="../wiki/media/en/stage-model.png" alt="The same line with Nepgear’s model after a camera reset. The counter at the bottom shows row 22 of the original scene."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The same line with Nepgear’s model after a camera reset. The counter at the bottom shows row 22 of the original scene.</span></figcaption></figure><h2 id="s3"><a href="#s3">Follow the backdrop</a></h2>
 <p>In quest <code>1010</code>, scene <code>10010</code>, original row 6 offsets the backdrop to Y <code>-315</code>. Row 13 scales both axes to <code>1.5</code> over 1 second. Row 16 sets X <code>786</code>, Y <code>0</code> with a <code>0.75</code> second transition. Check the order of these three actions in the trace.</p>
 <ul>
 <li><code>eBG_CREATE</code> and <code>eBG_CHANGE</code> read the picture number from the third argument. <code>eBG_DELETE</code> removes it.</li>

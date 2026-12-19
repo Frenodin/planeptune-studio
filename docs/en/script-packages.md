@@ -23,7 +23,7 @@ An ID has up to 80 characters, begins with a lowercase Latin letter or digit and
 }
 ```
 
-The `enabled` flag controls script loading. `order` is a signed 32-bit integer. The game processes lower values first, then orders ties by ID. The editor preserves existing values and adds `target` or `enemy` for [bindings created in the editor](script-graph.md).
+The `enabled` flag controls script loading. `order` is a signed 32-bit integer. The game processes lower values first, then orders ties by ID. For [object bindings](script-graph.md#s2), include `target` in the `script.json` next to `main.lua`. Studio preserves this information and adds `enemy` when [converting a battle graph](script-graph.md#s3).
 
 When saving, Studio searches for direct registrations such as `svs.on("enemy.spawn", handler)`. Use a literal event name. A function alias or event variable can leave the subscription out of `events`. A commented call can remain in the list. Check that the list is nonempty after editing subscriptions. A package with an unknown event is rejected.
 

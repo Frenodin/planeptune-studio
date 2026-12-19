@@ -43,7 +43,7 @@ Selecting a layer filters the instance list. Its checkbox controls visibility in
 
 Maps can also have layers for doors, switches, rails, ladders, destructible objects, safe areas, blocks, barricades, cameras, orders and photo points. Nodes, scripts, collisions and triggers start hidden. The editor shows static placements along rails. A prefab marked as inferred was chosen from the locator type.
 
-In quick overview, **Formation variant** switches between possible groups at one point. Selecting a search result from another variant displays that formation. **Character card** is available for entries linked to catalog records. In the detailed view, [**Object Lua script**](script-graph.md) on a supported point sends the target to the script editor when you leave 3D.
+In quick overview, **Formation variant** switches between possible groups at one point. Selecting a search result from another variant displays that formation. **Character card** is available for entries linked to catalog records. In the detailed view, [**Object Lua script**](script-graph.md) shows the key for a supported point. In 0.1 Beta.1 the draft may fail to open when you leave this window. [Use the project files to test the binding](script-graph.md#s2).
 
 ## Check the owner
 

@@ -1,6 +1,6 @@
 # Practice files
 
-These eleven small files support eight exercises. Open the walkthrough next to a file, save it in a separate folder and compare your results with the checkpoints on this page. You can keep the game closed for all eight exercises.
+These thirteen small files support nine exercises. Open the walkthrough next to a file, save it in a separate folder and compare your results with the checkpoints on this page. You can keep the game closed for all nine exercises.
 
 ## Get ready
 
@@ -67,3 +67,11 @@ Download [rig_demo.py](../wiki/examples/rig_demo.py) and open the [Orbit walkthr
 1. Create `Orbit.blend` in a separate folder and choose the normal form in the import wizard.
 2. Check `-Y` forward and `+Z` up. Expect 16 bones, 33,120 triangles and 0 unweighted vertices.
 3. Assign the model, save and reopen the project. Exporting this hero with a single custom model should produce five packages.
+
+## Test Lua on a specific chest
+
+Create an empty `Scripts/guide.chest` directory in your projects folder. Save [main.lua](../wiki/examples/main.lua) and [script.json](../wiki/examples/script.json) there. Check that the browser did not append a number or a `.txt` extension.
+
+1. Follow [the object binding walkthrough](script-graph.md) to find chest #3 on map `108001`. Its object key is `11000003`.
+2. In **Scripts**, choose **In project** → `guide.chest`, then select `object.interact`. Clear **Live stand** and press `F5`.
+3. Compare the last line to `target MapLocator_TREASURE_3 11000003`. If you see only the event header, check that the files are in the same folder and the right project is selected.

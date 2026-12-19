@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "guide.chest",
+  "version": "1.0.0",
+  "enabled": true,
+  "order": 0,
+  "events": [
+    "object.interact"
+  ],
+  "target": {
+    "map": 108001,
+    "id": 11000003,
+    "name": "MapLocator_TREASURE_3",
+    "event": "object.interact"
+  }
+}

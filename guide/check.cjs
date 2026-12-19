@@ -61,7 +61,7 @@ for(const lang of langs){
   check(actual.length===slugs.length,lang+' unexpected '+ext+' page count '+actual.length)
  }
  for(const [sample,slug,code,num] of [
-  ['stock.csv','project-tables','csv'],['early-hp.svsext.json','script-filters','json'],['radio.json','profile-schema','json'],['build_radio.py','profile-schema','python'],['HpMargin.cs','script-extension-api','csharp'],['scout.lua','script-start','lua'],['scout-runtime.lua','script-start','lua',1]
+  ['main.lua','script-graph','lua'],['script.json','script-graph','json'],['stock.csv','project-tables','csv'],['early-hp.svsext.json','script-filters','json'],['radio.json','profile-schema','json'],['build_radio.py','profile-schema','python'],['HpMargin.cs','script-extension-api','csharp'],['scout.lua','script-start','lua'],['scout-runtime.lua','script-start','lua',1]
  ]){
   const source=read(lang+'/'+slug+'.md').replaceAll('\r\n','\n').split('```'+code+'\n')[(num||0)+1]?.split('\n```')[0]
   check(source?.trim()===read('wiki/examples/'+sample).replaceAll('\r\n','\n').trim(),'Sample mismatch '+lang+' '+sample)

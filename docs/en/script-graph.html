@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Binding a script to an object or battle graph · Planeptune Studio Wiki</title>
-<meta name="description" content="The editor can create a Lua draft from a selected locator or an enemy’s rules. A locator draft includes a target and map. A battle draft contains a copy of the combat algorithm and the enemy ID. The resulting script is maintained independently.">
+<meta name="description" content="A map object needs a map ID, a locator key and an event type. A combat graph supplies a copy of the rules and the enemy ID. Each resulting script has its own version.">
 <link rel="canonical" href="https://frenodin.github.io/planeptune-studio/en/script-graph.html">
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/script-graph.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/script-graph.html">
-<meta property="og:type" content="article"><meta property="og:title" content="Binding a script to an object or battle graph · Planeptune Studio"><meta property="og:description" content="The editor can create a Lua draft from a selected locator or an enemy’s rules. A locator draft includes a target and map. A battle draft contains a copy of the combat algorithm and the enemy ID. The resulting script is maintained independently.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Binding a script to an object or battle graph · Planeptune Studio"><meta property="og:description" content="A map object needs a map ID, a locator key and an event type. A combat graph supplies a copy of the rules and the enemy ID. Each resulting script has its own version.">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/chest-lookup.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -37,26 +37,17 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s14">Lua scripting</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Objects and battle graph</span></div>
 <article><h1>Binding a script to an object or battle graph</h1>
-<p>The editor can create a Lua draft from a selected locator or an enemy’s rules. A locator draft includes a target and map. A battle draft contains a copy of the combat algorithm and the enemy ID. The resulting script is maintained independently.</p>
-<h2 id="s1"><a href="#s1">Bind a message to a chest in Planeptower</a></h2>
+<p>A map object needs a map ID, a locator key and an event type. A combat graph supplies a copy of the rules and the enemy ID. Each resulting script has its own version.</p>
+<h2 id="s1"><a href="#s1">Find the chest in Planeptower</a></h2>
 <ol>
-<li>Open map <code>108001</code>, <strong>Planeptower · Entrance Floor</strong>, in 3D. Find <code>MapLocator_TREASURE_3</code> in the object list. Its number is <code>3</code>, type <code>10</code> and approximate position <code>(-49.19, 8, -10.96)</code>.</li>
-<li>Select the locator itself. Selecting its zone would create a trigger entry handler. Click <strong>Object Lua script</strong>. The button changes to <strong>Opens after leaving 3D</strong> with number <code>11000003</code>.</li>
-<li>Close the 3D window. <strong>Scripts</strong> opens a bound draft. If a script with this ID is already saved, Studio opens it. Only the last selected binding in one map window waits to open.</li>
-<li>Keep that binding and replace the code with this handler for the test.</li>
+<li>Open <strong>Map objects</strong> → <code>108001</code>, <strong>Planeptower · Entrance Floor</strong>. In detailed mode, find <code>MapLocator_TREASURE_3</code>. Its number is <code>3</code>, type <code>10</code> and approximate position <code>(-49.19, 8, -10.96)</code>.</li>
+<li>Select the locator itself. The row with <code>collider_interact_</code> represents its zone. Scroll down in the properties pane on the right to <strong>Object Lua script</strong>.</li>
+<li>Click the button. Record the key <code>11000003</code> next to <strong>Opens after leaving 3D</strong>. Click <strong>Back</strong> to leave the map.</li>
 </ol>
-<div class="sample"><button class="copy" aria-label="Copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><pre><code class="language-lua">svs.on(&quot;object.interact&quot;, function(e)
-    if e.map ~= 108001 or e.id ~= 11000003 then return end
-    local chest = svs.object.get(e.id)
-    if type(chest) == &quot;table&quot; then
-        print(&quot;target&quot;, chest.name, e.id)
-    end
-end)
-</code></pre></div>
-<ol start="5">
-<li>Select <code>object.interact</code> and press <code>F5</code>. Expect <code>target MapLocator_TREASURE_3 11000003</code> in the log. An ordinary blank document without <code>target</code> uses the <a href="script-local.html">default test data</a> and exits at the condition.</li>
-</ol>
-<p>The key is <code>(locatorType + 1) × 1000000 + number</code>. Check it together with the map number. The same key can appear in another location. The saved project uses an ID such as <code>local.map108001.object11000003.object.interact</code>.</p>
+<blockquote>
+<p><strong>0.1 Beta.1 limitation.</strong> In Map objects the label changes, but you may still see the previous document on return. Studio hides the map window for reuse while the handoff waits for the window to close. Check the document ID before editing. The two files below provide a reproducible way to try the binding.</p>
+</blockquote>
+<p>The key is <code>(locatorType + 1) × 1000000 + number</code>. For this chest, <code>(10 + 1) × 1000000 + 3 = 11000003</code>. Check the map number too. The same key can appear in another location.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -86,7 +77,43 @@ end)
 <td><code>e.map</code>, then an explicit object query</td>
 </tr>
 </tbody></table></div>
-<h2 id="s2"><a href="#s2">Convert two rules to Lua</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The chest on the entrance floor. Clicking the button on the right shows key 11000003. Check it before leaving the window."><img width="1080" height="920" loading="lazy" decoding="async" src="../wiki/media/en/chest-lookup.png" alt="The chest on the entrance floor. Clicking the button on the right shows key 11000003. Check it before leaving the window."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/chest-lookup.png" data-gif="../wiki/media/en/chest-lookup.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>The chest on the entrance floor. Clicking the button on the right shows key 11000003. Check it before leaving the window.</span></figcaption></figure><h2 id="s2"><a href="#s2">Load a complete binding and test with F5</a></h2>
+<ol>
+<li>In your <a href="settings.html">projects folder</a> create an empty <code>Scripts/guide.chest</code> directory. If the name is taken, keep your work in a separate backup and avoid overwriting it.</li>
+<li>Download <a download href="../wiki/examples/script.json">script.json</a> and <a download href="../wiki/examples/main.lua">main.lua</a> into that directory. Check both file names and extensions. Studio reads <code>target</code> from the adjacent <code>script.json</code> when the opened file is named <code>main.lua</code>.</li>
+<li>In <strong>Scripts</strong>, open <strong>In project</strong> and select <code>guide.chest</code>. You can also use <strong>Open…</strong> to open <code>main.lua</code> directly. Clear <strong>Live stand</strong>, select <code>object.interact</code> and click <strong>Reset</strong>, then press <code>F5</code>.</li>
+<li>Expect <code>target MapLocator_TREASURE_3 11000003</code> in the log. Exporting produces <code>Export/Lua/guide.chest-1.0.0.svsmod</code> with two payload files. In-game use requires the <a href="script-packages.html">Lua runtime</a>.</li>
+</ol>
+<h3>What script.json supplies</h3>
+<p>The <code>target</code> object provides the local test data. The logged name comes from this object. This checks the condition and the API call. An actual interaction with the chest in the game needs its own test.</p>
+<div class="sample"><button class="copy" aria-label="Copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><pre><code class="language-json">{
+  &quot;format&quot;: 1,
+  &quot;id&quot;: &quot;guide.chest&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;enabled&quot;: true,
+  &quot;order&quot;: 0,
+  &quot;events&quot;: [
+    &quot;object.interact&quot;
+  ],
+  &quot;target&quot;: {
+    &quot;map&quot;: 108001,
+    &quot;id&quot;: 11000003,
+    &quot;name&quot;: &quot;MapLocator_TREASURE_3&quot;,
+    &quot;event&quot;: &quot;object.interact&quot;
+  }
+}
+</code></pre></div>
+<h3>How main.lua works</h3>
+<div class="sample"><button class="copy" aria-label="Copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><pre><code class="language-lua">svs.on(&quot;object.interact&quot;, function(e)
+    if e.map ~= 108001 or e.id ~= 11000003 then return end
+    local chest = svs.object.get(e.id)
+    if type(chest) == &quot;table&quot; then
+        print(&quot;target&quot;, chest.name, e.id)
+    end
+end)
+</code></pre></div>
+<p>In a <a href="script-local.html">new, unbound document</a> the default <code>e.id</code> is <code>110</code>. Pasting only <code>main.lua</code> causes the handler to return before <code>print</code>. To target another chest, copy the project under a new ID, check the map, key and name in <code>target</code>, then update both numbers in the Lua condition.</p>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The guide.chest project supplies the locator from script.json. The log shows the chest name and key."><img width="1080" height="850" loading="lazy" decoding="async" src="../wiki/media/en/chest-test.png" alt="The guide.chest project supplies the locator from script.json. The log shows the chest name and key."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/chest-test.png" data-gif="../wiki/media/en/chest-test.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>The guide.chest project supplies the locator from script.json. The log shows the chest name and key.</span></figcaption></figure><h2 id="s3"><a href="#s3">Convert two rules to Lua</a></h2>
 <p>In <strong>Encounter → Custom mechanics → Logic graph</strong>, use Dogoo <code>#110</code> for the example. Begin with an empty graph. Click <strong>+ Rule</strong> twice, connect <strong>Out</strong> on the first node to the input of the second, and set these fields.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>
@@ -128,13 +155,13 @@ end)
 <li>Inspect the handlers for <code>battle.start</code>, <code>battle.hit</code> and <code>timer</code>. The first resets the previous sample and counters. The others compare actual HP with the last sample and update timers. When the result changes, one <code>svs.battle.hp</code> command is queued.</li>
 <li>With <code>F5</code> the enemy stays at 288 HP and time 0. Use the <a href="script-worker.html">worker</a> for your own data. With a maximum of 288, a drop to 144 at one second and no further hits, expect commands setting HP to 196 and then 179.</li>
 </ol>
-<h2 id="s3"><a href="#s3">Conversion limits</a></h2>
+<h2 id="s4"><a href="#s4">Conversion limits</a></h2>
 <p>The graph accepts up to 12 rules. Generated scripts look up the enemy by ID. With several copies of the same enemy, check the target and use an <a href="script-snapshots.html">instance handle</a> for custom logic. Hit events and a one-second timer sample HP at a different frequency from built-in encounter rules.</p>
 <p>Save the original graph with <strong>Save file…</strong> before conversion. Arbitrary Lua cannot be imported back as nodes. Check the active encounter rules and separate Lua package to avoid applying one mechanic twice. See the <a href="world-rules.html">graph editor</a> for JSON and Python exchange.</p>
 </article>
 <div class="pager"><a href="script-profile.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><div><small>Previous</small>Profiler</div></a><a href="script-packages.html"><div><small>Next</small>Projects and packages</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
 <footer>Planeptune Studio · 0.1 Beta.1 <a href="script-graph.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Save Markdown</a></footer></main>
-<aside aria-label="On this page"><h3>On this page</h3><a href="#s1">Bind a message to a chest in Planeptower</a><a href="#s2">Convert two rules to Lua</a><a href="#s3">Conversion limits</a>
+<aside aria-label="On this page"><h3>On this page</h3><a href="#s1">Find the chest in Planeptower</a><a href="#s2">Load a complete binding and test with F5</a><a href="#s3">Convert two rules to Lua</a><a href="#s4">Conversion limits</a>
 <div class="extras"><a href="script-graph.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Save Markdown</a><a href="contents.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg> All articles</a></div></aside></div>
 <dialog id="find" aria-label="Search the wiki"><div class="query"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" aria-label="Search the wiki" autocomplete="off" placeholder="Try #6043 or enemy.spawn"><button class="mini close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="results"></div><div class="helpkeys"><span>↑ ↓ &nbsp;Select</span><span>Enter &nbsp;Open</span><span>Esc &nbsp;Close</span></div></dialog>
 <dialog id="zoom" aria-label="Image"><div class="viewer"><div><span id="caption"></span><button aria-label="Close" class="mini close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><img id="shot" alt=""></div></dialog></body></html>

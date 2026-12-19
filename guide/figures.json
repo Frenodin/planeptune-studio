@@ -1464,5 +1464,35 @@
       "en": "The console stores 7 under scan.110. Running the handler in the same document then prints sample 8 HP 288.",
       "gif": true
     }
+  ],
+  "script-graph": [
+    {
+      "src": "chest-lookup",
+      "after": 1,
+      "ru": "Сундук в вестибюле. После нажатия кнопки справа появляется ключ 11000003. Проверьте его перед выходом из окна.",
+      "en": "The chest on the entrance floor. Clicking the button on the right shows key 11000003. Check it before leaving the window.",
+      "gif": true
+    },
+    {
+      "src": "chest-test",
+      "after": 2,
+      "ru": "Проект guide.chest передаёт локатор из script.json. В журнале видны имя сундука и ключ.",
+      "en": "The guide.chest project supplies the locator from script.json. The log shows the chest name and key.",
+      "gif": true
+    }
+  ],
+  "story-stage": [
+    {
+      "src": "stage-flat",
+      "after": 1,
+      "ru": "Сцена #10020, вторая реплика. При выключенном 3D остаются фон, текст и портрет собеседницы.",
+      "en": "Scene #10020, second line. With 3D off, you can still inspect the backdrop, text and portrait."
+    },
+    {
+      "src": "stage-model",
+      "after": 2,
+      "ru": "Та же реплика с моделью Непгир после восстановления исходной камеры. Номер 22 внизу — строка необработанной сцены.",
+      "en": "The same line with Nepgear’s model after a camera reset. The counter at the bottom shows row 22 of the original scene."
+    }
   ]
 }

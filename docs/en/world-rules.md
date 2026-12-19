@@ -66,4 +66,4 @@ Run `python cycle.py` in that folder and import the result into Studio. The `whe
 
 ### Send to Lua
 
-[**Create Lua script**](script-graph.md) sends the current graph and the clone's game ID to the script editor. This closes the graph and skips **Apply**. Save the graph file first. If you change the clone's ID, update the script target. If you choose to run the mechanic through Lua, remove its duplicate from the enemy form before building so two handlers do not change HP simultaneously.
+[**Create Lua script**](script-graph.md#s3) sends the current graph and the clone's game ID to the script editor. This closes the graph and skips **Apply**. Save the graph file first. If you change the clone's ID, update the script target. If you choose to run the mechanic through Lua, remove its duplicate from the enemy form before building so two handlers do not change HP simultaneously.

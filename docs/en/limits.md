@@ -23,6 +23,8 @@ This guide covers [v0.1-beta.1](https://github.com/Frenodin/planeptune-studio/re
 
 ## Existing maps and new worlds
 
+In **Map objects** the Lua button shows the key, but leaving 3D can return you to the previous document. Check the ID before replacing any code. [The chest example](script-graph.md#s2) opens through **In project** and supplies both files needed for the test.
+
 A stock map contains locators, triggers and components with no geometry of their own. Proxy models help select them. Use [layers and links](world-map.md) to identify their purpose. Multiple encounter variants may share a spawn point.
 
 On a [custom map](world-sections.md) you can test walkability and events in [Play Mode](world-play.md). To enter it from the game, also verify the entrance link, section ID and exported package contents. The built-in test does not simulate the entire Unity game.
