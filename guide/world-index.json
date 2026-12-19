@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "world-map",
+    "ru": "Объекты карты",
+    "en": "Map objects",
+    "group": "world"
+  },
+  {
+    "slug": "world-camera",
+    "ru": "Камера и сравнение кадров",
+    "en": "Camera and frame comparison",
+    "group": "world"
+  },
+  {
+    "slug": "world-transform",
+    "ru": "Преобразования и группы",
+    "en": "Transforms and groups",
+    "group": "world"
+  },
+  {
+    "slug": "world-instances",
+    "ru": "Копии и кисть декораций",
+    "en": "Copies and decoration brush",
+    "group": "world"
+  },
+  {
+    "slug": "world-loot",
+    "ru": "Содержимое сундуков",
+    "en": "Chest contents",
+    "group": "world"
+  },
+  {
+    "slug": "world-triggers",
+    "ru": "Триггеры и переходы",
+    "en": "Triggers and travel links",
+    "group": "world"
+  },
+  {
+    "slug": "world-routes",
+    "ru": "Маршруты персонажей",
+    "en": "Character routes",
+    "group": "world"
+  },
+  {
+    "slug": "world-areas",
+    "ru": "Локации и освещение",
+    "en": "Custom areas and lighting",
+    "group": "world"
+  },
+  {
+    "slug": "world-sections",
+    "ru": "Своя карта и рельеф",
+    "en": "Custom maps and terrain",
+    "group": "world"
+  },
+  {
+    "slug": "world-navigation",
+    "ru": "Проходимость и NavMesh",
+    "en": "Walkability and NavMesh",
+    "group": "world"
+  },
+  {
+    "slug": "world-actors",
+    "ru": "Объекты и события участка",
+    "en": "Section objects and events",
+    "group": "world"
+  },
+  {
+    "slug": "world-play",
+    "ru": "Play Mode и порталы",
+    "en": "Play Mode and portals",
+    "group": "world"
+  },
+  {
+    "slug": "world-export",
+    "ru": "Экспорт участков",
+    "en": "Exporting sections",
+    "group": "world"
+  },
+  {
+    "slug": "world-encounter",
+    "ru": "Встречи и состав",
+    "en": "Encounters and rosters",
+    "group": "encounters"
+  },
+  {
+    "slug": "world-enemy",
+    "ru": "Копия противника",
+    "en": "Enemy clones",
+    "group": "encounters"
+  },
+  {
+    "slug": "world-formation",
+    "ru": "Арена и расстановка в 3D",
+    "en": "Arena and 3D placement",
+    "group": "encounters"
+  },
+  {
+    "slug": "world-balance",
+    "ru": "Сложность и фазы",
+    "en": "Difficulty and phases",
+    "group": "encounters"
+  },
+  {
+    "slug": "world-rules",
+    "ru": "Свои механики и граф",
+    "en": "Custom mechanics and graph",
+    "group": "encounters"
+  },
+  {
+    "slug": "world-battle",
+    "ru": "Проверка боя и нагрузки",
+    "en": "Battle and load tests",
+    "group": "encounters"
+  }
+]

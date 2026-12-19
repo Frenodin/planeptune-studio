@@ -1,0 +1,110 @@
+[
+  [
+    "start",
+    "Начало работы",
+    "Getting started",
+    "BookOpen"
+  ],
+  [
+    "catalog",
+    "Каталог и поиск",
+    "Catalog & search",
+    "Search"
+  ],
+  [
+    "projects",
+    "Проекты",
+    "Projects",
+    "FolderOpen"
+  ],
+  [
+    "mods",
+    "Моды и профили",
+    "Mods & profiles",
+    "Layers"
+  ],
+  [
+    "heroes",
+    "Персонажи и бой",
+    "Characters & combat",
+    "Swords"
+  ],
+  [
+    "models",
+    "Модели и анимация",
+    "Models & animation",
+    "Box"
+  ],
+  [
+    "items",
+    "Вещи и магазины",
+    "Items & shops",
+    "ShoppingBag"
+  ],
+  [
+    "world",
+    "Редактор мира",
+    "World editor",
+    "Map"
+  ],
+  [
+    "encounters",
+    "Встречи и враги",
+    "Encounters & enemies",
+    "Crosshair"
+  ],
+  [
+    "story",
+    "Сюжет и квесты",
+    "Story & quests",
+    "MessagesSquare"
+  ],
+  [
+    "media",
+    "Звук и видео",
+    "Audio & video",
+    "Film"
+  ],
+  [
+    "import",
+    "Межигровой импорт",
+    "Cross-game import",
+    "PackageOpen"
+  ],
+  [
+    "games",
+    "Игры и платформы",
+    "Games & platforms",
+    "Gamepad2"
+  ],
+  [
+    "scripts",
+    "Скрипты Lua",
+    "Lua scripting",
+    "CodeXml"
+  ],
+  [
+    "sdk",
+    "API и расширения",
+    "API & extensions",
+    "Blocks"
+  ],
+  [
+    "settings",
+    "Настройки",
+    "Settings",
+    "Settings2"
+  ],
+  [
+    "support",
+    "Диагностика",
+    "Troubleshooting",
+    "LifeBuoy"
+  ],
+  [
+    "reference",
+    "Справочник",
+    "Reference",
+    "LibraryBig"
+  ]
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "slug": "import-start",
+    "ru": "Импорт из других игр",
+    "en": "Import from other games",
+    "group": "import"
+  },
+  {
+    "slug": "import-support",
+    "ru": "Совместимость по играм",
+    "en": "Game compatibility",
+    "group": "import"
+  },
+  {
+    "slug": "import-browser",
+    "ru": "Каталог и поиск",
+    "en": "Browser and search",
+    "group": "import"
+  },
+  {
+    "slug": "import-links",
+    "ru": "Связанные файлы",
+    "en": "Related files",
+    "group": "import"
+  },
+  {
+    "slug": "import-models",
+    "ru": "Модели и текстуры",
+    "en": "Models and textures",
+    "group": "import"
+  },
+  {
+    "slug": "import-gallery",
+    "ru": "Галереи и миниатюры",
+    "en": "Galleries and thumbnails",
+    "group": "import"
+  },
+  {
+    "slug": "import-items",
+    "ru": "Предметы и DLC",
+    "en": "Items and DLC",
+    "group": "import"
+  },
+  {
+    "slug": "import-data",
+    "ru": "Таблицы, узлы и команды",
+    "en": "Tables, nodes and commands",
+    "group": "import"
+  },
+  {
+    "slug": "import-heroes",
+    "ru": "Герои и формы",
+    "en": "Characters and forms",
+    "group": "import"
+  },
+  {
+    "slug": "import-sets",
+    "ru": "Экипировка и примерка",
+    "en": "Equipment and fitting",
+    "group": "import"
+  },
+  {
+    "slug": "import-motion",
+    "ru": "Движение и мимика",
+    "en": "Motion and expressions",
+    "group": "import"
+  },
+  {
+    "slug": "import-bones",
+    "ru": "Карта костей",
+    "en": "Bone mapping",
+    "group": "import"
+  },
+  {
+    "slug": "import-combat",
+    "ru": "Боевые движения и рост",
+    "en": "Combat moves and growth",
+    "group": "import"
+  },
+  {
+    "slug": "import-maps",
+    "ru": "Импорт локаций",
+    "en": "Importing maps",
+    "group": "import"
+  },
+  {
+    "slug": "import-media",
+    "ru": "Звук, голоса и видео",
+    "en": "Audio, voices and video",
+    "group": "import"
+  },
+  {
+    "slug": "import-issues",
+    "ru": "Диагностика импорта",
+    "en": "Import troubleshooting",
+    "group": "import"
+  },
+  {
+    "slug": "import-rebirth1",
+    "ru": "PC · Re;Birth1",
+    "en": "PC · Re;Birth1",
+    "group": "games"
+  },
+  {
+    "slug": "import-rebirth2",
+    "ru": "PC · Re;Birth2",
+    "en": "PC · Re;Birth2",
+    "group": "games"
+  },
+  {
+    "slug": "import-rebirth3",
+    "ru": "PC · Re;Birth3",
+    "en": "PC · Re;Birth3",
+    "group": "games"
+  },
+  {
+    "slug": "import-vii",
+    "ru": "PC · Megadimension VII",
+    "en": "PC · Megadimension VII",
+    "group": "games"
+  },
+  {
+    "slug": "import-shg",
+    "ru": "PC · Sega Hard Girls",
+    "en": "PC · Sega Hard Girls",
+    "group": "games"
+  },
+  {
+    "slug": "import-game-maker",
+    "ru": "PC · Game Maker R:Evolution",
+    "en": "PC · Game Maker R:Evolution",
+    "group": "games"
+  },
+  {
+    "slug": "import-riders",
+    "ru": "PC · Riders VS Dogoos",
+    "en": "PC · Riders VS Dogoos",
+    "group": "games"
+  },
+  {
+    "slug": "import-action-u",
+    "ru": "PC · Action Unleashed",
+    "en": "PC · Action Unleashed",
+    "group": "games"
+  },
+  {
+    "slug": "import-megatag",
+    "ru": "PC · MegaTagmension",
+    "en": "PC · MegaTagmension",
+    "group": "games"
+  },
+  {
+    "slug": "import-ninja-wars",
+    "ru": "PC · Ninja Wars",
+    "en": "PC · Ninja Wars",
+    "group": "games"
+  },
+  {
+    "slug": "import-noire",
+    "ru": "PC · Hyperdevotion Noire",
+    "en": "PC · Hyperdevotion Noire",
+    "group": "games"
+  },
+  {
+    "slug": "import-virtual-stars",
+    "ru": "PC · Virtual Stars",
+    "en": "PC · Virtual Stars",
+    "group": "games"
+  },
+  {
+    "slug": "import-4go",
+    "ru": "PC · 4 Goddesses Online",
+    "en": "PC · 4 Goddesses Online",
+    "group": "games"
+  },
+  {
+    "slug": "import-ps3",
+    "ru": "PS3 · Neptunia (2010)",
+    "en": "PS3 · Neptunia (2010)",
+    "group": "games"
+  },
+  {
+    "slug": "import-mk2",
+    "ru": "PS3 · mk2",
+    "en": "PS3 · mk2",
+    "group": "games"
+  },
+  {
+    "slug": "import-victory",
+    "ru": "PS3 · Victory",
+    "en": "PS3 · Victory",
+    "group": "games"
+  },
+  {
+    "slug": "import-reverse",
+    "ru": "PS5 · ReVerse",
+    "en": "PS5 · ReVerse",
+    "group": "games"
+  },
+  {
+    "slug": "import-switch",
+    "ru": "Switch · Sisters VS Sisters",
+    "en": "Switch · Sisters VS Sisters",
+    "group": "games"
+  },
+  {
+    "slug": "import-unlimited",
+    "ru": "Switch · Unlimited",
+    "en": "Switch · Unlimited",
+    "group": "games"
+  }
+]

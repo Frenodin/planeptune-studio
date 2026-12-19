@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "fields": [
+    {
+      "key": "captions",
+      "ru": "Показывать подписи",
+      "en": "Show captions",
+      "kind": "bool"
+    },
+    {
+      "key": "duration",
+      "ru": "Длительность, с",
+      "en": "Duration in seconds",
+      "kind": "int",
+      "min": 1,
+      "max": 15
+    },
+    {
+      "key": "corner",
+      "ru": "Положение",
+      "en": "Position",
+      "kind": "choice",
+      "choices": ["left", "right"]
+    }
+  ],
+  "values": {
+    "captions": true,
+    "duration": 4,
+    "corner": "left"
+  }
+}

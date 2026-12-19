@@ -1,5 +1,7 @@
 # Planeptune Studio 0.1 Beta.1
 
+**[Открыть Wiki](https://frenodin.github.io/planeptune-studio/ru/)** · [Первый мод](https://frenodin.github.io/planeptune-studio/ru/first-mod.html) · [Поддерживаемые игры](https://frenodin.github.io/planeptune-studio/ru/import-support.html) · [Файлы для практики](https://frenodin.github.io/planeptune-studio/ru/exercises.html) · [English Wiki](https://frenodin.github.io/planeptune-studio/en/)
+
 **[Скачать 0.1 Beta.1 для Windows x64 · ZIP](https://github.com/Frenodin/planeptune-studio/releases/download/v0.1-beta.1/Planeptune-Studio-0.1-Beta.1-Editor.zip)** · [Установка и примечания](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1) · [English](README.md)
 
 **Для первой установки** · [SVS Fix от Frenodin, установщик 1.0.1](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1) уже содержит BepInEx Unity IL2CPP. Если Studio распознала работающий плагин, этот шаг можно пропустить.

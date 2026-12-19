@@ -1,5 +1,7 @@
 # Planeptune Studio
 
+**[Open the Wiki](https://frenodin.github.io/planeptune-studio/en/)** · [First mod](https://frenodin.github.io/planeptune-studio/en/first-mod.html) · [Supported games](https://frenodin.github.io/planeptune-studio/en/import-support.html) · [Practice files](https://frenodin.github.io/planeptune-studio/en/exercises.html) · [Русская Wiki](https://frenodin.github.io/planeptune-studio/ru/)
+
 **[Download 0.1 Beta.1 for Windows x64 · ZIP](https://github.com/Frenodin/planeptune-studio/releases/download/v0.1-beta.1/Planeptune-Studio-0.1-Beta.1-Editor.zip)** · [Installation and release notes](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1) · [Русский](README.ru.md)
 
 **Required for a fresh installation** · [SVS Fix Setup 1.0.1 by Frenodin](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1) includes BepInEx Unity IL2CPP. Skip this step if Setup already recognizes your working plug-in.

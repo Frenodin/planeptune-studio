@@ -1,0 +1,10 @@
+{
+  "api": 1,
+  "ru": "До 9 уровня от 1650 HP",
+  "en": "Level 9 or below with at least 1650 HP",
+  "kind": "enemy",
+  "ids": [120, 121, 122, 130],
+  "levelMax": 9,
+  "stat": "hp",
+  "minimum": 1650
+}

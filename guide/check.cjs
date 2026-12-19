@@ -1,0 +1,81 @@
+'use strict'
+const fs=require('node:fs'),path=require('node:path')
+const root=path.resolve(process.argv[2]||path.join(__dirname,'../docs'))
+const read=f=>fs.readFileSync(path.join(root,f),'utf8')
+const langs=['ru','en']
+const slugs=fs.readdirSync(__dirname).filter(s=>s.endsWith('-index.json')).sort().flatMap(s=>JSON.parse(fs.readFileSync(path.join(__dirname,s),'utf8'))).map(q=>q.slug)
+const pages=['index.html','404.html',...langs.flatMap(l=>slugs.map(slug=>l+'/'+slug+'.html'))]
+const links=new Set(), files=new Map(), samples=new Set(), anchors=new Map(), problems=[]
+const check=(ok,message)=>{if(!ok)problems.push(message)}
+const list=dir=>fs.readdirSync(path.join(root,dir),{recursive:true,withFileTypes:true}).filter(d=>d.isFile()).map(d=>path.relative(root,path.join(d.parentPath,d.name)).replaceAll('\\','/'))
+const expected=new Set([...pages,'sitemap.xml','.nojekyll',...list('wiki'),...langs.flatMap(list)])
+function inspect(f){
+ const s=read(f)
+ check(!/[\uFFFD\u0000]|(?:^|\W)[a-z]:[\\/](?:Users[\\/]|CODEX-WORK|CLAUDE-WORK)|file:\/{2}|localhost:\d+|127\.0\.0\.1:\d+/i.test(s),f+' contains a machine path or bad character')
+ return s
+}
+for(const f of pages){
+ const s=inspect(f)
+ files.set(f,s)
+ const ids=Array.from(s.matchAll(/\sid="([^"]+)"/g),v=>v[1])
+ anchors.set(f,new Set(ids))
+ check(ids.length===anchors.get(f).size,'Duplicate ids in '+f)
+ check((s.match(/<h1>/g)||[]).length===1,'Missing or duplicate title in '+f)
+ if(f.includes('/')){
+  check(s.includes('<html lang="'+f.split('/')[0]+'"'),f+' language')
+  check((s.match(/aria-current="page"/g)||[]).length===1,f+' navigation')
+  check(s.includes('<article>')&&!s.includes('<!-- DIRECTORY -->'),f+' incomplete')
+  const md=inspect(f.replace('.html','.md'))
+  check((md.match(/^```/gm)||[]).length%2===0,f+' fenced code')
+  check((s.match(/<h2 id=/g)||[]).length===(md.match(/^## /gm)||[]).length,f+' heading count')
+  const content=s.split('<article>')[1].split('</article>')[0]
+  check(!/<(?:iframe|script|form)\b|\son[a-z]+="/i.test(content),f+' unexpected active markup')
+  if(f.startsWith('en/'))check(anchors.get('ru/'+f.slice(3)).size===anchors.get(f).size,f+' mismatched headings')
+ }
+}
+for(const [file,s] of files){
+ for(const [,url] of s.matchAll(/\s(?:href|src|data-(?:gif|poster))="([^"]*)"/g)){
+  if(/^https:\/\//.test(url))continue
+  if(/^mailto:/.test(url))continue
+  const [name,hash]=url.split('#')
+  const dest=name?path.posix.normalize(path.posix.join(path.posix.dirname(file),decodeURIComponent(name))):file
+  const link=dest+'#'+(hash||'')
+  if(links.has(link))continue
+  links.add(link)
+  check(expected.has(dest)&&fs.existsSync(path.join(root,dest)),file+' missing '+url)
+  if(hash)check(anchors.get(dest)?.has(hash),file+' invalid anchor '+url)
+  if(dest.startsWith('wiki/examples/'))samples.add(dest)
+ }
+}
+for(const lang of langs){
+ const index=JSON.parse(inspect(lang+'/search.js').replace(/^const chapters=/,'').replace(/;\s*$/,''))
+ const n=slugs.reduce((n,slug)=>n+(files.get(lang+'/'+slug+'.html').match(/<h2 id=/g)||[]).length+1,0)
+ check(index.length===n,'search section count '+lang)
+ for(const [url] of index){
+  const [href,hash]=url.split('#')
+  const a=anchors.get(lang+'/'+href)
+  check(a&&(!hash||a.has(hash)),'Invalid search target '+url)
+ }
+ for(const ext of ['.html','.md']){
+  const actual=list(lang).filter(f=>f.endsWith(ext))
+  check(actual.length===slugs.length,lang+' unexpected '+ext+' page count '+actual.length)
+ }
+ for(const [sample,slug,code,num] of [
+  ['stock.csv','project-tables','csv'],['early-hp.svsext.json','script-filters','json'],['radio.json','profile-schema','json'],['build_radio.py','profile-schema','python'],['HpMargin.cs','script-extension-api','csharp'],['scout.lua','script-start','lua'],['scout-runtime.lua','script-start','lua',1]
+ ]){
+  const source=read(lang+'/'+slug+'.md').replaceAll('\r\n','\n').split('```'+code+'\n')[(num||0)+1]?.split('\n```')[0]
+  check(source?.trim()===read('wiki/examples/'+sample).replaceAll('\r\n','\n').trim(),'Sample mismatch '+lang+' '+sample)
+ }
+ console.log(lang,slugs.length,'articles,',n,'indexed sections')
+}
+const images=list('wiki/media')
+for(const f of [...images,...list('wiki/examples')])check(links.has(f+'#'),'Unreferenced file '+f)
+for(const f of images){
+ const data=fs.readFileSync(path.join(root,f))
+ const ok=f.endsWith('.gif')?data.subarray(0,4).toString()==='GIF8'&&data[data.length-1]===59:f.endsWith('.png')&&data.readUInt32BE(0)===0x89504e47
+ check(ok,'Bad image '+f)
+}
+check((read('sitemap.xml').match(/<url>/g)||[]).length===2*slugs.length,'sitemap count')
+console.log(links.size,'distinct local link targets,',images.length,'media files,',samples.size,'downloads')
+if(problems.length){console.error(problems.slice(0,70).join('\n'),'\nTotal issues:',problems.length);process.exitCode=1}
+else console.log('Wiki checks passed.')

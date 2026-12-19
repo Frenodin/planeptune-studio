@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "story-quests",
+    "ru": "Карточка квеста",
+    "en": "Quest card",
+    "group": "story"
+  },
+  {
+    "slug": "story-conditions",
+    "ru": "Условия и цели",
+    "en": "Conditions and objectives",
+    "group": "story"
+  },
+  {
+    "slug": "story-rewards",
+    "ru": "Награды квестов",
+    "en": "Quest rewards",
+    "group": "story"
+  },
+  {
+    "slug": "story-chains",
+    "ru": "Проверка цепочек",
+    "en": "Checking quest chains",
+    "group": "story"
+  },
+  {
+    "slug": "story-dialogue",
+    "ru": "Реплики и озвучка",
+    "en": "Dialogue and voice IDs",
+    "group": "story"
+  },
+  {
+    "slug": "story-layout",
+    "ru": "Сравнение и вёрстка",
+    "en": "Comparison and layout",
+    "group": "story"
+  },
+  {
+    "slug": "story-commands",
+    "ru": "Команды сцены",
+    "en": "Scene commands",
+    "group": "story"
+  },
+  {
+    "slug": "story-player",
+    "ru": "Просмотр и журнал",
+    "en": "Playback and trace",
+    "group": "story"
+  },
+  {
+    "slug": "story-stage",
+    "ru": "Камера, актёры и эффекты",
+    "en": "Camera, actors and effects",
+    "group": "story"
+  },
+  {
+    "slug": "story-custom",
+    "ru": "Свой квест и сцена",
+    "en": "Custom quest and scene",
+    "group": "story"
+  },
+  {
+    "slug": "story-board",
+    "ru": "Постановка и ветвление",
+    "en": "Staging and branching",
+    "group": "story"
+  },
+  {
+    "slug": "story-voice",
+    "ru": "Записи голоса",
+    "en": "Voice clips",
+    "group": "media"
+  },
+  {
+    "slug": "story-audio",
+    "ru": "Музыка и звуки",
+    "en": "Music and sound",
+    "group": "media"
+  },
+  {
+    "slug": "story-movies",
+    "ru": "Видеоролики",
+    "en": "Movies",
+    "group": "media"
+  }
+]

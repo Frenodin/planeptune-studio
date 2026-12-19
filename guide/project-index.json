@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "project-start",
+    "ru": "Проект мода",
+    "en": "Mod project",
+    "group": "projects"
+  },
+  {
+    "slug": "project-practice",
+    "ru": "Учебная копия",
+    "en": "Training copy",
+    "group": "projects"
+  },
+  {
+    "slug": "project-records",
+    "ru": "Редактор записей",
+    "en": "Record editor",
+    "group": "projects"
+  },
+  {
+    "slug": "project-tables",
+    "ru": "Обмен CSV и TSV",
+    "en": "CSV and TSV exchange",
+    "group": "projects"
+  },
+  {
+    "slug": "project-camera",
+    "ru": "Боевые камеры",
+    "en": "Battle cameras",
+    "group": "projects"
+  },
+  {
+    "slug": "project-templates",
+    "ru": "Шаблоны",
+    "en": "Templates",
+    "group": "projects"
+  },
+  {
+    "slug": "project-ids",
+    "ru": "Смена ID",
+    "en": "Change IDs",
+    "group": "projects"
+  },
+  {
+    "slug": "project-history",
+    "ru": "История и черновики",
+    "en": "History and drafts",
+    "group": "projects"
+  },
+  {
+    "slug": "project-versions",
+    "ru": "Именованные версии",
+    "en": "Named versions",
+    "group": "projects"
+  },
+  {
+    "slug": "project-relink",
+    "ru": "Перенос и ресурсы",
+    "en": "Move and relink",
+    "group": "projects"
+  },
+  {
+    "slug": "project-review",
+    "ru": "Проверка проекта",
+    "en": "Project review",
+    "group": "projects"
+  },
+  {
+    "slug": "project-build",
+    "ru": "Сборка и конфликты",
+    "en": "Builds and conflicts",
+    "group": "projects"
+  },
+  {
+    "slug": "project-cli",
+    "ru": "Сборка из консоли",
+    "en": "Command-line builds",
+    "group": "projects"
+  },
+  {
+    "slug": "project-diagnostics",
+    "ru": "Диагностика проекта",
+    "en": "Project diagnostics",
+    "group": "projects"
+  },
+  {
+    "slug": "project-saves",
+    "ru": "Влияние на сохранения",
+    "en": "Save impact",
+    "group": "projects"
+  }
+]

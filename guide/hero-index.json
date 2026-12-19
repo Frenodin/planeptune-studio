@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "hero-cards",
+    "ru": "Герои и противники",
+    "en": "Heroes and enemies",
+    "group": "heroes"
+  },
+  {
+    "slug": "hero-wizard",
+    "ru": "Мастер героя",
+    "en": "Hero wizard",
+    "group": "heroes"
+  },
+  {
+    "slug": "hero-combat",
+    "ru": "Развитие и тактика",
+    "en": "Growth and tactics",
+    "group": "heroes"
+  },
+  {
+    "slug": "hero-forms",
+    "ru": "Модели и формы",
+    "en": "Models and forms",
+    "group": "heroes"
+  },
+  {
+    "slug": "hero-media",
+    "ru": "Портреты и голос",
+    "en": "Portraits and voice",
+    "group": "heroes"
+  },
+  {
+    "slug": "hero-ai",
+    "ru": "Поведение противников",
+    "en": "Enemy behaviour",
+    "group": "heroes"
+  },
+  {
+    "slug": "hero-viewer",
+    "ru": "Просмотр и сравнение 3D",
+    "en": "3D viewer and comparison",
+    "group": "models"
+  },
+  {
+    "slug": "hero-fitting",
+    "ru": "Примерка SvS",
+    "en": "SvS try-on",
+    "group": "models"
+  },
+  {
+    "slug": "hero-looks",
+    "ru": "Облик и процессоры HDD",
+    "en": "HDD looks and processors",
+    "group": "models"
+  },
+  {
+    "slug": "hero-transformation",
+    "ru": "Превращение и бой",
+    "en": "Transformation and combat",
+    "group": "models"
+  },
+  {
+    "slug": "hero-materials",
+    "ru": "Материалы и текстуры",
+    "en": "Materials and textures",
+    "group": "models"
+  },
+  {
+    "slug": "hero-motion",
+    "ru": "Анимации и клипы",
+    "en": "Animation and clips",
+    "group": "models"
+  },
+  {
+    "slug": "hero-blender",
+    "ru": "Обмен с Blender",
+    "en": "Blender exchange",
+    "group": "models"
+  },
+  {
+    "slug": "hero-rig",
+    "ru": "Скелет и кисть весов",
+    "en": "Rig and weight brush",
+    "group": "models"
+  },
+  {
+    "slug": "hero-items",
+    "ru": "Правка предметов",
+    "en": "Edit items",
+    "group": "items"
+  },
+  {
+    "slug": "hero-gear",
+    "ru": "Новая экипировка",
+    "en": "Custom equipment",
+    "group": "items"
+  },
+  {
+    "slug": "hero-shops",
+    "ru": "Магазины и цены",
+    "en": "Shops and prices",
+    "group": "items"
+  },
+  {
+    "slug": "hero-skills",
+    "ru": "Назначение навыков",
+    "en": "Assign skills",
+    "group": "items"
+  },
+  {
+    "slug": "hero-exe",
+    "ru": "Новый навык и EXE",
+    "en": "New skills and EXE",
+    "group": "items"
+  },
+  {
+    "slug": "hero-skill-test",
+    "ru": "Проверка приёма в бою",
+    "en": "Test a skill in battle",
+    "group": "items"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "commands",
+    "ru": "Командная строка менеджера",
+    "en": "Manager command line",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-library",
+    "ru": "Профили и порядок",
+    "en": "Profiles and order",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-import",
+    "ru": "Импорт и очередь",
+    "en": "Import and queue",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-settings",
+    "ru": "Доверие, настройки, конфликты",
+    "en": "Trust, settings and conflicts",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-updates",
+    "ru": "Замена файла и .svsdelta",
+    "en": "File updates and .svsdelta",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-exchange",
+    "ru": "Снимки, списки и экспорт",
+    "en": "Snapshots, lists and export",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-saves",
+    "ru": "Сохранения и зависимости",
+    "en": "Saves and dependencies",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-stand",
+    "ru": "Стенд, откат и диагностика",
+    "en": "Stand, rollback and diagnosis",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-storage",
+    "ru": "Очистка и перенос",
+    "en": "Cleanup and relocation",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-legacy",
+    "ru": "Планы и файловые профили",
+    "en": "Plans and file-based profiles",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-archives",
+    "ru": "Игровые архивы",
+    "en": "Game archives",
+    "group": "reference"
+  },
+  {
+    "slug": "cli-services",
+    "ru": "Служебные команды",
+    "en": "Service commands",
+    "group": "reference"
+  }
+]

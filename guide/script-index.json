@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "script-start",
+    "ru": "Первый скрипт Lua",
+    "en": "First Lua script",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-editor",
+    "ru": "Редактор и справка",
+    "en": "Editor and reference",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-local",
+    "ru": "Локальная проверка",
+    "en": "Local tests",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-console",
+    "ru": "Консоль и стенд",
+    "en": "Console and live stand",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-debug",
+    "ru": "Точки и переменные",
+    "en": "Breakpoints and variables",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-profile",
+    "ru": "Профилировщик",
+    "en": "Profiler",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-graph",
+    "ru": "Объекты и схема боя",
+    "en": "Objects and battle graph",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-packages",
+    "ru": "Проекты и пакеты",
+    "en": "Projects and packages",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-events",
+    "ru": "Все 21 событие",
+    "en": "All 21 events",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-snapshots",
+    "ru": "Снимок мира и get",
+    "en": "World snapshot and get",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-state",
+    "ru": "Состояние и сообщения",
+    "en": "State and messages",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-combat",
+    "ru": "Герой, бой и инвентарь",
+    "en": "Hero, combat and inventory",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-routes",
+    "ru": "Локаторы и маршруты",
+    "en": "Locators and routes",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-panels",
+    "ru": "Панели и кнопки",
+    "en": "Panels and buttons",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-quests",
+    "ru": "Задания и награды",
+    "en": "Quests and rewards",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-scenes",
+    "ru": "Сцены, камера и звук",
+    "en": "Scenes, camera and sound",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-limits",
+    "ru": "Ограничения и ошибки",
+    "en": "Limits and errors",
+    "group": "scripts"
+  },
+  {
+    "slug": "script-sdk",
+    "ru": "Выбор SDK",
+    "en": "Choosing an SDK",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-api",
+    "ru": "Сигнатуры Lua",
+    "en": "Lua signatures",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-worker",
+    "ru": "Проверка из командной строки",
+    "en": "Command-line testing",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-filters",
+    "ru": "Фильтры каталога",
+    "en": "Catalog filters",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-extensions",
+    "ru": "Расширения на C#",
+    "en": "C# extensions",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-extension-api",
+    "ru": "Контракт API 2",
+    "en": "API 2 contract",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-signing",
+    "ru": "Подпись своего пакета",
+    "en": "Signing your package",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-runtime",
+    "ru": "Сборка игровых модулей",
+    "en": "Building runtime plugins",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-plugin",
+    "ru": "API игровых модулей",
+    "en": "Runtime plugin API",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-adapters",
+    "ru": "Игровые адаптеры",
+    "en": "Game adapters",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-actors-api",
+    "ru": "API героев и противников",
+    "en": "Hero and enemy APIs",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-gear-api",
+    "ru": "API предметов и навыков",
+    "en": "Item and skill APIs",
+    "group": "sdk"
+  },
+  {
+    "slug": "script-story-api",
+    "ru": "API заданий и диалогов",
+    "en": "Quest and dialogue APIs",
+    "group": "sdk"
+  }
+]

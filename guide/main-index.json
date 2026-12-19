@@ -1,0 +1,224 @@
+[
+  {
+    "slug": "index",
+    "ru": "Обзор",
+    "en": "Overview",
+    "group": "start"
+  },
+  {
+    "slug": "install",
+    "ru": "Установка и обновление",
+    "en": "Install & update",
+    "group": "start"
+  },
+  {
+    "slug": "first-mod",
+    "ru": "Первый мод",
+    "en": "First mod",
+    "group": "start"
+  },
+  {
+    "slug": "lessons",
+    "ru": "Встроенные уроки",
+    "en": "Guided lessons",
+    "group": "start"
+  },
+  {
+    "slug": "exercises",
+    "group": "start",
+    "ru": "Файлы для практики",
+    "en": "Practice files"
+  },
+  {
+    "slug": "workflow",
+    "ru": "Что и где сохраняется",
+    "en": "Where changes go",
+    "group": "start"
+  },
+  {
+    "slug": "contents",
+    "ru": "Все статьи",
+    "en": "All articles",
+    "group": "start"
+  },
+  {
+    "slug": "catalog",
+    "ru": "Рабочее окно",
+    "en": "Editor workspace",
+    "group": "catalog"
+  },
+  {
+    "slug": "collections",
+    "ru": "Вкладки и коллекции",
+    "en": "Tabs & collections",
+    "group": "catalog"
+  },
+  {
+    "slug": "compare",
+    "ru": "Сравнение карточек",
+    "en": "Compare records",
+    "group": "catalog"
+  },
+  {
+    "slug": "assets",
+    "ru": "Браузер ресурсов",
+    "en": "Asset browser",
+    "group": "catalog"
+  },
+  {
+    "slug": "global-search",
+    "ru": "Общий поиск",
+    "en": "Global search",
+    "group": "catalog"
+  },
+  {
+    "slug": "manager",
+    "ru": "Главное окно",
+    "en": "Manager overview",
+    "group": "mods"
+  },
+  {
+    "slug": "library",
+    "ru": "Библиотека .svsmod",
+    "en": "The .svsmod library",
+    "group": "mods"
+  },
+  {
+    "slug": "profiles",
+    "ru": "Профили и порядок",
+    "en": "Profiles & load order",
+    "group": "mods"
+  },
+  {
+    "slug": "dependency",
+    "ru": "Зависимости и граф",
+    "en": "Dependencies & graph",
+    "group": "mods"
+  },
+  {
+    "slug": "trust",
+    "ru": "Доверие к коду",
+    "en": "Trusting code",
+    "group": "mods"
+  },
+  {
+    "slug": "conflicts",
+    "ru": "Объединение правок",
+    "en": "Merging edits",
+    "group": "mods"
+  },
+  {
+    "slug": "deployment",
+    "ru": "Применение и откат",
+    "en": "Apply & roll back",
+    "group": "mods"
+  },
+  {
+    "slug": "snapshots",
+    "ru": "Снимки и сравнение",
+    "en": "Compare snapshots",
+    "group": "mods"
+  },
+  {
+    "slug": "updates",
+    "ru": "Версии и обновления",
+    "en": "Versions & updates",
+    "group": "mods"
+  },
+  {
+    "slug": "transfer",
+    "ru": "Обмен сборками",
+    "en": "Sharing a mod list",
+    "group": "mods"
+  },
+  {
+    "slug": "profiles-data",
+    "ru": "Настройки и сохранения",
+    "en": "Settings & saves",
+    "group": "mods"
+  },
+  {
+    "slug": "profile-schema",
+    "ru": "Настройки своего мода",
+    "en": "Define mod settings",
+    "group": "mods"
+  },
+  {
+    "slug": "diagnosis",
+    "ru": "Поиск проблемного мода",
+    "en": "Find a faulty mod",
+    "group": "mods"
+  },
+  {
+    "slug": "storage",
+    "ru": "Место и перенос",
+    "en": "Space & relocation",
+    "group": "mods"
+  },
+  {
+    "slug": "settings",
+    "ru": "Общие и пути",
+    "en": "General & paths",
+    "group": "settings"
+  },
+  {
+    "slug": "stand",
+    "ru": "Тестовые клиенты",
+    "en": "Test clients",
+    "group": "settings"
+  },
+  {
+    "slug": "graphics",
+    "ru": "Графика и FPS",
+    "en": "Graphics & FPS",
+    "group": "settings"
+  },
+  {
+    "slug": "monitor",
+    "ru": "Монитор и измерения",
+    "en": "Monitor & metrics",
+    "group": "settings"
+  },
+  {
+    "slug": "keys",
+    "ru": "Горячие клавиши",
+    "en": "Shortcuts",
+    "group": "settings"
+  },
+  {
+    "slug": "errors",
+    "ru": "Ошибки запуска",
+    "en": "Startup errors",
+    "group": "support"
+  },
+  {
+    "slug": "recovery",
+    "ru": "Копии и восстановление",
+    "en": "Backup & recovery",
+    "group": "support"
+  },
+  {
+    "slug": "reports",
+    "ru": "Журналы и обращения",
+    "en": "Logs & issue reports",
+    "group": "support"
+  },
+  {
+    "slug": "layout",
+    "ru": "Файлы и форматы",
+    "en": "Files & formats",
+    "group": "reference"
+  },
+  {
+    "slug": "limits",
+    "ru": "Границы бета-версии",
+    "en": "Beta limitations",
+    "group": "reference"
+  },
+  {
+    "slug": "glossary",
+    "ru": "Словарь",
+    "en": "Glossary",
+    "group": "reference"
+  }
+]
