@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-voice.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-voice.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Preview and replace a voice clip · Planeptune Studio"><meta property="og:description" content="Nepgear's second line has voice ID 000010020050001. After you change the words to “Is this really the right place?”, the recording still says the original line. You can assign your own CRI HCA recording here. First check whether both language versions share the same file.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/voice-tools.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -46,7 +46,7 @@
 <li>Click <strong>▶ Play</strong>. If an override exists, you will hear it. The status identifies the version and shows the duration to the nearest millisecond.</li>
 </ol>
 <p>The panel is hidden if the voice ID is missing or <code>0</code>. The replacement controls require an existing clip. For gameplay voice lines on a custom character, use <a href="hero-media.html">WAV in the hero wizard</a>.</p>
-<h2 id="s2"><a href="#s2">Check which languages use the clip</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Original voice, file selection and replacement for the selected line."><img width="1040" height="717" loading="lazy" decoding="async" src="../wiki/media/en/voice-tools.png" alt="Original voice, file selection and replacement for the selected line."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Original voice, file selection and replacement for the selected line.</span></figcaption></figure><h2 id="s2"><a href="#s2">Check which languages use the clip</a></h2>
 <p>Studio pads the number on the left to 15 digits and looks in the archive&#39;s <code>Scenario</code> and <code>Skit</code> directories. The Russian interface uses the shared path. The English interface prefers <code>Language/EN</code> and falls back to the shared recording. For a given language, a matching <code>Patch</code> entry takes priority.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>

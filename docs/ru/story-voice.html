@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-voice.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-voice.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Прослушайте и замените голос в реплике · Planeptune Studio"><meta property="og:description" content="У второй реплики Непгир есть запись 000010020050001. После замены фразы на «Мы точно там, где должны быть?..» голос по-прежнему произносит исходный текст. Для этой строки можно назначить собственную запись CRI HCA. Сначала выясните, используют ли обе языковые версии один файл.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/voice-tools.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -46,7 +46,7 @@
 <li>Нажмите <strong>▶ Слушать</strong>. При наличии замены прозвучит она. Состояние укажет, что воспроизводится, и покажет длительность с точностью до тысячной секунды.</li>
 </ol>
 <p>Если голосового ID у реплики нет или он равен <code>0</code>, панель скрыта. В таком случае команда замены существующей записи недоступна. Для реплик игровых действий у собственного героя используется другой инструмент и формат <a href="hero-media.html">WAV в мастере героя</a>.</p>
-<h2 id="s2"><a href="#s2">Проверьте, где используется голос</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Оригинал, выбор файла и замена голоса для выделенной реплики."><img width="1040" height="717" loading="lazy" decoding="async" src="../wiki/media/ru/voice-tools.png" alt="Оригинал, выбор файла и замена голоса для выделенной реплики."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Оригинал, выбор файла и замена голоса для выделенной реплики.</span></figcaption></figure><h2 id="s2"><a href="#s2">Проверьте, где используется голос</a></h2>
 <p>Studio дополняет номер слева нулями до 15 цифр и ищет файл в ветках <code>Scenario</code> и <code>Skit</code> архива. В русской версии используется общий путь. В английской приоритет у <code>Language/EN</code>, а при его отсутствии используется общая запись. Из нескольких подходящих вариантов одного языка преимущество у версии из <code>Patch</code>.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>

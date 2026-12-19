@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-chains.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-chains.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Find a broken quest chain · Planeptune Studio"><meta property="og:description" content="When a quest fails to appear, check whether the player can satisfy its prerequisites. Quest chains reads saved records, shows mandatory links and separates the root problem from branches that depend on it. No game launch is needed.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/quest-chain.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -41,7 +41,7 @@
 <h2 id="s1"><a href="#s1">Open the check</a></h2>
 <p>Click <strong>Check quest chains…</strong> on the <a href="story-quests.html">card</a>. The list opens on the selected quest. A second entry point is <strong>Mod project → Quest chains…</strong> for the selected project. To edit from the results, open that project in the editor. If a different project is active, <strong>Open record</strong> may be unavailable.</p>
 <p>Enter an ID with or without <code>#</code> or part of the title. Check the source, status, conditions and <strong>Path to condition</strong> on the right. Read the path from the selected entry towards its prerequisite. <strong>Related records</strong> buttons clear the filter and jump to a linked quest. <strong>Open record</strong> takes you to the original quest card or the <a href="story-custom.html">custom story</a> editor.</p>
-<h2 id="s2"><a href="#s2">Walk through 1040 → 1030 → 1020</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Checking quest chains with record #1020 selected."><img width="994" height="623" loading="lazy" decoding="async" src="../wiki/media/en/quest-chain.png" alt="Checking quest chains with record #1020 selected."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Checking quest chains with record #1020 selected.</span></figcaption></figure><h2 id="s2"><a href="#s2">Walk through 1040 → 1030 → 1020</a></h2>
 <p>Quest <code>#1040</code> triggers on completion of <code>#1030</code>. In turn, <code>#1030</code> triggers on completion of <code>#1020</code>. The latter needs <code>#1010</code> first. Follow the related records to find that sequence.</p>
 <p>To see the difference between a cycle and a blocked branch, make a separate practice copy with no prior edits to <code>#1020</code>. Save this exercise only in that copy.</p>
 <ol>

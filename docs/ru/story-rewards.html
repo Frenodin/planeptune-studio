@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-rewards.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-rewards.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Измените награду квеста и сохраните цель · Planeptune Studio"><meta property="og:description" content="У поручения #2030001 сократилась цель. Теперь уменьшим награду с пяти единиц Лечебной травы до трёх. Условия и награды сохраняются в разных документах. Для итоговой сборки обе правки должны попасть в одну таблицу.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/deer-reward.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -68,7 +68,7 @@
 </tr>
 </tbody></table></div>
 <p>Например, у квеста <code>#20</code> в сцене <code>#20</code> исходная строка 438 выдаёт <code>N-гир #1000001 × 1</code>. У <code>#10</code> в сцене <code>#40190</code> строка 46 открывает музыку <code>#5</code> для галереи. Карточка ищет положительные команды <code>DATABASE_ITEM_ADD</code> и команды <code>DATABASE_UNLOCK_GALLERY_BGM</code>. Она перечисляет найденные записи независимо от выбранной при прохождении ветки. Совпадение ID в разных таблицах ещё не означает одинаковую награду.</p>
-<h2 id="s2"><a href="#s2">Пример с предметами</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Награда за поручение #2030001 в редакторе записей до изменения количества."><img width="1064" height="647" loading="lazy" decoding="async" src="../wiki/media/ru/deer-reward.png" alt="Награда за поручение #2030001 в редакторе записей до изменения количества."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Награда за поручение #2030001 в редакторе записей до изменения количества.</span></figcaption></figure><h2 id="s2"><a href="#s2">Пример с предметами</a></h2>
 <ol>
 <li>Для сохранения двух изменений вместе используйте один активный <strong>Проект мода</strong>. В нём выполните <a href="story-conditions.html">правку количества противников</a> и откройте <strong>Редактор записей</strong>.</li>
 <li>Выберите <strong>Награды квестов → Поручения</strong>. Введите <code>2030001</code>, нажмите Enter или <strong>Найти</strong> и откройте запись <strong>Вторжение космических оленей!</strong>. Источник — <code>DbTweetOrder</code>.</li>

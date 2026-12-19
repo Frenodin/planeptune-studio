@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/script-panels.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/script-panels.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Панель со счётчиком и кнопкой · Planeptune Studio"><meta property="og:description" content="Панель показывает заголовок, текущее и максимальное значения, полоску прогресса и кнопку. Одну и ту же панель можно обновлять по ключу. Язык подписей выбирается автоматически.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/marks.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -66,7 +66,7 @@ end)
 <li>Нажмите <code>F5</code> в третий раз на этом событии. Ожидается <code>relay 3 slot 1</code>, затем <code>ui.close</code> и <code>ui.notify</code> с текстом <strong>Готово</strong> в русском интерфейсе. Дальнейший тест клика ничего не сделает до нового <code>field.enter</code>.</li>
 </ol>
 <p>В редакторе нет игровой кнопки поверх карты. Он запоминает первую локальную панель, обновляет её по тому же ключу и при проверке <code>ui.click</code> подставляет данные слота 1. Повторный <code>field.enter</code> очищает её перед вызовом. Для прогресса между картами используйте <a href="script-state.html">состояние</a> и восстанавливайте панель после перехода.</p>
-<h2 id="s2"><a href="#s2">Параметры и ограничения</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Три последовательных события ui.click в локальной проверке. После третьего меняется сообщение."><img width="1064" height="751" loading="lazy" decoding="async" src="../wiki/media/ru/marks.png" alt="Три последовательных события ui.click в локальной проверке. После третьего меняется сообщение."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/ru/marks.png" data-gif="../wiki/media/ru/marks.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Смотреть GIF</span></button><span>Три последовательных события ui.click в локальной проверке. После третьего меняется сообщение.</span></figcaption></figure><h2 id="s2"><a href="#s2">Параметры и ограничения</a></h2>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>

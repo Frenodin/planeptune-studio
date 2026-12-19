@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-rewards.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-rewards.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Change a quest reward and keep the objective · Planeptune Studio"><meta property="og:description" content="Request #2030001 now requires fewer enemies. Reduce the reward from five units of Healing Grass to three. Conditions and rewards live in different documents. The final build needs both edits in the same table.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/deer-reward.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -68,7 +68,7 @@
 </tr>
 </tbody></table></div>
 <p>For example, quest <code>#20</code> uses scene <code>#20</code>, whose original row 438 grants <code>N-Gear #1000001 × 1</code>. Quest <code>#10</code> uses scene <code>#40190</code>, where row 46 unlocks gallery music <code>#5</code>. The card looks for positive <code>DATABASE_ITEM_ADD</code> commands and <code>DATABASE_UNLOCK_GALLERY_BGM</code> commands. It lists matches regardless of the branch taken during play. Matching IDs in different tables can refer to different rewards.</p>
-<h2 id="s2"><a href="#s2">Edit items</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Request #2030001 in the record editor before editing the reward quantity."><img width="1064" height="647" loading="lazy" decoding="async" src="../wiki/media/en/deer-reward.png" alt="Request #2030001 in the record editor before editing the reward quantity."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Request #2030001 in the record editor before editing the reward quantity.</span></figcaption></figure><h2 id="s2"><a href="#s2">Edit items</a></h2>
 <ol>
 <li>To keep both edits together, use one active <strong>Mod project</strong>. Make the <a href="story-conditions.html">enemy count change</a> in it and open <strong>Record editor</strong>.</li>
 <li>Select <strong>Quest rewards → Orders</strong>. Enter <code>2030001</code>, press Enter or <strong>Find</strong> and open <strong>E.V.P.</strong>. The source is <code>DbTweetOrder</code>.</li>

@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/world-battle.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/world-battle.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Проверка появления, боя и нагрузки · Planeptune Studio"><meta property="og:description" content="Для проверки проекта, формы и экспорта достаточно Сохранить проект и Собрать пакет. Вкладка Проверка боя нужна, когда требуется ответ от игрового клиента. Сначала определите, что именно проверяете. Команды запуска используют отдельную копию игры.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/trial-options.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -73,7 +73,7 @@
 <td>После чтения отчётов</td>
 </tr>
 </tbody></table></div>
-<h2 id="s2"><a href="#s2">Подготовьте стенд</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Параметры нагрузочной проверки. Для старта нужен подготовленный стенд."><img width="1080" height="850" loading="lazy" decoding="async" src="../wiki/media/ru/trial-options.png" alt="Параметры нагрузочной проверки. Для старта нужен подготовленный стенд."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Параметры нагрузочной проверки. Для старта нужен подготовленный стенд.</span></figcaption></figure><h2 id="s2"><a href="#s2">Подготовьте стенд</a></h2>
 <p>В <strong>Настройки → Пути</strong> проверьте папку игры и <strong>Общий стенд редактора</strong>. Рядом с путём нажмите <strong>Подготовить…</strong>. Существующий клиент можно проверить повторно. Для нового выберите отдельную пустую папку. Когда Studio попросит сохранение, укажите ручной <code>SAVE*.sav</code> из <code>SAVELIST</code>, сделанный в свободном перемещении.</p>
 <p>Сверьте исходный файл, папку назначения и объём копирования. Вместе со слотом копируются системное сохранение и локальное автосохранение. Примените настройки и откройте редактор заново. Для боя требуются SDK, подготовленный общий клиент сборки <code>11797782</code> и тестовый слот.</p>
 <p>При использовании слота из библиотеки сверьте профиль на стенде. Если редактор сообщает о несовпадении, откатите установку этого профиля в библиотеке. Не переносите вручную файлы активного слота. Два запуска одновременно блокируются.</p>

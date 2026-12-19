@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/world-rules.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/world-rules.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Build and test a battle logic graph · Planeptune Studio"><meta property="og:description" content="After a heavy hit, Sentry will return to 75% HP once, lose 5% twice, then recover 15%. Build three rules and check them in the editor's ten-second simulation.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/rule-editor.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -91,7 +91,7 @@
 <li>Drag the cards by their title bars. <strong>Arrange</strong> lays them out by dependency depth. Check numbers and inputs. Dragging changes the layout in the window. Rule numbers determine processing order.</li>
 <li>Click <strong>Simulate</strong>. If Studio points to a node number, fix the values and try again.</li>
 </ol>
-<h2 id="s2"><a href="#s2">Read the simulation trace</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Two nodes in the battle logic editor before wiring them together."><img width="1064" height="651" loading="lazy" decoding="async" src="../wiki/media/en/rule-editor.png" alt="Two nodes in the battle logic editor before wiring them together."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Two nodes in the battle logic editor before wiring them together.</span></figcaption></figure><h2 id="s2"><a href="#s2">Read the simulation trace</a></h2>
 <p>Regardless of the enemy&#39;s stats, the simulator starts at 100 HP and sets HP to 50 at the first second. It samples once a second from zero through ten, showing the first 15 triggers and the final result.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>

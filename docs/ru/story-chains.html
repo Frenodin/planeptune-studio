@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-chains.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-chains.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Найдите разрыв в цепочке квестов · Planeptune Studio"><meta property="og:description" content="Когда задание не появляется, проверьте, может ли игрок выполнить все предшествующие требования. Окно Цепочки квестов читает сохранённые записи, показывает обязательные связи и отделяет ошибку от зависимых от неё веток. Игру запускать не требуется.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/quest-chain.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -41,7 +41,7 @@
 <h2 id="s1"><a href="#s1">Откройте проверку</a></h2>
 <p>В <a href="story-quests.html">карточке</a> нажмите <strong>Проверить цепочки квестов…</strong>. Откроется список с выбранным квестом. Второй вход — <strong>Проект мода → Цепочки квестов…</strong> для выбранного проекта. Для редактирования из результатов откройте нужный проект в редакторе. Если выбран другой проект, <strong>Открыть запись</strong> может быть недоступна.</p>
 <p>Введите номер с <code>#</code> или без него либо часть названия. Справа проверьте источник, состояние, условия и <strong>Путь к условию</strong>. Путь читается от выбранной строки к её предпосылке. Кнопки <strong>Связанные записи</strong> снимают фильтр и переходят к указанному квесту. <strong>Открыть запись</strong> ведёт к карточке исходного квеста или в редактор <a href="story-custom.html">собственной истории</a>.</p>
-<h2 id="s2"><a href="#s2">Пример с цепочкой 1040 → 1030 → 1020</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Проверка цепочек с выбранной записью #1020."><img width="994" height="623" loading="lazy" decoding="async" src="../wiki/media/ru/quest-chain.png" alt="Проверка цепочек с выбранной записью #1020."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Проверка цепочек с выбранной записью #1020.</span></figcaption></figure><h2 id="s2"><a href="#s2">Пример с цепочкой 1040 → 1030 → 1020</a></h2>
 <p>У квеста <code>#1040</code> событие запуска — завершение <code>#1030</code>. В свою очередь, <code>#1030</code> запускается при завершении <code>#1020</code>. Последнему нужен прежде всего <code>#1010</code>. Откройте связанные записи по очереди и найдите эту последовательность.</p>
 <p>Чтобы увидеть разницу между циклом и заблокированной веткой, создайте отдельную учебную копию проекта без прежних правок <code>#1020</code>. Сохраните изменения только в ней.</p>
 <ol>

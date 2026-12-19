@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-player.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-player.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Пройдите сцену и проверьте покрытие команд · Planeptune Studio"><meta property="og:description" content="Просмотр позволяет пройти нужную ветку, услышать реплики и увидеть, какие строки Studio выполнила, пропустила или не смогла показать. Для этого используется сохранённый сценарий. Несохранённые изменения текста доступны отдельно в вёрстке.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/read-story.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -46,7 +46,7 @@
 <li>Для проверки только начала сцены нажмите <strong>Назад</strong> или Esc. Откроется <strong>Покрытие команд</strong>. При полном прохождении дождитесь <strong>Сцена завершена</strong> и нажмите <strong>Закрыть</strong>.</li>
 </ol>
 <p>Для большой сцены счётчик показывает число просмотренных реплик по отношению к общему числу в файле. Ветвление может увести на другой путь, поэтому для завершения выбранной ветки не нужно прочитать каждую строку.</p>
-<h2 id="s2"><a href="#s2">Сравните два пути в готовом сценарии</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Предпросмотр сохранённой сцены с персонажем, фоном и текстом."><img width="914" height="551" loading="lazy" decoding="async" src="../wiki/media/ru/read-story.png" alt="Предпросмотр сохранённой сцены с персонажем, фоном и текстом."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Предпросмотр сохранённой сцены с персонажем, фоном и текстом.</span></figcaption></figure><h2 id="s2"><a href="#s2">Сравните два пути в готовом сценарии</a></h2>
 <p>В каталоге найдите <strong>Глава 05 — Свободное время #5030</strong>. Откройте сцену <code>#50030</code>. В исходной версии на строке 99 начинается настройка выбора, на 100–102 стоят три ответа и на 103 открывается меню.</p>
 <ul>
 <li>При появлении вариантов нажмите ответ о музее. Пока открыт выбор, <strong>Далее</strong> неактивна. Номер ответа <code>2</code> ведёт к метке на строке 113. Выполнение продолжается после метки и на строке 117 встречает переход к метке <code>4</code>.</li>
@@ -54,7 +54,7 @@
 <li>Если хотите сравнить ветки, запишите результат до повторного запуска. Во втором просмотре выберите третий ответ. Теперь исполняется участок после метки <code>3</code> на строке 119 и видна реплика Непгир на 123.</li>
 </ul>
 <p>У каждого номера <code>eROUTE_LABEL</code> должна быть одна цель. Команда <code>eROUTE_JUMP</code> переводит выполнение за указанную метку. Поэтому нулевое число посещений самой метки совместимо с выполнением её содержимого. Проверяйте строки внутри ветки. Для создания своей развилки есть <a href="story-board.html">редактор постановки</a>.</p>
-<h2 id="s3"><a href="#s3">Как читать покрытие</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Три ответа в сцене #50030. Для первого прогона выберите музей."><img width="914" height="551" loading="lazy" decoding="async" src="../wiki/media/ru/scene-choice.png" alt="Три ответа в сцене #50030. Для первого прогона выберите музей."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Три ответа в сцене #50030. Для первого прогона выберите музей.</span></figcaption></figure><h2 id="s3"><a href="#s3">Как читать покрытие</a></h2>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>

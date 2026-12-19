@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/script-panels.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/script-panels.html">
 <meta property="og:type" content="article"><meta property="og:title" content="A progress panel with a button · Planeptune Studio"><meta property="og:description" content="A panel shows a title, current and maximum values, a progress bar and a button. Reuse its key to update the same panel. The UI selects a label language automatically.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/marks.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -66,7 +66,7 @@ end)
 <li>Press <code>F5</code> a third time on this event. Expect <code>relay 3 slot 1</code> followed by <code>ui.close</code> and <code>ui.notify</code> with <strong>Done</strong> in the English UI. Further test clicks do nothing until the next <code>field.enter</code>.</li>
 </ol>
 <p>The editor does not draw the in-game button. It tracks the first local panel, updates it by that key and supplies slot 1 data during a <code>ui.click</code> test. A new <code>field.enter</code> clears it before the handler runs. To keep progress across maps use <a href="script-state.html">state</a> and rebuild the panel after each transition.</p>
-<h2 id="s2"><a href="#s2">Parameters and limits</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Three consecutive ui.click events in a local test. The message changes after the third one."><img width="1064" height="751" loading="lazy" decoding="async" src="../wiki/media/en/marks.png" alt="Three consecutive ui.click events in a local test. The message changes after the third one."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/marks.png" data-gif="../wiki/media/en/marks.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>Three consecutive ui.click events in a local test. The message changes after the third one.</span></figcaption></figure><h2 id="s2"><a href="#s2">Parameters and limits</a></h2>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>

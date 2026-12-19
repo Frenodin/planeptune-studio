@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/story-player.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/story-player.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Play a scene and inspect command coverage · Planeptune Studio"><meta property="og:description" content="Preview lets you follow a branch, hear dialogue and see which rows Studio executed, skipped or could not display. It uses the saved script. Unsaved text can be checked separately in Layout.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/read-story.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -46,7 +46,7 @@
 <li>To check only the opening, click <strong>Back</strong> or press Esc. <strong>Command coverage</strong> opens. For a full route, wait for <strong>Scene complete</strong> and click <strong>Close</strong>.</li>
 </ol>
 <p>The counter compares dialogue you have visited with all lines in the file. A branch can take you elsewhere, so completing a route does not require reading every line.</p>
-<h2 id="s2"><a href="#s2">Compare two paths in an existing script</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Previewing the saved scene with a character, backdrop and text."><img width="914" height="551" loading="lazy" decoding="async" src="../wiki/media/en/read-story.png" alt="Previewing the saved scene with a character, backdrop and text."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Previewing the saved scene with a character, backdrop and text.</span></figcaption></figure><h2 id="s2"><a href="#s2">Compare two paths in an existing script</a></h2>
 <p>Find <strong>Chapter05: Free Time #5030</strong> in the catalog. Open scene <code>#50030</code>. In the original version row 99 starts a choice, rows 100–102 define three answers and row 103 opens the menu.</p>
 <ul>
 <li>When the options appear, choose the museum. <strong>Next</strong> stays disabled while choices are open. Answer <code>2</code> targets the label on row 113. Execution continues after the label and reaches a jump to label <code>4</code> on row 117.</li>
@@ -54,7 +54,7 @@
 <li>To compare paths, record that result before playing again. Choose the third answer on the second run. Now the section after label <code>3</code> on row 119 executes, including Nepgear&#39;s line on row 123.</li>
 </ul>
 <p>Each <code>eROUTE_LABEL</code> number must identify one destination. An <code>eROUTE_JUMP</code> resumes execution after that label. A label can therefore have zero visits even when its branch runs. Check rows inside the branch. For new choices, use the <a href="story-board.html">storyboard</a>.</p>
-<h2 id="s3"><a href="#s3">Read the coverage report</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Three answers in scene #50030. Take the museum route on the first pass."><img width="914" height="551" loading="lazy" decoding="async" src="../wiki/media/en/scene-choice.png" alt="Three answers in scene #50030. Take the museum route on the first pass."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Three answers in scene #50030. Take the museum route on the first pass.</span></figcaption></figure><h2 id="s3"><a href="#s3">Read the coverage report</a></h2>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>

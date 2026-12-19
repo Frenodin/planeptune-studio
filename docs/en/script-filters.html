@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/script-filters.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/script-filters.html">
 <meta property="og:type" content="article"><meta property="og:title" content="A custom catalog filter in JSON · Planeptune Studio"><meta property="og:description" content="An API 1 extension selects records by category, ID list, maximum level and the minimum value of one stat. All you need is a text file. You can open a match in the standard record view.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/two-cards.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -99,7 +99,7 @@
 </tr>
 </tbody></table></div>
 <p>To keep only Chiki Bug, set <code>minimum</code> to <code>1700</code> and reopen the window. Remove the <code>ids</code> line to search the full enemy catalog. Leave the database values alone, the filter only reads them.</p>
-<h2 id="s2"><a href="#s2">Filter fields</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The early-hp filter returns two rows. The second record, #130, is selected."><img width="782" height="489" loading="lazy" decoding="async" src="../wiki/media/en/two-cards.png" alt="The early-hp filter returns two rows. The second record, #130, is selected."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The early-hp filter returns two rows. The second record, #130, is selected.</span></figcaption></figure><h2 id="s2"><a href="#s2">Filter fields</a></h2>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
@@ -134,7 +134,7 @@
 </tbody></table></div>
 <p>Different conditions apply together. Omitting <code>kind</code> can match the same number in multiple categories. The filter examines loaded records. Use built-in search for names. For multiple stats or a calculated result on one selected record use a <a href="script-extension-api.html">C# command</a>.</p>
 <p>Character records expose <code>hp</code>, <code>ap_base</code>, <code>ap_max</code>, <code>str</code>, <code>vit</code>, <code>int</code>, <code>men</code>, <code>agi</code>, <code>tec</code>, <code>spd</code> and <code>luk</code>. Luck uses <code>luk</code> in the catalog and <code>luc</code> in the <a href="script-snapshots.html">in-game Lua snapshot</a>.</p>
-<h2 id="s3"><a href="#s3">Missing or empty filter</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Following the result opens the Rabii record with 1,680 HP."><img width="1080" height="850" loading="lazy" decoding="async" src="../wiki/media/en/rabi-card.png" alt="Following the result opens the Rabii record with 1,680 HP."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Following the result opens the Rabii record with 1,680 HP.</span></figcaption></figure><h2 id="s3"><a href="#s3">Missing or empty filter</a></h2>
 <p>Studio scans up to 100 <code>*.svsext.json</code> files directly in this folder, ordered by name, including program extensions. Each file may be up to 65,536 bytes. Files marked ReparsePoint are skipped. Check double quotes, commas, both labels and the <code>stat</code> and <code>minimum</code> pair.</p>
 <p>The <strong>Invalid files</strong> count also includes incorrect program extensions. Hover over the status for a list of problem files. With no errors and no matches, remove conditions one at a time and check spelling, case and category. To remove the filter, move your JSON out of the folder and reopen the window. See the exact comparisons in <a target="_blank" rel="noopener noreferrer" href="https://github.com/Frenodin/planeptune-studio/blob/v0.1-beta.1/gui/CatalogExtensions.cs">CatalogExtensions.cs</a>.</p>
 </article>

@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/import-motion.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/import-motion.html">
 <meta property="og:type" content="article"><meta property="og:title" content="Движение и мимика на модели · Planeptune Studio"><meta property="og:description" content="Для проверки движения нужен профиль героя и конкретная форма. Панель Движение подбирает клипы, которые читатель источника связывает с этой формой. Проверять результат следует кнопкой ▶ В 3D возле клипа.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/ru/uni-motion.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">К содержанию</a><header><div class="top">
@@ -49,7 +49,7 @@
 <h3>Если сначала найден файл</h3>
 <p>В Re;Birth1–3, VII и Sega Hard Girls для базовых <code>model/chara/&lt;номер&gt;/motion/&lt;код&gt;.cl3</code> доступно <strong>Подобрать скелет</strong>. Откройте <code>351710/data/GAME200000.pac#2718</code>. Studio сверит папку с формами в профилях, затем проверит код <code>103</code> в списке клипов. При нескольких совпадениях выберите профиль. Нажмите <strong>▶ В 3D</strong> для воспроизведения.</p>
 <p>Кнопка рассчитана на трёх- и четырёхзначные номера движений базовой игры. Файл <code>skill/06107/main.cl3</code> содержит <a href="import-data.html">команды</a>. Для него нужен просмотр данных. В других источниках начинайте со списка героя.</p>
-<h2 id="s2"><a href="#s2">Читать шкалу и отчёт</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Движение 103 Юни из Re;Birth2. Внизу видны шкала времени, скорость и кнопки шага."><img width="1064" height="861" loading="lazy" decoding="async" src="../wiki/media/ru/uni-motion.png" alt="Движение 103 Юни из Re;Birth2. Внизу видны шкала времени, скорость и кнопки шага."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Движение 103 Юни из Re;Birth2. Внизу видны шкала времени, скорость и кнопки шага.</span></figcaption></figure><h2 id="s2"><a href="#s2">Читать шкалу и отчёт</a></h2>
 <ul>
 <li><strong>Копировать ID клипа</strong> помещает в буфер обмена выбранный код движения. Для примера выше это <code>103</code>. Сохраните рядом игру, профиль и форму, поскольку код может повторяться в другой папке.</li>
 <li><strong>Воспроизвести / Пауза</strong>, ползунок и <strong>Повтор</strong> управляют просмотром. Скорости доступны от 0,25× до 2×. Переход на соседний кадр ставит воспроизведение на паузу.</li>
