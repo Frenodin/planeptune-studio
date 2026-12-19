@@ -21,6 +21,18 @@ Suppose your profile contains [Vega #46](hero-wizard.md) and you now want to con
 
 Party checking supports two known 7 MiB PC slot layouts. It cannot determine compatibility for inventory, quests, world state, Lua or other mods’ private data. In the Polaris example, Vega’s absence says nothing about item #603106 in the inventory.
 
+### Three reports for Vega
+
+The Meridian profile in this test contains four packages. Vega #46 needs `local.svs.studio.heroes`, which needs `local.svs.heroes`, which in turn needs `local.svs.extender`. Try to disable Extender first and Studio shows three dependency chains and blocks the action before you even select a slot.
+
+The three files used to compare the reports are synthetic and contain no player data. Do not load them in the game.
+
+- `VegaInReserve.sav`. ID 46 is the first partner and second roster entry. Checking only the three active fighters would miss both references.
+- `StartingGroup.sav`. Studio recognised the structure and found no reference to 46 in the party. This result applies only to the checked positions in that one file.
+- `NoPartyData.sav`. The layout is unknown. The report cannot tell you whether Vega belongs to the party. Click **Cancel** and select a suitable slot.
+
+We clicked **Cancel** after every check. All four packages remained enabled.
+
 ## Keep a way back
 
 If the hero is present, click **Cancel**. [Back up the save](profiles-data.md) with the current profile revision. To play without Vega, prefer a slot from before she joined. To continue with the same slot, keep the required packages enabled while any dependencies on the hero remain.

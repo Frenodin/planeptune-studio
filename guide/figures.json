@@ -935,6 +935,12 @@
       "after": 2,
       "ru": "Форма HDD Ciel в Unlimited. Справа видны имена частей исходной модели.",
       "en": "Ciel's HDD form in Unlimited. The right pane shows source part names."
+    },
+    {
+      "src": "romfs-row",
+      "after": 1,
+      "ru": "Для Unlimited выбирайте последнюю строку с обозначением RomFS. Предыдущая строка относится к Sisters VS Sisters на Switch.",
+      "en": "For Unlimited use the last row, labelled RomFS. The row above is for Sisters VS Sisters on Switch."
     }
   ],
   "import-switch": [
@@ -1493,6 +1499,68 @@
       "after": 2,
       "ru": "Та же реплика с моделью Непгир после восстановления исходной камеры. Номер 22 внизу — строка необработанной сцены.",
       "en": "The same line with Nepgear’s model after a camera reset. The counter at the bottom shows row 22 of the original scene."
+    }
+  ],
+  "install": [
+    {
+      "src": "select-game",
+      "after": 3,
+      "ru": "Где указать основную игру после установки. Выберите папку с EXE в первой строке. Поля путей в примере оставлены пустыми.",
+      "en": "Where to locate the game after installation. Choose the folder containing the EXE in the first path row. Paths are blank for this illustration."
+    }
+  ],
+  "stand": [
+    {
+      "src": "set-stand",
+      "after": 2,
+      "ru": "В строке общего стенда выберите отдельную папку клиента. Команда «Подготовить…» открывает проверку перед копированием. На снимках поля пока пусты.",
+      "en": "Choose a separate client folder in the shared stand row. Prepare opens the checks that precede copying. Both frames show the fields before entry.",
+      "gif": true
+    }
+  ],
+  "import-start": [
+    {
+      "src": "donor-setting",
+      "after": 1,
+      "ru": "Введите Re;Birth2 в поиске настроек и нажмите Enter. Откроется строка этой игры в разделе импорта.",
+      "en": "Search settings for Re;Birth2 and press Enter to reach that game’s folder in the import section.",
+      "gif": true
+    }
+  ],
+  "layout": [
+    {
+      "src": "folder-rows",
+      "after": 1,
+      "ru": "Три отдельных пути для библиотеки, исходных проектов и результатов экспорта. Поля показаны до заполнения.",
+      "en": "Separate paths for the library, project sources and export output, shown before entering any values.",
+      "gif": true
+    }
+  ],
+  "project-saves": [
+    {
+      "src": "impact-select",
+      "after": 0,
+      "ru": "В профиле Meridian включены четыре пакета. Снимите флажок в строке local.svs.studio.hero.46, чтобы открыть проверку.",
+      "en": "The Meridian profile has four active packages. Clear the checkbox next to local.svs.studio.hero.46 to start the review."
+    },
+    {
+      "src": "impact-slot",
+      "after": 1,
+      "ru": "До выбора слота проверены только зависимости профиля. Выберите сохранение или нажмите «Отмена».",
+      "en": "Before you select a slot, only profile dependencies have been checked. Choose a save or click Cancel."
+    },
+    {
+      "src": "impact-compare",
+      "after": 2,
+      "ru": "Три отчёта на учебных файлах. Номер 46 найден, не найден в проверенных полях или проверка невозможна.",
+      "en": "Three reports using synthetic files. ID 46 is present, absent from the fields checked or impossible to check.",
+      "gif": true
+    },
+    {
+      "src": "impact-block",
+      "after": 3,
+      "ru": "У Extender три зависимых пакета, включая Вегу. Кнопка отключения недоступна.",
+      "en": "Extender has three dependent packages, including Vega. The disable button is unavailable."
     }
   ]
 }
