@@ -7,7 +7,7 @@
 1. In [Re;Birth2](import-rebirth2.md), look up `351710/data/SYSTEM00000.pac#63`, the file `database/stskill.gbin`. Click **View data**.
 2. Enter `#7` or `Blue Sonic`. The tested table has 1,488 rows before filtering. Entry `#7` shows the paired value `#107` and a link to `skill/06107/main.cl3`.
 3. Click the button with the arrow and path. The browser moves to `351710/data/GAME200001.pac#4477`. Open the data again.
-4. The tested script contains 2,221 commands. Filter for `CALL` and compare with `OP`. The **Opcode** column holds a command code, so several rows can share a value. The address distinguishes them.
+4. The tested script contains 2,221 commands. Clear the search field and choose `CALL` from the type dropdown to see 272 commands. Select `OP` to see the other 1,949. Typing `CALL` into text search returns no rows in this file. The **Opcode** column holds a command code, so several rows can share a value. The address distinguishes them.
 
 When reading CL3, Studio looks for a `main.DAT` entry point. For VII it also recognises names prefixed with the five-digit folder number and the shared `99999_main.DAT`. STCM2 commands show arguments, offsets and available strings. Viewing them does not execute the script or create an SvS skill.
 

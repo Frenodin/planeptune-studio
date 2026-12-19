@@ -1264,5 +1264,150 @@
       "ru": "В библиотеке процессоров отфильтруйте детали по героине, стороне и креплению. У выбранной строки внизу указана совместимость.",
       "en": "Filter the processor library by character, side and socket. Read the selected part’s compatibility below the list."
     }
+  ],
+  "import-gallery": [
+    {
+      "src": "miniatures",
+      "after": 1,
+      "ru": "Один путь в Re;Birth2 и Re;Birth3 при масштабе 1:1. Посмотрите на размеры миниатюр и белые участки канала A.",
+      "en": "The same path in Re;Birth2 and Re;Birth3 at 1:1. Compare the thumbnail sizes and the white regions of channel A.",
+      "gif": true
+    }
+  ],
+  "import-data": [
+    {
+      "src": "blue-sonic",
+      "after": 1,
+      "ru": "Поиск Blue Sonic оставляет две строки. В правой панели у записи #7 есть переход к файлу навыка.",
+      "en": "Searching for Blue Sonic leaves two rows. The right pane for #7 links to the skill file.",
+      "gif": true
+    },
+    {
+      "src": "cl3-types",
+      "after": 1,
+      "ru": "Для main.cl3 переключайте тип справа вверху. Число найденных команд меняется внизу слева.",
+      "en": "Switch the type at the top right of main.cl3. The lower left corner shows the matching command count.",
+      "gif": true
+    }
+  ],
+  "import-items": [
+    {
+      "src": "rifles",
+      "after": 1,
+      "ru": "У Rifle и Gate Keeper совпадает путь к сетке. У Heavy Revolver в нижней части карточки уже другая модель.",
+      "en": "Rifle and Gate Keeper share a mesh path. The Heavy Revolver card shows a different model at the bottom.",
+      "gif": true
+    }
+  ],
+  "import-combat": [
+    {
+      "src": "gm-event",
+      "after": 2,
+      "ru": "Обычная Юни из Game Maker. В списке выбран стартовый клип 30031. Для проверки одного движения используйте «▶ В 3D».",
+      "en": "Uni in her normal form from Game Maker. Start clip 30031 is selected. Use the 3D preview button to check a single motion."
+    },
+    {
+      "src": "event-match",
+      "after": 3,
+      "ru": "Автоподбор для 24 строк, затем выбор эффекта во второй строке. Строки без совпадений используют движения SvS.",
+      "en": "Match clips across 24 rows, then pick an effect for the second row. Unmatched rows keep their SvS motions.",
+      "gif": true
+    }
+  ],
+  "hero-motion": [
+    {
+      "src": "native-pose",
+      "after": 1,
+      "ru": "Для штатного клипа Юни справа от имени движения стала доступна «Правка клипа…».",
+      "en": "Selecting Uni’s native clip enables the clip editor beside its name."
+    },
+    {
+      "src": "adjust-clip",
+      "after": 2,
+      "ru": "Увеличение скорости до 125 % сокращает ожидание с 2,667 до 2,133 с. Метки событий остаются в исходной шкале времени.",
+      "en": "At 125% speed the idle clip takes 2.133 seconds instead of 2.667. Event markers still use the original timeline.",
+      "gif": true
+    }
+  ],
+  "hero-items": [
+    {
+      "src": "grass-card",
+      "after": 1,
+      "ru": "Проверьте номер лечебной травы. У предмета #100001 в карточке показаны исходные цены 250 и 125.",
+      "en": "Check the Healing Grass ID. The card for #100001 shows the original prices of 250 and 125."
+    },
+    {
+      "src": "grass-stock",
+      "after": 2,
+      "ru": "При поиске 100001 видна и строка #5100001. Убедитесь, что меняете лимит у обычной травы #100001.",
+      "en": "Searching for 100001 also finds #5100001. Apply the stock change to regular Healing Grass #100001.",
+      "gif": true
+    }
+  ],
+  "project-records": [
+    {
+      "src": "drink-count",
+      "after": 2,
+      "ru": "В награде за поручение #2020002 изменилось только количество в первом слоте. Точка у номера отмечает правку.",
+      "en": "The only reward change for request #2020002 is the first slot quantity. A dot marks the edited record.",
+      "gif": true
+    }
+  ],
+  "world-encounter": [
+    {
+      "src": "lookout-position",
+      "after": 2,
+      "ru": "Встреча #1031 у локатора 15. Круг на плане показывает положение копии при X = 3 и Z = 4.",
+      "en": "Encounter #1031 at locator 15. The circle on the plan marks the copy at X = 3 and Z = 4.",
+      "gif": true
+    }
+  ],
+  "story-conditions": [
+    {
+      "src": "deer-requirement",
+      "after": 1,
+      "ru": "Уменьшите цель с 10 до 6. После открытия карточки проверьте число ещё раз. В конце показано отдельное условие окончания доступности.",
+      "en": "Lower the target from 10 to 6. Verify it after reopening the record. The final view shows the separate availability rule.",
+      "gif": true
+    }
+  ],
+  "import-heroes": [
+    {
+      "src": "vert-choice",
+      "after": 1,
+      "ru": "У Верт из VII есть три формы. Сверяйте выбранное имя и форму в верхних списках импортёра.",
+      "en": "Vert from VII has three forms. Check the character and form selections at the top of the importer.",
+      "gif": true
+    },
+    {
+      "src": "vert-forms",
+      "after": 2,
+      "ru": "В мастере три назначения моделей Верт. При масштабе 100 % высота в окне предпросмотра меняется с 1,62 м до 1,67 м и 1,95 м.",
+      "en": "Vert has three model assignments in the wizard. At 100% scale the preview reports heights of 1.62 m, 1.67 m and 1.95 m.",
+      "gif": true
+    },
+    {
+      "src": "vert-prototype",
+      "after": 1,
+      "ru": "Выбор Верт #4 в поле прототипа меняет базового героя SvS. Новая запись сохраняет собственный ID #19.",
+      "en": "Choosing Vert #4 in the prototype list changes the base SvS character. The new record keeps its own ID, #19.",
+      "gif": true
+    }
+  ],
+  "hero-rig": [
+    {
+      "src": "rigid-focus",
+      "after": 1,
+      "ru": "Пример на импортированной модели Верт из VII. Поиск RightHand выделяет сустав #57. Кнопка «В фокус» приближает его и соседние узлы.",
+      "en": "On Vert’s imported VII model, searching for RightHand selects joint #57. Focus brings it and its neighbours into view.",
+      "gif": true
+    },
+    {
+      "src": "weight-zoom",
+      "after": 3,
+      "ru": "На той же модели выбрано левое предплечье #33. Радиус 0 мм, вес кисти 75 %. Увеличение помогает рассмотреть границу влияния.",
+      "en": "The left forearm is joint #33 on this model. The brush has a 0 mm radius and a 75% target weight. Zoom in to inspect the falloff.",
+      "gif": true
+    }
   ]
 }

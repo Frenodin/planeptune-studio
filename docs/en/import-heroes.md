@@ -37,3 +37,19 @@ A source profile may lack portraits for some forms. Check the media in the wizar
 With the packages and dependencies enabled, the new character joins the reserve when entering a map. Keep the corresponding packages enabled when loading a save with that hero. In free exploration, `Ctrl+M` plays the motion assigned to the current form. In the default cycle starting from HDD, `Ctrl+N` advances to the next form and `Ctrl+Shift+N` returns. Custom routes and NEXT requirements can affect availability.
 
 A visual check of one profile and a successful export do not cover every character in combat. The [compatibility table](import-support.md) distinguishes available workflows from tested examples.
+
+## Verify the VII Vert export
+
+In a separate project we chose **Vert #4** from VII, kept the default outfit and used SvS motions. Before clicking **To hero wizard**, check the name and the **Base · HDD · NEXT** label again. If the wizard description only lists `normal, hdd`, return to character selection and check the source. This example needs all three assignments.
+
+1. Select **Vert #4** as the SvS prototype. ID **19** was free in our test project. If it is taken, choose a free number and substitute it for 19 below.
+2. In **Models and forms**, change the view on the right. At 100% scale the heights for these models were 1.62 m, 1.67 m and 1.95 m. Each form has a separate file. Wait for loading to finish and check that both the image and the height change when you switch forms.
+3. Click **Save**, then **Export .svsmod**. In `Heroes/19.svshero.json` all three fields, `normalRig`, `hddRig` and `nextRig`, should be populated. Our output folder contained seven packages totalling about 9.37 MiB.
+
+| Name or prefix | Count | Purpose |
+|---|---:|---|
+| `local.svs.extender`, `local.svs.heroes`, `local.svs.studio.heroes` | 3 | Shared modules for playable characters |
+| `local.svs.studio.hero.19` | 1 | The character definition and images |
+| `local.svs.studio.rig.` | 3 | Resources for the three forms. Suffixes depend on content |
+
+Export again without edits. Keeping the original output folder gave us **reused 7**. All seven files matched their first-export SHA-256 values. This checks the build. To verify the transformation in combat, review the [NEXT conditions](hero-forms.md) after installation on a test client.

@@ -37,6 +37,8 @@ The list offers Rapid, Power, Break, ten Combo positions and three SP actions. C
 5. Click **Done**. Switch to HDD and repeat the setup for that form. Each form keeps its own set. The button shows the number of selected assignments.
 6. Click **To hero wizard** and read the report for each form. A move set or imported progression locks prototype selection because the assignments already depend on that prototype’s table.
 
+For Uni #6 from Game Maker the test matched 14 of the 24 moves for the base form. On the second row, event `30031`, choose `EF_BT_CO_002_001` and keep the time at 35%. Click **Done** and look for `normal × 14` at the bottom of the window. The number counts assigned motions. Adding an effect to one of them leaves that count unchanged.
+
 **Back** discards current dialog edits. **Reset → Done** removes assignments for the current form. While any set remains, the single **Use in combat** option is disabled. Clear the sets on all forms to restore it.
 
 Field checks, preview and [export](import-heroes.md) verify different stages. To check a specific event in-game, trigger that action on the corresponding form separately.

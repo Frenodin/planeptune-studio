@@ -15,7 +15,7 @@ Uses come from direct references in game tables. They include character equipmen
 
 For a standalone package, start with a project that has no other record changes.
 
-1. Select the grass and click **Record editor**. Check **Items** and ID `100001`. You can narrow the list to **Consumables**, enter the number and press `Enter`.
+1. Select the grass and click **Record editor**. Check **Items** and ID `100001`. You can narrow the list to **Consumables**, enter the number and press `Enter`. A search for `100001` can also find Healing Grass Z #5100001. Check the ID on the right before editing.
 2. Set **Stock limit** to `60`. Keep **Item effect**, the description and prices unchanged. Hover over the field to see its original value and allowed range.
 3. Click **Save**. Enable **Modified** and check for the dot before the ID. Reopen the record and verify `60`. Check the result in Record editor because the main item card reads game assets.
 4. Click **Fields .svsmod**. Two packages appear in the output folder. Import both under **Mods**, the shared `local.svs.studio.fields` adapter and the package containing your changes.
