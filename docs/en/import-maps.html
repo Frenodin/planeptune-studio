@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s12">Cross-game import</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Importing maps</span></div>
 <article><h1>Importing a map</h1>
-<p>A section is a part of a map with its own coordinate system. Select one section file in the browser and click <strong>Whole map</strong> to collect the other available sections into a project. All 19 editions have this import path. Opening a single 3D model may show just one piece of scenery.</p>
+<p>A section is a part of a map with its own coordinate system. Select one section file in the browser and click <strong>Whole map</strong> to collect the other available sections into a project. All 19 editions have this import path. Opening a single 3D model may show just one piece of scenery.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Collect two sections from Game Maker</a><a href="#s2">Find a starting file</a><a href="#s3">Choose a format</a><a href="#s4">Read the build report</a><a href="#s5">Why a route may fail after import</a></details>
 <h2 id="s1"><a href="#s1">Collect two sections from Game Maker</a></h2>
 <ol>
 <li>Select <a href="import-game-maker.html">Game Maker R:Evolution</a> and the regular file list. If the media browser is active, click <strong>All files</strong>. Search for <code>/Map/1110/010/Division/FinalizeScene.unity</code>. Choose the scene with <code>HIGH</code> in its path.</li>
@@ -52,8 +52,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Source</th>
-<th>Sample path or fragment</th>
+<th scope="col">Source</th>
+<th scope="col">Sample path or fragment</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -116,29 +116,29 @@
 <p>If a file with the same generated name has been edited, keep a working copy under a different name before importing again. The converter source documents the <a target="_blank" rel="noopener noreferrer" href="https://github.com/Frenodin/planeptune-studio/blob/v0.1-beta.1/editor/world_project.py">project format and read checks</a>.</p>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Section 020 has different geometry. Assign the one enemy in its layout to an SvS catalog entry."><img width="1064" height="761" loading="lazy" decoding="async" src="../wiki/media/en/second-layout.png" alt="Section 020 has different geometry. Assign the one enemy in its layout to an SvS catalog entry."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Section 020 has different geometry. Assign the one enemy in its layout to an SvS catalog entry.</span></figcaption></figure><h2 id="s5"><a href="#s5">Why a route may fail after import</a></h2>
 <p>Return to <code>1110</code> and select sections <code>010</code> and <code>020</code> in turn. Expand <strong>Walkability · NavMesh</strong> on each. Keep the 45° slope, 0.3 m step, 0.25 m radius, 1.8 m height and upward normals. Click <strong>Build and save NavMesh</strong>. Check the counts separately for each section.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>Section</th>
-<th>Triangles</th>
-<th>Portals</th>
-<th>Connected regions</th>
-<th>What to look for in 3D</th>
+<th scope="col">Section</th>
+<th scope="col">Triangles</th>
+<th scope="col">Portals</th>
+<th scope="col">Connected regions</th>
+<th scope="col">What to look for in 3D</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>010</td>
-<td>193</td>
-<td>28</td>
-<td>165</td>
-<td>Many disconnected patches without a continuous floor</td>
+<td><span class="field" aria-hidden="true">Section</span><span class="cell">010</span></td>
+<td><span class="field" aria-hidden="true">Triangles</span><span class="cell">193</span></td>
+<td><span class="field" aria-hidden="true">Portals</span><span class="cell">28</span></td>
+<td><span class="field" aria-hidden="true">Connected regions</span><span class="cell">165</span></td>
+<td><span class="field" aria-hidden="true">What to look for in 3D</span><span class="cell">Many disconnected patches without a continuous floor</span></td>
 </tr>
 <tr>
-<td>020</td>
-<td>56</td>
-<td>56</td>
-<td>1</td>
-<td>A ring with an open center</td>
+<td><span class="field" aria-hidden="true">Section</span><span class="cell">020</span></td>
+<td><span class="field" aria-hidden="true">Triangles</span><span class="cell">56</span></td>
+<td><span class="field" aria-hidden="true">Portals</span><span class="cell">56</span></td>
+<td><span class="field" aria-hidden="true">Connected regions</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">What to look for in 3D</span><span class="cell">A ring with an open center</span></td>
 </tr>
 </tbody></table></div>
 <p>Open <strong>Walkable surface · NavMesh</strong>. On <code>020</code> place the start and end on opposite sides of the track. The center has no floor. On <code>010</code> choose two points of the same color first, then points on separate islands. If the route fails, compare <a href="world-navigation.html">build parameters and collision surfaces</a>. Two islands may remain disconnected even after a successful <a href="project-review.html">file check</a>.</p>

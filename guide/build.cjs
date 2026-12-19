@@ -16,6 +16,23 @@ function svg(name,size=18){
  const children=icons[name].map(([tag,attr])=>`<${tag} ${Object.entries(attr).map(([k,v])=>`${k}="${v}"`).join(" ")}/>`).join('')
  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${children}</svg>`
 }
+// Keep the table in source order. Column labels travel with cells on narrow screens.
+function compactTable(html){
+ const headers=Array.from(html.matchAll(/<th\b[^>]*>(.*?)<\/th>/gs),m=>plain(m[1]))
+ const compact=headers.length>=3,wide=headers.length>=5
+ const text=html.replace(/<th\b/g,'<th scope="col"')
+ const rows=compact?text.replace(/<tr>(.*?)<\/tr>/gs,(orig,cells)=>{
+  let i=0
+  const labeled=cells.replace(/<td\b([^>]*)>(.*?)<\/td>/gs,(_,attr,cell)=>{
+   const label=esc(headers[i++])
+   return '<td'+attr+'><span class="field" aria-hidden="true">'+label+'</span><span class="cell">'+cell+'</span></td>'
+  })
+  if(i&&i!==headers.length)throw Error('Table row has '+i+' cells for '+headers.length+' headings')
+  return '<tr>'+labeled+'</tr>'
+ }):text
+ const klass='twrap'+(compact?' compact':'')+(wide?' wide':'')
+ return '<div class="'+klass+'" tabindex="0">'+rows+'</div>'
+}
 const groups=json('sections.json').map(([key,ru,en,icon])=>({key,ru,en,icon}))
 const indexes=fs.readdirSync(guide).filter(n=>n.endsWith('-index.json')).sort()
 const articles=indexes.flatMap(json).filter(a=>!partial||langs.every(lang=>fs.existsSync(path.join(drafts,lang,a.slug+'.md'))))
@@ -95,11 +112,16 @@ for(const lang of langs){
   if(figures.some(m=>m.after>sections.length))throw Error(`Figure beyond last section ${lang}/${p.slug}`)
   let h=0
   body=body.replace(/<h2>(.*?)<\/h2>/g,(_,s)=>`<h2 id="s${++h}"><a href="#s${h}">${s}</a></h2>`)
-   .replaceAll('<table>','<div class="twrap" tabindex="0"><table>').replaceAll('</table>','</table></div>')
+   .replace(/<table>.*?<\/table>/gs,compactTable)
    .replaceAll('<pre>',`<div class="sample"><button class="copy" aria-label="${t.copy}">${svg('Copy',15)}<span>${t.copy}</span></button><pre>`).replaceAll('</pre>','</pre></div>')
    .replace(/<a href="https:/g,'<a target="_blank" rel="noopener noreferrer" href="https:')
    .replaceAll('<a href="../wiki/examples/','<a download href="../wiki/examples/')
    .replace(/<p><em>(.+?)<\/em><\/p>/g,'<p class="note">$1</p>')
+  const sectionLinks=sections.map((s,k)=>`<a href="#s${k+1}">${esc(s)}</a>`).join('')
+  if(sections.length>1){
+   const jump='<details class="jump"><summary>'+svg('List',17)+t.aside+svg('ChevronDown',17)+'</summary>'+sectionLinks+'</details>'
+   body=body.replace('</p>','</p>'+jump)
+  }
   const pager=(q,back)=>q?`<a href="${q.href}">${back?svg('ArrowLeft',16):''}<div><small>${back?t.prev:t.next}</small>${esc(q[lang])}</div>${back?'':svg('ArrowRight',16)}</a>`:'<span></span>'
   const download=`<a href="${p.slug}.md" download>${svg('FileDown',15)} ${t.local}</a>`
   const trail=p.slug==='index'?`${tr('Документация','Documentation')}`:`<a href="index.html">Wiki</a>${svg('ChevronRight',14)}<a class="section" href="contents.html#s${nav.findIndex(g=>g.key===p.group)+1}">${esc(p.g[lang])}</a>${svg('ChevronRight',14)}<span>${esc(p[lang])}</span>`
@@ -120,7 +142,7 @@ ${langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${htmlUrl(l,p)}">`).
 <article>${body}</article>
 <div class="pager">${pager(pages[i-1],true)}${pager(pages[i+1],false)}</div>
 <footer>Planeptune Studio · ${version} ${download}</footer></main>
-<aside aria-label="${t.aside}"><h3>${t.aside}</h3>${sections.map((s,k)=>`<a href="#s${k+1}">${esc(s)}</a>`).join('')}
+<aside aria-label="${t.aside}"><h3>${t.aside}</h3>${sectionLinks}
 <div class="extras">${download}<a href="contents.html">${svg('List',16)} ${tr('Все статьи','All articles')}</a></div></aside></div>
 ${dialogs}</body></html>`)
  }

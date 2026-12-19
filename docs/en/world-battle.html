@@ -37,40 +37,40 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s9">Encounters &amp; enemies</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Battle and load tests</span></div>
 <article><h1>Spawn checks, full battles and load tests</h1>
-<p>For project, form and export checks, use <strong>Save project</strong> and <strong>Build package</strong>. Open <strong>Battle test</strong> when you need evidence from the game client. Choose the question you need to answer first. Launch commands use a separate game installation.</p>
+<p>For project, form and export checks, use <strong>Save project</strong> and <strong>Build package</strong>. Open <strong>Battle test</strong> when you need evidence from the game client. Choose the question you need to answer first. Launch commands use a separate game installation.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Choose a mode</a><a href="#s2">Prepare the test client</a><a href="#s3">Check Lookout's spawn</a><a href="#s4">Full battle test</a><a href="#s5">Load test</a><a href="#s6">If a run stops early</a></details>
 <h2 id="s1"><a href="#s1">Choose a mode</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Goal</th>
-<th>Action</th>
-<th>Where the test stops</th>
+<th scope="col">Goal</th>
+<th scope="col">Action</th>
+<th scope="col">Where the test stops</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Check spawns, models and initial facing</td>
-<td><strong>Check spawns</strong></td>
-<td>Once enemies appear after a single battle entry</td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Check spawns, models and initial facing</span></td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><strong>Check spawns</strong></span></td>
+<td><span class="field" aria-hidden="true">Where the test stops</span><span class="cell">Once enemies appear after a single battle entry</span></td>
 </tr>
 <tr>
-<td>Check a story dependency</td>
-<td>The same button for a custom encounter with a condition</td>
-<td>When the enemies are registered or the encounter is confirmed locked</td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Check a story dependency</span></td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">The same button for a custom encounter with a condition</span></td>
+<td><span class="field" aria-hidden="true">Where the test stops</span><span class="cell">When the enemies are registered or the encounter is confirmed locked</span></td>
 </tr>
 <tr>
-<td>Confirm a hit, victory and rewards</td>
-<td><strong>Test damage and rewards</strong> for battle <code>1021</code></td>
-<td>After a modded battle and a control battle following rollback</td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Confirm a hit, victory and rewards</span></td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><strong>Test damage and rewards</strong> for battle <code>1021</code></span></td>
+<td><span class="field" aria-hidden="true">Where the test stops</span><span class="cell">After a modded battle and a control battle following rollback</span></td>
 </tr>
 <tr>
-<td>Compare frame times for different groups</td>
-<td><strong>Load test · separate encounter</strong></td>
-<td>After 60 frames in a dedicated scene</td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Compare frame times for different groups</span></td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><strong>Load test · separate encounter</strong></span></td>
+<td><span class="field" aria-hidden="true">Where the test stops</span><span class="cell">After 60 frames in a dedicated scene</span></td>
 </tr>
 <tr>
-<td>Read an earlier measurement without launching</td>
-<td><strong>Previous runs</strong></td>
-<td>Once the reports have loaded</td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Read an earlier measurement without launching</span></td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><strong>Previous runs</strong></span></td>
+<td><span class="field" aria-hidden="true">Where the test stops</span><span class="cell">Once the reports have loaded</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Load test options. A prepared test client is required to start."><img width="1080" height="850" loading="lazy" decoding="async" src="../wiki/media/en/trial-options.png" alt="Load test options. A prepared test client is required to start."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Load test options. A prepared test client is required to start.</span></figcaption></figure><h2 id="s2"><a href="#s2">Prepare the test client</a></h2>

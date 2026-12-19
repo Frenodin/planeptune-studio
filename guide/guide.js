@@ -71,6 +71,7 @@ for(const btn of $$('.copy')){
  }
 }
 const toc=$$('aside a[href^="#"]')
+for(const a of $$('.jump a'))a.addEventListener('click',()=>{a.closest('details').open=false})
 function highlight(){
  const active=toc.filter(a=>$(a.hash).getBoundingClientRect().top<=128).pop()||toc[0]
  const nearEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-4

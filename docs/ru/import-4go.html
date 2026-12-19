@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s13">Игры и платформы</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>PC · 4 Goddesses Online</span></div>
 <article><h1>Cyberdimension Neptunia 4 Goddesses Online · PC</h1>
-<p>В 4 Goddesses Online и тело, и текстура, и клип могут иметь расширение UAsset. При поиске Ром смотрите на начало пути. <code>pl/</code> ведёт к модели, <code>wep/</code> к оружию, <code>motion/</code> к движениям.</p>
+<p>В 4 Goddesses Online и тело, и текстура, и клип могут иметь расширение UAsset. При поиске Ром смотрите на начало пути. <code>pl/</code> ведёт к модели, <code>wep/</code> к оружию, <code>motion/</code> к движениям.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Подключить игру</a><a href="#s2">Сопоставить модель и навык Ром</a><a href="#s3">Что попадёт в карту</a><a href="#s4">Герои и формы</a></details>
 <h2 id="s1"><a href="#s1">Подключить игру</a></h2>
 <p>Укажите в <a href="import-start.html">настройках</a> папку с <code>CyberdimensionNeptunia4GoddessesOnline.exe</code>. Для проверки требуется <code>CyberdimensionNeptunia4GoddessesOnline/Content/Paks/CyberdimensionNeptunia4GoddessesOnline-WindowsNoEditor.pak</code>. Внутри PAK редактор показывает виртуальные пути Unreal.</p>
 <h2 id="s2"><a href="#s2">Сопоставить модель и навык Ром</a></h2>
@@ -47,20 +47,20 @@
 <li>В <a href="import-motion.html">списке движений</a> сравните <code>room_00</code> и <code>atk_skill_01</code>. Для последнего проверьте путь <code>motion/pl_n/pl_n06/pl_n06_atk_skill_01.uasset#24615</code>. Studio учитывает привязку последовательности к соответствующему скелету.</li>
 <li>Привязка клипа в <a href="import-combat.html">наборе движений</a> использует событие SvS. Название <code>atk_skill_01</code> само по себе не задаёт урон, стоимость или эффект. Отдельной модели HDD у Ром в этом издании нет.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Форма</th>
-<th>Путь в каталоге</th>
-<th align="right">Клипов в списке</th>
-<th>Клип · кадры · кадр/с</th>
+<th scope="col">Форма</th>
+<th scope="col">Путь в каталоге</th>
+<th scope="col" align="right">Клипов в списке</th>
+<th scope="col">Клип · кадры · кадр/с</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Обычная</td>
-<td><code>pl/n06/n06Cos00/n06Cos00_00/n06Cos00_00.uasset#19564</code></td>
-<td align="right">25</td>
-<td><code>room_00</code> · 31 · 30</td>
+<td><span class="field" aria-hidden="true">Форма</span><span class="cell">Обычная</span></td>
+<td><span class="field" aria-hidden="true">Путь в каталоге</span><span class="cell"><code>pl/n06/n06Cos00/n06Cos00_00/n06Cos00_00.uasset#19564</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Клипов в списке</span><span class="cell">25</span></td>
+<td><span class="field" aria-hidden="true">Клип · кадры · кадр/с</span><span class="cell"><code>room_00</code> · 31 · 30</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Ром и её оружие из 4 Goddesses Online. Активные части отмечены справа."><img width="1064" height="861" loading="lazy" decoding="async" src="../wiki/media/ru/rom-online.png" alt="Ром и её оружие из 4 Goddesses Online. Активные части отмечены справа."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Ром и её оружие из 4 Goddesses Online. Активные части отмечены справа.</span></figcaption></figure><h2 id="s3"><a href="#s3">Что попадёт в карту</a></h2>
@@ -71,8 +71,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Формы</th>
-<th>ID в этой игре и имя</th>
+<th scope="col">Формы</th>
+<th scope="col">ID в этой игре и имя</th>
 </tr>
 </thead>
 <tbody><tr>

@@ -37,51 +37,51 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s1">Getting started</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Where changes go</span></div>
 <article><h1>Where changes go</h1>
-<p>Trying on gear, changing a record, building a package and enabling it in a profile each leave a different result. If an edit seems to be missing, first identify the last step you completed.</p>
+<p>Trying on gear, changing a record, building a package and enabling it in a profile each leave a different result. If an edit seems to be missing, first identify the last step you completed.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Follow one encounter from the editor to the game</a><a href="#s2">What to keep</a><a href="#s3">Undo the right change</a></details>
 <h2 id="s1"><a href="#s1">Follow one encounter from the editor to the game</a></h2>
 <p>Suppose you placed Lookout on map <code>#103002</code>. You can see the new position in the placement window, but the game still shows its original group. Check the sequence in order.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Action</th>
-<th>Where to look</th>
-<th>Ready to proceed when</th>
+<th scope="col">Action</th>
+<th scope="col">Where to look</th>
+<th scope="col">Ready to proceed when</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Select the copy, place it and rotate</td>
-<td><a href="world-formation.html">Encounter placement</a></td>
-<td>You clicked <strong>Apply positions</strong> and saw the new local coordinates</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Select the copy, place it and rotate</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="world-formation.html">Encounter placement</a></span></td>
+<td><span class="field" aria-hidden="true">Ready to proceed when</span><span class="cell">You clicked <strong>Apply positions</strong> and saw the new local coordinates</span></td>
 </tr>
 <tr>
-<td>Save the project</td>
-<td>A <code>.svsproject.json</code> document in the active project</td>
-<td>Reopening preserves the map, encounter ID, coordinates and angle</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Save the project</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell">A <code>.svsproject.json</code> document in the active project</span></td>
+<td><span class="field" aria-hidden="true">Ready to proceed when</span><span class="cell">Reopening preserves the map, encounter ID, coordinates and angle</span></td>
 </tr>
 <tr>
-<td>Validate and build</td>
-<td>Build or export output folder</td>
-<td>The expected packages exist and no blocking errors remain</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Validate and build</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell">Build or export output folder</span></td>
+<td><span class="field" aria-hidden="true">Ready to proceed when</span><span class="cell">The expected packages exist and no blocking errors remain</span></td>
 </tr>
 <tr>
-<td>Import</td>
-<td><a href="library.html">Library</a></td>
-<td>The ID and version of each package are visible</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Import</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="library.html">Library</a></span></td>
+<td><span class="field" aria-hidden="true">Ready to proceed when</span><span class="cell">The ID and version of each package are visible</span></td>
 </tr>
 <tr>
-<td>Enable and order</td>
-<td><a href="profiles.html">Profile</a></td>
-<td>Dependencies are satisfied and you have reviewed conflicts</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Enable and order</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="profiles.html">Profile</a></span></td>
+<td><span class="field" aria-hidden="true">Ready to proceed when</span><span class="cell">Dependencies are satisfied and you have reviewed conflicts</span></td>
 </tr>
 <tr>
-<td>Apply</td>
-<td><a href="deployment.html">Selected client</a></td>
-<td>The manager confirms deployment to the intended folder</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Apply</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="deployment.html">Selected client</a></span></td>
+<td><span class="field" aria-hidden="true">Ready to proceed when</span><span class="cell">The manager confirms deployment to the intended folder</span></td>
 </tr>
 <tr>
-<td>Check behavior</td>
-<td><a href="world-battle.html">Battle test</a></td>
-<td>You are running that same client and selected the right encounter</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Check behavior</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="world-battle.html">Battle test</a></span></td>
+<td><span class="field" aria-hidden="true">Ready to proceed when</span><span class="cell">You are running that same client and selected the right encounter</span></td>
 </tr>
 </tbody></table></div>
 <p>Formats vary. Map documents use <code>.svsmap.json</code> and Lua source uses <code>.lua</code>. Some specialized tools export a separate <code>.bundle</code> or a set of files. Check the action label and the output path at the bottom of the window.</p>

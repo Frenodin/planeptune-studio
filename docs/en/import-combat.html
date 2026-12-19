@@ -37,31 +37,31 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s12">Cross-game import</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Combat moves and growth</span></div>
 <article><h1>Combat moves, effects and character growth</h1>
-<p>The importer assigns clips to SvS animation events. SvS handles hits, targets, damage and the rest of the skill logic. Use <strong>Use in combat</strong> for one clip or <strong>Move set…</strong> for multiple attacks and forms. Decide whether to import progression first.</p>
+<p>The importer assigns clips to SvS animation events. SvS handles hits, targets, damage and the rest of the skill logic. Use <strong>Use in combat</strong> for one clip or <strong>Move set…</strong> for multiple attacks and forms. Decide whether to import progression first.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Import stats, growth and skills</a><a href="#s2">Assign one combat motion</a><a href="#s3">Configure several actions</a></details>
 <h2 id="s1"><a href="#s1">Import stats, growth and skills</a></h2>
 <p>The checkbox appears for these profiles after <strong>Select character…</strong>. Enabling it changes the owner of the action table. Changing the character or toggling the checkbox clears previously selected move sets.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Source</th>
-<th>Source IDs</th>
-<th>What Studio checks</th>
+<th scope="col">Source</th>
+<th scope="col">Source IDs</th>
+<th scope="col">What Studio checks</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="import-game-maker.html">Game Maker</a></td>
-<td><code>1–8</code></td>
-<td>Corresponding SvS prototype with the same ID, experience and stats across all 99 levels, skill type, unique match and combat parameters</td>
+<td><span class="field" aria-hidden="true">Source</span><span class="cell"><a href="import-game-maker.html">Game Maker</a></span></td>
+<td><span class="field" aria-hidden="true">Source IDs</span><span class="cell"><code>1–8</code></span></td>
+<td><span class="field" aria-hidden="true">What Studio checks</span><span class="cell">Corresponding SvS prototype with the same ID, experience and stats across all 99 levels, skill type, unique match and combat parameters</span></td>
 </tr>
 <tr>
-<td><a href="import-switch.html">SvS on Switch</a></td>
-<td><code>1–8</code></td>
-<td>Owner, 99-level table, name, type and compatible skill parameters</td>
+<td><span class="field" aria-hidden="true">Source</span><span class="cell"><a href="import-switch.html">SvS on Switch</a></span></td>
+<td><span class="field" aria-hidden="true">Source IDs</span><span class="cell"><code>1–8</code></span></td>
+<td><span class="field" aria-hidden="true">What Studio checks</span><span class="cell">Owner, 99-level table, name, type and compatible skill parameters</span></td>
 </tr>
 <tr>
-<td><a href="import-unlimited.html">Unlimited</a></td>
-<td><code>1</code> and <code>11–17</code></td>
-<td>Mapping <code>1 → 1</code> and <code>11–17 → 2–8</code>, 99 levels and unlock levels for unique matches. Combat parameters come from SvS</td>
+<td><span class="field" aria-hidden="true">Source</span><span class="cell"><a href="import-unlimited.html">Unlimited</a></span></td>
+<td><span class="field" aria-hidden="true">Source IDs</span><span class="cell"><code>1</code> and <code>11–17</code></span></td>
+<td><span class="field" aria-hidden="true">What Studio checks</span><span class="cell">Mapping <code>1 → 1</code> and <code>11–17 → 2–8</code>, 99 levels and unlock levels for unique matches. Combat parameters come from SvS</span></td>
 </tr>
 </tbody></table></div>
 <p>Expand <strong>Skills and EXE</strong> in the wizard. Matches show a level and an ID pair. Check <strong>Skipped</strong> for the reason. Possible causes include a different type, missing unlock, parameter mismatch or lack of a unique match. Unmatched Switch slots keep their default assignments. For Game Maker, also check rows marked <strong>Not granted</strong>.</p>

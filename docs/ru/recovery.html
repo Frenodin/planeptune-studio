@@ -37,50 +37,50 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s17">Диагностика</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Копии и восстановление</span></div>
 <article><h1>Восстановление после сбоя</h1>
-<p>Перед восстановлением закройте игру. Сохраните сообщение об ошибке и время события. Если Studio показывает выполняемую операцию, дождитесь результата или используйте предусмотренную паузу. Не запускайте вторую копию менеджера для исправления первой.</p>
+<p>Перед восстановлением закройте игру. Сохраните сообщение об ошибке и время события. Если Studio показывает выполняемую операцию, дождитесь результата или используйте предусмотренную паузу. Не запускайте вторую копию менеджера для исправления первой.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">С какой копии начать</a><a href="#s2">Прервалась установка модов</a><a href="#s3">Пропал проект или новая версия</a><a href="#s4">Подготовиться к переносу диска</a><a href="#s5">Studio не читает настройки</a><a href="#s6">Проверка установки не прошла</a></details>
 <h2 id="s1"><a href="#s1">С какой копии начать</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Что потерялось</th>
-<th>Где искать</th>
-<th>Что вернётся</th>
+<th scope="col">Что потерялось</th>
+<th scope="col">Где искать</th>
+<th scope="col">Что вернётся</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Последний ввод в окне</td>
-<td>Отмена ввода, <a href="project-history.html">черновик</a></td>
-<td>Поля одной записи, сцены, облика или встречи в поддерживаемом окне</td>
+<td><span class="field" aria-hidden="true">Что потерялось</span><span class="cell">Последний ввод в окне</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell">Отмена ввода, <a href="project-history.html">черновик</a></span></td>
+<td><span class="field" aria-hidden="true">Что вернётся</span><span class="cell">Поля одной записи, сцены, облика или встречи в поддерживаемом окне</span></td>
 </tr>
 <tr>
-<td>Уже сохранённая правка</td>
-<td>История проекта или <a href="project-versions.html">именованная версия</a></td>
-<td>Документы проекта. Версию можно развернуть в отдельную копию.</td>
+<td><span class="field" aria-hidden="true">Что потерялось</span><span class="cell">Уже сохранённая правка</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell">История проекта или <a href="project-versions.html">именованная версия</a></span></td>
+<td><span class="field" aria-hidden="true">Что вернётся</span><span class="cell">Документы проекта. Версию можно развернуть в отдельную копию.</span></td>
 </tr>
 <tr>
-<td>Состав профиля</td>
-<td><a href="snapshots.html">Снимок</a></td>
-<td>Выбор версий, порядок, настройки и решения конфликтов</td>
+<td><span class="field" aria-hidden="true">Что потерялось</span><span class="cell">Состав профиля</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell"><a href="snapshots.html">Снимок</a></span></td>
+<td><span class="field" aria-hidden="true">Что вернётся</span><span class="cell">Выбор версий, порядок, настройки и решения конфликтов</span></td>
 </tr>
 <tr>
-<td>Прежний пакет</td>
-<td><a href="updates.html">Версии мода</a></td>
-<td>Выбранная версия в профиле при наличии её данных</td>
+<td><span class="field" aria-hidden="true">Что потерялось</span><span class="cell">Прежний пакет</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell"><a href="updates.html">Версии мода</a></span></td>
+<td><span class="field" aria-hidden="true">Что вернётся</span><span class="cell">Выбранная версия в профиле при наличии её данных</span></td>
 </tr>
 <tr>
-<td>Файлы клиента после установки</td>
-<td><a href="deployment.html">Журнал применения</a></td>
-<td>Данные, участвовавшие в конкретной операции</td>
+<td><span class="field" aria-hidden="true">Что потерялось</span><span class="cell">Файлы клиента после установки</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell"><a href="deployment.html">Журнал применения</a></span></td>
+<td><span class="field" aria-hidden="true">Что вернётся</span><span class="cell">Данные, участвовавшие в конкретной операции</span></td>
 </tr>
 <tr>
-<td>Прогресс игры</td>
-<td><a href="profiles-data.html">Архив сохранений</a></td>
-<td>Скопированный набор сохранений</td>
+<td><span class="field" aria-hidden="true">Что потерялось</span><span class="cell">Прогресс игры</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell"><a href="profiles-data.html">Архив сохранений</a></span></td>
+<td><span class="field" aria-hidden="true">Что вернётся</span><span class="cell">Скопированный набор сохранений</span></td>
 </tr>
 <tr>
-<td>Сама Studio</td>
-<td><a href="install.html">Setup → Вернуть прошлую версию</a></td>
-<td>Предыдущая доступная версия программы</td>
+<td><span class="field" aria-hidden="true">Что потерялось</span><span class="cell">Сама Studio</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell"><a href="install.html">Setup → Вернуть прошлую версию</a></span></td>
+<td><span class="field" aria-hidden="true">Что вернётся</span><span class="cell">Предыдущая доступная версия программы</span></td>
 </tr>
 </tbody></table></div>
 <p>Пример. После установки другого набора модов изменились и данные клиента, и состав профиля. Сначала снимите активную установку через её журнал. Затем восстановите нужный снимок профиля, повторно проверьте зависимости и просмотрите новый план.</p>

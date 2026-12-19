@@ -37,40 +37,40 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s14">Скрипты Lua</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Локаторы и маршруты</span></div>
 <article><h1>Локаторы, датчики и маршруты</h1>
-<p>Ключ точки на карте, ключ персонажа и номер из каталога решают разные задачи. Начните с того, что хотите переместить. Локатор определяет место события, а персонаж может уже находиться далеко от него.</p>
+<p>Ключ точки на карте, ключ персонажа и номер из каталога решают разные задачи. Начните с того, что хотите переместить. Локатор определяет место события, а персонаж может уже находиться далеко от него.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Выбрать правильный ключ</a><a href="#s2">Маршрут туда и обратно</a><a href="#s3">Правила движения</a></details>
 <h2 id="s1"><a href="#s1">Выбрать правильный ключ</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Нужно</th>
-<th>Источник ключа</th>
-<th>Вызов</th>
+<th scope="col">Нужно</th>
+<th scope="col">Источник ключа</th>
+<th scope="col">Вызов</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Найти место разговора</td>
-<td><code>e.handle</code> из <code>npc.interact</code></td>
-<td><code>svs.object.get(e.handle)</code></td>
+<td><span class="field" aria-hidden="true">Нужно</span><span class="cell">Найти место разговора</span></td>
+<td><span class="field" aria-hidden="true">Источник ключа</span><span class="cell"><code>e.handle</code> из <code>npc.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Вызов</span><span class="cell"><code>svs.object.get(e.handle)</code></span></td>
 </tr>
 <tr>
-<td>Сдвинуть объект</td>
-<td><code>e.id</code> из <code>object.interact</code></td>
-<td><code>svs.object.move(e.id, x, y, z)</code></td>
+<td><span class="field" aria-hidden="true">Нужно</span><span class="cell">Сдвинуть объект</span></td>
+<td><span class="field" aria-hidden="true">Источник ключа</span><span class="cell"><code>e.id</code> из <code>object.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Вызов</span><span class="cell"><code>svs.object.move(e.id, x, y, z)</code></span></td>
 </tr>
 <tr>
-<td>Отключить активный датчик</td>
-<td><code>e.id</code> из <code>trigger.enter</code></td>
-<td><code>svs.trigger.enable(e.id, false)</code></td>
+<td><span class="field" aria-hidden="true">Нужно</span><span class="cell">Отключить активный датчик</span></td>
+<td><span class="field" aria-hidden="true">Источник ключа</span><span class="cell"><code>e.id</code> из <code>trigger.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Вызов</span><span class="cell"><code>svs.trigger.enable(e.id, false)</code></span></td>
 </tr>
 <tr>
-<td>Перенести врага</td>
-<td><code>e.handle</code> из <code>enemy.spawn</code></td>
-<td><code>svs.enemy.move(e.handle, x, y, z)</code></td>
+<td><span class="field" aria-hidden="true">Нужно</span><span class="cell">Перенести врага</span></td>
+<td><span class="field" aria-hidden="true">Источник ключа</span><span class="cell"><code>e.handle</code> из <code>enemy.spawn</code></span></td>
+<td><span class="field" aria-hidden="true">Вызов</span><span class="cell"><code>svs.enemy.move(e.handle, x, y, z)</code></span></td>
 </tr>
 <tr>
-<td>Перенести NPC</td>
-<td><code>actor.handle</code> из записи <code>svs.npc.get(slot)</code></td>
-<td><code>svs.npc.move(actor.handle, x, y, z)</code></td>
+<td><span class="field" aria-hidden="true">Нужно</span><span class="cell">Перенести NPC</span></td>
+<td><span class="field" aria-hidden="true">Источник ключа</span><span class="cell"><code>actor.handle</code> из записи <code>svs.npc.get(slot)</code></span></td>
+<td><span class="field" aria-hidden="true">Вызов</span><span class="cell"><code>svs.npc.move(actor.handle, x, y, z)</code></span></td>
 </tr>
 </tbody></table></div>
 <p>В Вестибюле Башни Планептуна <code>108001</code> локатор <code>MapLocator_NPC_1210</code> имеет тип <code>20</code> и номер <code>1210</code>. Его ключ по <a href="script-graph.html">формуле привязки</a> равен <code>21001210</code>. В снимке NPC номер <code>1</code> обозначает первый слот. Найдите персонажа по <code>position</code> и проверьте его близость к локатору, прежде чем сохранять <code>actor.handle</code> для текущей карты. При двух соседних персонажах возможна неоднозначность. Второй локатор <code>MapLocator_NPC_1211</code> расположен примерно в метре от первого.</p>

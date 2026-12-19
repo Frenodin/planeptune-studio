@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s2">Catalog &amp; search</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Editor workspace</span></div>
 <article><h1>The editor workspace</h1>
-<p>Select <strong>Game editor</strong> in the manager. The left side contains navigation, categories, search and results. The selected record opens on the right. Check the bottom edge for loading status, hints and the game build.</p><figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The expanded navigation beside Uni’s record #6."><img width="1080" height="850" loading="eager" decoding="async" src="../wiki/media/en/editor-navigation.png" alt="The expanded navigation beside Uni’s record #6."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The expanded navigation beside Uni’s record #6.</span></figcaption></figure>
+<p>Select <strong>Game editor</strong> in the manager. The left side contains navigation, categories, search and results. The selected record opens on the right. Check the bottom edge for loading status, hints and the game build.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Find a record</a><a href="#s2">Read a record</a><a href="#s3">What appears in the list</a><a href="#s4">Where the other controls lead</a><a href="#s5">Panels and first indexing</a></details><figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The expanded navigation beside Uni’s record #6."><img width="1080" height="850" loading="eager" decoding="async" src="../wiki/media/en/editor-navigation.png" alt="The expanded navigation beside Uni’s record #6."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The expanded navigation beside Uni’s record #6.</span></figcaption></figure>
 <h2 id="s1"><a href="#s1">Find a record</a></h2>
 <ol>
 <li>Expand the sidebar using the three-line button. Select <strong>Catalog</strong>. If the record is hidden, switch to <strong>Record</strong>.</li>
@@ -55,53 +55,53 @@
 <li>The star, <strong>Collections</strong> and <strong>Compare</strong> work with selected records. <a href="collections.html">Tabs</a> help you move between them. <a href="compare.html">Comparison</a> displays two sets of values together.</li>
 </ul>
 <h2 id="s3"><a href="#s3">What appears in the list</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Category</th>
-<th align="right">Checked catalog</th>
-<th>Next step</th>
+<th scope="col">Category</th>
+<th scope="col" align="right">Checked catalog</th>
+<th scope="col">Next step</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Heroes</td>
-<td align="right">10</td>
-<td><a href="hero-cards.html">Stats and forms</a></td>
+<td><span class="field" aria-hidden="true">Category</span><span class="cell">Heroes</span></td>
+<td align="right"><span class="field" aria-hidden="true">Checked catalog</span><span class="cell">10</span></td>
+<td><span class="field" aria-hidden="true">Next step</span><span class="cell"><a href="hero-cards.html">Stats and forms</a></span></td>
 </tr>
 <tr>
-<td>Enemies</td>
-<td align="right">230</td>
-<td><a href="world-enemy.html">Copies, AI and rewards</a></td>
+<td><span class="field" aria-hidden="true">Category</span><span class="cell">Enemies</span></td>
+<td align="right"><span class="field" aria-hidden="true">Checked catalog</span><span class="cell">230</span></td>
+<td><span class="field" aria-hidden="true">Next step</span><span class="cell"><a href="world-enemy.html">Copies, AI and rewards</a></span></td>
 </tr>
 <tr>
-<td>Weapons</td>
-<td align="right">278</td>
-<td><a href="hero-gear.html">Equipment records</a></td>
+<td><span class="field" aria-hidden="true">Category</span><span class="cell">Weapons</span></td>
+<td align="right"><span class="field" aria-hidden="true">Checked catalog</span><span class="cell">278</span></td>
+<td><span class="field" aria-hidden="true">Next step</span><span class="cell"><a href="hero-gear.html">Equipment records</a></span></td>
 </tr>
 <tr>
-<td>Equipment</td>
-<td align="right">333</td>
-<td><a href="hero-fitting.html">3D fitting</a></td>
+<td><span class="field" aria-hidden="true">Category</span><span class="cell">Equipment</span></td>
+<td align="right"><span class="field" aria-hidden="true">Checked catalog</span><span class="cell">333</span></td>
+<td><span class="field" aria-hidden="true">Next step</span><span class="cell"><a href="hero-fitting.html">3D fitting</a></span></td>
 </tr>
 <tr>
-<td>Items</td>
-<td align="right">112</td>
-<td><a href="hero-items.html">Item parameters</a></td>
+<td><span class="field" aria-hidden="true">Category</span><span class="cell">Items</span></td>
+<td align="right"><span class="field" aria-hidden="true">Checked catalog</span><span class="cell">112</span></td>
+<td><span class="field" aria-hidden="true">Next step</span><span class="cell"><a href="hero-items.html">Item parameters</a></span></td>
 </tr>
 <tr>
-<td>Skills</td>
-<td align="right">736</td>
-<td><a href="hero-skills.html">Parameters and learning</a></td>
+<td><span class="field" aria-hidden="true">Category</span><span class="cell">Skills</span></td>
+<td align="right"><span class="field" aria-hidden="true">Checked catalog</span><span class="cell">736</span></td>
+<td><span class="field" aria-hidden="true">Next step</span><span class="cell"><a href="hero-skills.html">Parameters and learning</a></span></td>
 </tr>
 <tr>
-<td>EXE</td>
-<td align="right">22</td>
-<td><a href="hero-exe.html">Copies and EXE</a></td>
+<td><span class="field" aria-hidden="true">Category</span><span class="cell">EXE</span></td>
+<td align="right"><span class="field" aria-hidden="true">Checked catalog</span><span class="cell">22</span></td>
+<td><span class="field" aria-hidden="true">Next step</span><span class="cell"><a href="hero-exe.html">Copies and EXE</a></span></td>
 </tr>
 <tr>
-<td>Quests</td>
-<td align="right">497</td>
-<td><a href="story-quests.html">Conditions and scenes</a></td>
+<td><span class="field" aria-hidden="true">Category</span><span class="cell">Quests</span></td>
+<td align="right"><span class="field" aria-hidden="true">Checked catalog</span><span class="cell">497</span></td>
+<td><span class="field" aria-hidden="true">Next step</span><span class="cell"><a href="story-quests.html">Conditions and scenes</a></span></td>
 </tr>
 </tbody></table></div>
 <p>Our build <code>11797782</code> reference catalog contained 2,218 records. Archive entries, tree instances on a map and scene commands have separate counts in their own windows.</p>

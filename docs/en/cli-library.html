@@ -37,7 +37,7 @@
 <details open class="current"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a aria-current="page" href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s18">Reference</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Profiles and order</span></div>
 <article><h1>Profiles, load order and library checks</h1>
-<p>If a package appears in the library but the game cannot see it, check the archive, its membership in the profile and the target files in turn. These examples use the <a href="commands.html">PowerShell variables</a> and the Lastation profile.</p>
+<p>If a package appears in the library but the game cannot see it, check the archive, its membership in the profile and the target files in turn. These examples use the <a href="commands.html">PowerShell variables</a> and the Lastation profile.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Read the load order</a><a href="#s2">Choose a check</a><a href="#s3">Change profile membership</a></details>
 <h2 id="s1"><a href="#s1">Read the load order</a></h2>
 <div class="sample"><button class="copy" aria-label="Copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><pre><code class="language-powershell">$raw = &amp; $mgr library list --library $lib --profile $profileName
 if ($LASTEXITCODE -eq 0) {
@@ -62,8 +62,8 @@ if ($LASTEXITCODE -eq 0) {
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Action</th>
-<th>How to read the response</th>
+<th scope="col">Action</th>
+<th scope="col">How to read the response</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -86,48 +86,48 @@ if ($LASTEXITCODE -eq 0) {
 <p>Neither <code>audit</code> nor <code>support</code> accepts <code>--profile</code>. Review any response before sharing it, including a short summary.</p>
 <h2 id="s3"><a href="#s3">Change profile membership</a></h2>
 <p>The following operations modify the library. Replace <code>ACTION</code> in <code>library ACTION --library LIB --profile NAME</code> with the action name and append the arguments in the table. For existing profiles, omitting <code>--profile</code> uses the selected profile. Take a <a href="cli-exchange.html">snapshot</a> before making changes.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Action</th>
-<th>Arguments</th>
-<th>Result</th>
+<th scope="col">Action</th>
+<th scope="col">Arguments</th>
+<th scope="col">Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>create</code></td>
-<td>—</td>
-<td>Create an empty profile and select it. Use 1 to 80 characters without control characters or leading or trailing spaces.</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><code>create</code></span></td>
+<td><span class="field" aria-hidden="true">Arguments</span><span class="cell">—</span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Create an empty profile and select it. Use 1 to 80 characters without control characters or leading or trailing spaces.</span></td>
 </tr>
 <tr>
-<td><code>select</code></td>
-<td>—</td>
-<td>Make an existing profile current in the library.</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><code>select</code></span></td>
+<td><span class="field" aria-hidden="true">Arguments</span><span class="cell">—</span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Make an existing profile current in the library.</span></td>
 </tr>
 <tr>
-<td><code>preserve</code></td>
-<td><code>SHA...</code></td>
-<td>Record an exact set from the library under a separate name while keeping the current selection. Include all dependencies and one version per ID. An existing name with different contents stops the operation.</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><code>preserve</code></span></td>
+<td><span class="field" aria-hidden="true">Arguments</span><span class="cell"><code>SHA...</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Record an exact set from the library under a separate name while keeping the current selection. Include all dependencies and one version per ID. An existing name with different contents stops the operation.</span></td>
 </tr>
 <tr>
-<td><code>add</code></td>
-<td><code>SHA</code></td>
-<td>Enable or restore a cached release. Preview alternatives with <a href="cli-import.html"><code>--explain</code></a>.</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><code>add</code></span></td>
+<td><span class="field" aria-hidden="true">Arguments</span><span class="cell"><code>SHA</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Enable or restore a cached release. Preview alternatives with <a href="cli-import.html"><code>--explain</code></a>.</span></td>
 </tr>
 <tr>
-<td><code>move</code></td>
-<td><code>SOURCE_SHA TARGET_SHA</code></td>
-<td>Move the first enabled package to the second package’s former position. Breaking dependency order produces <code>Dependency order</code>.</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><code>move</code></span></td>
+<td><span class="field" aria-hidden="true">Arguments</span><span class="cell"><code>SOURCE_SHA TARGET_SHA</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Move the first enabled package to the second package’s former position. Breaking dependency order produces <code>Dependency order</code>.</span></td>
 </tr>
 <tr>
-<td><code>disable</code></td>
-<td><code>SHA</code></td>
-<td>Disable an active release and remember its position.</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><code>disable</code></span></td>
+<td><span class="field" aria-hidden="true">Arguments</span><span class="cell"><code>SHA</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Disable an active release and remember its position.</span></td>
 </tr>
 <tr>
-<td><code>remove</code></td>
-<td><code>SHA</code></td>
-<td>Remove an enabled or disabled release from this profile. The archive stays in the library until <a href="cli-storage.html">cleanup</a>.</td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell"><code>remove</code></span></td>
+<td><span class="field" aria-hidden="true">Arguments</span><span class="cell"><code>SHA</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Remove an enabled or disabled release from this profile. The archive stays in the library until <a href="cli-storage.html">cleanup</a>.</span></td>
 </tr>
 </tbody></table></div>
 <p>Before either of the last two actions, check <a href="cli-saves.html">save and dependency impact</a>. Repeat <code>list</code> and <code>verify</code> afterwards. Updating the test client requires <a href="cli-stand.html">a separate deployment</a>.</p>

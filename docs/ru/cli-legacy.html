@@ -37,7 +37,7 @@
 <details open class="current"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a aria-current="page" href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s18">Справочник</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Планы и файловые профили</span></div>
 <article><h1>Самостоятельные планы и файловые профили</h1>
-<p>Здесь собраны команды без приставки <code>library</code>. Они нужны для подготовленного тестового стенда, сохранённых планов и каталога <code>profiles.json</code>. Для пользовательской библиотеки с <code>library.json</code> перейдите к <a href="cli-library.html">профилям</a> и <a href="cli-stand.html">общему клиенту</a>.</p>
+<p>Здесь собраны команды без приставки <code>library</code>. Они нужны для подготовленного тестового стенда, сохранённых планов и каталога <code>profiles.json</code>. Для пользовательской библиотеки с <code>library.json</code> перейдите к <a href="cli-library.html">профилям</a> и <a href="cli-stand.html">общему клиенту</a>.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Подготовьте план из архивов</a><a href="#s2">Работайте с подготовленным каталогом профилей</a><a href="#s3">Прочитайте лимит кадров SvsFix</a><a href="#s4">Сверьте владельцев файлов</a></details>
 <h2 id="s1"><a href="#s1">Подготовьте план из архивов</a></h2>
 <p>Стенд должен пройти проверку маркеров <code>.svs-audit-clone</code> и <code>.svs-test-stand</code>, номера сборки <code>11797782</code> и контрольных сумм <code>GameAssembly.dll</code> и <code>global-metadata.dat</code>. Используйте готовую тестовую копию и её абсолютный путь. При ошибке проверки остановитесь и выясните, какой клиент выбран. Рабочая папка Steam не предназначена для этих команд.</p>
 <p>После <a href="commands.html">проверки пакетов</a> укажите мод приветствия как запрошенный, а расширитель и Lua — как доступные зависимости.</p>
@@ -47,8 +47,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Команда</th>
-<th>Назначение</th>
+<th scope="col">Команда</th>
+<th scope="col">Назначение</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -75,8 +75,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Синтаксис</th>
-<th>Эффект</th>
+<th scope="col">Синтаксис</th>
+<th scope="col">Эффект</th>
 </tr>
 </thead>
 <tbody><tr>

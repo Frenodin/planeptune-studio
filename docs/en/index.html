@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb">Documentation</div>
 <article><h1>Planeptune Studio</h1>
-<p>Planeptune Studio is a Windows editor and mod manager for <strong>Neptunia: Sisters VS Sisters</strong>. This guide follows <strong>0.1 Beta.1</strong> with tasks you can repeat on your own files. Start with <a href="install.html">installation</a> or pick a task below. Download the <a href="exercises.html">practice files for nine exercises</a> to follow along.</p><figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Editing Dogoo #110 by the lakeside. The object list is on the left, the movement axes are in the scene and exact coordinates are on the right."><img width="1080" height="830" loading="eager" decoding="async" src="../wiki/media/en/lake-dogoo.png" alt="Editing Dogoo #110 by the lakeside. The object list is on the left, the movement axes are in the scene and exact coordinates are on the right."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Editing Dogoo #110 by the lakeside. The object list is on the left, the movement axes are in the scene and exact coordinates are on the right.</span></figcaption></figure>
+<p>Planeptune Studio is a Windows editor and mod manager for <strong>Neptunia: Sisters VS Sisters</strong>. This guide follows <strong>0.1 Beta.1</strong> with tasks you can repeat on your own files. Start with <a href="install.html">installation</a> or pick a task below. Download the <a href="exercises.html">practice files for nine exercises</a> to follow along.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Your first ten minutes</a><a href="#s2">What would you like to change?</a><a href="#s3">Can I bring something over from another game?</a><a href="#s4">Using this wiki</a></details><figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Editing Dogoo #110 by the lakeside. The object list is on the left, the movement axes are in the scene and exact coordinates are on the right."><img width="1080" height="830" loading="eager" decoding="async" src="../wiki/media/en/lake-dogoo.png" alt="Editing Dogoo #110 by the lakeside. The object list is on the left, the movement axes are in the scene and exact coordinates are on the right."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Editing Dogoo #110 by the lakeside. The object list is on the left, the movement axes are in the scene and exact coordinates are on the right.</span></figcaption></figure>
 <h2 id="s1"><a href="#s1">Your first ten minutes</a></h2>
 <ol>
 <li><strong>Explore the catalog.</strong> In the <a href="catalog.html">game editor</a>, look up Uni with <code>#6</code>. Follow her equipment links, then find Smart Rifle <code>#200602</code>. The <a href="assets.html">asset browser</a> explains why one weapon has three results.</li>
@@ -46,53 +46,53 @@
 </ol>
 <p>You can leave the game closed for all three exercises. The battle, in-game scripting and map testing guides explain when you need a test client.</p>
 <h2 id="s2"><a href="#s2">What would you like to change?</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Task</th>
-<th>Start here</th>
-<th>Check the result</th>
+<th scope="col">Task</th>
+<th scope="col">Start here</th>
+<th scope="col">Check the result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Recreate the scene above</td>
-<td><a href="world-map.html#s6">Dogoo by the lake</a></td>
-<td>Turn one instance of #110 by 35° and scale it to 82%</td>
+<td><span class="field" aria-hidden="true">Task</span><span class="cell">Recreate the scene above</span></td>
+<td><span class="field" aria-hidden="true">Start here</span><span class="cell"><a href="world-map.html#s6">Dogoo by the lake</a></span></td>
+<td><span class="field" aria-hidden="true">Check the result</span><span class="cell">Turn one instance of #110 by 35° and scale it to 82%</span></td>
 </tr>
 <tr>
-<td>Change a chest’s contents</td>
-<td><a href="world-loot.html">Map loot</a></td>
-<td>Check the locator, item, quantity and currency</td>
+<td><span class="field" aria-hidden="true">Task</span><span class="cell">Change a chest’s contents</span></td>
+<td><span class="field" aria-hidden="true">Start here</span><span class="cell"><a href="world-loot.html">Map loot</a></span></td>
+<td><span class="field" aria-hidden="true">Check the result</span><span class="cell">Check the locator, item, quantity and currency</span></td>
 </tr>
 <tr>
-<td>Place a group of opponents</td>
-<td><a href="world-encounter.html">Build an encounter</a></td>
-<td>Inspect the radius, roster and ground height</td>
+<td><span class="field" aria-hidden="true">Task</span><span class="cell">Place a group of opponents</span></td>
+<td><span class="field" aria-hidden="true">Start here</span><span class="cell"><a href="world-encounter.html">Build an encounter</a></span></td>
+<td><span class="field" aria-hidden="true">Check the result</span><span class="cell">Inspect the radius, roster and ground height</span></td>
 </tr>
 <tr>
-<td>Prepare a new hero</td>
-<td><a href="hero-wizard.html">Character wizard</a></td>
-<td>Check the ID, base hero, forms and growth</td>
+<td><span class="field" aria-hidden="true">Task</span><span class="cell">Prepare a new hero</span></td>
+<td><span class="field" aria-hidden="true">Start here</span><span class="cell"><a href="hero-wizard.html">Character wizard</a></span></td>
+<td><span class="field" aria-hidden="true">Check the result</span><span class="cell">Check the ID, base hero, forms and growth</span></td>
 </tr>
 <tr>
-<td>Give Ram Venom Shot</td>
-<td><a href="hero-skills.html">Skills</a></td>
-<td>Ram learns it at level 18 and Uni keeps her original unlock</td>
+<td><span class="field" aria-hidden="true">Task</span><span class="cell">Give Ram Venom Shot</span></td>
+<td><span class="field" aria-hidden="true">Start here</span><span class="cell"><a href="hero-skills.html">Skills</a></span></td>
+<td><span class="field" aria-hidden="true">Check the result</span><span class="cell">Ram learns it at level 18 and Uni keeps her original unlock</span></td>
 </tr>
 <tr>
-<td>Change a pause in a conversation</td>
-<td><a href="story-quests.html">Quests and scenes</a></td>
-<td>Check the script row, duration and command order</td>
+<td><span class="field" aria-hidden="true">Task</span><span class="cell">Change a pause in a conversation</span></td>
+<td><span class="field" aria-hidden="true">Start here</span><span class="cell"><a href="story-quests.html">Quests and scenes</a></span></td>
+<td><span class="field" aria-hidden="true">Check the result</span><span class="cell">Check the script row, duration and command order</span></td>
 </tr>
 <tr>
-<td>React when an enemy appears</td>
-<td><a href="script-start.html">Lua in the editor</a></td>
-<td>Look for <code>Scout #110 / 288 HP</code> in the log</td>
+<td><span class="field" aria-hidden="true">Task</span><span class="cell">React when an enemy appears</span></td>
+<td><span class="field" aria-hidden="true">Start here</span><span class="cell"><a href="script-start.html">Lua in the editor</a></span></td>
+<td><span class="field" aria-hidden="true">Check the result</span><span class="cell">Look for <code>Scout #110 / 288 HP</code> in the log</span></td>
 </tr>
 <tr>
-<td>Combine several mods</td>
-<td><a href="conflicts.html">Conflicts</a></td>
-<td>Review the final value of each disputed field</td>
+<td><span class="field" aria-hidden="true">Task</span><span class="cell">Combine several mods</span></td>
+<td><span class="field" aria-hidden="true">Start here</span><span class="cell"><a href="conflicts.html">Conflicts</a></span></td>
+<td><span class="field" aria-hidden="true">Check the result</span><span class="cell">Review the final value of each disputed field</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s3"><a href="#s3">Can I bring something over from another game?</a></h2>

@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s15">API и расширения</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Расширения на C#</span></div>
 <article><h1>Установить и проверить расширение каталога</h1>
-<p>Программа API 2 работает с одной выбранной карточкой. Она может вычислить результат, показать своё окно или попросить Studio закрепить карточку. Для обычной выборки нескольких записей достаточно <a href="script-filters.html">фильтра JSON</a>.</p>
+<p>Программа API 2 работает с одной выбранной карточкой. Она может вычислить результат, показать своё окно или попросить Studio закрепить карточку. Для обычной выборки нескольких записей достаточно <a href="script-filters.html">фильтра JSON</a>.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Подключить модуль</a><a href="#s2">Пример на двух карточках</a><a href="#s3">Проверить штатный комплект разработчика</a><a href="#s4">Отключение и ошибки</a></details>
 <h2 id="s1"><a href="#s1">Подключить модуль</a></h2>
 <ol>
 <li>В редакторе игры выберите запись в каталоге, например <strong>Шамо-жук</strong> <code>#121</code>. Откройте <strong>Расширения каталога</strong> и скопируйте путь вверху.</li>
@@ -49,32 +49,32 @@
 <p>Проверка SHA-256 сопоставляет исполняемый файл с его описанием. Для решения о доверии важен источник <strong>обоих</strong> файлов. Подробности общего порядка проверки есть на странице <a href="trust.html">доверия к коду</a>.</p>
 <h2 id="s2"><a href="#s2">Пример на двух карточках</a></h2>
 <p>У <a href="script-extension-api.html">учебного модуля HpMargin</a> три действия. Сравните результат при пороге 1 650 HP.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Выбор</th>
-<th><strong>Рассчитать</strong></th>
-<th><strong>Показать…</strong></th>
-<th><strong>Закрепить</strong></th>
+<th scope="col">Выбор</th>
+<th scope="col"><strong>Рассчитать</strong></th>
+<th scope="col"><strong>Показать…</strong></th>
+<th scope="col"><strong>Закрепить</strong></th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Шамо-жук <code>#121</code></td>
-<td>1 920 HP, разница 270</td>
-<td>Окно с теми же данными</td>
-<td>Просит Studio закрепить карточку <code>#121</code></td>
+<td><span class="field" aria-hidden="true">Выбор</span><span class="cell">Шамо-жук <code>#121</code></span></td>
+<td><span class="field" aria-hidden="true">Рассчитать</span><span class="cell">1 920 HP, разница 270</span></td>
+<td><span class="field" aria-hidden="true">Показать…</span><span class="cell">Окно с теми же данными</span></td>
+<td><span class="field" aria-hidden="true">Закрепить</span><span class="cell">Просит Studio закрепить карточку <code>#121</code></span></td>
 </tr>
 <tr>
-<td>Раби <code>#130</code></td>
-<td>1 680 HP, разница 30</td>
-<td>Окно с теми же данными</td>
-<td>Просит закрепить <code>#130</code></td>
+<td><span class="field" aria-hidden="true">Выбор</span><span class="cell">Раби <code>#130</code></span></td>
+<td><span class="field" aria-hidden="true">Рассчитать</span><span class="cell">1 680 HP, разница 30</span></td>
+<td><span class="field" aria-hidden="true">Показать…</span><span class="cell">Окно с теми же данными</span></td>
+<td><span class="field" aria-hidden="true">Закрепить</span><span class="cell">Просит закрепить <code>#130</code></span></td>
 </tr>
 <tr>
-<td>Герой</td>
-<td>Недоступно</td>
-<td>Недоступно</td>
-<td>Недоступно</td>
+<td><span class="field" aria-hidden="true">Выбор</span><span class="cell">Герой</span></td>
+<td><span class="field" aria-hidden="true">Рассчитать</span><span class="cell">Недоступно</span></td>
+<td><span class="field" aria-hidden="true">Показать…</span><span class="cell">Недоступно</span></td>
+<td><span class="field" aria-hidden="true">Закрепить</span><span class="cell">Недоступно</span></td>
 </tr>
 </tbody></table></div>
 <p>Чтобы сменить запись, выйдите из окна расширений, выберите следующую карточку и откройте окно снова. Действие <code>pin</code> использует текущую запись каталога. Если выбор изменился или редактор занят, закрепление не выполнится. Каждая команда запускает отдельный процесс.</p>

@@ -37,13 +37,13 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s15">API &amp; extensions</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Lua signatures</span></div>
 <article><h1>All 58 Lua methods</h1>
-<p>The Lua 5.4 worker for Studio API 1.5.0 provides 19 snapshot readers, 26 commands, nine quest and scene functions and four basic calls. Signatures and type codes are shown in argument order from left to right. See the <a href="script-events.html">event reference</a> for event names and payload fields.</p><figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The built-in reference includes search, a signature and a sample call."><img width="882" height="519" loading="eager" decoding="async" src="../wiki/media/en/lua-ref.png" alt="The built-in reference includes search, a signature and a sample call."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The built-in reference includes search, a signature and a sample call.</span></figcaption></figure>
+<p>The Lua 5.4 worker for Studio API 1.5.0 provides 19 snapshot readers, 26 commands, nine quest and scene functions and four basic calls. Signatures and type codes are shown in argument order from left to right. See the <a href="script-events.html">event reference</a> for event names and payload fields.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Type notation</a><a href="#s2">Basics</a><a href="#s3">Heroes, combat and game tables</a><a href="#s4">Locators and movement</a><a href="#s5">Notices and interface</a><a href="#s6">Mod quests</a><a href="#s7">Camera, media and scenes</a><a href="#s8">Reading a snapshot</a><a href="#s9">Version check</a></details><figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The built-in reference includes search, a signature and a sample call."><img width="882" height="519" loading="eager" decoding="async" src="../wiki/media/en/lua-ref.png" alt="The built-in reference includes search, a signature and a sample call."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The built-in reference includes search, a signature and a sample call.</span></figcaption></figure>
 <h2 id="s1"><a href="#s1">Type notation</a></h2>
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Symbol</th>
-<th>What to pass</th>
+<th scope="col">Symbol</th>
+<th scope="col">What to pass</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -91,309 +91,309 @@
 <p>Ordinary commands are queued without returning a value. Being queued does not confirm that the target exists in the game. Special quest functions return the result of checking the local quest book.</p>
 <h2 id="s2"><a href="#s2">Basics</a></h2>
 <p>Details in <a href="script-state.html">Basics</a>.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Signature</th>
-<th>Types</th>
-<th>Result</th>
+<th scope="col">Signature</th>
+<th scope="col">Types</th>
+<th scope="col">Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>svs.on(event, handler)</code></td>
-<td><code>sf</code></td>
-<td>Registers one function for an event name</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.on(event, handler)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>sf</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Registers one function for an event name</span></td>
 </tr>
 <tr>
-<td><code>svs.log(...)</code></td>
-<td><code>*</code></td>
-<td>Writes scalar values to the log, like print</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.log(...)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>*</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Writes scalar values to the log, like print</span></td>
 </tr>
 <tr>
-<td><code>svs.state.get(key)</code></td>
-<td><code>s</code></td>
-<td>This mod&#39;s value for the key or nil</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.state.get(key)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>s</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">This mod&#39;s value for the key or nil</span></td>
 </tr>
 <tr>
-<td><code>svs.state.set(key, value)</code></td>
-<td><code>sv</code></td>
-<td>Store a scalar. Passing nil removes the entry</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.state.set(key, value)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>sv</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Store a scalar. Passing nil removes the entry</span></td>
 </tr>
 <tr>
-<td><code>svs.message.send(recipient, name, value)</code></td>
-<td><code>sss</code></td>
-<td>Send a named string to an active mod</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.message.send(recipient, name, value)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>sss</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Send a named string to an active mod</span></td>
 </tr>
 <tr>
-<td><code>svs.mod.disable()</code></td>
-<td>—</td>
-<td>Unsubscribe the current mod for this session</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.mod.disable()</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell">—</span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Unsubscribe the current mod for this session</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s3"><a href="#s3">Heroes, combat and game tables</a></h2>
 <p>Details in <a href="script-combat.html">Heroes, combat and game tables</a>.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Signature</th>
-<th>Types</th>
-<th>Result</th>
+<th scope="col">Signature</th>
+<th scope="col">Types</th>
+<th scope="col">Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>svs.hero.stat(hero, stat, delta)</code></td>
-<td><code>isk</code></td>
-<td>Add delta to a stat or current HP</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.hero.stat(hero, stat, delta)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>isk</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Add delta to a stat or current HP</span></td>
 </tr>
 <tr>
-<td><code>svs.hero.heal(hero, amount)</code></td>
-<td><code>ii</code></td>
-<td>Recover the given amount of HP</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.hero.heal(hero, amount)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>ii</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Recover the given amount of HP</span></td>
 </tr>
 <tr>
-<td><code>svs.form.set(hero, form)</code></td>
-<td><code>is</code></td>
-<td>Request normal, hdd or next</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.form.set(hero, form)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>is</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Request normal, hdd or next</span></td>
 </tr>
 <tr>
-<td><code>svs.inventory.give(item, count)</code></td>
-<td><code>ii</code></td>
-<td>Add 1–9,999 copies of an item</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.inventory.give(item, count)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>ii</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Add 1–9,999 copies of an item</span></td>
 </tr>
 <tr>
-<td><code>svs.skill.learn(hero, skill, level)</code></td>
-<td><code>iii</code></td>
-<td>Check a minimum level of 1–99 and unlock a compatible skill</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.skill.learn(hero, skill, level)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>iii</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Check a minimum level of 1–99 and unlock a compatible skill</span></td>
 </tr>
 <tr>
-<td><code>svs.battle.damage(handle, amount)</code></td>
-<td><code>ii</code></td>
-<td>Remove HP from an enemy in battle</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.battle.damage(handle, amount)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>ii</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Remove HP from an enemy in battle</span></td>
 </tr>
 <tr>
-<td><code>svs.battle.hp(handle, hp)</code></td>
-<td><code>ii</code></td>
-<td>Set positive HP up to a living enemy’s maximum</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.battle.hp(handle, hp)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>ii</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Set positive HP up to a living enemy’s maximum</span></td>
 </tr>
 <tr>
-<td><code>svs.quest.start(id)</code></td>
-<td><code>i</code></td>
-<td>Accept an available game quest by numeric ID</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.quest.start(id)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>i</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Accept an available game quest by numeric ID</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s4"><a href="#s4">Locators and movement</a></h2>
 <p>Details in <a href="script-routes.html">Locators and movement</a>.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Signature</th>
-<th>Types</th>
-<th>Result</th>
+<th scope="col">Signature</th>
+<th scope="col">Types</th>
+<th scope="col">Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>svs.object.move(id, x, y, z)</code></td>
-<td><code>innn</code></td>
-<td>Move a locator and its representation to absolute coordinates</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.object.move(id, x, y, z)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>innn</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Move a locator and its representation to absolute coordinates</span></td>
 </tr>
 <tr>
-<td><code>svs.trigger.enable(id, enabled)</code></td>
-<td><code>ib</code></td>
-<td>Enable or disable a sensor by its key</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.trigger.enable(id, enabled)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>ib</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Enable or disable a sensor by its key</span></td>
 </tr>
 <tr>
-<td><code>svs.npc.move(handle, x, y, z)</code></td>
-<td><code>innn</code></td>
-<td>Move an NPC immediately</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.npc.move(handle, x, y, z)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>innn</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Move an NPC immediately</span></td>
 </tr>
 <tr>
-<td><code>svs.enemy.move(handle, x, y, z)</code></td>
-<td><code>innn</code></td>
-<td>Move an enemy immediately</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.enemy.move(handle, x, y, z)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>innn</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Move an enemy immediately</span></td>
 </tr>
 <tr>
-<td><code>svs.npc.route(handle, speed, x1, y1, z1, x2, y2, z2)</code></td>
-<td><code>innnnnnn</code></td>
-<td>Guide an NPC through two points</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.npc.route(handle, speed, x1, y1, z1, x2, y2, z2)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>innnnnnn</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Guide an NPC through two points</span></td>
 </tr>
 <tr>
-<td><code>svs.enemy.route(handle, speed, x1, y1, z1, x2, y2, z2)</code></td>
-<td><code>innnnnnn</code></td>
-<td>Guide an enemy through two points</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.enemy.route(handle, speed, x1, y1, z1, x2, y2, z2)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>innnnnnn</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Guide an enemy through two points</span></td>
 </tr>
 <tr>
-<td><code>svs.npc.resume(handle)</code></td>
-<td><code>i</code></td>
-<td>Release an NPC from this mod’s route</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.npc.resume(handle)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>i</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Release an NPC from this mod’s route</span></td>
 </tr>
 <tr>
-<td><code>svs.enemy.resume(handle)</code></td>
-<td><code>i</code></td>
-<td>Release an enemy from this mod’s route</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.enemy.resume(handle)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>i</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Release an enemy from this mod’s route</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s5"><a href="#s5">Notices and interface</a></h2>
 <p>Details in <a href="script-panels.html">Notices and interface</a>.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Signature</th>
-<th>Types</th>
-<th>Result</th>
+<th scope="col">Signature</th>
+<th scope="col">Types</th>
+<th scope="col">Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>svs.ui.notify(text)</code></td>
-<td><code>s</code></td>
-<td>Show a notice for four seconds</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.ui.notify(text)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>s</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Show a notice for four seconds</span></td>
 </tr>
 <tr>
-<td><code>svs.dialogue.say(speaker, text)</code></td>
-<td><code>ss</code></td>
-<td>Show a speaker and text for six seconds</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.dialogue.say(speaker, text)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>ss</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Show a speaker and text for six seconds</span></td>
 </tr>
 <tr>
-<td><code>svs.ui.panel(key, ru, en, value, maximum, buttonRu, buttonEn)</code></td>
-<td><code>ssskiss</code></td>
-<td>Create or update a bilingual counter and button</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.ui.panel(key, ru, en, value, maximum, buttonRu, buttonEn)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>ssskiss</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Create or update a bilingual counter and button</span></td>
 </tr>
 <tr>
-<td><code>svs.ui.close(key)</code></td>
-<td><code>s</code></td>
-<td>Remove this mod’s panel with the specified key</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.ui.close(key)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>s</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Remove this mod’s panel with the specified key</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s6"><a href="#s6">Mod quests</a></h2>
 <p>Details in <a href="script-quests.html">Mod quests</a>.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Signature</th>
-<th>Types</th>
-<th>Result</th>
+<th scope="col">Signature</th>
+<th scope="col">Types</th>
+<th scope="col">Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>svs.quest.create(key, ru, en, stages, item, count)</code></td>
-<td><code>sssiii</code></td>
-<td>true for a new key, false on a title update</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.quest.create(key, ru, en, stages, item, count)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>sssiii</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">true for a new key, false on a title update</span></td>
 </tr>
 <tr>
-<td><code>svs.quest.status(key)</code></td>
-<td><code>s</code></td>
-<td>Current quest entry or nil</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.quest.status(key)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>s</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Current quest entry or nil</span></td>
 </tr>
 <tr>
-<td><code>svs.quest.advance(key, expectedStage)</code></td>
-<td><code>sk</code></td>
-<td>true when advancing exactly one stage</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.quest.advance(key, expectedStage)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>sk</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">true when advancing exactly one stage</span></td>
 </tr>
 <tr>
-<td><code>svs.quest.claim(key)</code></td>
-<td><code>s</code></td>
-<td>true when a reward is queued</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.quest.claim(key)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>s</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">true when a reward is queued</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s7"><a href="#s7">Camera, media and scenes</a></h2>
 <p>Details in <a href="script-scenes.html">Camera, media and scenes</a>.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Signature</th>
-<th>Types</th>
-<th>Result</th>
+<th scope="col">Signature</th>
+<th scope="col">Types</th>
+<th scope="col">Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>svs.camera.focus(x, y, z, seconds)</code></td>
-<td><code>nnnn</code></td>
-<td>Aim the camera at a point for 0.05–60 seconds</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.camera.focus(x, y, z, seconds)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>nnnn</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Aim the camera at a point for 0.05–60 seconds</span></td>
 </tr>
 <tr>
-<td><code>svs.animation.play(hero, state)</code></td>
-<td><code>is</code></td>
-<td>Request a layer 0 state on a hero animator</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.animation.play(hero, state)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>is</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Request a layer 0 state on a hero animator</span></td>
 </tr>
 <tr>
-<td><code>svs.sound.play(cue)</code></td>
-<td><code>s</code></td>
-<td>Play a system sound by cue name</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.sound.play(cue)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>s</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Play a system sound by cue name</span></td>
 </tr>
 <tr>
-<td><code>svs.effect.play(name, x, y, z)</code></td>
-<td><code>snnn</code></td>
-<td>Play an already prepared effect at a point</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.effect.play(name, x, y, z)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>snnn</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Play an already prepared effect at a point</span></td>
 </tr>
 <tr>
-<td><code>svs.scene.begin(key)</code></td>
-<td><code>s</code></td>
-<td>Begin a sequence with a mod key</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.scene.begin(key)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>s</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Begin a sequence with a mod key</span></td>
 </tr>
 <tr>
-<td><code>svs.scene.wait(seconds)</code></td>
-<td><code>n</code></td>
-<td>Insert a delay of at least 0.05 s in the sequence</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.scene.wait(seconds)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>n</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Insert a delay of at least 0.05 s in the sequence</span></td>
 </tr>
 <tr>
-<td><code>svs.scene.shot(x, y, z, targetX, targetY, targetZ, seconds)</code></td>
-<td><code>nnnnnnn</code></td>
-<td>Move the camera for 0.05–10 s with a look target</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.scene.shot(x, y, z, targetX, targetY, targetZ, seconds)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>nnnnnnn</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Move the camera for 0.05–10 s with a look target</span></td>
 </tr>
 <tr>
-<td><code>svs.scene.finish()</code></td>
-<td>—</td>
-<td>End a scene definition as the last command</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.scene.finish()</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell">—</span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">End a scene definition as the last command</span></td>
 </tr>
 <tr>
-<td><code>svs.scene.cancel(key)</code></td>
-<td><code>s</code></td>
-<td>Stop your own scene with this key</td>
+<td><span class="field" aria-hidden="true">Signature</span><span class="cell"><code>svs.scene.cancel(key)</code></span></td>
+<td><span class="field" aria-hidden="true">Types</span><span class="cell"><code>s</code></span></td>
+<td><span class="field" aria-hidden="true">Result</span><span class="cell">Stop your own scene with this key</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s8"><a href="#s8">Reading a snapshot</a></h2>
 <p>All 19 calls accept one optional argument of type <code>u</code>. See the <a href="script-snapshots.html">return fields and examples</a>.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Characters</th>
-<th>World</th>
-<th>Other</th>
+<th scope="col">Characters</th>
+<th scope="col">World</th>
+<th scope="col">Other</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>svs.hero.get(id?)</code></td>
-<td><code>svs.map.get(id?)</code></td>
-<td><code>svs.inventory.get(id?)</code></td>
+<td><span class="field" aria-hidden="true">Characters</span><span class="cell"><code>svs.hero.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">World</span><span class="cell"><code>svs.map.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">Other</span><span class="cell"><code>svs.inventory.get(id?)</code></span></td>
 </tr>
 <tr>
-<td><code>svs.form.get(id?)</code></td>
-<td><code>svs.object.get(id?)</code></td>
-<td><code>svs.quest.get(id?)</code></td>
+<td><span class="field" aria-hidden="true">Characters</span><span class="cell"><code>svs.form.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">World</span><span class="cell"><code>svs.object.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">Other</span><span class="cell"><code>svs.quest.get(id?)</code></span></td>
 </tr>
 <tr>
-<td><code>svs.npc.get(handle?)</code></td>
-<td><code>svs.trigger.get(id?)</code></td>
-<td><code>svs.ui.get(id?)</code></td>
+<td><span class="field" aria-hidden="true">Characters</span><span class="cell"><code>svs.npc.get(handle?)</code></span></td>
+<td><span class="field" aria-hidden="true">World</span><span class="cell"><code>svs.trigger.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">Other</span><span class="cell"><code>svs.ui.get(id?)</code></span></td>
 </tr>
 <tr>
-<td><code>svs.enemy.get(handle?)</code></td>
-<td><code>svs.camera.get(id?)</code></td>
-<td><code>svs.mod.get(id?)</code></td>
+<td><span class="field" aria-hidden="true">Characters</span><span class="cell"><code>svs.enemy.get(handle?)</code></span></td>
+<td><span class="field" aria-hidden="true">World</span><span class="cell"><code>svs.camera.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">Other</span><span class="cell"><code>svs.mod.get(id?)</code></span></td>
 </tr>
 <tr>
-<td><code>svs.battle.get(id?)</code></td>
-<td><code>svs.effect.get(id?)</code></td>
-<td><code>svs.message.get(id?)</code></td>
+<td><span class="field" aria-hidden="true">Characters</span><span class="cell"><code>svs.battle.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">World</span><span class="cell"><code>svs.effect.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">Other</span><span class="cell"><code>svs.message.get(id?)</code></span></td>
 </tr>
 <tr>
-<td><code>svs.skill.get(id?)</code></td>
-<td><code>svs.sound.get(id?)</code></td>
-<td><code>svs.dialogue.get(id?)</code></td>
+<td><span class="field" aria-hidden="true">Characters</span><span class="cell"><code>svs.skill.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">World</span><span class="cell"><code>svs.sound.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">Other</span><span class="cell"><code>svs.dialogue.get(id?)</code></span></td>
 </tr>
 <tr>
-<td><code>svs.animation.get(id?)</code></td>
-<td>—</td>
-<td>—</td>
+<td><span class="field" aria-hidden="true">Characters</span><span class="cell"><code>svs.animation.get(id?)</code></span></td>
+<td><span class="field" aria-hidden="true">World</span><span class="cell">—</span></td>
+<td><span class="field" aria-hidden="true">Other</span><span class="cell">—</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s9"><a href="#s9">Version check</a></h2>

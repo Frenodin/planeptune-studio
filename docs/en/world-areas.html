@@ -37,41 +37,41 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s8">World editor</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Custom areas and lighting</span></div>
 <article><h1>Custom areas, interiors and lighting</h1>
-<p>Build a boathouse on map <code>103001</code>. The player enters from the shore, walks through a gap in a partition and returns to the entrance. The room shares a project with its host map. For separate geometry, navigation and object events, use the <a href="world-sections.html">section editor</a>.</p>
+<p>Build a boathouse on map <code>103001</code>. The player enters from the shore, walks through a gap in a partition and returns to the entrance. The room shares a project with its host map. For separate geometry, navigation and object events, use the <a href="world-sections.html">section editor</a>.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Set the dimensions and two positions</a><a href="#s2">Draw the plan</a><a href="#s3">If the plan fails validation</a><a href="#s4">Set evening lighting</a></details>
 <h2 id="s1"><a href="#s1">Set the dimensions and two positions</a></h2>
 <p>Open <strong>Map objects → Find map → 103001</strong>. Switch to <strong>Detailed scene</strong> and click <strong>Areas</strong>. Choose <strong>+ New area</strong> under <strong>Custom areas</strong>.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Example</th>
-<th>What to check</th>
+<th scope="col">Field</th>
+<th scope="col">Example</th>
+<th scope="col">What to check</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Name</td>
-<td>Boathouse</td>
-<td>A non-empty name of up to 64 characters.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Name</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell">Boathouse</span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">A non-empty name of up to 64 characters.</span></td>
 </tr>
 <tr>
-<td>Columns, rows</td>
-<td><code>7</code> and <code>5</code></td>
-<td>From 3 to 32 on each side. Click <strong>Resize</strong> to update the grid. Shrinking it crops surplus cells.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Columns, rows</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell"><code>7</code> and <code>5</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">From 3 to 32 on each side. Click <strong>Resize</strong> to update the grid. Shrinking it crops surplus cells.</span></td>
 </tr>
 <tr>
-<td>Cell size and height, m</td>
-<td><code>3</code> and <code>4</code></td>
-<td>Cells measure 2–8 m per side. Walls are 3–15 m tall. This plan covers 21 × 15 m.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Cell size and height, m</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell"><code>3</code> and <code>4</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">Cells measure 2–8 m per side. Walls are 3–15 m tall. This plan covers 21 × 15 m.</span></td>
 </tr>
 <tr>
-<td>Map entrance · X, Y, Z</td>
-<td><code>−45 · 6 · −49</code></td>
-<td>A pad on the original floor. To choose another position, click <strong>Pick</strong> and then click the floor.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Map entrance · X, Y, Z</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell"><code>−45 · 6 · −49</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">A pad on the original floor. To choose another position, click <strong>Pick</strong> and then click the floor.</span></td>
 </tr>
 <tr>
-<td>New area center · X, Y, Z</td>
-<td><code>−45 · 66 · −49</code></td>
-<td>The centre of the room floor. In this example it is 60 m above the entrance. Check for clear space there.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">New area center · X, Y, Z</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell"><code>−45 · 66 · −49</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">The centre of the room floor. In this example it is 60 m above the entrance. Check for clear space there.</span></td>
 </tr>
 </tbody></table></div>
 <p>Enable <strong>Indoor area with ceiling</strong>. Clearing it creates an open platform with low perimeter walls. Preview hides the ceiling even for an indoor room.</p>
@@ -101,33 +101,33 @@
 <h2 id="s4"><a href="#s4">Set evening lighting</a></h2>
 <p>Click <strong>Environment</strong> on the editing toolbar. The layer of the same name controls model visibility. Lighting affects the whole map, so compare both the shore and the room with <a href="world-camera.html">camera bookmarks</a>.</p>
 <p>Choose <strong>Day</strong>, <strong>Sunset</strong> or <strong>Moonlight</strong>, or reload values <strong>From project</strong>. Try these values for a soft evening light.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Setting</th>
-<th>Value</th>
-<th>Accepted range</th>
+<th scope="col">Setting</th>
+<th scope="col">Value</th>
+<th scope="col">Accepted range</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Sky, ambient, sun color</td>
-<td><code>#A7C6DA</code>, <code>#788499</code>, <code>#FFD5A1</code></td>
-<td><code>#RRGGBB</code> colours</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Sky, ambient, sun color</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell"><code>#A7C6DA</code>, <code>#788499</code>, <code>#FFD5A1</code></span></td>
+<td><span class="field" aria-hidden="true">Accepted range</span><span class="cell"><code>#RRGGBB</code> colours</span></td>
 </tr>
 <tr>
-<td>Intensity</td>
-<td>0.9</td>
-<td>0–8</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Intensity</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell">0.9</span></td>
+<td><span class="field" aria-hidden="true">Accepted range</span><span class="cell">0–8</span></td>
 </tr>
 <tr>
-<td>Azimuth, elevation</td>
-<td>115° and 22°</td>
-<td>0–360° and 0–90°</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Azimuth, elevation</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell">115° and 22°</span></td>
+<td><span class="field" aria-hidden="true">Accepted range</span><span class="cell">0–360° and 0–90°</span></td>
 </tr>
 <tr>
-<td>Fog color and density</td>
-<td><code>#CCD7E0</code> and <code>0.012</code></td>
-<td>0–1, zero disables fog</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Fog color and density</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell"><code>#CCD7E0</code> and <code>0.012</code></span></td>
+<td><span class="field" aria-hidden="true">Accepted range</span><span class="cell">0–1, zero disables fog</span></td>
 </tr>
 </tbody></table></div>
 <p><strong>Preview</strong> applies your settings until the panel closes. Fog preview requires DirectX 11. <strong>Save</strong> records the lighting in the project. <strong>Reset</strong> clears the custom lighting settings and restores the game&#39;s lighting.</p>

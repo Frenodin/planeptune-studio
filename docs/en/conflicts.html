@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s4">Mods &amp; profiles</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Merging edits</span></div>
 <article><h1>Two prices for one rifle</h1>
-<p>Make two mods for the Smart Rifle <code>#200602</code>. Both change its buy price. The second also lowers its sell price. Keep the first mod’s buy price and the second mod’s sell price. You can check the result with the game closed.</p>
+<p>Make two mods for the Smart Rifle <code>#200602</code>. Both change its buy price. The second also lowers its sell price. Keep the first mod’s buy price and the second mod’s sell price. You can check the result with the game closed.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">1. Export two variants</a><a href="#s2">2. Pick the value</a><a href="#s3">3. Check persistence and undo a choice</a><a href="#s4">What the manager can resolve</a><a href="#s5">Which fields are supported</a></details>
 <h2 id="s1"><a href="#s1">1. Export two variants</a></h2>
 <p>Open <strong>Record editor → Items</strong> in a clean project and search for <code>200602</code>. Check the name and original numbers. If you have other saved table changes, <a href="project-records.html">separate them first</a>.</p>
 <ol>
@@ -49,36 +49,36 @@
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The original rifle and its two edits. Export the first edit before starting the second."><img width="1064" height="647" loading="lazy" decoding="async" src="../wiki/media/en/stock-price.png" alt="The original rifle and its two edits. Export the first edit before starting the second."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/stock-price.png" data-gif="../wiki/media/en/stock-price.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>The original rifle and its two edits. Export the first edit before starting the second.</span></figcaption></figure><h2 id="s2"><a href="#s2">2. Pick the value</a></h2>
 <p>In <strong>Mods → Conflicts</strong>, find <code>DbItem/200602/money_buy_</code>. The original value above the choices is 750. Click <strong>640</strong>. A check mark identifies the choice for this profile. The conflict count should drop to zero.</p>
 <p>Open <strong>Effective fields</strong> and select the rifle. The first column can say “Character stat” even for an item. Check the table and ID above the rows.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>Field</th>
-<th align="right">Original</th>
-<th align="right">A</th>
-<th align="right">B</th>
-<th align="right">Result</th>
+<th scope="col">Field</th>
+<th scope="col" align="right">Original</th>
+<th scope="col" align="right">A</th>
+<th scope="col" align="right">B</th>
+<th scope="col" align="right">Result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Buy price</td>
-<td align="right">750</td>
-<td align="right">640</td>
-<td align="right">690</td>
-<td align="right"><strong>640</strong></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Buy price</span></td>
+<td align="right"><span class="field" aria-hidden="true">Original</span><span class="cell">750</span></td>
+<td align="right"><span class="field" aria-hidden="true">A</span><span class="cell">640</span></td>
+<td align="right"><span class="field" aria-hidden="true">B</span><span class="cell">690</span></td>
+<td align="right"><span class="field" aria-hidden="true">Result</span><span class="cell"><strong>640</strong></span></td>
 </tr>
 <tr>
-<td>Sell price</td>
-<td align="right">375</td>
-<td align="right">—</td>
-<td align="right">360</td>
-<td align="right"><strong>360</strong></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Sell price</span></td>
+<td align="right"><span class="field" aria-hidden="true">Original</span><span class="cell">375</span></td>
+<td align="right"><span class="field" aria-hidden="true">A</span><span class="cell">—</span></td>
+<td align="right"><span class="field" aria-hidden="true">B</span><span class="cell">360</span></td>
+<td align="right"><span class="field" aria-hidden="true">Result</span><span class="cell"><strong>360</strong></span></td>
 </tr>
 <tr>
-<td>Stock limit</td>
-<td align="right">99</td>
-<td align="right">—</td>
-<td align="right">—</td>
-<td align="right"><strong>99</strong></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Stock limit</span></td>
+<td align="right"><span class="field" aria-hidden="true">Original</span><span class="cell">99</span></td>
+<td align="right"><span class="field" aria-hidden="true">A</span><span class="cell">—</span></td>
+<td align="right"><span class="field" aria-hidden="true">B</span><span class="cell">—</span></td>
+<td align="right"><span class="field" aria-hidden="true">Result</span><span class="cell"><strong>99</strong></span></td>
 </tr>
 </tbody></table></div>
 <p>A dash means that the mod supplies no value for that field. In the verified profile two out of three fields changed. The plan picked up the sell price automatically. The column on the right identifies the package and version responsible for each change.</p>
@@ -89,8 +89,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Situation</th>
-<th>Action</th>
+<th scope="col">Situation</th>
+<th scope="col">Action</th>
 </tr>
 </thead>
 <tbody><tr>

@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s15">API &amp; extensions</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Catalog filters</span></div>
 <article><h1>A custom catalog filter in JSON</h1>
-<p>An API 1 extension selects records by category, ID list, maximum level and the minimum value of one stat. All you need is a text file. You can open a match in the standard record view.</p>
+<p>An API 1 extension selects records by category, ID list, maximum level and the minimum value of one stat. All you need is a text file. You can open a match in the standard record view.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Find two enemies to compare</a><a href="#s2">Filter fields</a><a href="#s3">Missing or empty filter</a></details>
 <h2 id="s1"><a href="#s1">Find two enemies to compare</a></h2>
 <p>You can <a download href="../wiki/examples/early-hp.svsext.json">download early-hp.svsext.json</a>, place it in the folder from step 1 and continue at step 3.</p>
 <ol>
@@ -59,43 +59,43 @@
 <li>Close and reopen <strong>Catalog extensions</strong>. On <strong>Catalog filters</strong> select <strong>Level 9 or below with at least 1650 HP</strong>.</li>
 <li>The base records in build <code>11797782</code> give two matches. Select <strong>Rabii</strong> and click <strong>Open record</strong>. Studio clears the ordinary filter and search, selects record <code>#130</code> and opens it.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>ID</th>
-<th>Enemy</th>
-<th align="right">Level</th>
-<th align="right">HP</th>
-<th>Included</th>
+<th scope="col">ID</th>
+<th scope="col">Enemy</th>
+<th scope="col" align="right">Level</th>
+<th scope="col" align="right">HP</th>
+<th scope="col">Included</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>120</td>
-<td>Baby Bug</td>
-<td align="right">1</td>
-<td align="right">480</td>
-<td>No, HP too low</td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell">120</span></td>
+<td><span class="field" aria-hidden="true">Enemy</span><span class="cell">Baby Bug</span></td>
+<td align="right"><span class="field" aria-hidden="true">Level</span><span class="cell">1</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP</span><span class="cell">480</span></td>
+<td><span class="field" aria-hidden="true">Included</span><span class="cell">No, HP too low</span></td>
 </tr>
 <tr>
-<td>121</td>
-<td>Chiki Bug</td>
-<td align="right">9</td>
-<td align="right">1,920</td>
-<td>Yes</td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell">121</span></td>
+<td><span class="field" aria-hidden="true">Enemy</span><span class="cell">Chiki Bug</span></td>
+<td align="right"><span class="field" aria-hidden="true">Level</span><span class="cell">9</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP</span><span class="cell">1,920</span></td>
+<td><span class="field" aria-hidden="true">Included</span><span class="cell">Yes</span></td>
 </tr>
 <tr>
-<td>122</td>
-<td>Blank Face Bug</td>
-<td align="right">20</td>
-<td align="right">2,400</td>
-<td>No, above level 9</td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell">122</span></td>
+<td><span class="field" aria-hidden="true">Enemy</span><span class="cell">Blank Face Bug</span></td>
+<td align="right"><span class="field" aria-hidden="true">Level</span><span class="cell">20</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP</span><span class="cell">2,400</span></td>
+<td><span class="field" aria-hidden="true">Included</span><span class="cell">No, above level 9</span></td>
 </tr>
 <tr>
-<td>130</td>
-<td>Rabii</td>
-<td align="right">9</td>
-<td align="right">1,680</td>
-<td>Yes</td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell">130</span></td>
+<td><span class="field" aria-hidden="true">Enemy</span><span class="cell">Rabii</span></td>
+<td align="right"><span class="field" aria-hidden="true">Level</span><span class="cell">9</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP</span><span class="cell">1,680</span></td>
+<td><span class="field" aria-hidden="true">Included</span><span class="cell">Yes</span></td>
 </tr>
 </tbody></table></div>
 <p>To keep only Chiki Bug, set <code>minimum</code> to <code>1700</code> and reopen the window. Remove the <code>ids</code> line to search the full enemy catalog. Leave the database values alone, the filter only reads them.</p>
@@ -103,8 +103,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Key</th>
-<th>Rule</th>
+<th scope="col">Key</th>
+<th scope="col">Rule</th>
 </tr>
 </thead>
 <tbody><tr>

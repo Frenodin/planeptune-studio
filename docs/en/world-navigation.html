@@ -37,41 +37,41 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s8">World editor</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Walkability and NavMesh</span></div>
 <article><h1>Walkability and NavMesh</h1>
-<p>Check whether a doorway connects two rooms and what happens when you block it. A NavMesh represents floor surfaces an actor can move between. You can inspect models, collision geometry and a calculated route separately.</p>
+<p>Check whether a doorway connects two rooms and what happens when you block it. A NavMesh represents floor surfaces an actor can move between. You can inspect models, collision geometry and a calculated route separately.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Build a section mesh</a><a href="#s2">Check the doorway before adding a door</a><a href="#s3">Understand area edits</a><a href="#s4">Read the report</a></details>
 <h2 id="s1"><a href="#s1">Build a section mesh</a></h2>
 <p>Open the <a href="world-sections.html">two-room map <code>913207</code></a> and select section <code>001</code>. Undo trial terrain strokes and remove any blocking objects first. Expand <strong>Walkability · NavMesh</strong> in the section picker. This panel appears when world collision data is available.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Setting</th>
-<th>Example</th>
-<th>Effect</th>
+<th scope="col">Setting</th>
+<th scope="col">Example</th>
+<th scope="col">Effect</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Slope</td>
-<td>45°</td>
-<td>Maximum walkable incline, 0 to 85°.</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Slope</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell">45°</span></td>
+<td><span class="field" aria-hidden="true">Effect</span><span class="cell">Maximum walkable incline, 0 to 85°.</span></td>
 </tr>
 <tr>
-<td>Step</td>
-<td>0.3 m</td>
-<td>Height difference allowed when connecting adjacent surfaces, 0 to 5 m.</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Step</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell">0.3 m</span></td>
+<td><span class="field" aria-hidden="true">Effect</span><span class="cell">Height difference allowed when connecting adjacent surfaces, 0 to 5 m.</span></td>
 </tr>
 <tr>
-<td>Radius</td>
-<td>0.25 m</td>
-<td>Actor radius used to assess passages, 0 to 5 m.</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Radius</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell">0.25 m</span></td>
+<td><span class="field" aria-hidden="true">Effect</span><span class="cell">Actor radius used to assess passages, 0 to 5 m.</span></td>
 </tr>
 <tr>
-<td>Height</td>
-<td>1.8 m</td>
-<td>Required headroom, 0.1 to 20 m.</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Height</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell">1.8 m</span></td>
+<td><span class="field" aria-hidden="true">Effect</span><span class="cell">Required headroom, 0.1 to 20 m.</span></td>
 </tr>
 <tr>
-<td>Normals</td>
-<td>Up</td>
-<td><strong>Down</strong> and <strong>Both sides</strong> can help with reversed surfaces. Check that you have not included the ceiling in the route.</td>
+<td><span class="field" aria-hidden="true">Setting</span><span class="cell">Normals</span></td>
+<td><span class="field" aria-hidden="true">Example</span><span class="cell">Up</span></td>
+<td><span class="field" aria-hidden="true">Effect</span><span class="cell"><strong>Down</strong> and <strong>Both sides</strong> can help with reversed surfaces. Check that you have not included the ceiling in the route.</span></td>
 </tr>
 </tbody></table></div>
 <p>Click <strong>Build and save NavMesh</strong>. On the original 24 × 16 m layout with a 2 m doorway and 4 m ceiling, this calculation yields 740 triangles, 1,056 portals and one connected region. A portal in these statistics connects parts of the mesh. For travel between maps, see <a href="world-play.html">SvS portals</a>.</p>
@@ -92,8 +92,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Message</th>
-<th>What to check</th>
+<th scope="col">Message</th>
+<th scope="col">What to check</th>
 </tr>
 </thead>
 <tbody><tr>

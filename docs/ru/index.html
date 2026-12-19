@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb">Документация</div>
 <article><h1>Planeptune Studio</h1>
-<p>Редактор и менеджер модов для <strong>Neptunia: Sisters VS Sisters</strong> на Windows. В этом руководстве разберём версию <strong>0.1 Beta.1</strong> на примерах, которые можно повторить на своих файлах. Начните с <a href="install.html">установки</a> или выберите задачу ниже. Для самостоятельной работы скачайте <a href="exercises.html">файлы к девяти упражнениям</a>.</p><figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Редактирование Слайну #110 у озера. Слева список объектов, в центре оси перемещения, справа точные координаты."><img width="1080" height="830" loading="eager" decoding="async" src="../wiki/media/ru/lake-dogoo.png" alt="Редактирование Слайну #110 у озера. Слева список объектов, в центре оси перемещения, справа точные координаты."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Редактирование Слайну #110 у озера. Слева список объектов, в центре оси перемещения, справа точные координаты.</span></figcaption></figure>
+<p>Редактор и менеджер модов для <strong>Neptunia: Sisters VS Sisters</strong> на Windows. В этом руководстве разберём версию <strong>0.1 Beta.1</strong> на примерах, которые можно повторить на своих файлах. Начните с <a href="install.html">установки</a> или выберите задачу ниже. Для самостоятельной работы скачайте <a href="exercises.html">файлы к девяти упражнениям</a>.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Первые десять минут</a><a href="#s2">Что хотите изменить?</a><a href="#s3">Что можно взять из другой игры?</a><a href="#s4">Как пользоваться Wiki</a></details><figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Редактирование Слайну #110 у озера. Слева список объектов, в центре оси перемещения, справа точные координаты."><img width="1080" height="830" loading="eager" decoding="async" src="../wiki/media/ru/lake-dogoo.png" alt="Редактирование Слайну #110 у озера. Слева список объектов, в центре оси перемещения, справа точные координаты."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Редактирование Слайну #110 у озера. Слева список объектов, в центре оси перемещения, справа точные координаты.</span></figcaption></figure>
 <h2 id="s1"><a href="#s1">Первые десять минут</a></h2>
 <ol>
 <li><strong>Откройте каталог.</strong> В <a href="catalog.html">редакторе игры</a> найдите Юни по <code>#6</code>. Перейдите к её оружию и найдите смарт-винтовку <code>#200602</code>. В <a href="assets.html">браузере ресурсов</a> вы увидите, почему одному предмету соответствуют три строки.</li>
@@ -46,53 +46,53 @@
 </ol>
 <p>Эти три упражнения проходят с закрытой игрой. В главах про бой, запуск скриптов в клиенте и тестовые карты отдельно указано, где понадобится стенд.</p>
 <h2 id="s2"><a href="#s2">Что хотите изменить?</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Задача</th>
-<th>С чего начать</th>
-<th>Что проверить</th>
+<th scope="col">Задача</th>
+<th scope="col">С чего начать</th>
+<th scope="col">Что проверить</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Повторить сцену со снимка выше</td>
-<td><a href="world-map.html#s6">Слайну у озера</a></td>
-<td>Один экземпляр #110, поворот 35° и масштаб 82 %</td>
+<td><span class="field" aria-hidden="true">Задача</span><span class="cell">Повторить сцену со снимка выше</span></td>
+<td><span class="field" aria-hidden="true">С чего начать</span><span class="cell"><a href="world-map.html#s6">Слайну у озера</a></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Один экземпляр #110, поворот 35° и масштаб 82 %</span></td>
 </tr>
 <tr>
-<td>Изменить содержимое сундука</td>
-<td><a href="world-loot.html">Карта и добыча</a></td>
-<td>Локатор, предмет, количество и валюта</td>
+<td><span class="field" aria-hidden="true">Задача</span><span class="cell">Изменить содержимое сундука</span></td>
+<td><span class="field" aria-hidden="true">С чего начать</span><span class="cell"><a href="world-loot.html">Карта и добыча</a></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Локатор, предмет, количество и валюта</span></td>
 </tr>
 <tr>
-<td>Расставить противников</td>
-<td><a href="world-encounter.html">Своя встреча</a></td>
-<td>Радиус, состав и высота поверхности</td>
+<td><span class="field" aria-hidden="true">Задача</span><span class="cell">Расставить противников</span></td>
+<td><span class="field" aria-hidden="true">С чего начать</span><span class="cell"><a href="world-encounter.html">Своя встреча</a></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Радиус, состав и высота поверхности</span></td>
 </tr>
 <tr>
-<td>Подготовить нового героя</td>
-<td><a href="hero-wizard.html">Мастер персонажа</a></td>
-<td>Свободный ID, прототип, формы и рост</td>
+<td><span class="field" aria-hidden="true">Задача</span><span class="cell">Подготовить нового героя</span></td>
+<td><span class="field" aria-hidden="true">С чего начать</span><span class="cell"><a href="hero-wizard.html">Мастер персонажа</a></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Свободный ID, прототип, формы и рост</span></td>
 </tr>
 <tr>
-<td>Назначить Рам «Ядовитый выстрел»</td>
-<td><a href="hero-skills.html">Навыки</a></td>
-<td>Рам на 18-м уровне и исходное назначение Юни</td>
+<td><span class="field" aria-hidden="true">Задача</span><span class="cell">Назначить Рам «Ядовитый выстрел»</span></td>
+<td><span class="field" aria-hidden="true">С чего начать</span><span class="cell"><a href="hero-skills.html">Навыки</a></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Рам на 18-м уровне и исходное назначение Юни</span></td>
 </tr>
 <tr>
-<td>Исправить паузу в разговоре</td>
-<td><a href="story-quests.html">Квесты и сцены</a></td>
-<td>Строка сценария, время и порядок команд</td>
+<td><span class="field" aria-hidden="true">Задача</span><span class="cell">Исправить паузу в разговоре</span></td>
+<td><span class="field" aria-hidden="true">С чего начать</span><span class="cell"><a href="story-quests.html">Квесты и сцены</a></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Строка сценария, время и порядок команд</span></td>
 </tr>
 <tr>
-<td>Реагировать на появление врага</td>
-<td><a href="script-start.html">Lua в редакторе</a></td>
-<td>В журнале появится <code>Scout #110 / 288 HP</code></td>
+<td><span class="field" aria-hidden="true">Задача</span><span class="cell">Реагировать на появление врага</span></td>
+<td><span class="field" aria-hidden="true">С чего начать</span><span class="cell"><a href="script-start.html">Lua в редакторе</a></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">В журнале появится <code>Scout #110 / 288 HP</code></span></td>
 </tr>
 <tr>
-<td>Объединить несколько модов</td>
-<td><a href="conflicts.html">Конфликты</a></td>
-<td>Итоговое значение каждого спорного поля</td>
+<td><span class="field" aria-hidden="true">Задача</span><span class="cell">Объединить несколько модов</span></td>
+<td><span class="field" aria-hidden="true">С чего начать</span><span class="cell"><a href="conflicts.html">Конфликты</a></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Итоговое значение каждого спорного поля</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s3"><a href="#s3">Что можно взять из другой игры?</a></h2>

@@ -37,56 +37,56 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s9">Encounters &amp; enemies</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Enemy clones</span></div>
 <article><h1>Make a combat clone of a hero or enemy</h1>
-<p>The card supplies the source model and starting values. Each clone in an encounter has its own name, game ID, combat profile, rewards and position. Edits to the clone stay in its project.</p>
+<p>The card supplies the source model and starting values. Each clone in an encounter has its own name, game ID, combat profile, rewards and position. Edits to the clone stay in its project.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Compare two records</a><a href="#s2">Fill in properties and avoid conflicts</a><a href="#s3">Choose AI and actions</a><a href="#s4">Victory rewards</a><a href="#s5">Check and restore</a></details>
 <h2 id="s1"><a href="#s1">Compare two records</a></h2>
 <p>Open the <a href="world-encounter.html">two-encounter project</a>. Switch between the <strong>Encounter</strong> tab and the source cards. On a card, the <strong>In this project</strong> list shows where the source is used, the clone name and its offset from the encounter centre. Click an entry to see that position in 3D.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Lookout</th>
-<th>Sentry</th>
+<th scope="col">Field</th>
+<th scope="col">Lookout</th>
+<th scope="col">Sentry</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Source</td>
-<td>Dogoo, enemy <code>#110</code></td>
-<td>Uni, hero <code>#6</code></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Source</span></td>
+<td><span class="field" aria-hidden="true">Lookout</span><span class="cell">Dogoo, enemy <code>#110</code></span></td>
+<td><span class="field" aria-hidden="true">Sentry</span><span class="cell">Uni, hero <code>#6</code></span></td>
 </tr>
 <tr>
-<td>Clone game ID if available</td>
-<td><code>7301</code></td>
-<td><code>7302</code></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Clone game ID if available</span></td>
+<td><span class="field" aria-hidden="true">Lookout</span><span class="cell"><code>7301</code></span></td>
+<td><span class="field" aria-hidden="true">Sentry</span><span class="cell"><code>7302</code></span></td>
 </tr>
 <tr>
-<td>Health, HP</td>
-<td>288</td>
-<td>307</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Health, HP</span></td>
+<td><span class="field" aria-hidden="true">Lookout</span><span class="cell">288</span></td>
+<td><span class="field" aria-hidden="true">Sentry</span><span class="cell">307</span></td>
 </tr>
 <tr>
-<td>Level</td>
-<td>1</td>
-<td>1</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Level</span></td>
+<td><span class="field" aria-hidden="true">Lookout</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Sentry</span><span class="cell">1</span></td>
 </tr>
 <tr>
-<td>Compatible AI</td>
-<td><code>110</code></td>
-<td><code>3006</code></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Compatible AI</span></td>
+<td><span class="field" aria-hidden="true">Lookout</span><span class="cell"><code>110</code></span></td>
+<td><span class="field" aria-hidden="true">Sentry</span><span class="cell"><code>3006</code></span></td>
 </tr>
 <tr>
-<td>Keep selected</td>
-<td><code>27</code>, <code>28</code></td>
-<td><code>25</code>, <code>27</code></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Keep selected</span></td>
+<td><span class="field" aria-hidden="true">Lookout</span><span class="cell"><code>27</code>, <code>28</code></span></td>
+<td><span class="field" aria-hidden="true">Sentry</span><span class="cell"><code>25</code>, <code>27</code></span></td>
 </tr>
 <tr>
-<td>Experience, credits, Disc Coins</td>
-<td>30, 24, 4</td>
-<td>40, 60, 12</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Experience, credits, Disc Coins</span></td>
+<td><span class="field" aria-hidden="true">Lookout</span><span class="cell">30, 24, 4</span></td>
+<td><span class="field" aria-hidden="true">Sentry</span><span class="cell">40, 60, 12</span></td>
 </tr>
 <tr>
-<td>Item ID</td>
-<td><code>100001</code></td>
-<td><code>100001</code></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Item ID</span></td>
+<td><span class="field" aria-hidden="true">Lookout</span><span class="cell"><code>100001</code></span></td>
+<td><span class="field" aria-hidden="true">Sentry</span><span class="cell"><code>100001</code></span></td>
 </tr>
 </tbody></table></div>
 <p>Keep Uni&#39;s original stats. The distinction between her game ID, the new clone ID and the AI ID is easy to see in the package. In this example, Sentry&#39;s record has <code>heroSource = 6</code>, <code>id = 7302</code> and <code>ai.source = 3006</code>. Uni&#39;s party record stays in place.</p>
@@ -100,8 +100,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Stats</th>
-<th>What to check</th>
+<th scope="col">Stats</th>
+<th scope="col">What to check</th>
 </tr>
 </thead>
 <tbody><tr>

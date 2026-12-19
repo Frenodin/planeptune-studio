@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s15">API &amp; extensions</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Command-line testing</span></div>
 <article><h1>Testing Lua on the command line</h1>
-<p>The <code>svs-lua.exe</code> beside the Studio executable reads one line of JSON from standard input and answers on standard output. Supply custom events and snapshots without starting the game. The worker runs your handler and returns a command list for inspection.</p>
+<p>The <code>svs-lua.exe</code> beside the Studio executable reads one line of JSON from standard input and answers on standard output. Supply custom events and snapshots without starting the game. The worker runs your handler and returns a command list for inspection.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Test two HP values</a><a href="#s2">Request</a><a href="#s3">Modes and responses</a><a href="#s4">Debugger conversation</a></details>
 <h2 id="s1"><a href="#s1">Test two HP values</a></h2>
 <p>Take the <strong>second</strong> version of <a href="script-start.html">studio.scout</a> with <code>e.handle</code> support and save it as <code>main.lua</code> in a test folder. Create <code>scout_test.py</code> alongside it. Use Python 3 with its standard library.</p>
 <div class="sample"><button class="copy" aria-label="Copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><pre><code class="language-python">import json
@@ -84,8 +84,8 @@ True [&#39;Guard #110 / 322 HP&#39;] []
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Field</th>
-<th>How to supply it</th>
+<th scope="col">Field</th>
+<th scope="col">How to supply it</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -118,8 +118,8 @@ True [&#39;Guard #110 / 322 HP&#39;] []
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Mode</th>
-<th>Behavior</th>
+<th scope="col">Mode</th>
+<th scope="col">Behavior</th>
 </tr>
 </thead>
 <tbody><tr>

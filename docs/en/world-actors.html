@@ -37,41 +37,41 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s8">World editor</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Section objects and events</span></div>
 <article><h1>Section objects and events</h1>
-<p>Build a simple mechanism on the <a href="world-sections.html">two-room map</a>. A switch will remove the doorway obstacle and unlock a chest. First verify <a href="world-navigation.html">walkability</a> without the obstacle and clear any trial closures on the NavMesh.</p>
+<p>Build a simple mechanism on the <a href="world-sections.html">two-room map</a>. A switch will remove the doorway obstacle and unlock a chest. First verify <a href="world-navigation.html">walkability</a> without the obstacle and clear any trial closures on the NavMesh.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Place four objects</a><a href="#s2">Connect the switch to the barrier</a><a href="#s3">Test without walking</a><a href="#s4">Other types and placement methods</a><a href="#s5">Static decorations and Blender</a><a href="#s6">If the section came from another game</a></details>
 <h2 id="s1"><a href="#s1">Place four objects</a></h2>
 <p>Open section <code>001</code> on the <strong>Map objects</strong> layer. For each row below, select <strong>Type and contents</strong>, fill in the coordinates and click <strong>Add</strong>. Keep yaw at zero. Check scale and the obstacle checkbox before adding each new object. The form can retain values from the previous one.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Type</th>
-<th>X · Y · Z</th>
-<th>Scale</th>
-<th>Settings</th>
+<th scope="col">Type</th>
+<th scope="col">X · Y · Z</th>
+<th scope="col">Scale</th>
+<th scope="col">Settings</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Switch</td>
-<td><code>−4 · 0 · 0</code></td>
-<td>1</td>
-<td>Leave movement clear.</td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Switch</span></td>
+<td><span class="field" aria-hidden="true">X · Y · Z</span><span class="cell"><code>−4 · 0 · 0</code></span></td>
+<td><span class="field" aria-hidden="true">Scale</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Settings</span><span class="cell">Leave movement clear.</span></td>
 </tr>
 <tr>
-<td>Breakable</td>
-<td><code>0.5 · 0 · 0</code></td>
-<td>2</td>
-<td>Enable <strong>Blocks movement</strong>. This object will close the doorway.</td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Breakable</span></td>
+<td><span class="field" aria-hidden="true">X · Y · Z</span><span class="cell"><code>0.5 · 0 · 0</code></span></td>
+<td><span class="field" aria-hidden="true">Scale</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Settings</span><span class="cell">Enable <strong>Blocks movement</strong>. This object will close the doorway.</span></td>
 </tr>
 <tr>
-<td>Chest</td>
-<td><code>6 · 0 · 0</code></td>
-<td>1</td>
-<td>Select SvS item <code>100001</code> and count <code>2</code>. Clear the obstacle checkbox.</td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Chest</span></td>
+<td><span class="field" aria-hidden="true">X · Y · Z</span><span class="cell"><code>6 · 0 · 0</code></span></td>
+<td><span class="field" aria-hidden="true">Scale</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Settings</span><span class="cell">Select SvS item <code>100001</code> and count <code>2</code>. Clear the obstacle checkbox.</span></td>
 </tr>
 <tr>
-<td>Event area</td>
-<td><code>−7 · 0 · 0</code></td>
-<td>1</td>
-<td>Scale gives a 1 m radius and a height of 2 m above the base.</td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Event area</span></td>
+<td><span class="field" aria-hidden="true">X · Y · Z</span><span class="cell"><code>−7 · 0 · 0</code></span></td>
+<td><span class="field" aria-hidden="true">Scale</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Settings</span><span class="cell">Scale gives a 1 m radius and a height of 2 m above the base.</span></td>
 </tr>
 </tbody></table></div>
 <p>Hover over a row in <strong>Section objects</strong> for the full instance ID. Use the first six characters to distinguish similar targets in event menus. A <code>▣</code> before the name marks an obstacle and <code>◆</code> marks an event. Obstacle diameter and height both equal scale. For an event area, scale determines the radius. Right-click an object to select it. Use <strong>Focus</strong> or double-click its row for a closer look. Right-click open ground to set coordinates. <strong>Update</strong> overwrites the selected instance and <strong>Add</strong> creates another one.</p>
@@ -84,28 +84,28 @@
 <li>On the switch, select <strong>Interact</strong> and <strong>Once</strong>. Add the three commands in the table in order, clicking <strong>Add</strong> for each.</li>
 <li>On the event area, select <strong>Enter area</strong> and <strong>Once</strong>. Add <strong>Show text</strong> with the message “Approach the switch.”</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Order</th>
-<th>Switch command</th>
-<th>Target</th>
+<th scope="col">Order</th>
+<th scope="col">Switch command</th>
+<th scope="col">Target</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1</td>
-<td>Disable object</td>
-<td>Breakable in the doorway</td>
+<td><span class="field" aria-hidden="true">Order</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Switch command</span><span class="cell">Disable object</span></td>
+<td><span class="field" aria-hidden="true">Target</span><span class="cell">Breakable in the doorway</span></td>
 </tr>
 <tr>
-<td>2</td>
-<td>Enable object</td>
-<td>Chest in the right room</td>
+<td><span class="field" aria-hidden="true">Order</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Switch command</span><span class="cell">Enable object</span></td>
+<td><span class="field" aria-hidden="true">Target</span><span class="cell">Chest in the right room</span></td>
 </tr>
 <tr>
-<td>3</td>
-<td>Show text</td>
-<td>“The passage is open.”</td>
+<td><span class="field" aria-hidden="true">Order</span><span class="cell">3</span></td>
+<td><span class="field" aria-hidden="true">Switch command</span><span class="cell">Show text</span></td>
+<td><span class="field" aria-hidden="true">Target</span><span class="cell">“The passage is open.”</span></td>
 </tr>
 </tbody></table></div>
 <p>Use ↑ and ↓ to reorder commands. <strong>Delete</strong> inside the event dialog removes the selected command. A prerequisite requires another object to have fired. Enabling a target only makes it available. Making this switch depend on the chest would create a prohibited cycle.</p>

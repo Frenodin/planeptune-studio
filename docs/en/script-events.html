@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s14">Lua scripting</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>All 21 events</span></div>
 <article><h1>All 21 Lua events</h1>
-<p>Call <code>svs.on(event, handler)</code> to associate an event name with a function. The fields below come from live game events. Use <code>print</code> on individual fields to inspect them in the log. <a href="script-local.html">Local F5 tests</a> use a shared sample payload.</p>
+<p>Call <code>svs.on(event, handler)</code> to associate an event name with a function. The fields below come from live game events. Use <code>print</code> on individual fields to inspect them in the log. <a href="script-local.html">Local F5 tests</a> use a shared sample payload.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Check a battle outcome</a><a href="#s2">Startup and field</a><a href="#s3">Objects and dialogue</a><a href="#s4">Combat and progress</a><a href="#s5">Messages, panels and scenes</a><a href="#s6">Account for timing and order</a></details>
 <h2 id="s1"><a href="#s1">Check a battle outcome</a></h2>
 <div class="sample"><button class="copy" aria-label="Copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><pre><code class="language-lua">svs.on(&quot;battle.end&quot;, function(e)
     local outcome = e.result or &quot;TEST&quot;
@@ -49,148 +49,148 @@ end)
 </code></pre></div>
 <p>A local <code>battle.end</code> run in a new document prints <code>map 108001 outcome TEST</code>. With a <code>VICTORY</code> outcome, a second line appears. One enemy reaching zero HP does not establish a battle victory. Base the decision on <code>e.result</code>.</p>
 <h2 id="s2"><a href="#s2">Startup and field</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>Handler fields</th>
-<th>Meaning</th>
+<th scope="col">Event</th>
+<th scope="col">Handler fields</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>game.start</code></td>
-<td><code>e.build</code></td>
-<td>The adapter starts. The build is a string. A map and save may be unavailable</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>game.start</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.build</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">The adapter starts. The build is a string. A map and save may be unavailable</span></td>
 </tr>
 <tr>
-<td><code>field.leave</code></td>
-<td><code>e.map</code>, <code>e.next</code></td>
-<td>Leaving a map. map identifies the previous field and next can be 0. Use the event for the old map</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>field.leave</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.map</code>, <code>e.next</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">Leaving a map. map identifies the previous field and next can be 0. Use the event for the old map</span></td>
 </tr>
 <tr>
-<td><code>field.enter</code></td>
-<td><code>e.map</code>, <code>e.previous</code></td>
-<td>Entry after object setup. On initial entry previous can be 0</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>field.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.map</code>, <code>e.previous</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">Entry after object setup. On initial entry previous can be 0</span></td>
 </tr>
 <tr>
-<td><code>hero.changed</code></td>
-<td><code>e.id</code></td>
-<td>The controlled hero changes or is detected for the first time. id identifies the character</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>hero.changed</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">The controlled hero changes or is detected for the first time. id identifies the character</span></td>
 </tr>
 <tr>
-<td><code>form.changed</code></td>
-<td><code>e.id</code>, <code>e.form</code></td>
-<td>The controlled character&#39;s form, including initial detection after a hero change. Values are normal, hdd, next</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>form.changed</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code>, <code>e.form</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">The controlled character&#39;s form, including initial detection after a hero change. Values are normal, hdd, next</span></td>
 </tr>
 <tr>
-<td><code>timer</code></td>
-<td><code>e.seconds</code>, <code>e.map</code></td>
-<td>About once per second. seconds is unscaled Unity time. Use the battle snapshot for battle duration. map can be 0</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>timer</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.seconds</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">About once per second. seconds is unscaled Unity time. Use the battle snapshot for battle duration. map can be 0</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s3"><a href="#s3">Objects and dialogue</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>Handler fields</th>
-<th>Meaning</th>
+<th scope="col">Event</th>
+<th scope="col">Handler fields</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>npc.interact</code></td>
-<td><code>e.id</code>, <code>e.handle</code>, <code>e.map</code></td>
-<td>Conversation starts. id identifies the NPC and handle identifies the map locator</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>npc.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code>, <code>e.handle</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">Conversation starts. id identifies the NPC and handle identifies the map locator</span></td>
 </tr>
 <tr>
-<td><code>object.interact</code></td>
-<td><code>e.id</code>, <code>e.number</code>, <code>e.name</code>, <code>e.kind</code>, <code>e.map</code></td>
-<td>An interaction begins with a door, treasure, switch or warp. id is the composite key, number is the locator number and name is its name</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>object.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code>, <code>e.number</code>, <code>e.name</code>, <code>e.kind</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">An interaction begins with a door, treasure, switch or warp. id is the composite key, number is the locator number and name is its name</span></td>
 </tr>
 <tr>
-<td><code>trigger.enter</code></td>
-<td><code>e.id</code>, <code>e.map</code></td>
-<td>The controlled hero is detected inside an active zone outside battle. id identifies the sensor</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>trigger.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">The controlled hero is detected inside an active zone outside battle. id identifies the sensor</span></td>
 </tr>
 <tr>
-<td><code>trigger.leave</code></td>
-<td><code>e.id</code>, <code>e.map</code></td>
-<td>The hero is no longer detected in a previously entered zone. A map change clears tracking</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>trigger.leave</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">The hero is no longer detected in a previously entered zone. A map change clears tracking</span></td>
 </tr>
 <tr>
-<td><code>dialogue.line</code></td>
-<td><code>e.text</code>, <code>e.second</code></td>
-<td>ADV or NPC text. second can contain the speaker&#39;s name or an empty string. Each field is limited to 1,024 UTF-16 code units</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>dialogue.line</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.text</code>, <code>e.second</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">ADV or NPC text. second can contain the speaker&#39;s name or an empty string. Each field is limited to 1,024 UTF-16 code units</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s4"><a href="#s4">Combat and progress</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>Handler fields</th>
-<th>Meaning</th>
+<th scope="col">Event</th>
+<th scope="col">Handler fields</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>enemy.spawn</code></td>
-<td><code>e.id</code>, <code>e.handle</code>, <code>e.map</code></td>
-<td>First detection of the current instance on the field or in battle. id is the game number and handle selects the instance for reads and actions</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>enemy.spawn</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code>, <code>e.handle</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">First detection of the current instance on the field or in battle. id is the game number and handle selects the instance for reads and actions</span></td>
 </tr>
 <tr>
-<td><code>battle.start</code></td>
-<td><code>e.map</code></td>
-<td>Battle begins on the map. The set of previously detected enemies is cleared</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>battle.start</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">Battle begins on the map. The set of previously detected enemies is cleared</span></td>
 </tr>
 <tr>
-<td><code>battle.hit</code></td>
-<td><code>e.source</code>, <code>e.target</code>, <code>e.hp</code>, <code>e.before</code>, <code>e.damage</code>, <code>e.skill</code></td>
-<td>Successful HP decrease. source and target are character IDs, before and hp are the prior and resulting HP. damage = before − hp. skill or source can be 0</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>battle.hit</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.source</code>, <code>e.target</code>, <code>e.hp</code>, <code>e.before</code>, <code>e.damage</code>, <code>e.skill</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">Successful HP decrease. source and target are character IDs, before and hp are the prior and resulting HP. damage = before − hp. skill or source can be 0</span></td>
 </tr>
 <tr>
-<td><code>skill.used</code></td>
-<td><code>e.id</code>, <code>e.hero</code>, <code>e.exe</code></td>
-<td>The player starts using a skill. id is the skill number, hero the character ID and exe a boolean EXE flag</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>skill.used</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code>, <code>e.hero</code>, <code>e.exe</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">The player starts using a skill. id is the skill number, hero the character ID and exe a boolean EXE flag</span></td>
 </tr>
 <tr>
-<td><code>battle.end</code></td>
-<td><code>e.map</code>, <code>e.result</code></td>
-<td>Battle ends. result is an outcome string such as VICTORY, LOSS, ESCAPE or UNKNOWN. The battle is already inactive</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>battle.end</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.map</code>, <code>e.result</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">Battle ends. result is an outcome string such as VICTORY, LOSS, ESCAPE or UNKNOWN. The battle is already inactive</span></td>
 </tr>
 <tr>
-<td><code>inventory.changed</code></td>
-<td><code>e.id</code>, <code>e.delta</code></td>
-<td>An item stock operation succeeded. delta holds the change amount</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>inventory.changed</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code>, <code>e.delta</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">An item stock operation succeeded. delta holds the change amount</span></td>
 </tr>
 <tr>
-<td><code>quest.changed</code></td>
-<td><code>e.id</code></td>
-<td>A game quest was accepted or achieved. Use its numeric id to check status</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>quest.changed</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.id</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">A game quest was accepted or achieved. Use its numeric id to check status</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s5"><a href="#s5">Messages, panels and scenes</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>Handler fields</th>
-<th>Meaning</th>
+<th scope="col">Event</th>
+<th scope="col">Handler fields</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>message</code></td>
-<td><code>e.sender</code>, <code>e.name</code>, <code>e.value</code></td>
-<td>A string delivered to the recipient mod. sender is the sender ID, name is the message key and value is text</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>message</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.sender</code>, <code>e.name</code>, <code>e.value</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">A string delivered to the recipient mod. sender is the sender ID, name is the message key and value is text</span></td>
 </tr>
 <tr>
-<td><code>ui.click</code></td>
-<td><code>e.key</code>, <code>e.value</code>, <code>e.maximum</code>, <code>e.slot</code>, <code>e.map</code>, <code>e.language</code></td>
-<td>A button on this mod&#39;s panel. key identifies it, value and maximum are the displayed values, slot is 1–4 and language is ru or en</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>ui.click</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.key</code>, <code>e.value</code>, <code>e.maximum</code>, <code>e.slot</code>, <code>e.map</code>, <code>e.language</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">A button on this mod&#39;s panel. key identifies it, value and maximum are the displayed values, slot is 1–4 and language is ru or en</span></td>
 </tr>
 <tr>
-<td><code>scene.end</code></td>
-<td><code>e.key</code>, <code>e.map</code>, <code>e.reason</code></td>
-<td>A scene owned by this mod ends. reason can be complete, cancel, skip, timeout or failed</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell"><code>scene.end</code></span></td>
+<td><span class="field" aria-hidden="true">Handler fields</span><span class="cell"><code>e.key</code>, <code>e.map</code>, <code>e.reason</code></span></td>
+<td><span class="field" aria-hidden="true">Meaning</span><span class="cell">A scene owned by this mod ends. reason can be complete, cancel, skip, timeout or failed</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s6"><a href="#s6">Account for timing and order</a></h2>

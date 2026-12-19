@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s13">Games &amp; platforms</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Switch · Unlimited</span></div>
 <article><h1>Hyperdimension Neptunia Unlimited · Switch</h1>
-<p>Unlimited stores the model, expressions and animations separately. Use Ciel to match three bundles belonging to one character and identify the version that supplied each form.</p>
+<p>Unlimited stores the model, expressions and animations separately. Use Ciel to match three bundles belonging to one character and identify the version that supplied each form.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Check RomFS and update layers</a><a href="#s2">Inspect Ciel’s bundles</a><a href="#s3">What you can transfer</a><a href="#s4">Heroes and forms</a></details>
 <h2 id="s1"><a href="#s1">Check RomFS and update layers</a></h2>
 <p>In <a href="import-start.html">settings</a>, select the RomFS root for game <code>01005A901EE3E000</code>. The initial check looks in <code>Data/StreamingAssets/aa/Switch</code> for <code>chara_c0100__qual_low_assets_all.bundle</code>, <code>chara_c0190__qual_low_assets_all.bundle</code> and <code>database_dbcharaplayer__qual_high_assets_all.bundle</code>. Reading also requires <code>database_strdatabase__qual_high_assets_all.bundle</code> and <code>interface_icon_charabustshot__qual_high_assets_all.bundle</code>.</p>
 <p>The version comes from <code>Data/StreamingAssets/MASTER_VERSION</code>. If this file is absent, Studio assumes <code>1.00</code>. Supported versions run from <code>1.00</code> through <code>1.03</code>. For <code>1.03</code>, the <code>aa</code> folder must include the base <code>Switch</code> and all three nonempty directories <code>Switch101</code>, <code>Switch102</code> and <code>Switch103</code>. Studio uses the latest available version of each entry. The archive column identifies the layer that supplied that bundle.</p>
@@ -47,23 +47,23 @@
 <li>Find <code>chara_c0300__qual_high_assets_all.bundle</code> and click <a href="import-data.html">View expressions</a>. The table has 26 rows. A bundle marked <code>high</code> does not necessarily contain another body mesh.</li>
 <li>Find <code>chara_c0300_anim_base__qual_high_assets_all.bundle</code>. In the <a href="import-motion.html">motion panel</a>, check <code>10021_DG_StnbyMotion_Start_C0300</code> and the corresponding clip <code>10021_DG_StnbyMotion_Start_C0390</code> on HDD. The list reads <code>anim_base</code>. Neighboring <code>anim_event</code> and <code>anim_exedrive</code> bundles do not guarantee that their clips are selectable.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Form</th>
-<th>Bundle name</th>
-<th align="right">Listed clips</th>
+<th scope="col">Form</th>
+<th scope="col">Bundle name</th>
+<th scope="col" align="right">Listed clips</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Base</td>
-<td><code>chara_c0300__qual_low_assets_all.bundle</code></td>
-<td align="right">163</td>
+<td><span class="field" aria-hidden="true">Form</span><span class="cell">Base</span></td>
+<td><span class="field" aria-hidden="true">Bundle name</span><span class="cell"><code>chara_c0300__qual_low_assets_all.bundle</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Listed clips</span><span class="cell">163</span></td>
 </tr>
 <tr>
-<td>HDD</td>
-<td><code>chara_c0390__qual_low_assets_all.bundle</code></td>
-<td align="right">153</td>
+<td><span class="field" aria-hidden="true">Form</span><span class="cell">HDD</span></td>
+<td><span class="field" aria-hidden="true">Bundle name</span><span class="cell"><code>chara_c0390__qual_low_assets_all.bundle</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Listed clips</span><span class="cell">153</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Ciel's HDD form in Unlimited. The right pane shows source part names."><img width="1064" height="861" loading="lazy" decoding="async" src="../wiki/media/en/unlimited-ciel.png" alt="Ciel's HDD form in Unlimited. The right pane shows source part names."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Ciel's HDD form in Unlimited. The right pane shows source part names.</span></figcaption></figure><h2 id="s3"><a href="#s3">What you can transfer</a></h2>
@@ -74,8 +74,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Forms</th>
-<th>ID and name in this game</th>
+<th scope="col">Forms</th>
+<th scope="col">ID and name in this game</th>
 </tr>
 </thead>
 <tbody><tr>

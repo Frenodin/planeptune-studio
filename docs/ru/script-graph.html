@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s14">Скрипты Lua</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Объекты и схема боя</span></div>
 <article><h1>Привязка скрипта к объекту и схеме боя</h1>
-<p>Для объекта на карте понадобятся ID карты, ключ локатора и тип события. Для схемы боя Studio копирует правила и ID противника в новый документ. У каждого из этих скриптов своя версия.</p>
+<p>Для объекта на карте понадобятся ID карты, ключ локатора и тип события. Для схемы боя Studio копирует правила и ID противника в новый документ. У каждого из этих скриптов своя версия.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Найдите сундук в Башне Планептуна</a><a href="#s2">Откройте готовую привязку и проверьте F5</a><a href="#s3">Перенести два правила в Lua</a><a href="#s4">Ограничения преобразования</a></details>
 <h2 id="s1"><a href="#s1">Найдите сундук в Башне Планептуна</a></h2>
 <ol>
 <li>Откройте <strong>Объекты карты</strong> → <code>108001</code>, <strong>Башня Планептуна · Вестибюль</strong>. В детальном режиме найдите <code>MapLocator_TREASURE_3</code>. У него номер <code>3</code>, тип <code>10</code> и примерная позиция <code>(-49.19, 8, -10.96)</code>.</li>
@@ -48,33 +48,33 @@
 <p><strong>Ограничение 0.1 Beta.1.</strong> В окне «Объекты карты» надпись меняется, но после выхода может остаться прежний документ. Редактор скрывает это окно для повторного использования, а передачу объекта запускает при его закрытии. Сверьте ID документа перед правкой. Для воспроизводимой проверки используйте два файла ниже.</p>
 </blockquote>
 <p>Ключ рассчитывается как <code>(locatorType + 1) × 1000000 + number</code>. Для этого сундука получаем <code>(10 + 1) × 1000000 + 3 = 11000003</code>. Проверяйте и номер карты. Такой же ключ может встретиться в другой локации.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Где нажата кнопка</th>
-<th>Создаваемое событие</th>
-<th>Проверка</th>
+<th scope="col">Где нажата кнопка</th>
+<th scope="col">Создаваемое событие</th>
+<th scope="col">Проверка</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Зона</td>
-<td><code>trigger.enter</code></td>
-<td><code>e.id</code> и <code>e.map</code></td>
+<td><span class="field" aria-hidden="true">Где нажата кнопка</span><span class="cell">Зона</span></td>
+<td><span class="field" aria-hidden="true">Создаваемое событие</span><span class="cell"><code>trigger.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Проверка</span><span class="cell"><code>e.id</code> и <code>e.map</code></span></td>
 </tr>
 <tr>
-<td>Локатор NPC</td>
-<td><code>npc.interact</code></td>
-<td><code>e.handle</code> и <code>e.map</code>. Здесь handle относится к локатору</td>
+<td><span class="field" aria-hidden="true">Где нажата кнопка</span><span class="cell">Локатор NPC</span></td>
+<td><span class="field" aria-hidden="true">Создаваемое событие</span><span class="cell"><code>npc.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Проверка</span><span class="cell"><code>e.handle</code> и <code>e.map</code>. Здесь handle относится к локатору</span></td>
 </tr>
 <tr>
-<td>Дверь, сундук, выключатель, переход warp</td>
-<td><code>object.interact</code></td>
-<td><code>e.id</code> и <code>e.map</code></td>
+<td><span class="field" aria-hidden="true">Где нажата кнопка</span><span class="cell">Дверь, сундук, выключатель, переход warp</span></td>
+<td><span class="field" aria-hidden="true">Создаваемое событие</span><span class="cell"><code>object.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Проверка</span><span class="cell"><code>e.id</code> и <code>e.map</code></span></td>
 </tr>
 <tr>
-<td>Другой поддерживаемый локатор</td>
-<td><code>field.enter</code></td>
-<td><code>e.map</code>, затем явный запрос объекта</td>
+<td><span class="field" aria-hidden="true">Где нажата кнопка</span><span class="cell">Другой поддерживаемый локатор</span></td>
+<td><span class="field" aria-hidden="true">Создаваемое событие</span><span class="cell"><code>field.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Проверка</span><span class="cell"><code>e.map</code>, затем явный запрос объекта</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Сундук в вестибюле. После нажатия кнопки справа появляется ключ 11000003. Проверьте его перед выходом из окна."><img width="1080" height="920" loading="lazy" decoding="async" src="../wiki/media/ru/chest-lookup.png" alt="Сундук в вестибюле. После нажатия кнопки справа появляется ключ 11000003. Проверьте его перед выходом из окна."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/ru/chest-lookup.png" data-gif="../wiki/media/ru/chest-lookup.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Смотреть GIF</span></button><span>Сундук в вестибюле. После нажатия кнопки справа появляется ключ 11000003. Проверьте его перед выходом из окна.</span></figcaption></figure><h2 id="s2"><a href="#s2">Откройте готовую привязку и проверьте F5</a></h2>
@@ -115,38 +115,38 @@ end)
 <p>В <a href="script-local.html">новом документе без привязки</a> редактор передаёт в <code>e.id</code> число <code>110</code>. Если вставить только текст из <code>main.lua</code>, условие завершит обработчик до <code>print</code>. Чтобы привязаться к другому сундуку, сделайте копию проекта с новым ID и сверьте карту, ключ и имя в <code>target</code>, а затем оба числа в условии Lua.</p>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Проект guide.chest передаёт локатор из script.json. В журнале видны имя сундука и ключ."><img width="1080" height="850" loading="lazy" decoding="async" src="../wiki/media/ru/chest-test.png" alt="Проект guide.chest передаёт локатор из script.json. В журнале видны имя сундука и ключ."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/ru/chest-test.png" data-gif="../wiki/media/ru/chest-test.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Смотреть GIF</span></button><span>Проект guide.chest передаёт локатор из script.json. В журнале видны имя сундука и ключ.</span></figcaption></figure><h2 id="s3"><a href="#s3">Перенести два правила в Lua</a></h2>
 <p>В <strong>Встреча → Свои механики → Схема логики</strong> используйте для примера Слайну <code>#110</code>. Начните с пустой схемы. Нажмите <strong>+ Правило</strong> дважды, соедините <strong>Выход</strong> первого узла со входом второго и заполните поля.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>Узел</th>
-<th>Запуск</th>
-<th>Сигнал</th>
-<th>Действие</th>
-<th align="right">HP ≤ %</th>
-<th align="right">Доля %</th>
-<th align="right">Пауза, с</th>
-<th align="right">Срабатываний</th>
+<th scope="col">Узел</th>
+<th scope="col">Запуск</th>
+<th scope="col">Сигнал</th>
+<th scope="col">Действие</th>
+<th scope="col" align="right">HP ≤ %</th>
+<th scope="col" align="right">Доля %</th>
+<th scope="col" align="right">Пауза, с</th>
+<th scope="col" align="right">Срабатываний</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1</td>
-<td>Начало боя</td>
-<td>Потеря HP</td>
-<td>Вернуть %</td>
-<td align="right">55</td>
-<td align="right">18</td>
-<td align="right">1</td>
-<td align="right">1</td>
+<td><span class="field" aria-hidden="true">Узел</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Запуск</span><span class="cell">Начало боя</span></td>
+<td><span class="field" aria-hidden="true">Сигнал</span><span class="cell">Потеря HP</span></td>
+<td><span class="field" aria-hidden="true">Действие</span><span class="cell">Вернуть %</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">55</span></td>
+<td align="right"><span class="field" aria-hidden="true">Доля %</span><span class="cell">18</span></td>
+<td align="right"><span class="field" aria-hidden="true">Пауза, с</span><span class="cell">1</span></td>
+<td align="right"><span class="field" aria-hidden="true">Срабатываний</span><span class="cell">1</span></td>
 </tr>
 <tr>
-<td>2</td>
-<td>После #1</td>
-<td>Таймер</td>
-<td>Задать HP %</td>
-<td align="right">80</td>
-<td align="right">62</td>
-<td align="right">3</td>
-<td align="right">1</td>
+<td><span class="field" aria-hidden="true">Узел</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Запуск</span><span class="cell">После #1</span></td>
+<td><span class="field" aria-hidden="true">Сигнал</span><span class="cell">Таймер</span></td>
+<td><span class="field" aria-hidden="true">Действие</span><span class="cell">Задать HP %</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">80</span></td>
+<td align="right"><span class="field" aria-hidden="true">Доля %</span><span class="cell">62</span></td>
+<td align="right"><span class="field" aria-hidden="true">Пауза, с</span><span class="cell">3</span></td>
+<td align="right"><span class="field" aria-hidden="true">Срабатываний</span><span class="cell">1</span></td>
 </tr>
 </tbody></table></div>
 <ol>

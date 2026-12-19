@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s11">Audio &amp; video</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Voice clips</span></div>
 <article><h1>Preview and replace a voice clip</h1>
-<p><a href="story-dialogue.html">Nepgear&#39;s second line</a> has voice ID <code>000010020050001</code>. After you change the words to “Is this really the right place?”, the recording still says the original line. You can assign your own CRI HCA recording here. First check whether both language versions share the same file.</p>
+<p><a href="story-dialogue.html">Nepgear&#39;s second line</a> has voice ID <code>000010020050001</code>. After you change the words to “Is this really the right place?”, the recording still says the original line. You can assign your own CRI HCA recording here. First check whether both language versions share the same file.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Locate the recording</a><a href="#s2">Check which languages use the clip</a><a href="#s3">Assign an HCA</a><a href="#s4">Release or undo the replacement</a></details>
 <h2 id="s1"><a href="#s1">Locate the recording</a></h2>
 <ol>
 <li>In <a href="settings.html">folder settings</a>, check <strong>FFmpeg and FFprobe folder</strong>. Both <code>ffmpeg.exe</code> and <code>ffprobe.exe</code> must be in the same local folder. Restart the manager after changing the path.</li>
@@ -48,23 +48,23 @@
 <p>The panel is hidden if the voice ID is missing or <code>0</code>. The replacement controls require an existing clip. For gameplay voice lines on a custom character, use <a href="hero-media.html">WAV in the hero wizard</a>.</p>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Original voice, file selection and replacement for the selected line."><img width="1040" height="717" loading="lazy" decoding="async" src="../wiki/media/en/voice-tools.png" alt="Original voice, file selection and replacement for the selected line."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Original voice, file selection and replacement for the selected line.</span></figcaption></figure><h2 id="s2"><a href="#s2">Check which languages use the clip</a></h2>
 <p>Studio pads the number on the left to 15 digits and looks in the archive&#39;s <code>Scenario</code> and <code>Skit</code> directories. The Russian interface uses the shared path. The English interface prefers <code>Language/EN</code> and falls back to the shared recording. For a given language, a matching <code>Patch</code> entry takes priority.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Quest and original row</th>
-<th>ID</th>
-<th>Original resources</th>
+<th scope="col">Quest and original row</th>
+<th scope="col">ID</th>
+<th scope="col">Original resources</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>1020</code>, scene <code>10020</code>, Nepgear, row 22</td>
-<td><code>000010020050001</code></td>
-<td>Both versions use <code>Game/Event/Scenario/00010020/000010020050001.hca</code>. An override at this path affects both.</td>
+<td><span class="field" aria-hidden="true">Quest and original row</span><span class="cell"><code>1020</code>, scene <code>10020</code>, Nepgear, row 22</span></td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell"><code>000010020050001</code></span></td>
+<td><span class="field" aria-hidden="true">Original resources</span><span class="cell">Both versions use <code>Game/Event/Scenario/00010020/000010020050001.hca</code>. An override at this path affects both.</span></td>
 </tr>
 <tr>
-<td><code>2090</code>, scene <code>20090</code>, IF, row 53</td>
-<td><code>000020090130005</code></td>
-<td>The Russian interface uses the shared recording of about 6.763 s. English uses a clip of about 6.443 s from <code>Patch/101/Language/EN</code>. Two different takes require two assignments.</td>
+<td><span class="field" aria-hidden="true">Quest and original row</span><span class="cell"><code>2090</code>, scene <code>20090</code>, IF, row 53</span></td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell"><code>000020090130005</code></span></td>
+<td><span class="field" aria-hidden="true">Original resources</span><span class="cell">The Russian interface uses the shared recording of about 6.763 s. English uses a clip of about 6.443 s from <code>Patch/101/Language/EN</code>. Two different takes require two assignments.</span></td>
 </tr>
 </tbody></table></div>
 <p>An override targets the full archive path. Every line that refers to that path will use the replacement. For separate English and Russian takes in the Nepgear example, prepare different editions of the project.</p>

@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s10">Story &amp; quests</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Comparison and layout</span></div>
 <article><h1>Compare Russian and English dialogue in the game frame</h1>
-<p><strong>Layout RU/EN</strong> helps you spot clipped rows and lost substitutions before export. It compares the current text draft with the saved version of the other language. To compare two new translations, save one of them first.</p>
+<p><strong>Layout RU/EN</strong> helps you spot clipped rows and lost substitutions before export. It compares the current text draft with the saved version of the other language. To compare two new translations, save one of them first.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Check a specific pair</a><a href="#s2">Select the right frame</a><a href="#s3">Issues and warnings</a></details>
 <h2 id="s1"><a href="#s1">Check a specific pair</a></h2>
 <ol>
 <li>Open <a href="story-dialogue.html">Nepgear&#39;s second line</a> in scene <code>10020</code> and enter the practice replacement. Go to <strong>Layout RU/EN</strong>, choose <strong>All lines</strong> and <strong>TALK 000 · 2200 × 390</strong>. Wait for the calculation or click <strong>Check</strong>.</li>
@@ -46,56 +46,56 @@
 <li>Click <strong>Game preview</strong>. Switch between <strong>RU</strong> and <strong>EN</strong> to compare the speaker name and the end of the line against the scene background. <strong>Back</strong> or Esc closes the preview. Double-click the row or use <strong>Edit line</strong> to return to the current language&#39;s text field.</li>
 </ol>
 <p>With the same font files, the measurements for this pair round up as shown in the editor.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Version</th>
-<th>Original</th>
-<th>Practice replacement</th>
-<th>Three consecutive copies of the new text</th>
+<th scope="col">Version</th>
+<th scope="col">Original</th>
+<th scope="col">Practice replacement</th>
+<th scope="col">Three consecutive copies of the new text</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>RU</td>
-<td>441</td>
-<td>1598</td>
-<td>4794</td>
+<td><span class="field" aria-hidden="true">Version</span><span class="cell">RU</span></td>
+<td><span class="field" aria-hidden="true">Original</span><span class="cell">441</span></td>
+<td><span class="field" aria-hidden="true">Practice replacement</span><span class="cell">1598</span></td>
+<td><span class="field" aria-hidden="true">Three consecutive copies of the new text</span><span class="cell">4794</span></td>
 </tr>
 <tr>
-<td>EN</td>
-<td>673</td>
-<td>1256</td>
-<td>3767</td>
+<td><span class="field" aria-hidden="true">Version</span><span class="cell">EN</span></td>
+<td><span class="field" aria-hidden="true">Original</span><span class="cell">673</span></td>
+<td><span class="field" aria-hidden="true">Practice replacement</span><span class="cell">1256</span></td>
+<td><span class="field" aria-hidden="true">Three consecutive copies of the new text</span><span class="cell">3767</span></td>
 </tr>
 </tbody></table></div>
 <p>To produce a <code>LEN</code> message, repeat the new text three times without spaces between copies and click <strong>Check</strong> again. Under <strong>Issues</strong>, find the width error on the first row. Return to one copy before saving. The calculation uses glyph widths, so a character count alone gives little indication of fit.</p>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Checking scene #10020 with Russian and English text side by side."><img width="1040" height="717" loading="lazy" decoding="async" src="../wiki/media/en/check-lines.png" alt="Checking scene #10020 with Russian and English text side by side."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Checking scene #10020 with Russian and English text side by side.</span></figcaption></figure><h2 id="s2"><a href="#s2">Select the right frame</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Type</th>
-<th>Text box</th>
-<th>Font size RU / EN</th>
-<th>Name field</th>
+<th scope="col">Type</th>
+<th scope="col">Text box</th>
+<th scope="col">Font size RU / EN</th>
+<th scope="col">Name field</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>TALK 000</td>
-<td>2200 × 390</td>
-<td>90 / 80</td>
-<td>850 at size 70</td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">TALK 000</span></td>
+<td><span class="field" aria-hidden="true">Text box</span><span class="cell">2200 × 390</span></td>
+<td><span class="field" aria-hidden="true">Font size RU / EN</span><span class="cell">90 / 80</span></td>
+<td><span class="field" aria-hidden="true">Name field</span><span class="cell">850 at size 70</span></td>
 </tr>
 <tr>
-<td>TALK 001</td>
-<td>2180 × 450</td>
-<td>90 / 80</td>
-<td>850 at size 70</td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">TALK 001</span></td>
+<td><span class="field" aria-hidden="true">Text box</span><span class="cell">2180 × 450</span></td>
+<td><span class="field" aria-hidden="true">Font size RU / EN</span><span class="cell">90 / 80</span></td>
+<td><span class="field" aria-hidden="true">Name field</span><span class="cell">850 at size 70</span></td>
 </tr>
 <tr>
-<td>WIPE_TALK</td>
-<td>910 × 135</td>
-<td>50 / 50</td>
-<td>494 at size 36</td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">WIPE_TALK</span></td>
+<td><span class="field" aria-hidden="true">Text box</span><span class="cell">910 × 135</span></td>
+<td><span class="field" aria-hidden="true">Font size RU / EN</span><span class="cell">50 / 50</span></td>
+<td><span class="field" aria-hidden="true">Name field</span><span class="cell">494 at size 36</span></td>
 </tr>
 </tbody></table></div>
 <p>The TALK selector changes the preview calculation. It leaves the script&#39;s window type unchanged. Short skit <code>#20103</code> uses WIPE_TALK dimensions regardless of the selected frame. For <code>CINEMA_SUBTITLES</code>, the dialogue frame provides an estimate. Check subtitle placement in the actual video separately.</p>

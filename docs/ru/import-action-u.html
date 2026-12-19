@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s13">Игры и платформы</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>PC · Action Unleashed</span></div>
 <article><h1>Hyperdimension Neptunia U: Action Unleashed · PC</h1>
-<p>В Action Unleashed тело, волосы, оружие и движения находятся в отдельных контейнерах CAT. На примере Dengekiko можно проверить, как файлы из четырёх папок собираются в одного героя.</p>
+<p>В Action Unleashed тело, волосы, оружие и движения находятся в отдельных контейнерах CAT. На примере Dengekiko можно проверить, как файлы из четырёх папок собираются в одного героя.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Подключить игру</a><a href="#s2">Найти комплект Dengekiko</a><a href="#s3">Открыть арену и фильм</a><a href="#s4">Герои и формы</a></details>
 <h2 id="s1"><a href="#s1">Подключить игру</a></h2>
 <p>Выберите в <a href="import-start.html">настройках</a> папку с <code>Neptunia.exe</code>. На том же уровне должны быть доступны <code>Fnames/CharaP.fnm</code>, <code>cos/n00c00.cat</code> и <code>ui/action/act_face_g00.gxt</code>. В <a href="import-megatag.html">MegaTagmension</a> похожие контейнеры лежат на другом уровне.</p>
 <h2 id="s2"><a href="#s2">Найти комплект Dengekiko</a></h2>
@@ -47,26 +47,26 @@
 <li>Смените форму на HDD. У соответствующих частей в именах встречается <code>g08</code>. Сравните списки <a href="import-motion.html">движений</a> для <code>motion/n08_mot.cat</code> и <code>motion/g08_mot.cat</code>. Проверьте клип <code>032</code> на каждой форме.</li>
 <li>Если после переноса одна рука поворачивается неверно, осмотрите <a href="import-bones.html">карту костей</a> этой формы.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Форма</th>
-<th>Путь в каталоге</th>
-<th align="right">Клипов в списке</th>
-<th>Клип · кадры · кадр/с</th>
+<th scope="col">Форма</th>
+<th scope="col">Путь в каталоге</th>
+<th scope="col" align="right">Клипов в списке</th>
+<th scope="col">Клип · кадры · кадр/с</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Обычная</td>
-<td><code>cos/n08c00.cat/body.tmd0#0</code></td>
-<td align="right">32</td>
-<td><code>032</code> · 111 · 60</td>
+<td><span class="field" aria-hidden="true">Форма</span><span class="cell">Обычная</span></td>
+<td><span class="field" aria-hidden="true">Путь в каталоге</span><span class="cell"><code>cos/n08c00.cat/body.tmd0#0</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Клипов в списке</span><span class="cell">32</span></td>
+<td><span class="field" aria-hidden="true">Клип · кадры · кадр/с</span><span class="cell"><code>032</code> · 111 · 60</span></td>
 </tr>
 <tr>
-<td>HDD</td>
-<td><code>cos/g08c00.cat/body.tmd0#0</code></td>
-<td align="right">32</td>
-<td><code>032</code> · 111 · 60</td>
+<td><span class="field" aria-hidden="true">Форма</span><span class="cell">HDD</span></td>
+<td><span class="field" aria-hidden="true">Путь в каталоге</span><span class="cell"><code>cos/g08c00.cat/body.tmd0#0</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Клипов в списке</span><span class="cell">32</span></td>
+<td><span class="field" aria-hidden="true">Клип · кадры · кадр/с</span><span class="cell"><code>032</code> · 111 · 60</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Dengekiko. По списку справа можно проверить волосы, оружие и отдельные части костюма."><img width="1064" height="861" loading="lazy" decoding="async" src="../wiki/media/ru/dengeki.png" alt="Dengekiko. По списку справа можно проверить волосы, оружие и отдельные части костюма."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Dengekiko. По списку справа можно проверить волосы, оружие и отдельные части костюма.</span></figcaption></figure><h2 id="s3"><a href="#s3">Открыть арену и фильм</a></h2>
@@ -77,8 +77,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Формы</th>
-<th>ID в этой игре и имя</th>
+<th scope="col">Формы</th>
+<th scope="col">ID в этой игре и имя</th>
 </tr>
 </thead>
 <tbody><tr>

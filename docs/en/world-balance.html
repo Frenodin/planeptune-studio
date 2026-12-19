@@ -37,47 +37,47 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s9">Encounters &amp; enemies</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Difficulty and phases</span></div>
 <article><h1>Tune difficulty, rewards and battle phases</h1>
-<p><a href="world-enemy.html">Sentry</a> starts at level 1 with 307 HP. Raise her to level 3 with 405 HP, change the total rewards, check a damage formula and set up two health-based transitions. You can verify the calculations in the editor before working on phases.</p>
+<p><a href="world-enemy.html">Sentry</a> starts at level 1 with 307 HP. Raise her to level 3 with 405 HP, change the total rewards, check a damage formula and set up two health-based transitions. You can verify the calculations in the editor before working on phases.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Difficulty for an entire encounter</a><a href="#s2">Check the total reward</a><a href="#s3">Damage and defence for one clone</a><a href="#s4">Status effects</a><a href="#s5">Two phase transitions</a></details>
 <h2 id="s1"><a href="#s1">Difficulty for an entire encounter</a></h2>
 <p>Under <strong>Encounter roster</strong>, expand <strong>Encounter difficulty</strong>. Percentages apply to each clone in this battle at build time. The project keeps the base values in the forms. Stock enemies and other encounters in the document stay outside this calculation.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Preset</th>
-<th>HP</th>
-<th>Attack</th>
-<th>Defence</th>
+<th scope="col">Preset</th>
+<th scope="col">HP</th>
+<th scope="col">Attack</th>
+<th scope="col">Defence</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Off</td>
-<td>No rule</td>
-<td>No rule</td>
-<td>No rule</td>
+<td><span class="field" aria-hidden="true">Preset</span><span class="cell">Off</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">No rule</span></td>
+<td><span class="field" aria-hidden="true">Attack</span><span class="cell">No rule</span></td>
+<td><span class="field" aria-hidden="true">Defence</span><span class="cell">No rule</span></td>
 </tr>
 <tr>
-<td>Easy</td>
-<td>70%</td>
-<td>75%</td>
-<td>85%</td>
+<td><span class="field" aria-hidden="true">Preset</span><span class="cell">Easy</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">70%</span></td>
+<td><span class="field" aria-hidden="true">Attack</span><span class="cell">75%</span></td>
+<td><span class="field" aria-hidden="true">Defence</span><span class="cell">85%</span></td>
 </tr>
 <tr>
-<td>Normal</td>
-<td>100%</td>
-<td>100%</td>
-<td>100%</td>
+<td><span class="field" aria-hidden="true">Preset</span><span class="cell">Normal</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">100%</span></td>
+<td><span class="field" aria-hidden="true">Attack</span><span class="cell">100%</span></td>
+<td><span class="field" aria-hidden="true">Defence</span><span class="cell">100%</span></td>
 </tr>
 <tr>
-<td>Hard</td>
-<td>150%</td>
-<td>125%</td>
-<td>115%</td>
+<td><span class="field" aria-hidden="true">Preset</span><span class="cell">Hard</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">150%</span></td>
+<td><span class="field" aria-hidden="true">Attack</span><span class="cell">125%</span></td>
+<td><span class="field" aria-hidden="true">Defence</span><span class="cell">115%</span></td>
 </tr>
 <tr>
-<td>Custom</td>
-<td>1–500%</td>
-<td>1–500%</td>
-<td>1–500%</td>
+<td><span class="field" aria-hidden="true">Preset</span><span class="cell">Custom</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">1–500%</span></td>
+<td><span class="field" aria-hidden="true">Attack</span><span class="cell">1–500%</span></td>
+<td><span class="field" aria-hidden="true">Defence</span><span class="cell">1–500%</span></td>
 </tr>
 </tbody></table></div>
 <p>Select <strong>Custom</strong>. Enter <code>120</code>, <code>110</code> and <code>100</code> for HP, attack and defence. Set <strong>Level</strong> to <code>3</code> and <strong>Growth</strong> to <code>5</code>. Sentry&#39;s preview should read <strong>Lv. 3 · HP 405 · STR 16 · VIT 14 · INT 19 · MEN 15</strong>.</p>
@@ -88,102 +88,102 @@
 <p>Amounts round separately per clone before being added. Identical guaranteed items are grouped by ID. A zero coin rate leaves the item in place. Each total must fit within 2,147,483,647. Click <strong>Reset to 100%</strong> to restore base rewards.</p>
 <h2 id="s3"><a href="#s3">Damage and defence for one clone</a></h2>
 <p>Under <strong>Combat profile → Damage and defense</strong>, enable <strong>Use custom formula</strong>. Enter these values for Sentry.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Value</th>
-<th>Used for</th>
+<th scope="col">Field</th>
+<th scope="col">Value</th>
+<th scope="col">Used for</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Dealt %</td>
-<td>110</td>
-<td>Share of the attacking clone&#39;s base damage</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Dealt %</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell">110</span></td>
+<td><span class="field" aria-hidden="true">Used for</span><span class="cell">Share of the attacking clone&#39;s base damage</span></td>
 </tr>
 <tr>
-<td>Taken %</td>
-<td>90</td>
-<td>Share of damage reaching the clone</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Taken %</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell">90</span></td>
+<td><span class="field" aria-hidden="true">Used for</span><span class="cell">Share of damage reaching the clone</span></td>
 </tr>
 <tr>
-<td>+ STR/INT %</td>
-<td>50</td>
-<td>Bonus based on the source&#39;s attack</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">+ STR/INT %</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell">50</span></td>
+<td><span class="field" aria-hidden="true">Used for</span><span class="cell">Bonus based on the source&#39;s attack</span></td>
 </tr>
 <tr>
-<td>− VIT/MEN %</td>
-<td>50</td>
-<td>Reduction based on the target&#39;s defence</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">− VIT/MEN %</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell">50</span></td>
+<td><span class="field" aria-hidden="true">Used for</span><span class="cell">Reduction based on the target&#39;s defence</span></td>
 </tr>
 <tr>
-<td>Minimum, Maximum</td>
-<td>5, 250</td>
-<td>Lower and upper bounds on positive damage</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Minimum, Maximum</span></td>
+<td><span class="field" aria-hidden="true">Value</span><span class="cell">5, 250</span></td>
+<td><span class="field" aria-hidden="true">Used for</span><span class="cell">Lower and upper bounds on positive damage</span></td>
 </tr>
 </tbody></table></div>
 <p>The preview uses 100 base damage and the clone&#39;s base fields. Expect <strong>117 / 118</strong> outgoing and <strong>84 / 83</strong> incoming. Physical comes first, magical second. For example, <code>100 × 1.10 + 13 × 0.50 = 116.5</code> rounds to 117. The preview excludes difficulty adjustments, status effects and phases.</p>
 <p>In battle, the formula first applies the outgoing percentage and STR or INT bonus, then the incoming percentage and VIT or MEN reduction. The result rounds and uses the target&#39;s limits, falling back to the source&#39;s if the target has no formula. Multipliers allow 0–500%, limits run from 1 to 99,999,999 in ascending order or equal. A zero multiplier with a minimum of 5 does not grant immunity. The formula applies to attack damage in combat. Healing, graph-driven HP changes and other operations follow separate logic.</p>
 <h2 id="s4"><a href="#s4">Status effects</a></h2>
 <p>Expand <strong>Status effects</strong>, click <strong>+ New effect</strong>, name the entry and choose a template. Add a second effect. Enter the numbers after selecting the type because switching templates resets the interval.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>Project name</th>
-<th>Type</th>
-<th>HP ≤ %</th>
-<th>Power</th>
-<th>Frames</th>
-<th>Interval</th>
+<th scope="col">Project name</th>
+<th scope="col">Type</th>
+<th scope="col">HP ≤ %</th>
+<th scope="col">Power</th>
+<th scope="col">Frames</th>
+<th scope="col">Interval</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Watch</td>
-<td>Evasion ↑ <code>#8</code></td>
-<td>65</td>
-<td>12</td>
-<td>300</td>
-<td>0</td>
+<td><span class="field" aria-hidden="true">Project name</span><span class="cell">Watch</span></td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Evasion ↑ <code>#8</code></span></td>
+<td><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">65</span></td>
+<td><span class="field" aria-hidden="true">Power</span><span class="cell">12</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">300</span></td>
+<td><span class="field" aria-hidden="true">Interval</span><span class="cell">0</span></td>
 </tr>
 <tr>
-<td>Aid</td>
-<td>Regeneration <code>#1</code></td>
-<td>45</td>
-<td>2</td>
-<td>360</td>
-<td>90</td>
+<td><span class="field" aria-hidden="true">Project name</span><span class="cell">Aid</span></td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Regeneration <code>#1</code></span></td>
+<td><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">45</span></td>
+<td><span class="field" aria-hidden="true">Power</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">360</span></td>
+<td><span class="field" aria-hidden="true">Interval</span><span class="cell">90</span></td>
 </tr>
 </tbody></table></div>
 <p>Each clone supports up to ten effects. The 1–40 character name is for your project. Avoid markup and control characters. HP threshold and power are integers from 1 to 100. Duration runs from 1 to 36,000 frames. Only regeneration and poison use an interval from 1 to the full duration in frames. Leave 0 for other types.</p>
 <p>Templates <code>1–10</code> and <code>11–20</code> form pairs. Regeneration <code>#1</code> occupies the same slot as poison <code>#11</code>. Other pairs cover vigor and weakness, haste and slow, and increases or decreases to STR, VIT, INT, MEN, evasion, accuracy and critical chance. For a negative effect choose its template and keep power positive. Each entry triggers on its clone once per battle at or below its HP threshold. Use 100 for an effect at battle start.</p>
 <h2 id="s5"><a href="#s5">Two phase transitions</a></h2>
 <p>Open <strong>Boss phases</strong>. Click <strong>+ Add phase</strong>, fill the first row and add a second.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>HP ≤ %</th>
-<th>Attack %</th>
-<th>Defense %</th>
-<th>Attack ID</th>
-<th>Delay, ms</th>
-<th>Size %</th>
+<th scope="col">HP ≤ %</th>
+<th scope="col">Attack %</th>
+<th scope="col">Defense %</th>
+<th scope="col">Attack ID</th>
+<th scope="col">Delay, ms</th>
+<th scope="col">Size %</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>65</td>
-<td>120</td>
-<td>110</td>
-<td>27</td>
-<td>600</td>
-<td>100</td>
+<td><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">65</span></td>
+<td><span class="field" aria-hidden="true">Attack %</span><span class="cell">120</span></td>
+<td><span class="field" aria-hidden="true">Defense %</span><span class="cell">110</span></td>
+<td><span class="field" aria-hidden="true">Attack ID</span><span class="cell">27</span></td>
+<td><span class="field" aria-hidden="true">Delay, ms</span><span class="cell">600</span></td>
+<td><span class="field" aria-hidden="true">Size %</span><span class="cell">100</span></td>
 </tr>
 <tr>
-<td>30</td>
-<td>105</td>
-<td>130</td>
-<td>−1</td>
-<td>900</td>
-<td>100</td>
+<td><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">30</span></td>
+<td><span class="field" aria-hidden="true">Attack %</span><span class="cell">105</span></td>
+<td><span class="field" aria-hidden="true">Defense %</span><span class="cell">130</span></td>
+<td><span class="field" aria-hidden="true">Attack ID</span><span class="cell">−1</span></td>
+<td><span class="field" aria-hidden="true">Delay, ms</span><span class="cell">900</span></td>
+<td><span class="field" aria-hidden="true">Size %</span><span class="cell">100</span></td>
 </tr>
 </tbody></table></div>
 <p>At the first transition Sentry uses the selected attack <code>#27</code>. At the second she returns to the original set of <code>#25</code> and <code>#27</code> with a different AI delay. Use <code>-1</code> for the original set. Other IDs must stay enabled in the profile. You can have up to seven transitions, strictly descending thresholds from 99 to 1%, attack and defence of 1–500%, delay of 0–10,000 ms and size of 25–300%.</p>

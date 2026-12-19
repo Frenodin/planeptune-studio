@@ -37,31 +37,31 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s4">Моды и профили</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Место и перенос</span></div>
 <article><h1>Место на диске и перенос библиотеки</h1>
-<p>Размер архива, прирост библиотеки и свободное место для установки отвечают на разные вопросы. Для переноса понадобится место под проверенную копию. Исходная папка после переноса останется на месте.</p>
+<p>Размер архива, прирост библиотеки и свободное место для установки отвечают на разные вопросы. Для переноса понадобится место под проверенную копию. Исходная папка после переноса останется на месте.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Какой расчёт выбрать</a><a href="#s2">Проверьте список очистки</a><a href="#s3">Перенесите библиотеку на другой диск</a></details>
 <h2 id="s1"><a href="#s1">Какой расчёт выбрать</a></h2>
 <p>Откройте <strong>Моды → Импорт и профили…</strong>. В одном окне есть три похожие команды.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Кнопка</th>
-<th>Где находится</th>
-<th>Что узнаете</th>
+<th scope="col">Кнопка</th>
+<th scope="col">Где находится</th>
+<th scope="col">Что узнаете</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Рассчитать размер</strong></td>
-<td>В блоке импорта после выбора архивов</td>
-<td>Число пакетов в новом составе, количество и размер новых файлов данных, прирост библиотеки с индексом</td>
+<td><span class="field" aria-hidden="true">Кнопка</span><span class="cell"><strong>Рассчитать размер</strong></span></td>
+<td><span class="field" aria-hidden="true">Где находится</span><span class="cell">В блоке импорта после выбора архивов</span></td>
+<td><span class="field" aria-hidden="true">Что узнаете</span><span class="cell">Число пакетов в новом составе, количество и размер новых файлов данных, прирост библиотеки с индексом</span></td>
 </tr>
 <tr>
-<td><strong>Рассчитать место</strong></td>
-<td>В блоке <strong>Общий тестовый стенд</strong></td>
-<td>Хватит ли места для <a href="deployment.html">применения профиля</a>, временных файлов и возврата исходных данных</td>
+<td><span class="field" aria-hidden="true">Кнопка</span><span class="cell"><strong>Рассчитать место</strong></span></td>
+<td><span class="field" aria-hidden="true">Где находится</span><span class="cell">В блоке <strong>Общий тестовый стенд</strong></span></td>
+<td><span class="field" aria-hidden="true">Что узнаете</span><span class="cell">Хватит ли места для <a href="deployment.html">применения профиля</a>, временных файлов и возврата исходных данных</span></td>
 </tr>
 <tr>
-<td><strong>Рассчитать объём</strong></td>
-<td>В раскрывающемся блоке <strong>Очистка библиотеки и стенда</strong></td>
-<td>Сколько можно удалить в выбранных областях и какие версии или старые операции затронет очистка</td>
+<td><span class="field" aria-hidden="true">Кнопка</span><span class="cell"><strong>Рассчитать объём</strong></span></td>
+<td><span class="field" aria-hidden="true">Где находится</span><span class="cell">В раскрывающемся блоке <strong>Очистка библиотеки и стенда</strong></span></td>
+<td><span class="field" aria-hidden="true">Что узнаете</span><span class="cell">Сколько можно удалить в выбранных областях и какие версии или старые операции затронет очистка</span></td>
 </tr>
 </tbody></table></div>
 <h3>Прочитайте оценку по дискам</h3>
@@ -80,8 +80,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Область</th>
-<th>Что произойдёт при удалении</th>
+<th scope="col">Область</th>
+<th scope="col">Что произойдёт при удалении</th>
 </tr>
 </thead>
 <tbody><tr>

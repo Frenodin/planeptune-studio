@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s10">Story &amp; quests</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Custom quest and scene</span></div>
 <article><h1>Create a side quest with its own scene</h1>
-<p>“Signal Check” triggers on entering the lakeside area after quest <code>#1140</code>. One route gives the player two units of Healing Grass. The other lets them choose how to make contact. Start with the record and entry condition, then <a href="story-board.html">stage the scene and its choices</a>.</p>
+<p>“Signal Check” triggers on entering the lakeside area after quest <code>#1140</code>. One route gives the player two units of Healing Grass. The other lets them choose how to make contact. Start with the record and entry condition, then <a href="story-board.html">stage the scene and its choices</a>.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Prepare the record</a><a href="#s2">Apply and save</a><a href="#s3">Verify the export</a><a href="#s4">Restore the previous state</a></details>
 <h2 id="s1"><a href="#s1">Prepare the record</a></h2>
 <ol>
 <li>In the <a href="project-records.html">record editor</a>, select <strong>Custom quests and scenes</strong>. Clear <strong>Modified</strong> if you only see changes. Find <code>41010</code> and press Enter. Look for <strong>New story · template</strong> in the header.</li>
@@ -45,53 +45,53 @@
 <li>Use the values below. The lists show available records. Check both the full map ID and the area name.</li>
 <li>Click <strong>Open storyboard…</strong>. Check the title in the header and the condition on the left. If you change the backdrop in the record, reopen the storyboard to see it.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Signal Check</th>
-<th>Purpose</th>
+<th scope="col">Field</th>
+<th scope="col">Signal Check</th>
+<th scope="col">Purpose</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Title</td>
-<td><code>Signal Check</code></td>
-<td>One nonempty line of up to 100 characters.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Title</span></td>
+<td><span class="field" aria-hidden="true">Signal Check</span><span class="cell"><code>Signal Check</code></span></td>
+<td><span class="field" aria-hidden="true">Purpose</span><span class="cell">One nonempty line of up to 100 characters.</span></td>
 </tr>
 <tr>
-<td>Enter map</td>
-<td><code>#103001 · Geo Frontier Hill · Lakeside Outskirts</code></td>
-<td>Entry to this specific area. A neighbouring section with a similar name has a different ID.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Enter map</span></td>
+<td><span class="field" aria-hidden="true">Signal Check</span><span class="cell"><code>#103001 · Geo Frontier Hill · Lakeside Outskirts</code></span></td>
+<td><span class="field" aria-hidden="true">Purpose</span><span class="cell">Entry to this specific area. A neighbouring section with a similar name has a different ID.</span></td>
 </tr>
 <tr>
-<td>Completed quest</td>
-<td><code>#1140 · Chapter01: The Trendfluencers</code></td>
-<td>The quest must be complete by the time the player enters. You can also choose <strong>No prerequisite</strong> or a previous custom quest. Orders are excluded from this list.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Completed quest</span></td>
+<td><span class="field" aria-hidden="true">Signal Check</span><span class="cell"><code>#1140 · Chapter01: The Trendfluencers</code></span></td>
+<td><span class="field" aria-hidden="true">Purpose</span><span class="cell">The quest must be complete by the time the player enters. You can also choose <strong>No prerequisite</strong> or a previous custom quest. Orders are excluded from this list.</span></td>
 </tr>
 <tr>
-<td>Backdrop</td>
-<td><code>#0301</code></td>
-<td>Picture for the scene. The map and backdrop are chosen independently.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Backdrop</span></td>
+<td><span class="field" aria-hidden="true">Signal Check</span><span class="cell"><code>#0301</code></span></td>
+<td><span class="field" aria-hidden="true">Purpose</span><span class="cell">Picture for the scene. The map and backdrop are chosen independently.</span></td>
 </tr>
 <tr>
-<td>Music</td>
-<td><code>BGM #008</code></td>
-<td>Plays from the beginning until the scene closes. Choose <strong>No music</strong> for a quiet scene.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Music</span></td>
+<td><span class="field" aria-hidden="true">Signal Check</span><span class="cell"><code>BGM #008</code></span></td>
+<td><span class="field" aria-hidden="true">Purpose</span><span class="cell">Plays from the beginning until the scene closes. Choose <strong>No music</strong> for a quiet scene.</span></td>
 </tr>
 <tr>
-<td>Shares</td>
-<td><code>0</code></td>
-<td>Value from 0 to 100 for the entire quest. In this example a separate action gives an item on just one path.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Shares</span></td>
+<td><span class="field" aria-hidden="true">Signal Check</span><span class="cell"><code>0</code></span></td>
+<td><span class="field" aria-hidden="true">Purpose</span><span class="cell">Value from 0 to 100 for the entire quest. In this example a separate action gives an item on just one path.</span></td>
 </tr>
 <tr>
-<td>Answer A</td>
-<td><code>Reply</code></td>
-<td>First option after the opening.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Answer A</span></td>
+<td><span class="field" aria-hidden="true">Signal Check</span><span class="cell"><code>Reply</code></span></td>
+<td><span class="field" aria-hidden="true">Purpose</span><span class="cell">First option after the opening.</span></td>
 </tr>
 <tr>
-<td>Answer B</td>
-<td><code>Change frequency</code></td>
-<td>Second option. Supply two distinct answers of up to 80 characters each.</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Answer B</span></td>
+<td><span class="field" aria-hidden="true">Signal Check</span><span class="cell"><code>Change frequency</code></span></td>
+<td><span class="field" aria-hidden="true">Purpose</span><span class="cell">Second option. Supply two distinct answers of up to 80 characters each.</span></td>
 </tr>
 </tbody></table></div>
 <p>For a quick linear test, leave <strong>both</strong> answers blank. Fill the opening line with the Dispatcher saying “The signal is fading. Can you hear me?” and leave branches A and B empty. You can add “Signing off.” to the shared ending. For the full version with choices, <a href="story-board.html">stage all ten actions</a> before saving.</p>
@@ -104,8 +104,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Path or file</th>
-<th>What to check</th>
+<th scope="col">Path or file</th>
+<th scope="col">What to check</th>
 </tr>
 </thead>
 <tbody><tr>

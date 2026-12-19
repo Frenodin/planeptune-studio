@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s13">Games &amp; platforms</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>PC · Riders VS Dogoos</span></div>
 <article><h1>Neptunia Riders VS Dogoos · PC</h1>
-<p>All six Riders profiles provide base models. Uzume’s model number differs from the number in her clip names. Check the character list for the pairing so you do not miss a matching motion.</p>
+<p>All six Riders profiles provide base models. Uzume’s model number differs from the number in her clip names. Check the character list for the pairing so you do not miss a matching motion.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Connect the game</a><a href="#s2">Find Uzume’s walk cycle</a><a href="#s3">Three sections and a tutorial movie</a><a href="#s4">Heroes and forms</a></details>
 <h2 id="s1"><a href="#s1">Connect the game</a></h2>
 <p>In <a href="import-start.html">settings</a>, choose the folder with <code>NeptuniaRidersVSDogoos.exe</code>. Inside <code>NeptuniaRidersVSDogoos_Data</code>, check for <code>app.info</code> ending with <code>NeptuniaRidersVSDogoos</code> and <code>StreamingAssets/aa/catalog.json</code> with its Unity bundles. Catalog addresses and physical bundle filenames can differ.</p>
 <h2 id="s2"><a href="#s2">Find Uzume’s walk cycle</a></h2>
@@ -47,18 +47,18 @@
 <li>In <a href="import-motion.html">motion</a>, select <code>10041_DG_Walk_Start_C0502</code> and then <code>10042_DG_Walk_Loop_C0502</code>. Both clips for this character end in <code>C0502</code>.</li>
 <li>To create a character for SvS, review the prototype in the wizard. The shared transformation code <code>1510</code> in Riders does not provide six separate HDD models. HDD uses the SvS model.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Form</th>
-<th>Browser path</th>
-<th align="right">Listed clips</th>
+<th scope="col">Form</th>
+<th scope="col">Browser path</th>
+<th scope="col" align="right">Listed clips</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Base</td>
-<td><code>Assets/AppData/Resource/Quality/HIGH/Model/Chara/C0501/Prefab/C0501_001.prefab</code></td>
-<td align="right">74</td>
+<td><span class="field" aria-hidden="true">Form</span><span class="cell">Base</span></td>
+<td><span class="field" aria-hidden="true">Browser path</span><span class="cell"><code>Assets/AppData/Resource/Quality/HIGH/Model/Chara/C0501/Prefab/C0501_001.prefab</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Listed clips</span><span class="cell">74</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Uzume in base form. Check her arms and weapon before testing the clip."><img width="1064" height="861" loading="lazy" decoding="async" src="../wiki/media/en/riders.png" alt="Uzume in base form. Check her arms and weapon before testing the clip."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Uzume in base form. Check her arms and weapon before testing the clip.</span></figcaption></figure><h2 id="s3"><a href="#s3">Three sections and a tutorial movie</a></h2>
@@ -69,8 +69,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Forms</th>
-<th>ID and name in this game</th>
+<th scope="col">Forms</th>
+<th scope="col">ID and name in this game</th>
 </tr>
 </thead>
 <tbody><tr>

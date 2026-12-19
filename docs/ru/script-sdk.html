@@ -37,55 +37,55 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s15">API и расширения</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Выбор SDK</span></div>
 <article><h1>Какой SDK выбрать</h1>
-<p>Задача определяет место выполнения кода. В редакторе можно фильтровать каталог и открывать свои окна. Python готовит правила боя до экспорта. Lua и игровые плагины C# получают события во время игры. Для каждого варианта есть отдельный способ проверки.</p>
+<p>Задача определяет место выполнения кода. В редакторе можно фильтровать каталог и открывать свои окна. Python готовит правила боя до экспорта. Lua и игровые плагины C# получают события во время игры. Для каждого варианта есть отдельный способ проверки.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Выберите задачу</a><a href="#s2">Что лежит в установленном SDK</a><a href="#s3">Версии в 0.1 Beta</a></details>
 <h2 id="s1"><a href="#s1">Выберите задачу</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Нужен результат</th>
-<th>Инструмент</th>
-<th>Первая проверка</th>
+<th scope="col">Нужен результат</th>
+<th scope="col">Инструмент</th>
+<th scope="col">Первая проверка</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Быстро найти противников с нужным HP</td>
-<td><a href="script-filters.html">Фильтр каталога API 1</a></td>
-<td>Два совпадения из четырёх записей</td>
+<td><span class="field" aria-hidden="true">Нужен результат</span><span class="cell">Быстро найти противников с нужным HP</span></td>
+<td><span class="field" aria-hidden="true">Инструмент</span><span class="cell"><a href="script-filters.html">Фильтр каталога API 1</a></span></td>
+<td><span class="field" aria-hidden="true">Первая проверка</span><span class="cell">Два совпадения из четырёх записей</span></td>
 </tr>
 <tr>
-<td>Рассчитать показатель выбранной карточки</td>
-<td><a href="script-extensions.html">Команды и окна API 2</a></td>
-<td><a href="script-extension-api.html">HpMargin</a> возвращает разницу 30 для Раби</td>
+<td><span class="field" aria-hidden="true">Нужен результат</span><span class="cell">Рассчитать показатель выбранной карточки</span></td>
+<td><span class="field" aria-hidden="true">Инструмент</span><span class="cell"><a href="script-extensions.html">Команды и окна API 2</a></span></td>
+<td><span class="field" aria-hidden="true">Первая проверка</span><span class="cell"><a href="script-extension-api.html">HpMargin</a> возвращает разницу 30 для Раби</span></td>
 </tr>
 <tr>
-<td>Подготовить воспроизводимую схему боя</td>
-<td><a href="world-rules.html">Python Scenario API v1</a></td>
-<td>Сохранить <code>.svslogic.json</code> и сравнить результат симулятора</td>
+<td><span class="field" aria-hidden="true">Нужен результат</span><span class="cell">Подготовить воспроизводимую схему боя</span></td>
+<td><span class="field" aria-hidden="true">Инструмент</span><span class="cell"><a href="world-rules.html">Python Scenario API v1</a></span></td>
+<td><span class="field" aria-hidden="true">Первая проверка</span><span class="cell">Сохранить <code>.svslogic.json</code> и сравнить результат симулятора</span></td>
 </tr>
 <tr>
-<td>Отреагировать на встречу или нажатие</td>
-<td><a href="script-start.html">Редактор Lua</a></td>
-<td><code>F5</code> выводит <code>Scout #110 / 288 HP</code></td>
+<td><span class="field" aria-hidden="true">Нужен результат</span><span class="cell">Отреагировать на встречу или нажатие</span></td>
+<td><span class="field" aria-hidden="true">Инструмент</span><span class="cell"><a href="script-start.html">Редактор Lua</a></span></td>
+<td><span class="field" aria-hidden="true">Первая проверка</span><span class="cell"><code>F5</code> выводит <code>Scout #110 / 288 HP</code></span></td>
 </tr>
 <tr>
-<td>Запустить серию одинаковых проверок</td>
-<td><a href="script-worker.html">Процесс svs-lua.exe</a></td>
-<td>Передать один обработчик и разные снимки мира</td>
+<td><span class="field" aria-hidden="true">Нужен результат</span><span class="cell">Запустить серию одинаковых проверок</span></td>
+<td><span class="field" aria-hidden="true">Инструмент</span><span class="cell"><a href="script-worker.html">Процесс svs-lua.exe</a></span></td>
+<td><span class="field" aria-hidden="true">Первая проверка</span><span class="cell">Передать один обработчик и разные снимки мира</span></td>
 </tr>
 <tr>
-<td>Получать вход на карту из игрового плагина</td>
-<td><a href="script-plugin.html">SvsExtender для C#</a></td>
-<td>Скомпилировать <code>RouteWatch.dll</code> и проверить <code>Resources</code></td>
+<td><span class="field" aria-hidden="true">Нужен результат</span><span class="cell">Получать вход на карту из игрового плагина</span></td>
+<td><span class="field" aria-hidden="true">Инструмент</span><span class="cell"><a href="script-plugin.html">SvsExtender для C#</a></span></td>
+<td><span class="field" aria-hidden="true">Первая проверка</span><span class="cell">Скомпилировать <code>RouteWatch.dll</code> и проверить <code>Resources</code></span></td>
 </tr>
 <tr>
-<td>Добавить запись поверх игровых таблиц</td>
-<td><a href="script-adapters.html">Адаптеры runtime-sdk</a></td>
-<td>Проверить соответствие прототипов и собрать нужную DLL</td>
+<td><span class="field" aria-hidden="true">Нужен результат</span><span class="cell">Добавить запись поверх игровых таблиц</span></td>
+<td><span class="field" aria-hidden="true">Инструмент</span><span class="cell"><a href="script-adapters.html">Адаптеры runtime-sdk</a></span></td>
+<td><span class="field" aria-hidden="true">Первая проверка</span><span class="cell">Проверить соответствие прототипов и собрать нужную DLL</span></td>
 </tr>
 <tr>
-<td>Подготовить подписанный выпуск</td>
-<td><a href="script-signing.html">Сценарии подписи</a></td>
-<td>Сравнить отпечаток автора и хеш файла при просмотре пакета</td>
+<td><span class="field" aria-hidden="true">Нужен результат</span><span class="cell">Подготовить подписанный выпуск</span></td>
+<td><span class="field" aria-hidden="true">Инструмент</span><span class="cell"><a href="script-signing.html">Сценарии подписи</a></span></td>
+<td><span class="field" aria-hidden="true">Первая проверка</span><span class="cell">Сравнить отпечаток автора и хеш файла при просмотре пакета</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s2"><a href="#s2">Что лежит в установленном SDK</a></h2>
@@ -99,28 +99,28 @@
 </ul>
 <h2 id="s3"><a href="#s3">Версии в 0.1 Beta</a></h2>
 <p>В проверенном комплекте имена трёх архивов отличаются от версий в <code>manifest.json</code>. В <a href="dependency.html">зависимостях</a> используются внутренние версии.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Файл</th>
-<th>ID пакета</th>
-<th>Версия в манифесте</th>
+<th scope="col">Файл</th>
+<th scope="col">ID пакета</th>
+<th scope="col">Версия в манифесте</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>local.svs.extender-1.0.0.svsmod</code></td>
-<td><code>local.svs.extender</code></td>
-<td><code>1.0.1</code></td>
+<td><span class="field" aria-hidden="true">Файл</span><span class="cell"><code>local.svs.extender-1.0.0.svsmod</code></span></td>
+<td><span class="field" aria-hidden="true">ID пакета</span><span class="cell"><code>local.svs.extender</code></span></td>
+<td><span class="field" aria-hidden="true">Версия в манифесте</span><span class="cell"><code>1.0.1</code></span></td>
 </tr>
 <tr>
-<td><code>local.svs.heroes-1.2.0.svsmod</code></td>
-<td><code>local.svs.heroes</code></td>
-<td><code>1.2.1</code></td>
+<td><span class="field" aria-hidden="true">Файл</span><span class="cell"><code>local.svs.heroes-1.2.0.svsmod</code></span></td>
+<td><span class="field" aria-hidden="true">ID пакета</span><span class="cell"><code>local.svs.heroes</code></span></td>
+<td><span class="field" aria-hidden="true">Версия в манифесте</span><span class="cell"><code>1.2.1</code></span></td>
 </tr>
 <tr>
-<td><code>local.svs.studio.lua-1.5.0.svsmod</code></td>
-<td><code>local.svs.studio.lua</code></td>
-<td><code>1.5.1</code></td>
+<td><span class="field" aria-hidden="true">Файл</span><span class="cell"><code>local.svs.studio.lua-1.5.0.svsmod</code></span></td>
+<td><span class="field" aria-hidden="true">ID пакета</span><span class="cell"><code>local.svs.studio.lua</code></span></td>
+<td><span class="field" aria-hidden="true">Версия в манифесте</span><span class="cell"><code>1.5.1</code></span></td>
 </tr>
 </tbody></table></div>
 <p>Например, для <a href="script-packages.html">экспорта Lua</a> подходит установленная версия <code>1.5.1</code>, поскольку требование равно <code>&gt;=1.5.0 &lt;2.0.0</code>. Номер языка Lua <code>5.4</code>, API модуля <code>1.5.0</code>, версия протокола исполнителя <code>1</code> и версия пакета относятся к разным проверкам. Версия редактора расширений <code>2</code> также независима от <code>sdk_api = 1</code> в манифесте игрового мода.</p>

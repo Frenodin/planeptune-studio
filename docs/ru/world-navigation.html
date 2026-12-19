@@ -37,41 +37,41 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s8">Редактор мира</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Проходимость и NavMesh</span></div>
 <article><h1>Проходимость и NavMesh</h1>
-<p>Проверьте, соединяет ли дверной проём две комнаты и что произойдёт при блокировке. Сетка NavMesh описывает участки пола, между которыми может пройти персонаж. Модели, коллизии и рассчитанный путь можно посмотреть по отдельности.</p>
+<p>Проверьте, соединяет ли дверной проём две комнаты и что произойдёт при блокировке. Сетка NavMesh описывает участки пола, между которыми может пройти персонаж. Модели, коллизии и рассчитанный путь можно посмотреть по отдельности.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Построить сетку для участка</a><a href="#s2">Проверьте проход до установки двери</a><a href="#s3">Как читать изменения зоны</a><a href="#s4">Разобрать отчёт</a></details>
 <h2 id="s1"><a href="#s1">Построить сетку для участка</a></h2>
 <p>Откройте <a href="world-sections.html">карту <code>913207</code> с двумя комнатами</a> и выберите участок <code>001</code>. Сначала уберите пробные изменения рельефа и блокирующие объекты. В окне выбора участка разверните <strong>Проходимость · NavMesh</strong>. Панель появляется при наличии коллизий мира.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Параметр</th>
-<th>Для примера</th>
-<th>Влияние</th>
+<th scope="col">Параметр</th>
+<th scope="col">Для примера</th>
+<th scope="col">Влияние</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Уклон</td>
-<td>45°</td>
-<td>Предельный наклон проходимой поверхности, от 0 до 85°.</td>
+<td><span class="field" aria-hidden="true">Параметр</span><span class="cell">Уклон</span></td>
+<td><span class="field" aria-hidden="true">Для примера</span><span class="cell">45°</span></td>
+<td><span class="field" aria-hidden="true">Влияние</span><span class="cell">Предельный наклон проходимой поверхности, от 0 до 85°.</span></td>
 </tr>
 <tr>
-<td>Ступень</td>
-<td>0,3 м</td>
-<td>Перепад при соединении соседних участков, от 0 до 5 м.</td>
+<td><span class="field" aria-hidden="true">Параметр</span><span class="cell">Ступень</span></td>
+<td><span class="field" aria-hidden="true">Для примера</span><span class="cell">0,3 м</span></td>
+<td><span class="field" aria-hidden="true">Влияние</span><span class="cell">Перепад при соединении соседних участков, от 0 до 5 м.</span></td>
 </tr>
 <tr>
-<td>Радиус</td>
-<td>0,25 м</td>
-<td>Размер персонажа для расчёта проходов, от 0 до 5 м.</td>
+<td><span class="field" aria-hidden="true">Параметр</span><span class="cell">Радиус</span></td>
+<td><span class="field" aria-hidden="true">Для примера</span><span class="cell">0,25 м</span></td>
+<td><span class="field" aria-hidden="true">Влияние</span><span class="cell">Размер персонажа для расчёта проходов, от 0 до 5 м.</span></td>
 </tr>
 <tr>
-<td>Рост</td>
-<td>1,8 м</td>
-<td>Требуемое свободное место над поверхностью, от 0,1 до 20 м.</td>
+<td><span class="field" aria-hidden="true">Параметр</span><span class="cell">Рост</span></td>
+<td><span class="field" aria-hidden="true">Для примера</span><span class="cell">1,8 м</span></td>
+<td><span class="field" aria-hidden="true">Влияние</span><span class="cell">Требуемое свободное место над поверхностью, от 0,1 до 20 м.</span></td>
 </tr>
 <tr>
-<td>Нормали</td>
-<td>Вверх</td>
-<td>Для перевёрнутых поверхностей доступны <strong>Вниз</strong> и <strong>Обе стороны</strong>. Проверьте, что при этом в маршрут не попал потолок.</td>
+<td><span class="field" aria-hidden="true">Параметр</span><span class="cell">Нормали</span></td>
+<td><span class="field" aria-hidden="true">Для примера</span><span class="cell">Вверх</span></td>
+<td><span class="field" aria-hidden="true">Влияние</span><span class="cell">Для перевёрнутых поверхностей доступны <strong>Вниз</strong> и <strong>Обе стороны</strong>. Проверьте, что при этом в маршрут не попал потолок.</span></td>
 </tr>
 </tbody></table></div>
 <p>Нажмите <strong>Построить и сохранить NavMesh</strong>. На исходном плане 24 × 16 м с проёмом 2 м и потолком 4 м расчёт даёт 740 треугольников, 1056 переходов и одну связанную область. Здесь переход — связь между частями сетки. Для перемещения между картами служат <a href="world-play.html">порталы</a>.</p>
@@ -92,8 +92,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Сообщение</th>
-<th>Что проверить</th>
+<th scope="col">Сообщение</th>
+<th scope="col">Что проверить</th>
 </tr>
 </thead>
 <tbody><tr>

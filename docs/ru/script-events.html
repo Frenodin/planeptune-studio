@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s14">Скрипты Lua</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Все 21 событие</span></div>
 <article><h1>Все 21 событие Lua</h1>
-<p>Вызов <code>svs.on(event, handler)</code> связывает имя события с функцией. Ниже приведены поля настоящего игрового события. Вызовите <code>print</code> для отдельных полей, чтобы увидеть их в журнале. <a href="script-local.html">Локальный тест F5</a> использует общий пример данных.</p>
+<p>Вызов <code>svs.on(event, handler)</code> связывает имя события с функцией. Ниже приведены поля настоящего игрового события. Вызовите <code>print</code> для отдельных полей, чтобы увидеть их в журнале. <a href="script-local.html">Локальный тест F5</a> использует общий пример данных.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Проверить результат боя</a><a href="#s2">Запуск и поле</a><a href="#s3">Объекты и разговоры</a><a href="#s4">Бой и прогресс</a><a href="#s5">Сообщения, панели и сцены</a><a href="#s6">Учитывать порядок и частоту</a></details>
 <h2 id="s1"><a href="#s1">Проверить результат боя</a></h2>
 <div class="sample"><button class="copy" aria-label="Копировать"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Копировать</span></button><pre><code class="language-lua">svs.on(&quot;battle.end&quot;, function(e)
     local outcome = e.result or &quot;TEST&quot;
@@ -49,148 +49,148 @@ end)
 </code></pre></div>
 <p>При локальном запуске <code>battle.end</code> в новом документе выводится <code>map 108001 outcome TEST</code>. При результате <code>VICTORY</code> появится ещё одна строка. Нулевое HP одного врага не доказывает победу во всём бою. Решение принимайте по <code>e.result</code>.</p>
 <h2 id="s2"><a href="#s2">Запуск и поле</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Событие</th>
-<th>Поля обработчика</th>
-<th>Значение</th>
+<th scope="col">Событие</th>
+<th scope="col">Поля обработчика</th>
+<th scope="col">Значение</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>game.start</code></td>
-<td><code>e.build</code></td>
-<td>Запуск игрового адаптера. Номер сборки — строка. Карта и сохранение могут ещё отсутствовать</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>game.start</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.build</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Запуск игрового адаптера. Номер сборки — строка. Карта и сохранение могут ещё отсутствовать</span></td>
 </tr>
 <tr>
-<td><code>field.leave</code></td>
-<td><code>e.map</code>, <code>e.next</code></td>
-<td>Выход с карты. map обозначает предыдущую карту, next может быть 0. Для старой карты берите данные события</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>field.leave</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.map</code>, <code>e.next</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Выход с карты. map обозначает предыдущую карту, next может быть 0. Для старой карты берите данные события</span></td>
 </tr>
 <tr>
-<td><code>field.enter</code></td>
-<td><code>e.map</code>, <code>e.previous</code></td>
-<td>Вход после подготовки расположения объектов. При первом входе previous может быть 0</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>field.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.map</code>, <code>e.previous</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Вход после подготовки расположения объектов. При первом входе previous может быть 0</span></td>
 </tr>
 <tr>
-<td><code>hero.changed</code></td>
-<td><code>e.id</code></td>
-<td>Смена управляемого героя или его первое обнаружение. id относится к персонажу</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>hero.changed</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Смена управляемого героя или его первое обнаружение. id относится к персонажу</span></td>
 </tr>
 <tr>
-<td><code>form.changed</code></td>
-<td><code>e.id</code>, <code>e.form</code></td>
-<td>Форма управляемого персонажа, включая первое определение после смены героя. Значения normal, hdd, next</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>form.changed</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code>, <code>e.form</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Форма управляемого персонажа, включая первое определение после смены героя. Значения normal, hdd, next</span></td>
 </tr>
 <tr>
-<td><code>timer</code></td>
-<td><code>e.seconds</code>, <code>e.map</code></td>
-<td>Примерно раз в секунду. seconds — время Unity без масштабирования. Длительность боя смотрите в снимке. map может быть 0</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>timer</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.seconds</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Примерно раз в секунду. seconds — время Unity без масштабирования. Длительность боя смотрите в снимке. map может быть 0</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s3"><a href="#s3">Объекты и разговоры</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Событие</th>
-<th>Поля обработчика</th>
-<th>Значение</th>
+<th scope="col">Событие</th>
+<th scope="col">Поля обработчика</th>
+<th scope="col">Значение</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>npc.interact</code></td>
-<td><code>e.id</code>, <code>e.handle</code>, <code>e.map</code></td>
-<td>Начало разговора. id — номер NPC, handle — ключ его локатора на карте</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>npc.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code>, <code>e.handle</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Начало разговора. id — номер NPC, handle — ключ его локатора на карте</span></td>
 </tr>
 <tr>
-<td><code>object.interact</code></td>
-<td><code>e.id</code>, <code>e.number</code>, <code>e.name</code>, <code>e.kind</code>, <code>e.map</code></td>
-<td>Начало действия с door, treasure, switch или warp. id — составной ключ, number — номер локатора, name — его имя</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>object.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code>, <code>e.number</code>, <code>e.name</code>, <code>e.kind</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Начало действия с door, treasure, switch или warp. id — составной ключ, number — номер локатора, name — его имя</span></td>
 </tr>
 <tr>
-<td><code>trigger.enter</code></td>
-<td><code>e.id</code>, <code>e.map</code></td>
-<td>Управляемый герой обнаружен внутри активной зоны вне боя. id обозначает датчик</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>trigger.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Управляемый герой обнаружен внутри активной зоны вне боя. id обозначает датчик</span></td>
 </tr>
 <tr>
-<td><code>trigger.leave</code></td>
-<td><code>e.id</code>, <code>e.map</code></td>
-<td>Герой больше не обнаруживается в ранее отмеченной зоне. Смена карты очищает наблюдение</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>trigger.leave</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Герой больше не обнаруживается в ранее отмеченной зоне. Смена карты очищает наблюдение</span></td>
 </tr>
 <tr>
-<td><code>dialogue.line</code></td>
-<td><code>e.text</code>, <code>e.second</code></td>
-<td>Текст ADV или NPC. second может содержать имя говорящего или пустую строку. Каждое поле ограничено 1 024 единицами UTF-16</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>dialogue.line</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.text</code>, <code>e.second</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Текст ADV или NPC. second может содержать имя говорящего или пустую строку. Каждое поле ограничено 1 024 единицами UTF-16</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s4"><a href="#s4">Бой и прогресс</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Событие</th>
-<th>Поля обработчика</th>
-<th>Значение</th>
+<th scope="col">Событие</th>
+<th scope="col">Поля обработчика</th>
+<th scope="col">Значение</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>enemy.spawn</code></td>
-<td><code>e.id</code>, <code>e.handle</code>, <code>e.map</code></td>
-<td>Первое обнаружение текущего экземпляра на поле или в бою. id — игровой номер, handle — ключ экземпляра для чтения и команды</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>enemy.spawn</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code>, <code>e.handle</code>, <code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Первое обнаружение текущего экземпляра на поле или в бою. id — игровой номер, handle — ключ экземпляра для чтения и команды</span></td>
 </tr>
 <tr>
-<td><code>battle.start</code></td>
-<td><code>e.map</code></td>
-<td>Старт боя на карте. Список уже замеченных противников очищается</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>battle.start</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.map</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Старт боя на карте. Список уже замеченных противников очищается</span></td>
 </tr>
 <tr>
-<td><code>battle.hit</code></td>
-<td><code>e.source</code>, <code>e.target</code>, <code>e.hp</code>, <code>e.before</code>, <code>e.damage</code>, <code>e.skill</code></td>
-<td>Успешное уменьшение HP. source и target — ID персонажей, before и hp — здоровье до и после. damage = before − hp. skill или source могут быть 0</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>battle.hit</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.source</code>, <code>e.target</code>, <code>e.hp</code>, <code>e.before</code>, <code>e.damage</code>, <code>e.skill</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Успешное уменьшение HP. source и target — ID персонажей, before и hp — здоровье до и после. damage = before − hp. skill или source могут быть 0</span></td>
 </tr>
 <tr>
-<td><code>skill.used</code></td>
-<td><code>e.id</code>, <code>e.hero</code>, <code>e.exe</code></td>
-<td>Начало применения навыка игроком. id — номер навыка, hero — ID персонажа, exe — логический признак EXE</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>skill.used</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code>, <code>e.hero</code>, <code>e.exe</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Начало применения навыка игроком. id — номер навыка, hero — ID персонажа, exe — логический признак EXE</span></td>
 </tr>
 <tr>
-<td><code>battle.end</code></td>
-<td><code>e.map</code>, <code>e.result</code></td>
-<td>Бой завершён. result — строка результата, например VICTORY, LOSS, ESCAPE или UNKNOWN. Активность боя уже снята</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>battle.end</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.map</code>, <code>e.result</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Бой завершён. result — строка результата, например VICTORY, LOSS, ESCAPE или UNKNOWN. Активность боя уже снята</span></td>
 </tr>
 <tr>
-<td><code>inventory.changed</code></td>
-<td><code>e.id</code>, <code>e.delta</code></td>
-<td>Успешное изменение запаса предмета через игровую операцию. delta хранит величину изменения</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>inventory.changed</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code>, <code>e.delta</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Успешное изменение запаса предмета через игровую операцию. delta хранит величину изменения</span></td>
 </tr>
 <tr>
-<td><code>quest.changed</code></td>
-<td><code>e.id</code></td>
-<td>Штатное задание принято или достигнута цель. Состояние уточняйте по числовому id</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>quest.changed</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.id</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Штатное задание принято или достигнута цель. Состояние уточняйте по числовому id</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s5"><a href="#s5">Сообщения, панели и сцены</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Событие</th>
-<th>Поля обработчика</th>
-<th>Значение</th>
+<th scope="col">Событие</th>
+<th scope="col">Поля обработчика</th>
+<th scope="col">Значение</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>message</code></td>
-<td><code>e.sender</code>, <code>e.name</code>, <code>e.value</code></td>
-<td>Строка для мода-получателя. sender — ID отправителя, name — имя сообщения, value — строковое значение</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>message</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.sender</code>, <code>e.name</code>, <code>e.value</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Строка для мода-получателя. sender — ID отправителя, name — имя сообщения, value — строковое значение</span></td>
 </tr>
 <tr>
-<td><code>ui.click</code></td>
-<td><code>e.key</code>, <code>e.value</code>, <code>e.maximum</code>, <code>e.slot</code>, <code>e.map</code>, <code>e.language</code></td>
-<td>Кнопка собственной панели. key — ключ, value и maximum — значения на момент нажатия, slot — 1–4, language — ru или en</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>ui.click</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.key</code>, <code>e.value</code>, <code>e.maximum</code>, <code>e.slot</code>, <code>e.map</code>, <code>e.language</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Кнопка собственной панели. key — ключ, value и maximum — значения на момент нажатия, slot — 1–4, language — ru или en</span></td>
 </tr>
 <tr>
-<td><code>scene.end</code></td>
-<td><code>e.key</code>, <code>e.map</code>, <code>e.reason</code></td>
-<td>Окончание собственной сцены. reason бывает complete, cancel, skip, timeout или failed</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell"><code>scene.end</code></span></td>
+<td><span class="field" aria-hidden="true">Поля обработчика</span><span class="cell"><code>e.key</code>, <code>e.map</code>, <code>e.reason</code></span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">Окончание собственной сцены. reason бывает complete, cancel, skip, timeout или failed</span></td>
 </tr>
 </tbody></table></div>
 <h2 id="s6"><a href="#s6">Учитывать порядок и частоту</a></h2>

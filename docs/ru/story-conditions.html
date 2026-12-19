@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s10">Сюжет и квесты</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Условия и цели</span></div>
 <article><h1>Измените условия или цель квеста</h1>
-<p>Сократим цель поручения <code>#2030001</code> с десяти противников до шести. Затем разберём запуск события на карте и зависимость от предыдущего квеста. Эти правки сохраняются в проекте условий <code>.svsquests.json</code>.</p>
+<p>Сократим цель поручения <code>#2030001</code> с десяти противников до шести. Затем разберём запуск события на карте и зависимость от предыдущего квеста. Эти правки сохраняются в проекте условий <code>.svsquests.json</code>.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Сократите поручение</a><a href="#s2">Условие запуска</a><a href="#s3">Событие запуска</a><a href="#s4">Экспорт и восстановление</a></details>
 <h2 id="s1"><a href="#s1">Сократите поручение</a></h2>
 <ol>
 <li>В <a href="story-quests.html">карточке</a> <strong>Вторжение космических оленей! #2030001</strong> раскройте <strong>Изменить условия</strong>. Дождитесь загрузки полей. Выберите <strong>Завершение · цель поручения</strong>.</li>
@@ -47,33 +47,33 @@
 </ol>
 <p>В числовых полях допустим начальный знак <code>#</code>. Подпись под формой помогает проверить ID цели. Для внутреннего пути поля наведите указатель на поле ввода. Например, у количества это <code>target_.target_count_</code>.</p>
 <h3>Как устроены цели</h3>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Вид</th>
-<th>Что заполнить</th>
-<th>Пример для сверки</th>
+<th scope="col">Вид</th>
+<th scope="col">Что заполнить</th>
+<th scope="col">Пример для сверки</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Найти предмет</td>
-<td>ID предмета, положительное количество, предусмотренная точка</td>
-<td><code>#2010002</code>, предмет <code>100005</code>, карта <code>102001</code>, точка <code>7</code></td>
+<td><span class="field" aria-hidden="true">Вид</span><span class="cell">Найти предмет</span></td>
+<td><span class="field" aria-hidden="true">Что заполнить</span><span class="cell">ID предмета, положительное количество, предусмотренная точка</span></td>
+<td><span class="field" aria-hidden="true">Пример для сверки</span><span class="cell"><code>#2010002</code>, предмет <code>100005</code>, карта <code>102001</code>, точка <code>7</code></span></td>
 </tr>
 <tr>
-<td>Победить противника</td>
-<td>Игровой ID врага и количество</td>
-<td><code>#2030001</code>, враг <code>170</code></td>
+<td><span class="field" aria-hidden="true">Вид</span><span class="cell">Победить противника</span></td>
+<td><span class="field" aria-hidden="true">Что заполнить</span><span class="cell">Игровой ID врага и количество</span></td>
+<td><span class="field" aria-hidden="true">Пример для сверки</span><span class="cell"><code>#2030001</code>, враг <code>170</code></span></td>
 </tr>
 <tr>
-<td>Собрать предмет</td>
-<td>ID предмета и количество</td>
-<td><code>#3020001</code>, предмет <code>101026 × 5</code></td>
+<td><span class="field" aria-hidden="true">Вид</span><span class="cell">Собрать предмет</span></td>
+<td><span class="field" aria-hidden="true">Что заполнить</span><span class="cell">ID предмета и количество</span></td>
+<td><span class="field" aria-hidden="true">Пример для сверки</span><span class="cell"><code>#3020001</code>, предмет <code>101026 × 5</code></span></td>
 </tr>
 <tr>
-<td>Спасти персонажа</td>
-<td>Карта, номер точки, NPC и две ссылки на диалог</td>
-<td><code>#3040001</code>, карта <code>103001</code>, точка <code>6</code>, NPC <code>1004</code>, <code>DbNpcTalk 900001 / 901001</code></td>
+<td><span class="field" aria-hidden="true">Вид</span><span class="cell">Спасти персонажа</span></td>
+<td><span class="field" aria-hidden="true">Что заполнить</span><span class="cell">Карта, номер точки, NPC и две ссылки на диалог</span></td>
+<td><span class="field" aria-hidden="true">Пример для сверки</span><span class="cell"><code>#3040001</code>, карта <code>103001</code>, точка <code>6</code>, NPC <code>1004</code>, <code>DbNpcTalk 900001 / 901001</code></span></td>
 </tr>
 </tbody></table></div>
 <p>В списке <strong>Точка задания</strong> откройте нужную позицию. Для приведённых поручений доступно десять строк. Нулевая карта означает незадействованную строку в сводке. У спасения поля <strong>Диалог при встрече</strong> и <strong>Диалог завершения</strong> относятся к <code>DbNpcTalk</code>. Не подставляйте туда номер сюжетного файла. Сохранение проверяет изменённый ID карты, но совпадение конкретной точки, NPC и диалога дополнительно сверяйте по данным игры.</p>
@@ -82,8 +82,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Семейство</th>
-<th>Доступные типы</th>
+<th scope="col">Семейство</th>
+<th scope="col">Доступные типы</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -103,53 +103,53 @@
 <p>В зарисовке <code>#20103</code> первая строка требует <code>1140 = 1</code>, вторая — <code>1170 = 0</code>. В копии проекта попробуйте временно заменить вторую цель на <code>1140</code>. Теперь одно событие должно быть одновременно завершено и не завершено. Сохраните, запустите <a href="story-chains.html">проверку цепочек</a> и восстановите вторую строку. Локальная проверка ID при сохранении недостаточна для выявления таких противоречий.</p>
 <h2 id="s3"><a href="#s3">Событие запуска</a></h2>
 <p>У квеста со сценой выберите <strong>Событие запуска</strong>. Поля меняют подписи в зависимости от вида. При работе с существующим квестом сохраните значения неиспользуемых параметров, если не знаете их назначения.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Событие</th>
-<th>Первый параметр</th>
-<th>Второй параметр</th>
+<th scope="col">Событие</th>
+<th scope="col">Первый параметр</th>
+<th scope="col">Второй параметр</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Сразу, Карта мира</td>
-<td>Запуск по выполнению условий или на карте мира</td>
-<td>Сверяйте с исходными полями</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell">Сразу, Карта мира</span></td>
+<td><span class="field" aria-hidden="true">Первый параметр</span><span class="cell">Запуск по выполнению условий или на карте мира</span></td>
+<td><span class="field" aria-hidden="true">Второй параметр</span><span class="cell">Сверяйте с исходными полями</span></td>
 </tr>
 <tr>
-<td>Точка на карте, Вход на карту, Выход с карты</td>
-<td>ID карты</td>
-<td>Номер точки, входа или выхода</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell">Точка на карте, Вход на карту, Выход с карты</span></td>
+<td><span class="field" aria-hidden="true">Первый параметр</span><span class="cell">ID карты</span></td>
+<td><span class="field" aria-hidden="true">Второй параметр</span><span class="cell">Номер точки, входа или выхода</span></td>
 </tr>
 <tr>
-<td>Выбор локации на карте мира, Перемещение по карте</td>
-<td>ID карты</td>
-<td>Как в исходной записи</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell">Выбор локации на карте мира, Перемещение по карте</span></td>
+<td><span class="field" aria-hidden="true">Первый параметр</span><span class="cell">ID карты</span></td>
+<td><span class="field" aria-hidden="true">Второй параметр</span><span class="cell">Как в исходной записи</span></td>
 </tr>
 <tr>
-<td>Начало боя</td>
-<td>ID противника</td>
-<td>Как в исходной записи</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell">Начало боя</span></td>
+<td><span class="field" aria-hidden="true">Первый параметр</span><span class="cell">ID противника</span></td>
+<td><span class="field" aria-hidden="true">Второй параметр</span><span class="cell">Как в исходной записи</span></td>
 </tr>
 <tr>
-<td>Урон противнику</td>
-<td>ID противника</td>
-<td>Порог урона 0–100%</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell">Урон противнику</span></td>
+<td><span class="field" aria-hidden="true">Первый параметр</span><span class="cell">ID противника</span></td>
+<td><span class="field" aria-hidden="true">Второй параметр</span><span class="cell">Порог урона 0–100%</span></td>
 </tr>
 <tr>
-<td>Исход боя</td>
-<td>ID противника</td>
-<td>Маска 0–7. Победа 1, поражение 2, бегство 4</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell">Исход боя</span></td>
+<td><span class="field" aria-hidden="true">Первый параметр</span><span class="cell">ID противника</span></td>
+<td><span class="field" aria-hidden="true">Второй параметр</span><span class="cell">Маска 0–7. Победа 1, поражение 2, бегство 4</span></td>
 </tr>
 <tr>
-<td>Завершение квеста</td>
-<td>ID предшествующего квеста</td>
-<td>Как в исходной записи</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell">Завершение квеста</span></td>
+<td><span class="field" aria-hidden="true">Первый параметр</span><span class="cell">ID предшествующего квеста</span></td>
+<td><span class="field" aria-hidden="true">Второй параметр</span><span class="cell">Как в исходной записи</span></td>
 </tr>
 <tr>
-<td>Результат арены</td>
-<td>Очки арены</td>
-<td>Параметр исходной записи</td>
+<td><span class="field" aria-hidden="true">Событие</span><span class="cell">Результат арены</span></td>
+<td><span class="field" aria-hidden="true">Первый параметр</span><span class="cell">Очки арены</span></td>
+<td><span class="field" aria-hidden="true">Второй параметр</span><span class="cell">Параметр исходной записи</span></td>
 </tr>
 </tbody></table></div>
 <p>Для победы или бегства сумма битов равна <code>5</code>. У события <strong>Вход на карту</strong> для <code>#1020</code> ожидаются <code>401001</code> и <code>1</code>. У следующего квеста <code>#1030</code> выбран запуск в момент завершения <code>#1020</code>. Это другое поведение, чем проверка уже завершённого квеста при очередном входе на карту.</p>

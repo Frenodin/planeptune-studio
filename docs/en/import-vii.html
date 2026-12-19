@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s13">Games &amp; platforms</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>PC · Megadimension VII</span></div>
 <article><h1>Megadimension Neptunia VII · PC</h1>
-<p>VII has four characters with a base form, HDD and NEXT. Each transformation stage can have its own clip. Start with Vert to see how both the model and archive change.</p>
+<p>VII has four characters with a base form, HDD and NEXT. Each transformation stage can have its own clip. Start with Vert to see how both the model and archive change.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Connect the game</a><a href="#s2">Check Vert in three forms</a><a href="#s3">Inspect a map or song</a><a href="#s4">Heroes and forms</a></details>
 <h2 id="s1"><a href="#s1">Connect the game</a></h2>
 <p>In <a href="import-start.html">settings</a>, select the root with <code>Steam_appid.txt</code> containing <code>460120</code> and <code>CONTENTS/GAME00000.pac</code>. Model archives live under <code>CONTENTS</code>. The scanner looks under <code>DLC</code> for add-ons. VII uses its own directory and table structure.</p>
 <h2 id="s2"><a href="#s2">Check Vert in three forms</a></h2>
@@ -47,32 +47,32 @@
 <li>Switch to HDD and NEXT. Check folders <code>331</code> and <code>333</code> in <code>GAME00002.pac</code>. Clip <code>002</code> appears in all three lists. Preview it for each form before assigning <a href="import-combat.html">combat moves</a>.</li>
 <li>If you want the selected weapon, set it again on the base form before entering the wizard. Check the NEXT transitions in the project.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Form</th>
-<th>Full ID</th>
-<th align="right">Listed clips</th>
-<th>Clip · frames · fps</th>
+<th scope="col">Form</th>
+<th scope="col">Full ID</th>
+<th scope="col" align="right">Listed clips</th>
+<th scope="col">Clip · frames · fps</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Base</td>
-<td><code>460120/CONTENTS/GAME00001.pac#5747</code></td>
-<td align="right">30</td>
-<td><code>002</code> · 60 · 30</td>
+<td><span class="field" aria-hidden="true">Form</span><span class="cell">Base</span></td>
+<td><span class="field" aria-hidden="true">Full ID</span><span class="cell"><code>460120/CONTENTS/GAME00001.pac#5747</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Listed clips</span><span class="cell">30</span></td>
+<td><span class="field" aria-hidden="true">Clip · frames · fps</span><span class="cell"><code>002</code> · 60 · 30</span></td>
 </tr>
 <tr>
-<td>HDD</td>
-<td><code>460120/CONTENTS/GAME00002.pac#365</code></td>
-<td align="right">44</td>
-<td><code>002</code> · 65 · 30</td>
+<td><span class="field" aria-hidden="true">Form</span><span class="cell">HDD</span></td>
+<td><span class="field" aria-hidden="true">Full ID</span><span class="cell"><code>460120/CONTENTS/GAME00002.pac#365</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Listed clips</span><span class="cell">44</span></td>
+<td><span class="field" aria-hidden="true">Clip · frames · fps</span><span class="cell"><code>002</code> · 65 · 30</span></td>
 </tr>
 <tr>
-<td>NEXT</td>
-<td><code>460120/CONTENTS/GAME00002.pac#437</code></td>
-<td align="right">32</td>
-<td><code>002</code> · 65 · 30</td>
+<td><span class="field" aria-hidden="true">Form</span><span class="cell">NEXT</span></td>
+<td><span class="field" aria-hidden="true">Full ID</span><span class="cell"><code>460120/CONTENTS/GAME00002.pac#437</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Listed clips</span><span class="cell">32</span></td>
+<td><span class="field" aria-hidden="true">Clip · frames · fps</span><span class="cell"><code>002</code> · 65 · 30</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Vert’s NEXT form from Megadimension Neptunia VII in the viewer."><img width="1030" height="816" loading="lazy" decoding="async" src="../wiki/media/en/vert-next.png" alt="Vert’s NEXT form from Megadimension Neptunia VII in the viewer."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Vert’s NEXT form from Megadimension Neptunia VII in the viewer.</span></figcaption></figure><h2 id="s3"><a href="#s3">Inspect a map or song</a></h2>
@@ -83,8 +83,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Forms</th>
-<th>ID and name in this game</th>
+<th scope="col">Forms</th>
+<th scope="col">ID and name in this game</th>
 </tr>
 </thead>
 <tbody><tr>

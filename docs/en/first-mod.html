@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s1">Getting started</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>First mod</span></div>
 <article><h1>Build your first mod</h1>
-<p>Send a short greeting from Lastation. First check the message in a simulated map entry. Then locate the package and verify its dependencies. Leave the game closed for this exercise.</p>
+<p>Send a short greeting from Lastation. First check the message in a simulated map entry. Then locate the package and verify its dependencies. Leave the game closed for this exercise.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Check the game folder</a><a href="#s2">Change the greeting</a><a href="#s3">Locate the three files</a><a href="#s4">Check the set in the manager</a></details>
 <h2 id="s1"><a href="#s1">Check the game folder</a></h2>
 <p>The three-step wizard opens on first launch. To repeat it, press <strong>F1</strong> in the main manager window and choose <strong>Build your first mod</strong>. If the path comes from settings, change it in <a href="settings.html">General → Folders</a>.</p>
 <p>On first launch click <strong>Browse…</strong> and select <code>neptunia-sisters-vs-sisters.exe</code>. Its parent folder fills the path field. When opened from F1 the field is read-only. Use Settings to select another game folder directly. Click <strong>Check SvS Fix</strong>. On first launch, <strong>Skip</strong> skips the exercise after verifying the installation. For failed checks see <a href="errors.html">startup errors</a>.</p>
@@ -58,8 +58,8 @@ end)
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Path inside <code>local.welcome</code></th>
-<th>Purpose</th>
+<th scope="col">Path inside <code>local.welcome</code></th>
+<th scope="col">Purpose</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -81,8 +81,8 @@ end)
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>File</th>
-<th>ID and version read by the manager</th>
+<th scope="col">File</th>
+<th scope="col">ID and version read by the manager</th>
 </tr>
 </thead>
 <tbody><tr>

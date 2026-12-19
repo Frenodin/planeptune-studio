@@ -37,31 +37,31 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s4">Mods &amp; profiles</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Space &amp; relocation</span></div>
 <article><h1>Disk space and library transfer</h1>
-<p>Archive size, library growth and free space for installation answer different questions. Transferring a library needs room for a verified copy. The original folder remains in place after transfer.</p>
+<p>Archive size, library growth and free space for installation answer different questions. Transferring a library needs room for a verified copy. The original folder remains in place after transfer.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Choose an estimate</a><a href="#s2">Review a cleanup list</a><a href="#s3">Transfer the library to a different drive</a></details>
 <h2 id="s1"><a href="#s1">Choose an estimate</a></h2>
 <p>Open <strong>Mods → Import and profiles…</strong>. Three related buttons appear in this window.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Button</th>
-<th>Location</th>
-<th>What it tells you</th>
+<th scope="col">Button</th>
+<th scope="col">Location</th>
+<th scope="col">What it tells you</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Preview size</strong></td>
-<td>In the import section after selecting archives</td>
-<td>Packages in the resulting set, new data file count and size, library growth including the index</td>
+<td><span class="field" aria-hidden="true">Button</span><span class="cell"><strong>Preview size</strong></span></td>
+<td><span class="field" aria-hidden="true">Location</span><span class="cell">In the import section after selecting archives</span></td>
+<td><span class="field" aria-hidden="true">What it tells you</span><span class="cell">Packages in the resulting set, new data file count and size, library growth including the index</span></td>
 </tr>
 <tr>
-<td><strong>Check disk space</strong></td>
-<td>In <strong>Shared test stand</strong></td>
-<td>Whether there is enough room to <a href="deployment.html">apply the profile</a>, stage temporary files and restore the original data</td>
+<td><span class="field" aria-hidden="true">Button</span><span class="cell"><strong>Check disk space</strong></span></td>
+<td><span class="field" aria-hidden="true">Location</span><span class="cell">In <strong>Shared test stand</strong></span></td>
+<td><span class="field" aria-hidden="true">What it tells you</span><span class="cell">Whether there is enough room to <a href="deployment.html">apply the profile</a>, stage temporary files and restore the original data</span></td>
 </tr>
 <tr>
-<td><strong>Calculate space</strong></td>
-<td>Inside <strong>Library and stand cleanup</strong></td>
-<td>How much can be removed in the selected areas and which releases or older transactions would be affected</td>
+<td><span class="field" aria-hidden="true">Button</span><span class="cell"><strong>Calculate space</strong></span></td>
+<td><span class="field" aria-hidden="true">Location</span><span class="cell">Inside <strong>Library and stand cleanup</strong></span></td>
+<td><span class="field" aria-hidden="true">What it tells you</span><span class="cell">How much can be removed in the selected areas and which releases or older transactions would be affected</span></td>
 </tr>
 </tbody></table></div>
 <h3>Read per-drive estimates</h3>
@@ -80,8 +80,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Area</th>
-<th>Effect of deletion</th>
+<th scope="col">Area</th>
+<th scope="col">Effect of deletion</th>
 </tr>
 </thead>
 <tbody><tr>

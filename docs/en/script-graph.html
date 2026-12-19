@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s14">Lua scripting</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Objects and battle graph</span></div>
 <article><h1>Binding a script to an object or battle graph</h1>
-<p>A map object needs a map ID, a locator key and an event type. A combat graph supplies a copy of the rules and the enemy ID. Each resulting script has its own version.</p>
+<p>A map object needs a map ID, a locator key and an event type. A combat graph supplies a copy of the rules and the enemy ID. Each resulting script has its own version.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Find the chest in Planeptower</a><a href="#s2">Load a complete binding and test with F5</a><a href="#s3">Convert two rules to Lua</a><a href="#s4">Conversion limits</a></details>
 <h2 id="s1"><a href="#s1">Find the chest in Planeptower</a></h2>
 <ol>
 <li>Open <strong>Map objects</strong> → <code>108001</code>, <strong>Planeptower · Entrance Floor</strong>. In detailed mode, find <code>MapLocator_TREASURE_3</code>. Its number is <code>3</code>, type <code>10</code> and approximate position <code>(-49.19, 8, -10.96)</code>.</li>
@@ -48,33 +48,33 @@
 <p><strong>0.1 Beta.1 limitation.</strong> In Map objects the label changes, but you may still see the previous document on return. Studio hides the map window for reuse while the handoff waits for the window to close. Check the document ID before editing. The two files below provide a reproducible way to try the binding.</p>
 </blockquote>
 <p>The key is <code>(locatorType + 1) × 1000000 + number</code>. For this chest, <code>(10 + 1) × 1000000 + 3 = 11000003</code>. Check the map number too. The same key can appear in another location.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Selection</th>
-<th>Generated event</th>
-<th>Check</th>
+<th scope="col">Selection</th>
+<th scope="col">Generated event</th>
+<th scope="col">Check</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Zone</td>
-<td><code>trigger.enter</code></td>
-<td><code>e.id</code> and <code>e.map</code></td>
+<td><span class="field" aria-hidden="true">Selection</span><span class="cell">Zone</span></td>
+<td><span class="field" aria-hidden="true">Generated event</span><span class="cell"><code>trigger.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Check</span><span class="cell"><code>e.id</code> and <code>e.map</code></span></td>
 </tr>
 <tr>
-<td>NPC locator</td>
-<td><code>npc.interact</code></td>
-<td><code>e.handle</code> and <code>e.map</code>. The handle here belongs to the locator</td>
+<td><span class="field" aria-hidden="true">Selection</span><span class="cell">NPC locator</span></td>
+<td><span class="field" aria-hidden="true">Generated event</span><span class="cell"><code>npc.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Check</span><span class="cell"><code>e.handle</code> and <code>e.map</code>. The handle here belongs to the locator</span></td>
 </tr>
 <tr>
-<td>Door, chest, switch, warp</td>
-<td><code>object.interact</code></td>
-<td><code>e.id</code> and <code>e.map</code></td>
+<td><span class="field" aria-hidden="true">Selection</span><span class="cell">Door, chest, switch, warp</span></td>
+<td><span class="field" aria-hidden="true">Generated event</span><span class="cell"><code>object.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Check</span><span class="cell"><code>e.id</code> and <code>e.map</code></span></td>
 </tr>
 <tr>
-<td>Other supported locator</td>
-<td><code>field.enter</code></td>
-<td><code>e.map</code>, then an explicit object query</td>
+<td><span class="field" aria-hidden="true">Selection</span><span class="cell">Other supported locator</span></td>
+<td><span class="field" aria-hidden="true">Generated event</span><span class="cell"><code>field.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Check</span><span class="cell"><code>e.map</code>, then an explicit object query</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The chest on the entrance floor. Clicking the button on the right shows key 11000003. Check it before leaving the window."><img width="1080" height="920" loading="lazy" decoding="async" src="../wiki/media/en/chest-lookup.png" alt="The chest on the entrance floor. Clicking the button on the right shows key 11000003. Check it before leaving the window."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/chest-lookup.png" data-gif="../wiki/media/en/chest-lookup.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>The chest on the entrance floor. Clicking the button on the right shows key 11000003. Check it before leaving the window.</span></figcaption></figure><h2 id="s2"><a href="#s2">Load a complete binding and test with F5</a></h2>
@@ -115,38 +115,38 @@ end)
 <p>In a <a href="script-local.html">new, unbound document</a> the default <code>e.id</code> is <code>110</code>. Pasting only <code>main.lua</code> causes the handler to return before <code>print</code>. To target another chest, copy the project under a new ID, check the map, key and name in <code>target</code>, then update both numbers in the Lua condition.</p>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The guide.chest project supplies the locator from script.json. The log shows the chest name and key."><img width="1080" height="850" loading="lazy" decoding="async" src="../wiki/media/en/chest-test.png" alt="The guide.chest project supplies the locator from script.json. The log shows the chest name and key."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/chest-test.png" data-gif="../wiki/media/en/chest-test.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>The guide.chest project supplies the locator from script.json. The log shows the chest name and key.</span></figcaption></figure><h2 id="s3"><a href="#s3">Convert two rules to Lua</a></h2>
 <p>In <strong>Encounter → Custom mechanics → Logic graph</strong>, use Dogoo <code>#110</code> for the example. Begin with an empty graph. Click <strong>+ Rule</strong> twice, connect <strong>Out</strong> on the first node to the input of the second, and set these fields.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>Node</th>
-<th>Start</th>
-<th>Signal</th>
-<th>Action</th>
-<th align="right">HP ≤ %</th>
-<th align="right">Amount %</th>
-<th align="right">Delay (s)</th>
-<th align="right">Uses</th>
+<th scope="col">Node</th>
+<th scope="col">Start</th>
+<th scope="col">Signal</th>
+<th scope="col">Action</th>
+<th scope="col" align="right">HP ≤ %</th>
+<th scope="col" align="right">Amount %</th>
+<th scope="col" align="right">Delay (s)</th>
+<th scope="col" align="right">Uses</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1</td>
-<td>Battle start</td>
-<td>HP loss</td>
-<td>Recover %</td>
-<td align="right">55</td>
-<td align="right">18</td>
-<td align="right">1</td>
-<td align="right">1</td>
+<td><span class="field" aria-hidden="true">Node</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Start</span><span class="cell">Battle start</span></td>
+<td><span class="field" aria-hidden="true">Signal</span><span class="cell">HP loss</span></td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Recover %</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">55</span></td>
+<td align="right"><span class="field" aria-hidden="true">Amount %</span><span class="cell">18</span></td>
+<td align="right"><span class="field" aria-hidden="true">Delay (s)</span><span class="cell">1</span></td>
+<td align="right"><span class="field" aria-hidden="true">Uses</span><span class="cell">1</span></td>
 </tr>
 <tr>
-<td>2</td>
-<td>After #1</td>
-<td>Timer</td>
-<td>Set HP to %</td>
-<td align="right">80</td>
-<td align="right">62</td>
-<td align="right">3</td>
-<td align="right">1</td>
+<td><span class="field" aria-hidden="true">Node</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Start</span><span class="cell">After #1</span></td>
+<td><span class="field" aria-hidden="true">Signal</span><span class="cell">Timer</span></td>
+<td><span class="field" aria-hidden="true">Action</span><span class="cell">Set HP to %</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">80</span></td>
+<td align="right"><span class="field" aria-hidden="true">Amount %</span><span class="cell">62</span></td>
+<td align="right"><span class="field" aria-hidden="true">Delay (s)</span><span class="cell">3</span></td>
+<td align="right"><span class="field" aria-hidden="true">Uses</span><span class="cell">1</span></td>
 </tr>
 </tbody></table></div>
 <ol>

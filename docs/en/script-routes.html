@@ -37,40 +37,40 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s14">Lua scripting</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Locators and routes</span></div>
 <article><h1>Locators, sensors and routes</h1>
-<p>A map locator key, an actor handle and a catalog ID serve different purposes. Start with what you want to move. A locator marks where an interaction happens. Its actor may have moved elsewhere.</p>
+<p>A map locator key, an actor handle and a catalog ID serve different purposes. Start with what you want to move. A locator marks where an interaction happens. Its actor may have moved elsewhere.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Select the right key</a><a href="#s2">A round trip</a><a href="#s3">Movement rules</a></details>
 <h2 id="s1"><a href="#s1">Select the right key</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Goal</th>
-<th>Key source</th>
-<th>Call</th>
+<th scope="col">Goal</th>
+<th scope="col">Key source</th>
+<th scope="col">Call</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Find a conversation point</td>
-<td><code>e.handle</code> in <code>npc.interact</code></td>
-<td><code>svs.object.get(e.handle)</code></td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Find a conversation point</span></td>
+<td><span class="field" aria-hidden="true">Key source</span><span class="cell"><code>e.handle</code> in <code>npc.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Call</span><span class="cell"><code>svs.object.get(e.handle)</code></span></td>
 </tr>
 <tr>
-<td>Move a map object</td>
-<td><code>e.id</code> in <code>object.interact</code></td>
-<td><code>svs.object.move(e.id, x, y, z)</code></td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Move a map object</span></td>
+<td><span class="field" aria-hidden="true">Key source</span><span class="cell"><code>e.id</code> in <code>object.interact</code></span></td>
+<td><span class="field" aria-hidden="true">Call</span><span class="cell"><code>svs.object.move(e.id, x, y, z)</code></span></td>
 </tr>
 <tr>
-<td>Turn off an active sensor</td>
-<td><code>e.id</code> in <code>trigger.enter</code></td>
-<td><code>svs.trigger.enable(e.id, false)</code></td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Turn off an active sensor</span></td>
+<td><span class="field" aria-hidden="true">Key source</span><span class="cell"><code>e.id</code> in <code>trigger.enter</code></span></td>
+<td><span class="field" aria-hidden="true">Call</span><span class="cell"><code>svs.trigger.enable(e.id, false)</code></span></td>
 </tr>
 <tr>
-<td>Move an enemy</td>
-<td><code>e.handle</code> in <code>enemy.spawn</code></td>
-<td><code>svs.enemy.move(e.handle, x, y, z)</code></td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Move an enemy</span></td>
+<td><span class="field" aria-hidden="true">Key source</span><span class="cell"><code>e.handle</code> in <code>enemy.spawn</code></span></td>
+<td><span class="field" aria-hidden="true">Call</span><span class="cell"><code>svs.enemy.move(e.handle, x, y, z)</code></span></td>
 </tr>
 <tr>
-<td>Move an NPC</td>
-<td><code>actor.handle</code> from a <code>svs.npc.get(slot)</code> record</td>
-<td><code>svs.npc.move(actor.handle, x, y, z)</code></td>
+<td><span class="field" aria-hidden="true">Goal</span><span class="cell">Move an NPC</span></td>
+<td><span class="field" aria-hidden="true">Key source</span><span class="cell"><code>actor.handle</code> from a <code>svs.npc.get(slot)</code> record</span></td>
+<td><span class="field" aria-hidden="true">Call</span><span class="cell"><code>svs.npc.move(actor.handle, x, y, z)</code></span></td>
 </tr>
 </tbody></table></div>
 <p>On Planeptower&#39;s Entrance Floor <code>108001</code> the locator <code>MapLocator_NPC_1210</code> has type <code>20</code> and number <code>1210</code>. Its key is <code>21001210</code> by the <a href="script-graph.html">binding formula</a>. In the NPC snapshot <code>1</code> means the first slot. Find the actor by <code>position</code> and check proximity to the locator before keeping <code>actor.handle</code> for this map. Nearby actors can be ambiguous. A second locator, <code>MapLocator_NPC_1211</code>, is about a meter from the first.</p>

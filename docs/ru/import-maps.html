@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s12">Межигровой импорт</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Импорт локаций</span></div>
 <article><h1>Импорт локации</h1>
-<p>Участок — часть карты в собственной системе координат. Выделите в каталоге один файл участка и нажмите <strong>Вся локация</strong>, чтобы получить проект с доступными соседними участками. Такой импорт есть у всех 19 изданий. Простой просмотр отдельной модели может показать только один фрагмент окружения.</p>
+<p>Участок — часть карты в собственной системе координат. Выделите в каталоге один файл участка и нажмите <strong>Вся локация</strong>, чтобы получить проект с доступными соседними участками. Такой импорт есть у всех 19 изданий. Простой просмотр отдельной модели может показать только один фрагмент окружения.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Собрать две секции Game Maker</a><a href="#s2">Найти исходную запись</a><a href="#s3">Выбрать формат</a><a href="#s4">Прочитать результат сборки</a><a href="#s5">Почему после импорта не строится маршрут</a></details>
 <h2 id="s1"><a href="#s1">Собрать две секции Game Maker</a></h2>
 <ol>
 <li>Выберите <a href="import-game-maker.html">Game Maker R:Evolution</a> и обычный список файлов. Если открыта медиатека, нажмите <strong>Все файлы</strong>. В строке поиска введите <code>/Map/1110/010/Division/FinalizeScene.unity</code>. Нужна сцена с <code>HIGH</code> в пути.</li>
@@ -52,8 +52,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Источник</th>
-<th>Образец пути или его части</th>
+<th scope="col">Источник</th>
+<th scope="col">Образец пути или его части</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -116,29 +116,29 @@
 <p>Если файл с тем же вычисленным именем уже изменён, сохраните рабочую копию под другим именем перед повторным импортом. <a target="_blank" rel="noopener noreferrer" href="https://github.com/Frenodin/planeptune-studio/blob/v0.1-beta.1/editor/world_project.py">Формат проекта и проверки при чтении</a> описаны в коде конвертера.</p>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · На участке 020 другая геометрия. Для единственного врага в расстановке выберите запись из каталога SvS."><img width="1064" height="761" loading="lazy" decoding="async" src="../wiki/media/ru/second-layout.png" alt="На участке 020 другая геометрия. Для единственного врага в расстановке выберите запись из каталога SvS."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>На участке 020 другая геометрия. Для единственного врага в расстановке выберите запись из каталога SvS.</span></figcaption></figure><h2 id="s5"><a href="#s5">Почему после импорта не строится маршрут</a></h2>
 <p>Вернитесь к <code>1110</code> и последовательно выберите участки <code>010</code> и <code>020</code>. На каждом раскройте <strong>Проходимость · NavMesh</strong>. Оставьте уклон 45°, ступень 0,3 м, радиус 0,25 м, рост 1,8 м, нормали вверх. Нажмите <strong>Построить и сохранить NavMesh</strong>. Проверьте числа для каждого участка отдельно.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>Участок</th>
-<th>Треугольники</th>
-<th>Переходы</th>
-<th>Связные области</th>
-<th>Что видно в 3D</th>
+<th scope="col">Участок</th>
+<th scope="col">Треугольники</th>
+<th scope="col">Переходы</th>
+<th scope="col">Связные области</th>
+<th scope="col">Что видно в 3D</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>010</td>
-<td>193</td>
-<td>28</td>
-<td>165</td>
-<td>Много раздельных фрагментов, единой площадки нет</td>
+<td><span class="field" aria-hidden="true">Участок</span><span class="cell">010</span></td>
+<td><span class="field" aria-hidden="true">Треугольники</span><span class="cell">193</span></td>
+<td><span class="field" aria-hidden="true">Переходы</span><span class="cell">28</span></td>
+<td><span class="field" aria-hidden="true">Связные области</span><span class="cell">165</span></td>
+<td><span class="field" aria-hidden="true">Что видно в 3D</span><span class="cell">Много раздельных фрагментов, единой площадки нет</span></td>
 </tr>
 <tr>
-<td>020</td>
-<td>56</td>
-<td>56</td>
-<td>1</td>
-<td>Кольцо с отверстием в центре</td>
+<td><span class="field" aria-hidden="true">Участок</span><span class="cell">020</span></td>
+<td><span class="field" aria-hidden="true">Треугольники</span><span class="cell">56</span></td>
+<td><span class="field" aria-hidden="true">Переходы</span><span class="cell">56</span></td>
+<td><span class="field" aria-hidden="true">Связные области</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Что видно в 3D</span><span class="cell">Кольцо с отверстием в центре</span></td>
 </tr>
 </tbody></table></div>
 <p>Откройте слой <strong>Проходимая поверхность · NavMesh</strong>. На <code>020</code> укажите начало и конец на противоположных сторонах дорожки. В центре кольца нет пола. Для <code>010</code> сначала выберите две точки одного цвета, затем точки на разных островках. Если маршрут не проходит, сравните <a href="world-navigation.html">параметры расчёта и коллизии</a>. Даже после успешной <a href="project-review.html">проверки файлов</a> два островка могут оставаться разобщёнными.</p>

@@ -37,41 +37,41 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s8">Редактор мира</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Объекты и события участка</span></div>
 <article><h1>Объекты участка и сценарии событий</h1>
-<p>Соберём простой механизм на <a href="world-sections.html">карте из двух комнат</a>. Переключатель уберёт препятствие в проёме и откроет доступ к сундуку. Сначала подтвердите <a href="world-navigation.html">проходимость</a> без преграды и снимите пробные запреты с NavMesh.</p>
+<p>Соберём простой механизм на <a href="world-sections.html">карте из двух комнат</a>. Переключатель уберёт препятствие в проёме и откроет доступ к сундуку. Сначала подтвердите <a href="world-navigation.html">проходимость</a> без преграды и снимите пробные запреты с NavMesh.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Расставьте четыре объекта</a><a href="#s2">Свяжите переключатель с преградой</a><a href="#s3">Быстрая проверка без ходьбы</a><a href="#s4">Другие типы и способы расстановки</a><a href="#s5">Статические декорации и Blender</a><a href="#s6">Если участок получен из другой игры</a></details>
 <h2 id="s1"><a href="#s1">Расставьте четыре объекта</a></h2>
 <p>Откройте участок <code>001</code> в слое <strong>Объекты локации</strong>. Для каждой строки таблицы выбирайте <strong>Тип и содержимое</strong>, заполняйте координаты и нажимайте <strong>Добавить</strong>. Поворот оставьте нулевым. Перед добавлением следующей строки явно проверяйте масштаб и флажок преграды. Поля могут сохранять значения предыдущего объекта.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Тип</th>
-<th>X · Y · Z</th>
-<th>Масштаб</th>
-<th>Параметры</th>
+<th scope="col">Тип</th>
+<th scope="col">X · Y · Z</th>
+<th scope="col">Масштаб</th>
+<th scope="col">Параметры</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Переключатель</td>
-<td><code>−4 · 0 · 0</code></td>
-<td>1</td>
-<td>Свободный проход.</td>
+<td><span class="field" aria-hidden="true">Тип</span><span class="cell">Переключатель</span></td>
+<td><span class="field" aria-hidden="true">X · Y · Z</span><span class="cell"><code>−4 · 0 · 0</code></span></td>
+<td><span class="field" aria-hidden="true">Масштаб</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Параметры</span><span class="cell">Свободный проход.</span></td>
 </tr>
 <tr>
-<td>Разрушаемый объект</td>
-<td><code>0,5 · 0 · 0</code></td>
-<td>2</td>
-<td>Включите <strong>Перекрывает проход</strong>. Этот объект закроет проём.</td>
+<td><span class="field" aria-hidden="true">Тип</span><span class="cell">Разрушаемый объект</span></td>
+<td><span class="field" aria-hidden="true">X · Y · Z</span><span class="cell"><code>0,5 · 0 · 0</code></span></td>
+<td><span class="field" aria-hidden="true">Масштаб</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Параметры</span><span class="cell">Включите <strong>Перекрывает проход</strong>. Этот объект закроет проём.</span></td>
 </tr>
 <tr>
-<td>Сундук</td>
-<td><code>6 · 0 · 0</code></td>
-<td>1</td>
-<td>Выберите предмет SvS <code>100001</code> и количество <code>2</code>. Снимите флажок преграды.</td>
+<td><span class="field" aria-hidden="true">Тип</span><span class="cell">Сундук</span></td>
+<td><span class="field" aria-hidden="true">X · Y · Z</span><span class="cell"><code>6 · 0 · 0</code></span></td>
+<td><span class="field" aria-hidden="true">Масштаб</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Параметры</span><span class="cell">Выберите предмет SvS <code>100001</code> и количество <code>2</code>. Снимите флажок преграды.</span></td>
 </tr>
 <tr>
-<td>Зона события</td>
-<td><code>−7 · 0 · 0</code></td>
-<td>1</td>
-<td>Масштаб задаёт радиус 1 м и высоту 2 м от основания.</td>
+<td><span class="field" aria-hidden="true">Тип</span><span class="cell">Зона события</span></td>
+<td><span class="field" aria-hidden="true">X · Y · Z</span><span class="cell"><code>−7 · 0 · 0</code></span></td>
+<td><span class="field" aria-hidden="true">Масштаб</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Параметры</span><span class="cell">Масштаб задаёт радиус 1 м и высоту 2 м от основания.</span></td>
 </tr>
 </tbody></table></div>
 <p>Наведите указатель на строку в <strong>Объекты участка</strong>. В подсказке виден полный ID экземпляра. Для выбора цели в списках сценария пригодятся его первые шесть знаков. Перед названием <code>▣</code> означает преграду, <code>◆</code> — настроенный сценарий. Диаметр и высота преграды равны масштабу. Для зоны события масштаб определяет радиус. Выбирайте объект ПКМ, кнопкой <strong>В фокус</strong> или двойным щелчком по строке. ПКМ по свободной поверхности задаёт координаты. <strong>Изменить</strong> перезаписывает выбранный экземпляр, <strong>Добавить</strong> создаёт ещё один.</p>
@@ -84,28 +84,28 @@
 <li>У переключателя выберите <strong>Взаимодействие</strong> и <strong>Только один раз</strong>. Добавьте по порядку три команды из таблицы. Для каждой нажимайте <strong>Добавить</strong>.</li>
 <li>У зоны события выберите <strong>Вход в зону</strong> и <strong>Только один раз</strong>. Добавьте <strong>Показать текст</strong> со строкой «Подойдите к переключателю».</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Порядок</th>
-<th>Команда переключателя</th>
-<th>Цель</th>
+<th scope="col">Порядок</th>
+<th scope="col">Команда переключателя</th>
+<th scope="col">Цель</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1</td>
-<td>Отключить объект</td>
-<td>Разрушаемый объект в проёме</td>
+<td><span class="field" aria-hidden="true">Порядок</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Команда переключателя</span><span class="cell">Отключить объект</span></td>
+<td><span class="field" aria-hidden="true">Цель</span><span class="cell">Разрушаемый объект в проёме</span></td>
 </tr>
 <tr>
-<td>2</td>
-<td>Включить объект</td>
-<td>Сундук в правой комнате</td>
+<td><span class="field" aria-hidden="true">Порядок</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Команда переключателя</span><span class="cell">Включить объект</span></td>
+<td><span class="field" aria-hidden="true">Цель</span><span class="cell">Сундук в правой комнате</span></td>
 </tr>
 <tr>
-<td>3</td>
-<td>Показать текст</td>
-<td>«Проход открыт»</td>
+<td><span class="field" aria-hidden="true">Порядок</span><span class="cell">3</span></td>
+<td><span class="field" aria-hidden="true">Команда переключателя</span><span class="cell">Показать текст</span></td>
+<td><span class="field" aria-hidden="true">Цель</span><span class="cell">«Проход открыт»</span></td>
 </tr>
 </tbody></table></div>
 <p>Стрелки ↑ и ↓ меняют порядок, <strong>Удалить</strong> в окне сценария убирает выбранную команду. Условие требует, чтобы другой объект уже сработал. Включение только делает цель доступной. Поэтому обратная зависимость переключателя от сундука здесь создала бы запрещённый цикл.</p>

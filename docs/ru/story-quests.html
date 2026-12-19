@@ -37,41 +37,41 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s10">Сюжет и квесты</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Карточка квеста</span></div>
 <article><h1>От карточки квеста к нужной сцене</h1>
-<p>В каталоге откройте <strong>Квесты</strong> и найдите <code>#1020</code>. В «Главе 01 — Мадзифон» номер задания заканчивается на 020, а номер его сцены — <code>10020</code>. В этой паре легко перепутать задачу, номер файла, строку сценария и озвучку.</p>
+<p>В каталоге откройте <strong>Квесты</strong> и найдите <code>#1020</code>. В «Главе 01 — Мадзифон» номер задания заканчивается на 020, а номер его сцены — <code>10020</code>. В этой паре легко перепутать задачу, номер файла, строку сценария и озвучку.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Четыре источника</a><a href="#s2">Прочитайте карточку #1020</a><a href="#s3">Сравните с зарисовкой и поручением</a><a href="#s4">Если кнопка сцены не появилась</a></details>
 <h2 id="s1"><a href="#s1">Четыре источника</a></h2>
 <p>В данных Steam <code>11797782</code> каталог читает 497 исходных записей. У каждой категории есть свой способ запуска и завершения.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Таблица</th>
-<th>Записей</th>
-<th>Пример</th>
-<th>Что смотреть</th>
+<th scope="col">Таблица</th>
+<th scope="col">Записей</th>
+<th scope="col">Пример</th>
+<th scope="col">Что смотреть</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>DbQuestMain</code></td>
-<td>302</td>
-<td><code>#1020</code></td>
-<td>Сюжетный квест, требование, вход на карту, полная сцена</td>
+<td><span class="field" aria-hidden="true">Таблица</span><span class="cell"><code>DbQuestMain</code></span></td>
+<td><span class="field" aria-hidden="true">Записей</span><span class="cell">302</span></td>
+<td><span class="field" aria-hidden="true">Пример</span><span class="cell"><code>#1020</code></span></td>
+<td><span class="field" aria-hidden="true">Что смотреть</span><span class="cell">Сюжетный квест, требование, вход на карту, полная сцена</span></td>
 </tr>
 <tr>
-<td><code>DbQuestSub</code></td>
-<td>43</td>
-<td><code>#41010</code> «Голосовой помощник»</td>
-<td>Побочный квест, доступность между событиями, точка и сцена</td>
+<td><span class="field" aria-hidden="true">Таблица</span><span class="cell"><code>DbQuestSub</code></span></td>
+<td><span class="field" aria-hidden="true">Записей</span><span class="cell">43</span></td>
+<td><span class="field" aria-hidden="true">Пример</span><span class="cell"><code>#41010</code> «Голосовой помощник»</span></td>
+<td><span class="field" aria-hidden="true">Что смотреть</span><span class="cell">Побочный квест, доступность между событиями, точка и сцена</span></td>
 </tr>
 <tr>
-<td><code>DbQuestSkit</code></td>
-<td>105</td>
-<td><code>#20103</code> «Глава 01 — Базенсер»</td>
-<td>Зарисовка, привязанная к области карты</td>
+<td><span class="field" aria-hidden="true">Таблица</span><span class="cell"><code>DbQuestSkit</code></span></td>
+<td><span class="field" aria-hidden="true">Записей</span><span class="cell">105</span></td>
+<td><span class="field" aria-hidden="true">Пример</span><span class="cell"><code>#20103</code> «Глава 01 — Базенсер»</span></td>
+<td><span class="field" aria-hidden="true">Что смотреть</span><span class="cell">Зарисовка, привязанная к области карты</span></td>
 </tr>
 <tr>
-<td><code>DbTweetOrder</code></td>
-<td>47</td>
-<td><code>#2030001</code> «Вторжение космических оленей!»</td>
-<td>Поручение с целью, сроком доступности и предметной наградой</td>
+<td><span class="field" aria-hidden="true">Таблица</span><span class="cell"><code>DbTweetOrder</code></span></td>
+<td><span class="field" aria-hidden="true">Записей</span><span class="cell">47</span></td>
+<td><span class="field" aria-hidden="true">Пример</span><span class="cell"><code>#2030001</code> «Вторжение космических оленей!»</span></td>
+<td><span class="field" aria-hidden="true">Что смотреть</span><span class="cell">Поручение с целью, сроком доступности и предметной наградой</span></td>
 </tr>
 </tbody></table></div>
 <p>Для отдельного сюжета перейдите к <a href="story-custom.html">созданию квеста</a>. Чтобы найти квест из <a href="world-map.html">объектов карты</a>, выберите событие и откройте его ссылку на карточку, если она есть.</p>

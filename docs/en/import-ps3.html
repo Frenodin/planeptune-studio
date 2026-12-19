@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s13">Games &amp; platforms</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>PS3 · Neptunia (2010)</span></div>
 <article><h1>Hyperdimension Neptunia (2010) · PS3</h1>
-<p>The PS3 edition with code <code>BLUS30701</code> stores models and motion in PSSG files. Use Gust to locate a texture separately from a model. <a href="import-rebirth1.html">Re;Birth1 on PC</a> needs a different source profile.</p>
+<p>The PS3 edition with code <code>BLUS30701</code> stores models and motion in PSSG files. Use Gust to locate a texture separately from a model. <a href="import-rebirth1.html">Re;Birth1 on PC</a> needs a different source profile.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Check the disc folder</a><a href="#s2">Read Gust’s PSSG</a><a href="#s3">Find 28 sections and a voice line</a><a href="#s4">Heroes and forms</a><a href="#s5">Why the Gust entry looks like Noire</a></details>
 <h2 id="s1"><a href="#s1">Check the disc folder</a></h2>
 <p>In <a href="import-start.html">settings</a>, select <code>PS3_GAME</code> containing <code>PARAM.SFO</code> or its parent. You can also choose a directory with a single game subfolder containing <code>PS3_GAME</code>. If other games are present, choose the specific folder.</p>
 <p>The path check looks for the code in <code>PARAM.SFO</code> and the archive <code>USRDIR/contents/obj_chara.cpk</code>. When reading the disc, Studio checks the full CPK set. The expected archive names in <code>USRDIR/contents</code> are <code>data</code>, <code>dungeon</code>, <code>effect</code>, <code>event</code>, <code>graphic</code>, <code>interface</code>, <code>movie</code>, <code>object</code>, <code>obj_chara</code>, <code>script</code>, <code>se</code>, <code>sound</code> and <code>system</code>.</p>
@@ -47,20 +47,20 @@
 <li>Click <strong>Model · 3D</strong>. Gust has a base form. For comparison with a character who has HDD, select Vert <code>#2</code>.</li>
 <li>Return to Gust and try <a href="import-motion.html">clips</a> <code>01</code> and <code>42</code>. Studio reads these from animation channels in the model itself. It transfers supported rotation tracks with a root. For rotation issues, check the <a href="import-bones.html">bone map</a>.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Form</th>
-<th>Browser path</th>
-<th align="right">Listed clips</th>
-<th>Clip · frames · fps</th>
+<th scope="col">Form</th>
+<th scope="col">Browser path</th>
+<th scope="col" align="right">Listed clips</th>
+<th scope="col">Clip · frames · fps</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Base</td>
-<td><code>3D/Unit/0007/Model.PSSG#1654</code></td>
-<td align="right">59</td>
-<td><code>42</code> · 20 · 24</td>
+<td><span class="field" aria-hidden="true">Form</span><span class="cell">Base</span></td>
+<td><span class="field" aria-hidden="true">Browser path</span><span class="cell"><code>3D/Unit/0007/Model.PSSG#1654</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Listed clips</span><span class="cell">59</span></td>
+<td><span class="field" aria-hidden="true">Clip · frames · fps</span><span class="cell"><code>42</code> · 20 · 24</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · The IF model from 3D/Unit/0006. Compare her parts with entry #7 at the end of the page."><img width="1064" height="861" loading="lazy" decoding="async" src="../wiki/media/en/if-ps.png" alt="The IF model from 3D/Unit/0006. Compare her parts with entry #7 at the end of the page."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>The IF model from 3D/Unit/0006. Compare her parts with entry #7 at the end of the page.</span></figcaption></figure><h2 id="s3"><a href="#s3">Find 28 sections and a voice line</a></h2>
@@ -71,8 +71,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Forms</th>
-<th>ID and name in this game</th>
+<th scope="col">Forms</th>
+<th scope="col">ID and name in this game</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -86,23 +86,23 @@
 </tbody></table></div>
 <h2 id="s5"><a href="#s5">Why the Gust entry looks like Noire</a></h2>
 <p>Compare <code>#3</code> and <code>#7</code> in base form at the same rotation. In the tested <code>BLUS30701</code> copy the second model resembles Noire without her weapon. A similar pair is <code>#4</code> and <code>#8</code>. Both the character table and the Studio labels show distinct names.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Entries</th>
-<th>Textures in <code>obj_chara.cpk</code></th>
-<th>File check</th>
+<th scope="col">Entries</th>
+<th scope="col">Textures in <code>obj_chara.cpk</code></th>
+<th scope="col">File check</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Noire / Gust</td>
-<td><code>0003/Tex.PSSG#1598</code> and <code>0007/Tex.PSSG#1658</code></td>
-<td>Identical bytes. Models <code>#1593</code> and <code>#1654</code> differ.</td>
+<td><span class="field" aria-hidden="true">Entries</span><span class="cell">Noire / Gust</span></td>
+<td><span class="field" aria-hidden="true">Textures in obj_chara.cpk</span><span class="cell"><code>0003/Tex.PSSG#1598</code> and <code>0007/Tex.PSSG#1658</code></span></td>
+<td><span class="field" aria-hidden="true">File check</span><span class="cell">Identical bytes. Models <code>#1593</code> and <code>#1654</code> differ.</span></td>
 </tr>
 <tr>
-<td>Blanc / Nisa</td>
-<td><code>0004/Tex.PSSG#1617</code> and <code>0008/Tex.PSSG#1671</code></td>
-<td>Identical textures. Models <code>#1612</code> and <code>#1667</code> differ.</td>
+<td><span class="field" aria-hidden="true">Entries</span><span class="cell">Blanc / Nisa</span></td>
+<td><span class="field" aria-hidden="true">Textures in obj_chara.cpk</span><span class="cell"><code>0004/Tex.PSSG#1617</code> and <code>0008/Tex.PSSG#1671</code></span></td>
+<td><span class="field" aria-hidden="true">File check</span><span class="cell">Identical textures. Models <code>#1612</code> and <code>#1667</code> differ.</span></td>
 </tr>
 </tbody></table></div>
 <p>The paths in the table start with <code>3D/Unit/</code>. Check your own copy before sending a character to the wizard. For a separate comparison, select IF <code>#6</code>, open <code>3D/Unit/0006/Model.PSSG#1642</code> and check <code>Tex.PSSG#1647</code>. The name alone cannot establish appearance or the presence of extra assets in a different edition.</p>

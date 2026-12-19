@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s1">Getting started</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Practice files</span></div>
 <article><h1>Practice files</h1>
-<p>These thirteen small files support nine exercises. Open the walkthrough next to a file, save it in a separate folder and compare your results with the checkpoints on this page. You can keep the game closed for all nine exercises.</p>
+<p>These thirteen small files support nine exercises. Open the walkthrough next to a file, save it in a separate folder and compare your results with the checkpoints on this page. You can keep the game closed for all nine exercises.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Get ready</a><a href="#s2">Change four fields from a table</a><a href="#s3">Find enemies by HP</a><a href="#s4">Print a result from Lua</a><a href="#s5">Compare two phases in a report</a><a href="#s6">Make a profile settings form</a><a href="#s7">Extend a record with C#</a><a href="#s8">Build Uni’s look and check the battle rules</a><a href="#s9">Build a hero in Blender</a><a href="#s10">Test Lua on a specific chest</a></details>
 <h2 id="s1"><a href="#s1">Get ready</a></h2>
 <ol>
 <li>Create an empty practice folder. Show file extensions in Windows Explorer. A download may acquire a <code>.txt</code> suffix or a number when saved twice.</li>
@@ -46,23 +46,23 @@
 </ol>
 <h2 id="s2"><a href="#s2">Change four fields from a table</a></h2>
 <p>Download <a download href="../wiki/examples/stock.csv">stock.csv</a> and open <a href="project-tables.html">bulk editing</a>. In Items, compare the file with a clean project.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Item</th>
-<th>Stock</th>
-<th>Buy price</th>
+<th scope="col">Item</th>
+<th scope="col">Stock</th>
+<th scope="col">Buy price</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>#100002</td>
-<td>50 → 55</td>
-<td>500 → 480</td>
+<td><span class="field" aria-hidden="true">Item</span><span class="cell">#100002</span></td>
+<td><span class="field" aria-hidden="true">Stock</span><span class="cell">50 → 55</span></td>
+<td><span class="field" aria-hidden="true">Buy price</span><span class="cell">500 → 480</span></td>
 </tr>
 <tr>
-<td>#100003</td>
-<td>50 → 45</td>
-<td>1,000 → 950</td>
+<td><span class="field" aria-hidden="true">Item</span><span class="cell">#100003</span></td>
+<td><span class="field" aria-hidden="true">Stock</span><span class="cell">50 → 45</span></td>
+<td><span class="field" aria-hidden="true">Buy price</span><span class="cell">1,000 → 950</span></td>
 </tr>
 </tbody></table></div>
 <p>Look for two rows with four differences. You can close the comparison without applying. If you already applied the edits, reopen your original project copy. Comparing the edited version with the same CSV a second time should show no differences.</p>
@@ -81,23 +81,23 @@
 <p>The package stores settings only. There is no in-game caption display in this exercise. To finish, disable the package or remove it from the practice profile. See <a href="library.html">the library</a> for removing versions from storage.</p>
 <h2 id="s7"><a href="#s7">Extend a record with C#</a></h2>
 <p>Download <a download href="../wiki/examples/HpMargin.cs">HpMargin.cs</a>. Add the SDK source file and follow <a href="script-extension-api.html">Build an API 2 extension</a>. Before running it, review both files and check that the hash matches your own build. Then <a href="script-extensions.html">run the extension commands</a> on the records found by the filter.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Enemy</th>
-<th>HP</th>
-<th>Margin above 1,650</th>
+<th scope="col">Enemy</th>
+<th scope="col">HP</th>
+<th scope="col">Margin above 1,650</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>#121</td>
-<td>1,920</td>
-<td>270</td>
+<td><span class="field" aria-hidden="true">Enemy</span><span class="cell">#121</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">1,920</span></td>
+<td><span class="field" aria-hidden="true">Margin above 1,650</span><span class="cell">270</span></td>
 </tr>
 <tr>
-<td>#130</td>
-<td>1,680</td>
-<td>30</td>
+<td><span class="field" aria-hidden="true">Enemy</span><span class="cell">#130</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">1,680</span></td>
+<td><span class="field" aria-hidden="true">Margin above 1,650</span><span class="cell">30</span></td>
 </tr>
 </tbody></table></div>
 <p>To remove it, close the extensions window and move the practice files <code>HpMargin.svsext.json</code> and <code>HpMargin.exe</code> out of its folder. Keep the sources in the practice folder if you want to change the threshold.</p>

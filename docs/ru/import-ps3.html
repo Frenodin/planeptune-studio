@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s13">Игры и платформы</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>PS3 · Neptunia (2010)</span></div>
 <article><h1>Hyperdimension Neptunia (2010) · PS3</h1>
-<p>Издание для PS3 с кодом <code>BLUS30701</code> хранит модели и движения в PSSG. Для проверки выберите Gust и найдите её текстуру отдельно от модели. Для <a href="import-rebirth1.html">Re;Birth1 на PC</a> требуется другой профиль источника.</p>
+<p>Издание для PS3 с кодом <code>BLUS30701</code> хранит модели и движения в PSSG. Для проверки выберите Gust и найдите её текстуру отдельно от модели. Для <a href="import-rebirth1.html">Re;Birth1 на PC</a> требуется другой профиль источника.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Проверить диск</a><a href="#s2">Прочитать PSSG Gust</a><a href="#s3">Найти 28 участков и реплику</a><a href="#s4">Герои и формы</a><a href="#s5">Почему у Gust облик Ноар</a></details>
 <h2 id="s1"><a href="#s1">Проверить диск</a></h2>
 <p>В <a href="import-start.html">настройках</a> выберите папку <code>PS3_GAME</code> с <code>PARAM.SFO</code> или её родителя. Допускается также каталог с единственной вложенной папкой игры, содержащей <code>PS3_GAME</code>. Если рядом лежат другие игры, выберите конкретную папку.</p>
 <p>Проверка пути ищет код в <code>PARAM.SFO</code> и <code>USRDIR/contents/obj_chara.cpk</code>. При чтении Studio проверяет полный состав CPK. В <code>USRDIR/contents</code> ожидаются архивы с именами <code>data</code>, <code>dungeon</code>, <code>effect</code>, <code>event</code>, <code>graphic</code>, <code>interface</code>, <code>movie</code>, <code>object</code>, <code>obj_chara</code>, <code>script</code>, <code>se</code>, <code>sound</code> и <code>system</code>.</p>
@@ -47,20 +47,20 @@
 <li>Нажмите <strong>Модель · 3D</strong>. У Gust есть обычная форма. Для сравнения с героем, у которого есть HDD, выберите Верт <code>#2</code>.</li>
 <li>Вернитесь к Gust и попробуйте <a href="import-motion.html">клипы</a> <code>01</code> и <code>42</code>. Они читаются из анимационных каналов самой модели. Для переноса используются подходящие дорожки вращения с корнем. При проблемах с поворотами проверьте <a href="import-bones.html">карту костей</a>.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Форма</th>
-<th>Путь в каталоге</th>
-<th align="right">Клипов в списке</th>
-<th>Клип · кадры · кадр/с</th>
+<th scope="col">Форма</th>
+<th scope="col">Путь в каталоге</th>
+<th scope="col" align="right">Клипов в списке</th>
+<th scope="col">Клип · кадры · кадр/с</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Обычная</td>
-<td><code>3D/Unit/0007/Model.PSSG#1654</code></td>
-<td align="right">59</td>
-<td><code>42</code> · 20 · 24</td>
+<td><span class="field" aria-hidden="true">Форма</span><span class="cell">Обычная</span></td>
+<td><span class="field" aria-hidden="true">Путь в каталоге</span><span class="cell"><code>3D/Unit/0007/Model.PSSG#1654</code></span></td>
+<td align="right"><span class="field" aria-hidden="true">Клипов в списке</span><span class="cell">59</span></td>
+<td><span class="field" aria-hidden="true">Клип · кадры · кадр/с</span><span class="cell"><code>42</code> · 20 · 24</span></td>
 </tr>
 </tbody></table></div>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Контрольная модель IF из 3D/Unit/0006. Сравните её части с записью №7 в конце статьи."><img width="1064" height="861" loading="lazy" decoding="async" src="../wiki/media/ru/if-ps.png" alt="Контрольная модель IF из 3D/Unit/0006. Сравните её части с записью №7 в конце статьи."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Контрольная модель IF из 3D/Unit/0006. Сравните её части с записью №7 в конце статьи.</span></figcaption></figure><h2 id="s3"><a href="#s3">Найти 28 участков и реплику</a></h2>
@@ -71,8 +71,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Формы</th>
-<th>ID в этой игре и имя</th>
+<th scope="col">Формы</th>
+<th scope="col">ID в этой игре и имя</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -86,23 +86,23 @@
 </tbody></table></div>
 <h2 id="s5"><a href="#s5">Почему у Gust облик Ноар</a></h2>
 <p>Сравните <code>#3</code> и <code>#7</code> в обычной форме при одинаковом повороте. В проверенной копии <code>BLUS30701</code> вторая модель выглядит как Ноар без оружия. Ещё одна похожая пара — <code>#4</code> и <code>#8</code>. Имена в таблице героев и подписи в окне Studio при этом разные.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Записи</th>
-<th>Текстуры в <code>obj_chara.cpk</code></th>
-<th>Что показала проверка</th>
+<th scope="col">Записи</th>
+<th scope="col">Текстуры в <code>obj_chara.cpk</code></th>
+<th scope="col">Что показала проверка</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Ноар / Gust</td>
-<td><code>0003/Tex.PSSG#1598</code> и <code>0007/Tex.PSSG#1658</code></td>
-<td>Побайтовое совпадение. Файлы моделей <code>#1593</code> и <code>#1654</code> различаются.</td>
+<td><span class="field" aria-hidden="true">Записи</span><span class="cell">Ноар / Gust</span></td>
+<td><span class="field" aria-hidden="true">Текстуры в obj_chara.cpk</span><span class="cell"><code>0003/Tex.PSSG#1598</code> и <code>0007/Tex.PSSG#1658</code></span></td>
+<td><span class="field" aria-hidden="true">Что показала проверка</span><span class="cell">Побайтовое совпадение. Файлы моделей <code>#1593</code> и <code>#1654</code> различаются.</span></td>
 </tr>
 <tr>
-<td>Блан / Nisa</td>
-<td><code>0004/Tex.PSSG#1617</code> и <code>0008/Tex.PSSG#1671</code></td>
-<td>Текстуры идентичны. Модели <code>#1612</code> и <code>#1667</code> различаются.</td>
+<td><span class="field" aria-hidden="true">Записи</span><span class="cell">Блан / Nisa</span></td>
+<td><span class="field" aria-hidden="true">Текстуры в obj_chara.cpk</span><span class="cell"><code>0004/Tex.PSSG#1617</code> и <code>0008/Tex.PSSG#1671</code></span></td>
+<td><span class="field" aria-hidden="true">Что показала проверка</span><span class="cell">Текстуры идентичны. Модели <code>#1612</code> и <code>#1667</code> различаются.</span></td>
 </tr>
 </tbody></table></div>
 <p>Пути в таблице начинаются с <code>3D/Unit/</code>. Проверьте именно свою копию перед передачей в мастер. Для независимого сравнения выберите IF <code>#6</code>, откройте <code>3D/Unit/0006/Model.PSSG#1642</code> и проверьте <code>Tex.PSSG#1647</code>. По одному имени в списке нельзя подтвердить внешний вид или наличие дополнительных материалов в другом издании.</p>

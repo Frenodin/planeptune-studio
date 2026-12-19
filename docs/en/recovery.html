@@ -37,50 +37,50 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s17">Troubleshooting</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Backup &amp; recovery</span></div>
 <article><h1>Recover after an interruption</h1>
-<p>Before recovery, close the game. Keep the error message and event time. If Studio shows an active operation, wait for the result or use its pause control. Avoid running a second manager to repair the first one.</p>
+<p>Before recovery, close the game. Keep the error message and event time. If Studio shows an active operation, wait for the result or use its pause control. Avoid running a second manager to repair the first one.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Choose a recovery point</a><a href="#s2">A mod installation stopped</a><a href="#s3">A project or version disappeared</a><a href="#s4">Before moving to a new drive</a><a href="#s5">Studio cannot read the settings file</a><a href="#s6">Installation verification failed</a></details>
 <h2 id="s1"><a href="#s1">Choose a recovery point</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>What went missing</th>
-<th>Where to look</th>
-<th>What it restores</th>
+<th scope="col">What went missing</th>
+<th scope="col">Where to look</th>
+<th scope="col">What it restores</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Last input in a window</td>
-<td>Revert edits or <a href="project-history.html">draft</a></td>
-<td>One record, scene, appearance or encounter in a supported window</td>
+<td><span class="field" aria-hidden="true">What went missing</span><span class="cell">Last input in a window</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell">Revert edits or <a href="project-history.html">draft</a></span></td>
+<td><span class="field" aria-hidden="true">What it restores</span><span class="cell">One record, scene, appearance or encounter in a supported window</span></td>
 </tr>
 <tr>
-<td>A saved edit</td>
-<td>Project history or <a href="project-versions.html">named version</a></td>
-<td>Project documents. A version can be restored as a separate copy.</td>
+<td><span class="field" aria-hidden="true">What went missing</span><span class="cell">A saved edit</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell">Project history or <a href="project-versions.html">named version</a></span></td>
+<td><span class="field" aria-hidden="true">What it restores</span><span class="cell">Project documents. A version can be restored as a separate copy.</span></td>
 </tr>
 <tr>
-<td>Profile composition</td>
-<td><a href="snapshots.html">Snapshot</a></td>
-<td>Version choices, order, settings and conflict decisions</td>
+<td><span class="field" aria-hidden="true">What went missing</span><span class="cell">Profile composition</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="snapshots.html">Snapshot</a></span></td>
+<td><span class="field" aria-hidden="true">What it restores</span><span class="cell">Version choices, order, settings and conflict decisions</span></td>
 </tr>
 <tr>
-<td>Earlier package</td>
-<td><a href="updates.html">Mod versions</a></td>
-<td>Selected release in a profile if its data is still available</td>
+<td><span class="field" aria-hidden="true">What went missing</span><span class="cell">Earlier package</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="updates.html">Mod versions</a></span></td>
+<td><span class="field" aria-hidden="true">What it restores</span><span class="cell">Selected release in a profile if its data is still available</span></td>
 </tr>
 <tr>
-<td>Deployed client files</td>
-<td><a href="deployment.html">Deployment journal</a></td>
-<td>Files covered by a particular operation</td>
+<td><span class="field" aria-hidden="true">What went missing</span><span class="cell">Deployed client files</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="deployment.html">Deployment journal</a></span></td>
+<td><span class="field" aria-hidden="true">What it restores</span><span class="cell">Files covered by a particular operation</span></td>
 </tr>
 <tr>
-<td>Game progress</td>
-<td><a href="profiles-data.html">Save archive</a></td>
-<td>The captured set of saves</td>
+<td><span class="field" aria-hidden="true">What went missing</span><span class="cell">Game progress</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="profiles-data.html">Save archive</a></span></td>
+<td><span class="field" aria-hidden="true">What it restores</span><span class="cell">The captured set of saves</span></td>
 </tr>
 <tr>
-<td>Studio itself</td>
-<td><a href="install.html">Setup → Restore previous version</a></td>
-<td>Earlier available application version</td>
+<td><span class="field" aria-hidden="true">What went missing</span><span class="cell">Studio itself</span></td>
+<td><span class="field" aria-hidden="true">Where to look</span><span class="cell"><a href="install.html">Setup → Restore previous version</a></span></td>
+<td><span class="field" aria-hidden="true">What it restores</span><span class="cell">Earlier available application version</span></td>
 </tr>
 </tbody></table></div>
 <p>For example, installing a different mod set changed both the client&#39;s files and the profile composition. Roll back the active deployment through its journal first. Then restore the intended profile snapshot, check dependencies again and preview the new plan.</p>

@@ -37,7 +37,7 @@
 <details open class="current"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a aria-current="page" href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s18">Справочник</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Командная строка менеджера</span></div>
 <article><h1>Командная строка менеджера модов</h1>
-<p>В поставку Planeptune Studio 0.1 Beta.1 входит <code>svs-mod-manager.exe</code> версии <code>0.10.0</code>. Через него можно проверить архивы, разобраться с зависимостями и прочитать состояние профиля. Начнём с проверки трёх пакетов из <a href="first-mod.html">первого мода</a>. Для этого игра и тестовый клиент не нужны.</p>
+<p>В поставку Planeptune Studio 0.1 Beta.1 входит <code>svs-mod-manager.exe</code> версии <code>0.10.0</code>. Через него можно проверить архивы, разобраться с зависимостями и прочитать состояние профиля. Начнём с проверки трёх пакетов из <a href="first-mod.html">первого мода</a>. Для этого игра и тестовый клиент не нужны.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Проверьте программу и пути</a><a href="#s2">Проверьте мод приветствия</a><a href="#s3">Подготовьте переменные для работы с библиотекой</a><a href="#s4">Справочник по задачам</a></details>
 <h2 id="s1"><a href="#s1">Проверьте программу и пути</a></h2>
 <p>Откройте PowerShell в папке активной версии Studio, рядом с <code>svs-mod-manager.exe</code> и <code>SDK</code>. Если у вас установщик с несколькими версиями, выбирайте папку той версии, с которой работаете. Запустите команды в одном окне.</p>
 <div class="sample"><button class="copy" aria-label="Копировать"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Копировать</span></button><pre><code class="language-powershell">$mgr = (Resolve-Path -LiteralPath &#39;.\svs-mod-manager.exe&#39;).ProviderPath
@@ -54,28 +54,28 @@ $lua = &#39;.\SDK\Runtime\local.svs.studio.lua-1.5.0.svsmod&#39;
 $LASTEXITCODE
 </code></pre></div>
 <p>Команда <code>verify PACKAGE...</code> проверяет один или несколько архивов. У каждого результата смотрите <code>manifest.id</code>, <code>manifest.version</code>, <code>manifest.dependencies</code> и <code>archive_sha256</code>. У двух разных версий одного ID в одном вызове возникнет <code>Duplicate package ID</code>. Для сравнения проверяйте их отдельными вызовами.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Пакет упражнения</th>
-<th>Версия внутри</th>
-<th>Файлов</th>
+<th scope="col">Пакет упражнения</th>
+<th scope="col">Версия внутри</th>
+<th scope="col">Файлов</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>local.svs.extender</code></td>
-<td>1.0.1</td>
-<td>2</td>
+<td><span class="field" aria-hidden="true">Пакет упражнения</span><span class="cell"><code>local.svs.extender</code></span></td>
+<td><span class="field" aria-hidden="true">Версия внутри</span><span class="cell">1.0.1</span></td>
+<td><span class="field" aria-hidden="true">Файлов</span><span class="cell">2</span></td>
 </tr>
 <tr>
-<td><code>local.svs.studio.lua</code></td>
-<td>1.5.1</td>
-<td>2</td>
+<td><span class="field" aria-hidden="true">Пакет упражнения</span><span class="cell"><code>local.svs.studio.lua</code></span></td>
+<td><span class="field" aria-hidden="true">Версия внутри</span><span class="cell">1.5.1</span></td>
+<td><span class="field" aria-hidden="true">Файлов</span><span class="cell">2</span></td>
 </tr>
 <tr>
-<td><code>local.welcome</code></td>
-<td>1.0.0</td>
-<td>2</td>
+<td><span class="field" aria-hidden="true">Пакет упражнения</span><span class="cell"><code>local.welcome</code></span></td>
+<td><span class="field" aria-hidden="true">Версия внутри</span><span class="cell">1.0.0</span></td>
+<td><span class="field" aria-hidden="true">Файлов</span><span class="cell">2</span></td>
 </tr>
 </tbody></table></div>
 <p>Таким образом, внутри двух архивов SDK версия отличается от цифр в имени файла. Для зависимостей используйте манифест. Чтобы увидеть сведения о подписи одного архива, выполните <code>verify-mod PACKAGE</code>.</p>

@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s15">API и расширения</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Фильтры каталога</span></div>
 <article><h1>Собственный фильтр каталога в JSON</h1>
-<p>Расширение API 1 выбирает карточки по типу, списку ID, максимальному уровню и минимальному значению одной характеристики. Для него достаточно текстового файла. Результат можно открыть в обычной карточке редактора.</p>
+<p>Расширение API 1 выбирает карточки по типу, списку ID, максимальному уровню и минимальному значению одной характеристики. Для него достаточно текстового файла. Результат можно открыть в обычной карточке редактора.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Найти двух противников для сравнения</a><a href="#s2">Поля фильтра</a><a href="#s3">Фильтр отсутствует или пуст</a></details>
 <h2 id="s1"><a href="#s1">Найти двух противников для сравнения</a></h2>
 <p>Можно <a download href="../wiki/examples/early-hp.svsext.json">скачать early-hp.svsext.json</a> и поместить его в папку из первого шага. В таком случае сразу переходите к шагу 3.</p>
 <ol>
@@ -59,43 +59,43 @@
 <li>Закройте и снова откройте <strong>Расширения каталога</strong>. На вкладке <strong>Фильтры каталога</strong> выберите <strong>До 9 уровня от 1650 HP</strong>.</li>
 <li>На базовых данных сборки <code>11797782</code> ожидаются две строки. Выберите <strong>Раби</strong> и нажмите <strong>Перейти к карточке</strong>. Studio сбросит обычный фильтр и строку поиска, выберет запись <code>#130</code> и откроет её.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>ID</th>
-<th>Противник</th>
-<th align="right">Уровень</th>
-<th align="right">HP</th>
-<th>Попадёт в список</th>
+<th scope="col">ID</th>
+<th scope="col">Противник</th>
+<th scope="col" align="right">Уровень</th>
+<th scope="col" align="right">HP</th>
+<th scope="col">Попадёт в список</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>120</td>
-<td>Цыплячий жук</td>
-<td align="right">1</td>
-<td align="right">480</td>
-<td>Нет, мало HP</td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell">120</span></td>
+<td><span class="field" aria-hidden="true">Противник</span><span class="cell">Цыплячий жук</span></td>
+<td align="right"><span class="field" aria-hidden="true">Уровень</span><span class="cell">1</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP</span><span class="cell">480</span></td>
+<td><span class="field" aria-hidden="true">Попадёт в список</span><span class="cell">Нет, мало HP</span></td>
 </tr>
 <tr>
-<td>121</td>
-<td>Шамо-жук</td>
-<td align="right">9</td>
-<td align="right">1 920</td>
-<td>Да</td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell">121</span></td>
+<td><span class="field" aria-hidden="true">Противник</span><span class="cell">Шамо-жук</span></td>
+<td align="right"><span class="field" aria-hidden="true">Уровень</span><span class="cell">9</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP</span><span class="cell">1 920</span></td>
+<td><span class="field" aria-hidden="true">Попадёт в список</span><span class="cell">Да</span></td>
 </tr>
 <tr>
-<td>122</td>
-<td>Тарако-жук</td>
-<td align="right">20</td>
-<td align="right">2 400</td>
-<td>Нет, уровень выше 9</td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell">122</span></td>
+<td><span class="field" aria-hidden="true">Противник</span><span class="cell">Тарако-жук</span></td>
+<td align="right"><span class="field" aria-hidden="true">Уровень</span><span class="cell">20</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP</span><span class="cell">2 400</span></td>
+<td><span class="field" aria-hidden="true">Попадёт в список</span><span class="cell">Нет, уровень выше 9</span></td>
 </tr>
 <tr>
-<td>130</td>
-<td>Раби</td>
-<td align="right">9</td>
-<td align="right">1 680</td>
-<td>Да</td>
+<td><span class="field" aria-hidden="true">ID</span><span class="cell">130</span></td>
+<td><span class="field" aria-hidden="true">Противник</span><span class="cell">Раби</span></td>
+<td align="right"><span class="field" aria-hidden="true">Уровень</span><span class="cell">9</span></td>
+<td align="right"><span class="field" aria-hidden="true">HP</span><span class="cell">1 680</span></td>
+<td><span class="field" aria-hidden="true">Попадёт в список</span><span class="cell">Да</span></td>
 </tr>
 </tbody></table></div>
 <p>Чтобы оставить только Шамо-жука, задайте <code>minimum</code> равным <code>1700</code> и переоткройте окно. Для поиска по всему каталогу врагов удалите строку <code>ids</code>. Не меняйте значения в самой базе, фильтр только читает их.</p>
@@ -103,8 +103,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Ключ</th>
-<th>Правило</th>
+<th scope="col">Ключ</th>
+<th scope="col">Правило</th>
 </tr>
 </thead>
 <tbody><tr>

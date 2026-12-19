@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s2">Catalog &amp; search</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Compare records</span></div>
 <article><h1>Compare two records</h1>
-<p>Use <strong>Compare</strong> to view two models side by side, rotate them through the same angle, inspect textures and compare base stats. Use the project’s comparison against the game to review changes to a saved document.</p>
+<p>Use <strong>Compare</strong> to view two models side by side, rotate them through the same angle, inspect textures and compare base stats. Use the project’s comparison against the game to review changes to a saved document.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Load two models</a><a href="#s2">Read the delta</a><a href="#s3">Overlay and differences</a></details>
 <h2 id="s1"><a href="#s1">Load two models</a></h2>
 <ol>
 <li>Open <strong>Rom #7</strong> and press <strong>Ctrl+T</strong>. Select <strong>Uni #6</strong> and click <strong>Compare</strong>. The first source is the current record. For the other side, Studio looks for a different pinned record with a model.</li>
@@ -47,44 +47,44 @@
 </ol>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Uni on the left and Rom on the right, with HP and AP deltas below."><img width="1044" height="761" loading="lazy" decoding="async" src="../wiki/media/en/side-by-side.png" alt="Uni on the left and Rom on the right, with HP and AP deltas below."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Uni on the left and Rom on the right, with HP and AP deltas below.</span></figcaption></figure><h2 id="s2"><a href="#s2">Read the delta</a></h2>
 <p>The last column is <strong>right minus left</strong>. Expect these numbers for the original records in the stated order.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Stat</th>
-<th align="right">Uni #6</th>
-<th align="right">Rom #7</th>
-<th align="right">Delta</th>
+<th scope="col">Stat</th>
+<th scope="col" align="right">Uni #6</th>
+<th scope="col" align="right">Rom #7</th>
+<th scope="col" align="right">Delta</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>HP</td>
-<td align="right">307</td>
-<td align="right">230</td>
-<td align="right">−77</td>
+<td><span class="field" aria-hidden="true">Stat</span><span class="cell">HP</span></td>
+<td align="right"><span class="field" aria-hidden="true">Uni #6</span><span class="cell">307</span></td>
+<td align="right"><span class="field" aria-hidden="true">Rom #7</span><span class="cell">230</span></td>
+<td align="right"><span class="field" aria-hidden="true">Delta</span><span class="cell">−77</span></td>
 </tr>
 <tr>
-<td>AP_BASE</td>
-<td align="right">8</td>
-<td align="right">9</td>
-<td align="right">+1</td>
+<td><span class="field" aria-hidden="true">Stat</span><span class="cell">AP_BASE</span></td>
+<td align="right"><span class="field" aria-hidden="true">Uni #6</span><span class="cell">8</span></td>
+<td align="right"><span class="field" aria-hidden="true">Rom #7</span><span class="cell">9</span></td>
+<td align="right"><span class="field" aria-hidden="true">Delta</span><span class="cell">+1</span></td>
 </tr>
 <tr>
-<td>STR</td>
-<td align="right">13</td>
-<td align="right">10</td>
-<td align="right">−3</td>
+<td><span class="field" aria-hidden="true">Stat</span><span class="cell">STR</span></td>
+<td align="right"><span class="field" aria-hidden="true">Uni #6</span><span class="cell">13</span></td>
+<td align="right"><span class="field" aria-hidden="true">Rom #7</span><span class="cell">10</span></td>
+<td align="right"><span class="field" aria-hidden="true">Delta</span><span class="cell">−3</span></td>
 </tr>
 <tr>
-<td>INT</td>
-<td align="right">16</td>
-<td align="right">17</td>
-<td align="right">+1</td>
+<td><span class="field" aria-hidden="true">Stat</span><span class="cell">INT</span></td>
+<td align="right"><span class="field" aria-hidden="true">Uni #6</span><span class="cell">16</span></td>
+<td align="right"><span class="field" aria-hidden="true">Rom #7</span><span class="cell">17</span></td>
+<td align="right"><span class="field" aria-hidden="true">Delta</span><span class="cell">+1</span></td>
 </tr>
 <tr>
-<td>MEN</td>
-<td align="right">14</td>
-<td align="right">20</td>
-<td align="right">+6</td>
+<td><span class="field" aria-hidden="true">Stat</span><span class="cell">MEN</span></td>
+<td align="right"><span class="field" aria-hidden="true">Uni #6</span><span class="cell">14</span></td>
+<td align="right"><span class="field" aria-hidden="true">Rom #7</span><span class="cell">20</span></td>
+<td align="right"><span class="field" aria-hidden="true">Delta</span><span class="cell">+6</span></td>
 </tr>
 </tbody></table></div>
 <p>A dash means a comparable value is missing. Swapping the two characters reverses the sign. Your level in a save and temporary battle effects do not enter this table.</p>

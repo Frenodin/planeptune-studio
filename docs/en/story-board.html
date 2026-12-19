@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s10">Story &amp; quests</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Staging and branching</span></div>
 <article><h1>Stage a scene with a nested choice</h1>
-<p><a href="story-custom.html">Signal Check</a> starts with two answers. The second offers two more, giving three paths to a shared ending. Only the first path should give the player Healing Grass.</p>
+<p><a href="story-custom.html">Signal Check</a> starts with two answers. The second offers two more, giving three paths to a shared ending. Only the first path should give the player Healing Grass.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Navigate the branches</a><a href="#s2">Stage the opening</a><a href="#s3">Fill the paths</a><a href="#s4">Check every path</a><a href="#s5">Storyboard limits</a></details>
 <h2 id="s1"><a href="#s1">Navigate the branches</a></h2>
 <p>Above the action list are <strong>Opening</strong>, A, B and <strong>Shared ending</strong>. These buttons apply to the whole scene. The A and B captions come from the quest fields. Hover over a shortened caption to see it in full. The number beside it counts actions in that branch, excluding its children. The total is at the bottom of the window.</p>
 <p>Choose a branch, select an action type in the lower part of the left pane and click <strong>+ Add</strong>. The action appears at the end of the list. Select it to fill the fields on the right. <strong>↑</strong> and <strong>↓</strong> reorder actions within a branch. Drag the vertical divider to resize the list and the horizontal one to adjust the image above the fields.</p>
@@ -65,28 +65,28 @@
 <p>Click <strong>Apply to quest</strong>, then <strong>Save</strong> in the record form. <strong>← Back</strong> and Esc close the storyboard without transferring new edits to the form. To remove just a choice, clear the actions from both child branches and then delete the choice. Start with the deepest choices.</p>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Two herbs on path A, a nested choice on path B and a shared ending. Ten actions in total."><img width="1064" height="711" loading="lazy" decoding="async" src="../wiki/media/en/nested-radio.png" alt="Two herbs on path A, a nested choice on path B and a shared ending. Ten actions in total."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/nested-radio.png" data-gif="../wiki/media/en/nested-radio.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>Two herbs on path A, a nested choice on path B and a shared ending. Ten actions in total.</span></figcaption></figure><h2 id="s4"><a href="#s4">Check every path</a></h2>
 <p>After <a href="story-custom.html">exporting tables</a>, both files for scene <code>80084327</code> should have 60 command rows with six dialogue lines. Open a copy as plain text and count <code>eSTART</code> as row one. Each <code>eROUTE_JUMP</code> resumes execution after the <code>eROUTE_LABEL</code> with the same number.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Choice</th>
-<th>Dialogue and reward rows</th>
-<th>Expected result</th>
+<th scope="col">Choice</th>
+<th scope="col">Dialogue and reward rows</th>
+<th scope="col">Expected result</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Reply</td>
-<td>9 → 24 → 26 → 54</td>
-<td>One <code>DATABASE_ITEM_ADD</code> for <code>100001 × 2</code> on row 26, then the ending.</td>
+<td><span class="field" aria-hidden="true">Choice</span><span class="cell">Reply</span></td>
+<td><span class="field" aria-hidden="true">Dialogue and reward rows</span><span class="cell">9 → 24 → 26 → 54</span></td>
+<td><span class="field" aria-hidden="true">Expected result</span><span class="cell">One <code>DATABASE_ITEM_ADD</code> for <code>100001 × 2</code> on row 26, then the ending.</span></td>
 </tr>
 <tr>
-<td>Change frequency → Try again</td>
-<td>9 → 39 → 49 → 54</td>
-<td>“I can hear you now!”, the request acknowledgement and the ending.</td>
+<td><span class="field" aria-hidden="true">Choice</span><span class="cell">Change frequency → Try again</span></td>
+<td><span class="field" aria-hidden="true">Dialogue and reward rows</span><span class="cell">9 → 39 → 49 → 54</span></td>
+<td><span class="field" aria-hidden="true">Expected result</span><span class="cell">“I can hear you now!”, the request acknowledgement and the ending.</span></td>
 </tr>
 <tr>
-<td>Change frequency → Leave a note</td>
-<td>9 → 44 → 49 → 54</td>
-<td>Reply about the note, the request acknowledgement and the ending.</td>
+<td><span class="field" aria-hidden="true">Choice</span><span class="cell">Change frequency → Leave a note</span></td>
+<td><span class="field" aria-hidden="true">Dialogue and reward rows</span><span class="cell">9 → 44 → 49 → 54</span></td>
+<td><span class="field" aria-hidden="true">Expected result</span><span class="cell">Reply about the note, the request acknowledgement and the ending.</span></td>
 </tr>
 </tbody></table></div>
 <p>On rows 11 and 12 the shot becomes scale and position commands. The time argument in each is <code>0.4</code>. Row 14 waits for <code>0.6</code>. These numbers assume music is enabled and all example actions are present. After reordering, identify the commands and labels by their purpose.</p>
@@ -94,8 +94,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Action</th>
-<th>Accepted values</th>
+<th scope="col">Action</th>
+<th scope="col">Accepted values</th>
 </tr>
 </thead>
 <tbody><tr>

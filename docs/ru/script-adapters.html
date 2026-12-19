@@ -37,58 +37,58 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s15">API и расширения</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Игровые адаптеры</span></div>
 <article><h1>Семь адаптеров игрового SDK</h1>
-<p>Адаптер предоставляет плагину C# отдельный интерфейс к выбранному типу игровых данных. Когда нужна только реакция на событие или изменение существующего параметра, сначала проверьте <a href="script-api.html">возможности Lua</a>. Прямой вызов методов адаптера требует сборки плагина и совместимого клиента.</p>
+<p>Адаптер предоставляет плагину C# отдельный интерфейс к выбранному типу игровых данных. Когда нужна только реакция на событие или изменение существующего параметра, сначала проверьте <a href="script-api.html">возможности Lua</a>. Прямой вызов методов адаптера требует сборки плагина и совместимого клиента.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Выберите сборку</a><a href="#s2">Собрать нужные DLL</a><a href="#s3">Подключить адаптер к своему коду</a><a href="#s4">Порядок вызовов</a></details>
 <h2 id="s1"><a href="#s1">Выберите сборку</a></h2>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Путь в <code>runtime-sdk</code></th>
-<th>Выходной файл</th>
-<th>ID плагина BepInEx</th>
-<th>Публичный класс</th>
+<th scope="col">Путь в <code>runtime-sdk</code></th>
+<th scope="col">Выходной файл</th>
+<th scope="col">ID плагина BepInEx</th>
+<th scope="col">Публичный класс</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>Heroes/1.2.0</code></td>
-<td><code>SvsHeroes.dll</code></td>
-<td><code>local.svs.heroes</code></td>
-<td><code>Svs.Heroes.HeroApi</code></td>
+<td><span class="field" aria-hidden="true">Путь в runtime-sdk</span><span class="cell"><code>Heroes/1.2.0</code></span></td>
+<td><span class="field" aria-hidden="true">Выходной файл</span><span class="cell"><code>SvsHeroes.dll</code></span></td>
+<td><span class="field" aria-hidden="true">ID плагина BepInEx</span><span class="cell"><code>local.svs.heroes</code></span></td>
+<td><span class="field" aria-hidden="true">Публичный класс</span><span class="cell"><code>Svs.Heroes.HeroApi</code></span></td>
 </tr>
 <tr>
-<td><code>Creatures/1.3.0</code></td>
-<td><code>SvsCreatures.dll</code></td>
-<td><code>local.svs.creatures</code></td>
-<td><code>Svs.Creatures.CreatureApi</code></td>
+<td><span class="field" aria-hidden="true">Путь в runtime-sdk</span><span class="cell"><code>Creatures/1.3.0</code></span></td>
+<td><span class="field" aria-hidden="true">Выходной файл</span><span class="cell"><code>SvsCreatures.dll</code></span></td>
+<td><span class="field" aria-hidden="true">ID плагина BepInEx</span><span class="cell"><code>local.svs.creatures</code></span></td>
+<td><span class="field" aria-hidden="true">Публичный класс</span><span class="cell"><code>Svs.Creatures.CreatureApi</code></span></td>
 </tr>
 <tr>
-<td><code>Items/1.3.0</code></td>
-<td><code>SvsItems.dll</code></td>
-<td><code>local.svs.items</code></td>
-<td><code>Svs.Items.ItemApi</code></td>
+<td><span class="field" aria-hidden="true">Путь в runtime-sdk</span><span class="cell"><code>Items/1.3.0</code></span></td>
+<td><span class="field" aria-hidden="true">Выходной файл</span><span class="cell"><code>SvsItems.dll</code></span></td>
+<td><span class="field" aria-hidden="true">ID плагина BepInEx</span><span class="cell"><code>local.svs.items</code></span></td>
+<td><span class="field" aria-hidden="true">Публичный класс</span><span class="cell"><code>Svs.Items.ItemApi</code></span></td>
 </tr>
 <tr>
-<td><code>Skills/1.1.0</code></td>
-<td><code>SvsSkills.dll</code></td>
-<td><code>local.svs.skills</code></td>
-<td><code>Svs.Skills.SkillApi</code></td>
+<td><span class="field" aria-hidden="true">Путь в runtime-sdk</span><span class="cell"><code>Skills/1.1.0</code></span></td>
+<td><span class="field" aria-hidden="true">Выходной файл</span><span class="cell"><code>SvsSkills.dll</code></span></td>
+<td><span class="field" aria-hidden="true">ID плагина BepInEx</span><span class="cell"><code>local.svs.skills</code></span></td>
+<td><span class="field" aria-hidden="true">Публичный класс</span><span class="cell"><code>Svs.Skills.SkillApi</code></span></td>
 </tr>
 <tr>
-<td><code>Quests/1.0.0</code></td>
-<td><code>SvsQuests.dll</code></td>
-<td><code>local.svs.quests</code></td>
-<td><code>Svs.Quests.QuestApi</code></td>
+<td><span class="field" aria-hidden="true">Путь в runtime-sdk</span><span class="cell"><code>Quests/1.0.0</code></span></td>
+<td><span class="field" aria-hidden="true">Выходной файл</span><span class="cell"><code>SvsQuests.dll</code></span></td>
+<td><span class="field" aria-hidden="true">ID плагина BepInEx</span><span class="cell"><code>local.svs.quests</code></span></td>
+<td><span class="field" aria-hidden="true">Публичный класс</span><span class="cell"><code>Svs.Quests.QuestApi</code></span></td>
 </tr>
 <tr>
-<td><code>Dialogues/1.0.0</code></td>
-<td><code>SvsDialogues.dll</code></td>
-<td><code>local.svs.dialogues</code></td>
-<td><code>Svs.Dialogues.DialogueApi</code></td>
+<td><span class="field" aria-hidden="true">Путь в runtime-sdk</span><span class="cell"><code>Dialogues/1.0.0</code></span></td>
+<td><span class="field" aria-hidden="true">Выходной файл</span><span class="cell"><code>SvsDialogues.dll</code></span></td>
+<td><span class="field" aria-hidden="true">ID плагина BepInEx</span><span class="cell"><code>local.svs.dialogues</code></span></td>
+<td><span class="field" aria-hidden="true">Публичный класс</span><span class="cell"><code>Svs.Dialogues.DialogueApi</code></span></td>
 </tr>
 <tr>
-<td><code>Scenario/1.2.0</code></td>
-<td><code>SvsScenario.dll</code></td>
-<td><code>svs.scenario</code></td>
-<td><code>Svs.Scenarios.ScenarioApi</code></td>
+<td><span class="field" aria-hidden="true">Путь в runtime-sdk</span><span class="cell"><code>Scenario/1.2.0</code></span></td>
+<td><span class="field" aria-hidden="true">Выходной файл</span><span class="cell"><code>SvsScenario.dll</code></span></td>
+<td><span class="field" aria-hidden="true">ID плагина BepInEx</span><span class="cell"><code>svs.scenario</code></span></td>
+<td><span class="field" aria-hidden="true">Публичный класс</span><span class="cell"><code>Svs.Scenarios.ScenarioApi</code></span></td>
 </tr>
 </tbody></table></div>
 <ul>

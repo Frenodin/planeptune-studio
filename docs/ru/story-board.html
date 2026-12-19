@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s10">Сюжет и квесты</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Постановка и ветвление</span></div>
 <article><h1>Соберите сцену с вложенным выбором</h1>
-<p>В <a href="story-custom.html">квесте «Проверка связи»</a> есть два главных ответа. При выборе второго появятся ещё два. Всего получится три пути к общему финалу. Лечебная трава должна выдаваться только на первом пути.</p>
+<p>В <a href="story-custom.html">квесте «Проверка связи»</a> есть два главных ответа. При выборе второго появятся ещё два. Всего получится три пути к общему финалу. Лечебная трава должна выдаваться только на первом пути.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Разберитесь с ветками</a><a href="#s2">Поставьте начало</a><a href="#s3">Наполните ветки</a><a href="#s4">Проверьте каждый путь</a><a href="#s5">Пределы постановки</a></details>
 <h2 id="s1"><a href="#s1">Разберитесь с ветками</a></h2>
 <p>Над списком действий находятся <strong>Начало</strong>, A, B и <strong>Общий финал</strong>. Они относятся ко всей сцене. Подписи A и B берутся из полей квеста. Наведите мышь на сокращённую подпись, чтобы увидеть её целиком. Число рядом с ней показывает количество действий в этой ветке без дочерних шагов. Общий счётчик находится внизу окна.</p>
 <p>Выберите ветку, затем тип действия в нижней части левой панели и нажмите <strong>+ Добавить</strong>. Действие появится в конце списка. Выделите его и заполните поля справа. Кнопки <strong>↑</strong> и <strong>↓</strong> меняют порядок в текущей ветке. Вертикальный разделитель меняет ширину списка, горизонтальный — высоту изображения над полями.</p>
@@ -65,28 +65,28 @@
 <p>Нажмите <strong>Применить к квесту</strong>, затем <strong>Сохранить</strong> в форме записи. <strong>← Назад</strong> и Esc закрывают постановку без передачи нового варианта в форму. Если решили отказаться только от развилки, сначала удалите все действия обеих дочерних веток, затем саму развилку. Глубокие развилки удаляйте с самых вложенных.</p>
 <figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Две единицы травы в ветке A, вложенный выбор в B, затем общий финал. Всего 10 действий."><img width="1064" height="711" loading="lazy" decoding="async" src="../wiki/media/ru/nested-radio.png" alt="Две единицы травы в ветке A, вложенный выбор в B, затем общий финал. Всего 10 действий."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/ru/nested-radio.png" data-gif="../wiki/media/ru/nested-radio.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Смотреть GIF</span></button><span>Две единицы травы в ветке A, вложенный выбор в B, затем общий финал. Всего 10 действий.</span></figcaption></figure><h2 id="s4"><a href="#s4">Проверьте каждый путь</a></h2>
 <p>После <a href="story-custom.html">экспорта таблиц</a> в обоих файлах сцены <code>80084327</code> должно быть по 60 строк команд с шестью репликами. Для проверки откройте копию файла как текст. Считайте строки с <code>eSTART</code> за первую. Условные переходы <code>eROUTE_JUMP</code> продолжают выполнение после <code>eROUTE_LABEL</code> с тем же номером.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Выбор</th>
-<th>Строки реплик и выдачи</th>
-<th>Что должно произойти</th>
+<th scope="col">Выбор</th>
+<th scope="col">Строки реплик и выдачи</th>
+<th scope="col">Что должно произойти</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Ответить</td>
-<td>9 → 24 → 26 → 54</td>
-<td>На строке 26 одна команда <code>DATABASE_ITEM_ADD</code> для <code>100001 × 2</code>. Затем финал.</td>
+<td><span class="field" aria-hidden="true">Выбор</span><span class="cell">Ответить</span></td>
+<td><span class="field" aria-hidden="true">Строки реплик и выдачи</span><span class="cell">9 → 24 → 26 → 54</span></td>
+<td><span class="field" aria-hidden="true">Что должно произойти</span><span class="cell">На строке 26 одна команда <code>DATABASE_ITEM_ADD</code> для <code>100001 × 2</code>. Затем финал.</span></td>
 </tr>
 <tr>
-<td>Сменить частоту → Повторить</td>
-<td>9 → 39 → 49 → 54</td>
-<td>«Теперь слышно!», подтверждение заявки и финал.</td>
+<td><span class="field" aria-hidden="true">Выбор</span><span class="cell">Сменить частоту → Повторить</span></td>
+<td><span class="field" aria-hidden="true">Строки реплик и выдачи</span><span class="cell">9 → 39 → 49 → 54</span></td>
+<td><span class="field" aria-hidden="true">Что должно произойти</span><span class="cell">«Теперь слышно!», подтверждение заявки и финал.</span></td>
 </tr>
 <tr>
-<td>Сменить частоту → Оставить записку</td>
-<td>9 → 44 → 49 → 54</td>
-<td>Ответ о записке, подтверждение заявки и финал.</td>
+<td><span class="field" aria-hidden="true">Выбор</span><span class="cell">Сменить частоту → Оставить записку</span></td>
+<td><span class="field" aria-hidden="true">Строки реплик и выдачи</span><span class="cell">9 → 44 → 49 → 54</span></td>
+<td><span class="field" aria-hidden="true">Что должно произойти</span><span class="cell">Ответ о записке, подтверждение заявки и финал.</span></td>
 </tr>
 </tbody></table></div>
 <p>На строках 11 и 12 один кадр превращается в команды масштаба и позиции. Аргумент времени каждой равен <code>0.4</code>. На строке 14 стоит пауза <code>0.6</code>. Эти номера относятся к примеру с музыкой и полным набором действий. При изменении порядка ищите команды и метки по смыслу.</p>
@@ -94,8 +94,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Действие</th>
-<th>Допустимые значения</th>
+<th scope="col">Действие</th>
+<th scope="col">Допустимые значения</th>
 </tr>
 </thead>
 <tbody><tr>

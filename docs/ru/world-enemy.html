@@ -37,56 +37,56 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s9">Встречи и враги</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Копия противника</span></div>
 <article><h1>Сделайте боевую копию героя или врага</h1>
-<p>Карточка задаёт источник модели и исходные параметры. В проекте встречи у каждой копии собственное имя, игровой ID, боевой профиль, награды и позиция. Изменения копии остаются в её проекте.</p>
+<p>Карточка задаёт источник модели и исходные параметры. В проекте встречи у каждой копии собственное имя, игровой ID, боевой профиль, награды и позиция. Изменения копии остаются в её проекте.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Две записи для сравнения</a><a href="#s2">Заполните параметры без конфликтов</a><a href="#s3">Как выбрать ИИ и действия</a><a href="#s4">Награды за победу</a><a href="#s5">Сверка и возврат</a></details>
 <h2 id="s1"><a href="#s1">Две записи для сравнения</a></h2>
 <p>Откройте <a href="world-encounter.html">проект из двух встреч</a>. Переключайтесь между вкладкой <strong>Встреча</strong> и исходными карточками. В карточке список <strong>В текущем проекте</strong> показывает, где используется источник, как названа копия и насколько она смещена от центра. Нажмите строку, чтобы увидеть нужную позицию в 3D.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Поле</th>
-<th>Смотритель</th>
-<th>Дозорная</th>
+<th scope="col">Поле</th>
+<th scope="col">Смотритель</th>
+<th scope="col">Дозорная</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Источник</td>
-<td>Слайну, враг <code>#110</code></td>
-<td>Юни, герой <code>#6</code></td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Источник</span></td>
+<td><span class="field" aria-hidden="true">Смотритель</span><span class="cell">Слайну, враг <code>#110</code></span></td>
+<td><span class="field" aria-hidden="true">Дозорная</span><span class="cell">Юни, герой <code>#6</code></span></td>
 </tr>
 <tr>
-<td>Игровой ID копии, если свободен</td>
-<td><code>7301</code></td>
-<td><code>7302</code></td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Игровой ID копии, если свободен</span></td>
+<td><span class="field" aria-hidden="true">Смотритель</span><span class="cell"><code>7301</code></span></td>
+<td><span class="field" aria-hidden="true">Дозорная</span><span class="cell"><code>7302</code></span></td>
 </tr>
 <tr>
-<td>Здоровье, HP</td>
-<td>288</td>
-<td>307</td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Здоровье, HP</span></td>
+<td><span class="field" aria-hidden="true">Смотритель</span><span class="cell">288</span></td>
+<td><span class="field" aria-hidden="true">Дозорная</span><span class="cell">307</span></td>
 </tr>
 <tr>
-<td>Уровень</td>
-<td>1</td>
-<td>1</td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Уровень</span></td>
+<td><span class="field" aria-hidden="true">Смотритель</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">Дозорная</span><span class="cell">1</span></td>
 </tr>
 <tr>
-<td>Совместимый ИИ</td>
-<td><code>110</code></td>
-<td><code>3006</code></td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Совместимый ИИ</span></td>
+<td><span class="field" aria-hidden="true">Смотритель</span><span class="cell"><code>110</code></span></td>
+<td><span class="field" aria-hidden="true">Дозорная</span><span class="cell"><code>3006</code></span></td>
 </tr>
 <tr>
-<td>Оставить отмеченными</td>
-<td><code>27</code>, <code>28</code></td>
-<td><code>25</code>, <code>27</code></td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Оставить отмеченными</span></td>
+<td><span class="field" aria-hidden="true">Смотритель</span><span class="cell"><code>27</code>, <code>28</code></span></td>
+<td><span class="field" aria-hidden="true">Дозорная</span><span class="cell"><code>25</code>, <code>27</code></span></td>
 </tr>
 <tr>
-<td>Опыт, кредиты, дисковые монеты</td>
-<td>30, 24, 4</td>
-<td>40, 60, 12</td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Опыт, кредиты, дисковые монеты</span></td>
+<td><span class="field" aria-hidden="true">Смотритель</span><span class="cell">30, 24, 4</span></td>
+<td><span class="field" aria-hidden="true">Дозорная</span><span class="cell">40, 60, 12</span></td>
 </tr>
 <tr>
-<td>ID предмета</td>
-<td><code>100001</code></td>
-<td><code>100001</code></td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">ID предмета</span></td>
+<td><span class="field" aria-hidden="true">Смотритель</span><span class="cell"><code>100001</code></span></td>
+<td><span class="field" aria-hidden="true">Дозорная</span><span class="cell"><code>100001</code></span></td>
 </tr>
 </tbody></table></div>
 <p>У Юни сохраните исходные характеристики. Различие между её игровым ID, ID новой копии и ID ИИ особенно хорошо видно в собранном пакете. Для примера в записи Дозорной будут <code>heroSource = 6</code>, <code>id = 7302</code> и <code>ai.source = 3006</code>. Строка команды игрока с Юни останется на месте.</p>
@@ -100,8 +100,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Параметры</th>
-<th>На что обратить внимание</th>
+<th scope="col">Параметры</th>
+<th scope="col">На что обратить внимание</th>
 </tr>
 </thead>
 <tbody><tr>

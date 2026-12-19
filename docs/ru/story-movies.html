@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s11">Звук и видео</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Видеоролики</span></div>
 <article><h1>Замените видеоролик для одного языка</h1>
-<p>У <code>Game/0001.usm</code> в этой сборке четыре варианта. Заменим только английский, оставив общий и оба китайских исходными. Подойдёт собственная пятисекундная заставка MP4 с короткой звуковой меткой в начале. По метке удобно проверить, что выбрана нужная дорожка и что звук не отстаёт от картинки.</p>
+<p>У <code>Game/0001.usm</code> в этой сборке четыре варианта. Заменим только английский, оставив общий и оба китайских исходными. Подойдёт собственная пятисекундная заставка MP4 с короткой звуковой меткой в начале. По метке удобно проверить, что выбрана нужная дорожка и что звук не отстаёт от картинки.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Найдите точный путь</a><a href="#s2">Выберите способ импорта</a><a href="#s3">Что делает преобразование</a><a href="#s4">Экспорт и возврат</a></details>
 <h2 id="s1"><a href="#s1">Найдите точный путь</a></h2>
 <ol>
 <li>В боковой панели нажмите <strong>Музыка, звуки и видео</strong>, в верхнем списке выберите <strong>Видео</strong>.</li>
@@ -50,8 +50,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Что у вас есть</th>
-<th>Как поступить</th>
+<th scope="col">Что у вас есть</th>
+<th scope="col">Как поступить</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -77,28 +77,28 @@
 <p>Замена ролика не меняет команды запуска и <a href="story-dialogue.html">строки субтитров сцены</a>. Если заставка короче исходного ролика, отдельно проверьте время всех привязанных к нему событий. <a href="story-player.html">Просмотр команд сцены</a> сам ролик не воспроизводит.</p>
 <h2 id="s3"><a href="#s3">Что делает преобразование</a></h2>
 <p>Предельный размер входного файла и готового USM — 1 ГиБ. Для обычного видео действует предел 10 минут, до 18000 кадров при 30 кадрах/с. Studio берёт первую видеодорожку, сохраняет пропорции, вписывает кадр в 1920 × 1080 и при необходимости добавляет поля. Для H.264 снизу добавляются ещё 8 строк до высоты 1088.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Окончание пути в сборке <code>11797782</code></th>
-<th>Кодек и размер видеопотока</th>
-<th>Языковые варианты</th>
+<th scope="col">Окончание пути в сборке <code>11797782</code></th>
+<th scope="col">Кодек и размер видеопотока</th>
+<th scope="col">Языковые варианты</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>Game/0001.usm</code></td>
-<td>H.264, 1920 × 1088</td>
-<td>Общий, <code>EN</code>, <code>CN_S</code>, <code>CN_T</code></td>
+<td><span class="field" aria-hidden="true">Окончание пути в сборке 11797782</span><span class="cell"><code>Game/0001.usm</code></span></td>
+<td><span class="field" aria-hidden="true">Кодек и размер видеопотока</span><span class="cell">H.264, 1920 × 1088</span></td>
+<td><span class="field" aria-hidden="true">Языковые варианты</span><span class="cell">Общий, <code>EN</code>, <code>CN_S</code>, <code>CN_T</code></span></td>
 </tr>
 <tr>
-<td><code>Game/1001.usm</code></td>
-<td>MPEG-1, 1920 × 1080</td>
-<td><code>JP</code>, <code>EN</code>, <code>CN_S</code>, <code>CN_T</code></td>
+<td><span class="field" aria-hidden="true">Окончание пути в сборке 11797782</span><span class="cell"><code>Game/1001.usm</code></span></td>
+<td><span class="field" aria-hidden="true">Кодек и размер видеопотока</span><span class="cell">MPEG-1, 1920 × 1080</span></td>
+<td><span class="field" aria-hidden="true">Языковые варианты</span><span class="cell"><code>JP</code>, <code>EN</code>, <code>CN_S</code>, <code>CN_T</code></span></td>
 </tr>
 <tr>
-<td><code>ED/00001.usm</code></td>
-<td>MPEG-1, 1920 × 1080</td>
-<td><code>JP</code>, <code>EN</code>, <code>CN_S</code>, <code>CN_T</code></td>
+<td><span class="field" aria-hidden="true">Окончание пути в сборке 11797782</span><span class="cell"><code>ED/00001.usm</code></span></td>
+<td><span class="field" aria-hidden="true">Кодек и размер видеопотока</span><span class="cell">MPEG-1, 1920 × 1080</span></td>
+<td><span class="field" aria-hidden="true">Языковые варианты</span><span class="cell"><code>JP</code>, <code>EN</code>, <code>CN_S</code>, <code>CN_T</code></span></td>
 </tr>
 </tbody></table></div>
 <p>У всех этих вариантов 30 кадров/с и одна звуковая дорожка ADX. При преобразовании обычного видео используется первая аудиодорожка. Она приводится к стерео 48 кГц, обрезается или дополняется тишиной по длине кадров. Если звука нет, добавляется тишина. Если в монтаже несколько языков, заранее выберите нужную дорожку в качестве первой.</p>

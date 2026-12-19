@@ -37,47 +37,47 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s9">Встречи и враги</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Сложность и фазы</span></div>
 <article><h1>Настройте сложность, награды и фазы боя</h1>
-<p>У <a href="world-enemy.html">Дозорной</a> 307 HP на первом уровне. Поднимем её до третьего уровня с 405 HP, изменим общую награду, проверим формулу урона и настроим два перехода по здоровью. Все расчёты до раздела о фазах можно сверить прямо в форме.</p>
+<p>У <a href="world-enemy.html">Дозорной</a> 307 HP на первом уровне. Поднимем её до третьего уровня с 405 HP, изменим общую награду, проверим формулу урона и настроим два перехода по здоровью. Все расчёты до раздела о фазах можно сверить прямо в форме.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Сложность для всей встречи</a><a href="#s2">Как проверить итоговую награду</a><a href="#s3">Урон и защита одной копии</a><a href="#s4">Статусные эффекты</a><a href="#s5">Два перехода фаз</a></details>
 <h2 id="s1"><a href="#s1">Сложность для всей встречи</a></h2>
 <p>В <strong>Состав встречи</strong> разверните <strong>Сложность встречи</strong>. Проценты применяются при сборке к каждой копии этого боя. Исходные числа остаются в карточках проекта. Штатные враги и другие встречи документа не входят в этот расчёт.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Режим</th>
-<th>HP</th>
-<th>Атака</th>
-<th>Защита</th>
+<th scope="col">Режим</th>
+<th scope="col">HP</th>
+<th scope="col">Атака</th>
+<th scope="col">Защита</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Без изменений</td>
-<td>Нет правила</td>
-<td>Нет правила</td>
-<td>Нет правила</td>
+<td><span class="field" aria-hidden="true">Режим</span><span class="cell">Без изменений</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">Нет правила</span></td>
+<td><span class="field" aria-hidden="true">Атака</span><span class="cell">Нет правила</span></td>
+<td><span class="field" aria-hidden="true">Защита</span><span class="cell">Нет правила</span></td>
 </tr>
 <tr>
-<td>Легко</td>
-<td>70%</td>
-<td>75%</td>
-<td>85%</td>
+<td><span class="field" aria-hidden="true">Режим</span><span class="cell">Легко</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">70%</span></td>
+<td><span class="field" aria-hidden="true">Атака</span><span class="cell">75%</span></td>
+<td><span class="field" aria-hidden="true">Защита</span><span class="cell">85%</span></td>
 </tr>
 <tr>
-<td>Обычно</td>
-<td>100%</td>
-<td>100%</td>
-<td>100%</td>
+<td><span class="field" aria-hidden="true">Режим</span><span class="cell">Обычно</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">100%</span></td>
+<td><span class="field" aria-hidden="true">Атака</span><span class="cell">100%</span></td>
+<td><span class="field" aria-hidden="true">Защита</span><span class="cell">100%</span></td>
 </tr>
 <tr>
-<td>Сложно</td>
-<td>150%</td>
-<td>125%</td>
-<td>115%</td>
+<td><span class="field" aria-hidden="true">Режим</span><span class="cell">Сложно</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">150%</span></td>
+<td><span class="field" aria-hidden="true">Атака</span><span class="cell">125%</span></td>
+<td><span class="field" aria-hidden="true">Защита</span><span class="cell">115%</span></td>
 </tr>
 <tr>
-<td>Своя настройка</td>
-<td>1–500%</td>
-<td>1–500%</td>
-<td>1–500%</td>
+<td><span class="field" aria-hidden="true">Режим</span><span class="cell">Своя настройка</span></td>
+<td><span class="field" aria-hidden="true">HP</span><span class="cell">1–500%</span></td>
+<td><span class="field" aria-hidden="true">Атака</span><span class="cell">1–500%</span></td>
+<td><span class="field" aria-hidden="true">Защита</span><span class="cell">1–500%</span></td>
 </tr>
 </tbody></table></div>
 <p>Выберите <strong>Своя настройка</strong>. Введите <code>120</code>, <code>110</code>, <code>100</code> в поля HP, атаки и защиты. Установите <strong>Уровень</strong> <code>3</code> и <strong>Рост</strong> <code>5</code>. Строка предварительного расчёта Дозорной должна показать <strong>ур. 3 · HP 405 · STR 16 · VIT 14 · INT 19 · MEN 15</strong>.</p>
@@ -88,102 +88,102 @@
 <p>Суммы округляются отдельно для каждой копии, затем складываются. Одинаковые гарантированные предметы группируются по ID. Нулевой процент монет не убирает предмет. Общая сумма по каждому полю должна укладываться в 2 147 483 647. Нажмите <strong>Вернуть 100%</strong> для возврата к базовым наградам.</p>
 <h2 id="s3"><a href="#s3">Урон и защита одной копии</a></h2>
 <p>В <strong>Боевой профиль → Урон и защита</strong> включите <strong>Применить свою формулу</strong>. Введите такие значения для Дозорной.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Поле</th>
-<th>Значение</th>
-<th>Как используется</th>
+<th scope="col">Поле</th>
+<th scope="col">Значение</th>
+<th scope="col">Как используется</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Исходящий %</td>
-<td>110</td>
-<td>Доля базового урона атакующей копии</td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Исходящий %</span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">110</span></td>
+<td><span class="field" aria-hidden="true">Как используется</span><span class="cell">Доля базового урона атакующей копии</span></td>
 </tr>
 <tr>
-<td>Входящий %</td>
-<td>90</td>
-<td>Доля урона, приходящего по копии</td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Входящий %</span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">90</span></td>
+<td><span class="field" aria-hidden="true">Как используется</span><span class="cell">Доля урона, приходящего по копии</span></td>
 </tr>
 <tr>
-<td>+ STR/INT %</td>
-<td>50</td>
-<td>Прибавка от атаки источника</td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">+ STR/INT %</span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">50</span></td>
+<td><span class="field" aria-hidden="true">Как используется</span><span class="cell">Прибавка от атаки источника</span></td>
 </tr>
 <tr>
-<td>− VIT/MEN %</td>
-<td>50</td>
-<td>Вычет от защиты цели</td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">− VIT/MEN %</span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">50</span></td>
+<td><span class="field" aria-hidden="true">Как используется</span><span class="cell">Вычет от защиты цели</span></td>
 </tr>
 <tr>
-<td>Минимум, Максимум</td>
-<td>5, 250</td>
-<td>Нижняя и верхняя границы положительного урона</td>
+<td><span class="field" aria-hidden="true">Поле</span><span class="cell">Минимум, Максимум</span></td>
+<td><span class="field" aria-hidden="true">Значение</span><span class="cell">5, 250</span></td>
+<td><span class="field" aria-hidden="true">Как используется</span><span class="cell">Нижняя и верхняя границы положительного урона</span></td>
 </tr>
 </tbody></table></div>
 <p>Подсказка считает пример с базовым уроном 100 и исходными полями копии. Для исходящего ожидайте <strong>117 / 118</strong>, для входящего <strong>84 / 83</strong>. Первым идёт физический вариант, вторым магический. Например, <code>100 × 1,10 + 13 × 0,50 = 116,5</code> даёт 117. Изменения сложности, статусы и фазы в этой подсказке не моделируются.</p>
 <p>В бою сначала применяются исходящий процент и прибавка от STR либо INT, затем входящий процент и вычет от VIT либо MEN. Итог округляется и ограничивается пределами цели, а при отсутствии её формулы — пределами источника. Коэффициенты допускают 0–500%, границы — от 1 до 99 999 999 в порядке возрастания или равные. Нулевой коэффициент с минимумом 5 не даёт полной неуязвимости. Формула применяется к урону атак в бою. Лечение, изменение HP графом и остальные операции имеют собственную логику.</p>
 <h2 id="s4"><a href="#s4">Статусные эффекты</a></h2>
 <p>Разверните <strong>Статусные эффекты</strong>, нажмите <strong>+ Новый эффект</strong>, дайте записи имя и выберите шаблон. Добавьте второй эффект. Заполните данные после выбора вида, поскольку переключение шаблона меняет поле интервала.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>Имя в проекте</th>
-<th>Вид</th>
-<th>HP ≤ %</th>
-<th>Сила</th>
-<th>Кадры</th>
-<th>Интервал</th>
+<th scope="col">Имя в проекте</th>
+<th scope="col">Вид</th>
+<th scope="col">HP ≤ %</th>
+<th scope="col">Сила</th>
+<th scope="col">Кадры</th>
+<th scope="col">Интервал</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Наблюдение</td>
-<td>Уклонение ↑ <code>#8</code></td>
-<td>65</td>
-<td>12</td>
-<td>300</td>
-<td>0</td>
+<td><span class="field" aria-hidden="true">Имя в проекте</span><span class="cell">Наблюдение</span></td>
+<td><span class="field" aria-hidden="true">Вид</span><span class="cell">Уклонение ↑ <code>#8</code></span></td>
+<td><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">65</span></td>
+<td><span class="field" aria-hidden="true">Сила</span><span class="cell">12</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">300</span></td>
+<td><span class="field" aria-hidden="true">Интервал</span><span class="cell">0</span></td>
 </tr>
 <tr>
-<td>Первая помощь</td>
-<td>Исцеление <code>#1</code></td>
-<td>45</td>
-<td>2</td>
-<td>360</td>
-<td>90</td>
+<td><span class="field" aria-hidden="true">Имя в проекте</span><span class="cell">Первая помощь</span></td>
+<td><span class="field" aria-hidden="true">Вид</span><span class="cell">Исцеление <code>#1</code></span></td>
+<td><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">45</span></td>
+<td><span class="field" aria-hidden="true">Сила</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">360</span></td>
+<td><span class="field" aria-hidden="true">Интервал</span><span class="cell">90</span></td>
 </tr>
 </tbody></table></div>
 <p>На копию доступно до десяти эффектов. Имя длиной 1–40 знаков служит для проекта. Избегайте разметки и управляющих символов. Порог HP и сила задаются целыми числами 1–100, длительность — 1–36 000 кадров. Только исцеление и яд используют интервал от 1 до длительности в кадрах. Для остальных видов оставьте 0.</p>
 <p>Шаблоны <code>1–10</code> и <code>11–20</code> образуют пары. При выборе исцеления <code>#1</code> слот яда <code>#11</code> занят. Так же устроены бодрость и ослабление, проворство и замедление, повышение и понижение СИЛ, ВЫН, ИНТ, ДУХ, уклонения, точности и шанса крита. Для отрицательного эффекта выберите соответствующий шаблон и оставьте силу положительной. Каждая запись срабатывает на своей копии один раз за бой при HP не выше порога. Значение 100 подходит для эффекта с начала боя.</p>
 <h2 id="s5"><a href="#s5">Два перехода фаз</a></h2>
 <p>Откройте <strong>Фазы босса</strong>. Нажмите <strong>+ Добавить фазу</strong>, заполните первую строку и добавьте вторую.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>HP ≤ %</th>
-<th>Атака %</th>
-<th>Защита %</th>
-<th>ID атаки</th>
-<th>Пауза, мс</th>
-<th>Размер %</th>
+<th scope="col">HP ≤ %</th>
+<th scope="col">Атака %</th>
+<th scope="col">Защита %</th>
+<th scope="col">ID атаки</th>
+<th scope="col">Пауза, мс</th>
+<th scope="col">Размер %</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>65</td>
-<td>120</td>
-<td>110</td>
-<td>27</td>
-<td>600</td>
-<td>100</td>
+<td><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">65</span></td>
+<td><span class="field" aria-hidden="true">Атака %</span><span class="cell">120</span></td>
+<td><span class="field" aria-hidden="true">Защита %</span><span class="cell">110</span></td>
+<td><span class="field" aria-hidden="true">ID атаки</span><span class="cell">27</span></td>
+<td><span class="field" aria-hidden="true">Пауза, мс</span><span class="cell">600</span></td>
+<td><span class="field" aria-hidden="true">Размер %</span><span class="cell">100</span></td>
 </tr>
 <tr>
-<td>30</td>
-<td>105</td>
-<td>130</td>
-<td>−1</td>
-<td>900</td>
-<td>100</td>
+<td><span class="field" aria-hidden="true">HP ≤ %</span><span class="cell">30</span></td>
+<td><span class="field" aria-hidden="true">Атака %</span><span class="cell">105</span></td>
+<td><span class="field" aria-hidden="true">Защита %</span><span class="cell">130</span></td>
+<td><span class="field" aria-hidden="true">ID атаки</span><span class="cell">−1</span></td>
+<td><span class="field" aria-hidden="true">Пауза, мс</span><span class="cell">900</span></td>
+<td><span class="field" aria-hidden="true">Размер %</span><span class="cell">100</span></td>
 </tr>
 </tbody></table></div>
 <p>На первом переходе Дозорная использует выбранную атаку <code>#27</code>. На втором возвращается исходный набор <code>#25</code> и <code>#27</code> с другой паузой ИИ. Используйте <code>-1</code> для исходного набора. Прочие ID должны оставаться отмеченными в профиле. Доступно до семи переходов, строго убывающие пороги от 99 до 1%, атака и защита 1–500%, пауза 0–10 000 мс, размер 25–300%.</p>

@@ -37,7 +37,7 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s10">Story &amp; quests</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Conditions and objectives</span></div>
 <article><h1>Change a quest condition or objective</h1>
-<p>Reduce request <code>#2030001</code> from ten enemies to six. Then inspect a map trigger and a dependency on an earlier quest. These edits are stored in the <code>.svsquests.json</code> conditions project.</p>
+<p>Reduce request <code>#2030001</code> from ten enemies to six. Then inspect a map trigger and a dependency on an earlier quest. These edits are stored in the <code>.svsquests.json</code> conditions project.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Shorten a request</a><a href="#s2">Start requirement</a><a href="#s3">Start trigger</a><a href="#s4">Export and restore</a></details>
 <h2 id="s1"><a href="#s1">Shorten a request</a></h2>
 <ol>
 <li>On the <a href="story-quests.html">quest card</a> for <strong>E.V.P. #2030001</strong>, expand <strong>Edit conditions</strong>. Wait for the fields to load. Select <strong>Completion · request objective</strong>.</li>
@@ -47,33 +47,33 @@
 </ol>
 <p>Numeric fields accept a leading <code>#</code>. The label below the form helps you verify a target ID. Hover over an input for the underlying field path. For example, quantity is <code>target_.target_count_</code>.</p>
 <h3>Objective types</h3>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Type</th>
-<th>Fields to fill</th>
-<th>Reference example</th>
+<th scope="col">Type</th>
+<th scope="col">Fields to fill</th>
+<th scope="col">Reference example</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Find item</td>
-<td>Item ID, positive quantity and the intended locator</td>
-<td><code>#2010002</code>, item <code>100005</code>, map <code>102001</code>, locator <code>7</code></td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Find item</span></td>
+<td><span class="field" aria-hidden="true">Fields to fill</span><span class="cell">Item ID, positive quantity and the intended locator</span></td>
+<td><span class="field" aria-hidden="true">Reference example</span><span class="cell"><code>#2010002</code>, item <code>100005</code>, map <code>102001</code>, locator <code>7</code></span></td>
 </tr>
 <tr>
-<td>Defeat enemy</td>
-<td>Enemy game ID and quantity</td>
-<td><code>#2030001</code>, enemy <code>170</code></td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Defeat enemy</span></td>
+<td><span class="field" aria-hidden="true">Fields to fill</span><span class="cell">Enemy game ID and quantity</span></td>
+<td><span class="field" aria-hidden="true">Reference example</span><span class="cell"><code>#2030001</code>, enemy <code>170</code></span></td>
 </tr>
 <tr>
-<td>Collect item</td>
-<td>Item ID and quantity</td>
-<td><code>#3020001</code>, item <code>101026 × 5</code></td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Collect item</span></td>
+<td><span class="field" aria-hidden="true">Fields to fill</span><span class="cell">Item ID and quantity</span></td>
+<td><span class="field" aria-hidden="true">Reference example</span><span class="cell"><code>#3020001</code>, item <code>101026 × 5</code></span></td>
 </tr>
 <tr>
-<td>Rescue the NPC</td>
-<td>Map, locator number, NPC and two dialogue references</td>
-<td><code>#3040001</code>, map <code>103001</code>, locator <code>6</code>, NPC <code>1004</code>, <code>DbNpcTalk 900001 / 901001</code></td>
+<td><span class="field" aria-hidden="true">Type</span><span class="cell">Rescue the NPC</span></td>
+<td><span class="field" aria-hidden="true">Fields to fill</span><span class="cell">Map, locator number, NPC and two dialogue references</span></td>
+<td><span class="field" aria-hidden="true">Reference example</span><span class="cell"><code>#3040001</code>, map <code>103001</code>, locator <code>6</code>, NPC <code>1004</code>, <code>DbNpcTalk 900001 / 901001</code></span></td>
 </tr>
 </tbody></table></div>
 <p>Choose the appropriate <strong>Objective point</strong> entry. The requests above have ten rows each. A map ID of zero leaves a row out of the summary. For rescues, <strong>Encounter dialogue</strong> and <strong>Completion dialogue</strong> reference <code>DbNpcTalk</code>. Avoid entering a story scene file ID there. Saving checks a changed map ID, but you should also verify the specific locator, NPC and dialogue against the game data.</p>
@@ -82,8 +82,8 @@
 <div class="twrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>Family</th>
-<th>Available types</th>
+<th scope="col">Family</th>
+<th scope="col">Available types</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -103,53 +103,53 @@
 <p>In skit <code>#20103</code>, the first row requires <code>1140 = 1</code> and the second <code>1170 = 0</code>. In a project copy, temporarily change the second target to <code>1140</code>. The same event would now have to be both complete and incomplete. Save, run <a href="story-chains.html">quest chain checks</a> and restore the second row. Local ID validation at save time cannot catch all such contradictions.</p>
 <h2 id="s3"><a href="#s3">Start trigger</a></h2>
 <p>For a quest with a scene, choose <strong>Start trigger</strong>. Field labels change with the selected event. Preserve unused arguments on existing quests unless you know what they control.</p>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Event</th>
-<th>First argument</th>
-<th>Second argument</th>
+<th scope="col">Event</th>
+<th scope="col">First argument</th>
+<th scope="col">Second argument</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Immediately, World map</td>
-<td>Trigger on meeting the conditions or on the world map</td>
-<td>Check against the original fields</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell">Immediately, World map</span></td>
+<td><span class="field" aria-hidden="true">First argument</span><span class="cell">Trigger on meeting the conditions or on the world map</span></td>
+<td><span class="field" aria-hidden="true">Second argument</span><span class="cell">Check against the original fields</span></td>
 </tr>
 <tr>
-<td>Map locator, Enter map, Leave map</td>
-<td>Map ID</td>
-<td>Locator, entrance or exit number</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell">Map locator, Enter map, Leave map</span></td>
+<td><span class="field" aria-hidden="true">First argument</span><span class="cell">Map ID</span></td>
+<td><span class="field" aria-hidden="true">Second argument</span><span class="cell">Locator, entrance or exit number</span></td>
 </tr>
 <tr>
-<td>Select a location on the world map, Walk on map</td>
-<td>Map ID</td>
-<td>As in the original record</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell">Select a location on the world map, Walk on map</span></td>
+<td><span class="field" aria-hidden="true">First argument</span><span class="cell">Map ID</span></td>
+<td><span class="field" aria-hidden="true">Second argument</span><span class="cell">As in the original record</span></td>
 </tr>
 <tr>
-<td>Battle starts</td>
-<td>Enemy ID</td>
-<td>As in the original record</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell">Battle starts</span></td>
+<td><span class="field" aria-hidden="true">First argument</span><span class="cell">Enemy ID</span></td>
+<td><span class="field" aria-hidden="true">Second argument</span><span class="cell">As in the original record</span></td>
 </tr>
 <tr>
-<td>Enemy damaged</td>
-<td>Enemy ID</td>
-<td>Damage threshold 0–100%</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell">Enemy damaged</span></td>
+<td><span class="field" aria-hidden="true">First argument</span><span class="cell">Enemy ID</span></td>
+<td><span class="field" aria-hidden="true">Second argument</span><span class="cell">Damage threshold 0–100%</span></td>
 </tr>
 <tr>
-<td>Battle result</td>
-<td>Enemy ID</td>
-<td>Mask 0–7. Win 1, loss 2, escape 4</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell">Battle result</span></td>
+<td><span class="field" aria-hidden="true">First argument</span><span class="cell">Enemy ID</span></td>
+<td><span class="field" aria-hidden="true">Second argument</span><span class="cell">Mask 0–7. Win 1, loss 2, escape 4</span></td>
 </tr>
 <tr>
-<td>Quest completed</td>
-<td>Preceding quest ID</td>
-<td>As in the original record</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell">Quest completed</span></td>
+<td><span class="field" aria-hidden="true">First argument</span><span class="cell">Preceding quest ID</span></td>
+<td><span class="field" aria-hidden="true">Second argument</span><span class="cell">As in the original record</span></td>
 </tr>
 <tr>
-<td>Arena result</td>
-<td>Arena points</td>
-<td>Original record argument</td>
+<td><span class="field" aria-hidden="true">Event</span><span class="cell">Arena result</span></td>
+<td><span class="field" aria-hidden="true">First argument</span><span class="cell">Arena points</span></td>
+<td><span class="field" aria-hidden="true">Second argument</span><span class="cell">Original record argument</span></td>
 </tr>
 </tbody></table></div>
 <p>For victory or escape, the bit values add up to <code>5</code>. <strong>Enter map</strong> on <code>#1020</code> should use <code>401001</code> and <code>1</code>. The following quest <code>#1030</code> triggers the moment <code>#1020</code> completes. This differs from checking for a completed quest the next time a map loads.</p>

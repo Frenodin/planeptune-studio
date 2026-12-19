@@ -37,45 +37,45 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details></nav>
 <main id="content"><div class="crumb"><a href="index.html">Wiki</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s8">World editor</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Chest contents</span></div>
 <article><h1>Edit a treasure chest</h1>
-<p>Chest <code>#2502</code> on map <code>103001</code> holds one unit of item <code>100001</code>. Give it two, plus 75 credits and 5 disc coins. The chest stays in place and other sources of the item keep their original rewards.</p>
+<p>Chest <code>#2502</code> on map <code>103001</code> holds one unit of item <code>100001</code>. Give it two, plus 75 credits and 5 disc coins. The chest stays in place and other sources of the item keep their original rewards.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Locate the record</a><a href="#s2">Add and remove items</a><a href="#s3">If the panel is missing</a><a href="#s4">Undo or release</a></details>
 <h2 id="s1"><a href="#s1">Locate the record</a></h2>
 <ol>
 <li>Open <strong>Map objects → Find map</strong> and enter <code>103001</code>. Choose <strong>Geo Frontier Hill · Lakeside Outskirts</strong>.</li>
 <li>Switch to <strong>Detailed scene → Chests and items</strong>. Search for <code>2502</code>. Select the chest itself near <code>−257.54 · 6 · −29.92</code>. Check for <code>DbTreasure #2502</code> in properties. Its locator number is <code>2</code>.</li>
 <li>Expand <strong>Chest contents</strong>. Compare your values with the original column below. If they differ, the map may already have saved changes. Keep a project copy before replacing them.</li>
 </ol>
-<div class="twrap" tabindex="0"><table>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Original</th>
-<th>This example</th>
+<th scope="col">Field</th>
+<th scope="col">Original</th>
+<th scope="col">This example</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Item 1</td>
-<td><code>100001</code></td>
-<td><code>100001</code></td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Item 1</span></td>
+<td><span class="field" aria-hidden="true">Original</span><span class="cell"><code>100001</code></span></td>
+<td><span class="field" aria-hidden="true">This example</span><span class="cell"><code>100001</code></span></td>
 </tr>
 <tr>
-<td>Quantity 1</td>
-<td>1</td>
-<td>2</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Quantity 1</span></td>
+<td><span class="field" aria-hidden="true">Original</span><span class="cell">1</span></td>
+<td><span class="field" aria-hidden="true">This example</span><span class="cell">2</span></td>
 </tr>
 <tr>
-<td>Items 2 and 3</td>
-<td>empty</td>
-<td>empty</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Items 2 and 3</span></td>
+<td><span class="field" aria-hidden="true">Original</span><span class="cell">empty</span></td>
+<td><span class="field" aria-hidden="true">This example</span><span class="cell">empty</span></td>
 </tr>
 <tr>
-<td>Credits</td>
-<td>0</td>
-<td>75</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Credits</span></td>
+<td><span class="field" aria-hidden="true">Original</span><span class="cell">0</span></td>
+<td><span class="field" aria-hidden="true">This example</span><span class="cell">75</span></td>
 </tr>
 <tr>
-<td>Disc coins</td>
-<td>0</td>
-<td>5</td>
+<td><span class="field" aria-hidden="true">Field</span><span class="cell">Disc coins</span></td>
+<td><span class="field" aria-hidden="true">Original</span><span class="cell">0</span></td>
+<td><span class="field" aria-hidden="true">This example</span><span class="cell">5</span></td>
 </tr>
 </tbody></table></div>
 <p>Click <strong>Save loot</strong>. A dot appears in the heading when the contents differ from the original record. Reopen the map, find <code>2502</code> and check the <code>#100001 × 2</code> link and both amounts. For comparison, inspect chest <code>2501</code> at locator <code>1</code>. Its original contents are <code>100029 × 2</code> and 150 disc coins.</p>
