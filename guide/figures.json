@@ -1446,5 +1446,23 @@
       "en": "Uni from Re;Birth2. Compare the selected left hand #40, right elbow #61 and right hand #62 at the bottom of the window.",
       "gif": true
     }
+  ],
+  "script-local": [
+    {
+      "src": "lua-repeat",
+      "after": 1,
+      "ru": "Один документ и два запуска enemy.spawn. У Слайны 288 HP в обеих пробах. Во второй раз появляется команда Sample complete.",
+      "en": "Two enemy.spawn runs in the same document. Dogoo has 288 HP in both runs. The second run adds a Sample complete command.",
+      "gif": true
+    }
+  ],
+  "script-console": [
+    {
+      "src": "lua-console",
+      "after": 1,
+      "ru": "Консоль записывает 7 в scan.110. Следующий запуск обработчика в том же документе выводит sample 8 HP 288.",
+      "en": "The console stores 7 under scan.110. Running the handler in the same document then prints sample 8 HP 288.",
+      "gif": true
+    }
   ]
 }

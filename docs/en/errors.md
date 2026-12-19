@@ -34,7 +34,7 @@ BepInEx/core/BepInEx.Unity.IL2CPP.dll
 
 If the catalog works but stand preparation asks for `BepInEx/interop/Assembly-CSharp.dll`, let the correctly installed loader complete its first game launch. Then close the client and repeat [stand preparation](stand.md).
 
-## Unknown version of a game bundle
+## Unknown file version for a game bundle
 
 One example is `event_talk__platform_pc_assets_all.bundle`. Notice the double underscore between `talk` and `platform`. The filename alone cannot identify its version. Beta.1 accounts for known original Steam **11797782** files and supported versions of the Russian translation. Another translation, a mod replacing text or a new build can change the result.
 

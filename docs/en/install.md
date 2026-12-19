@@ -2,7 +2,7 @@
 
 The packaged release needs **64-bit Windows 10 or 11**, **.NET Framework 4.8**, the Steam edition of **Neptunia: Sisters VS Sisters** build `11797782` and Frenodin’s SVS Fix. You can get started without other games in the series, Python, Rust or a separate development kit.
 
-## Which files to download
+## Download SVS Fix and Planeptune Studio
 
 | File | Purpose |
 | --- | --- |

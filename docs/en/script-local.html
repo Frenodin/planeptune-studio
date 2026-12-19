@@ -6,7 +6,7 @@
 <link rel="alternate" hreflang="ru" href="https://frenodin.github.io/planeptune-studio/ru/script-local.html">
 <link rel="alternate" hreflang="en" href="https://frenodin.github.io/planeptune-studio/en/script-local.html">
 <meta property="og:type" content="article"><meta property="og:title" content="What F5 tests · Planeptune Studio"><meta property="og:description" content="Run locally executes the document against the editor's test data. Each press dispatches one selected event. The log shows messages and prepared commands. Mod state, local quests and panel data can persist between runs. The game stays unchanged.">
-<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/Planeptune.png">
+<meta property="og:image" content="https://frenodin.github.io/planeptune-studio/wiki/media/en/lua-repeat.png">
 <link rel="icon" href="../wiki/Planeptune.png"><script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script><link rel="stylesheet" href="../wiki/guide.css">
 <script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="top">
@@ -76,7 +76,7 @@ end)
 </tr>
 </tbody></table></div>
 <p>The script stores a counter by ID in <code>svs.state</code>. The local variable <code>n</code> is recomputed each time. The notification command appears in the log. Editing the code alone leaves the counter intact.</p>
-<h2 id="s2"><a href="#s2">Data supplied by the editor</a></h2>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Two enemy.spawn runs in the same document. Dogoo has 288 HP in both runs. The second run adds a Sample complete command."><img width="1080" height="850" loading="lazy" decoding="async" src="../wiki/media/en/lua-repeat.png" alt="Two enemy.spawn runs in the same document. Dogoo has 288 HP in both runs. The second run adds a Sample complete command."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><button class="play" data-poster="../wiki/media/en/lua-repeat.png" data-gif="../wiki/media/en/lua-repeat.gif" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Play GIF</span></button><span>Two enemy.spawn runs in the same document. Dogoo has 288 HP in both runs. The second run adds a Sample complete command.</span></figcaption></figure><h2 id="s2"><a href="#s2">Data supplied by the editor</a></h2>
 <p>A regular new document uses the following test data. It is independent of the SvS save you have open.</p>
 <div class="twrap" tabindex="0"><table>
 <thead>

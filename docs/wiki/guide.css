@@ -111,6 +111,10 @@ body:has(dialog[open]){overflow:hidden}
 #results a.selected,#results a:hover{background:var(--tone)}
 #results a.selected b{color:var(--link)}
 #results small{display:block;color:var(--hint)}
+#results mark{background:color-mix(in srgb,var(--mark) 15%,transparent);color:var(--ink);border-radius:3px}
+#results .selected mark{background:color-mix(in srgb,var(--mark) 23%,transparent)}
+#results a{overflow-wrap:anywhere}
+#results a.selected small{color:var(--normal)}
 #results p{margin:14px}
 .helpkeys{border-top:1px solid var(--line);font-size:12.5px;color:var(--hint);gap:20px}
 #zoom{max-height:94dvh;max-width:96vw}

@@ -31,7 +31,7 @@ Studio targets one game. After opening a model from another title, check its ske
 
 ## Using this wiki
 
-- Press **Ctrl+K** or **/** to search articles. Try an ID with a hash sign, a command name or an error message. Use the arrow keys to select a result and press **Enter**.
+- Press **Ctrl+K** or **/** to search articles. Try `6043`, `#6043` or `№ 6043` to find the same skill. Search for `enemy.spawn` to find an event. You can also paste an error message. Use the arrow keys to select a result and press **Enter**.
 - **RU** opens the same article in Russian. The moon switches themes. On a narrow screen, open the menu at the top left.
 - Click a screenshot to enlarge it. Select **Play GIF** to see a sequence. Stop it and follow the adjacent steps at your own pace.
 - [All articles](contents.md) includes [file formats](layout.md), [Studio shortcuts](keys.md) and [known limitations](limits.md).
