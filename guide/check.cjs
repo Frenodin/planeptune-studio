@@ -3,12 +3,19 @@ const fs=require('node:fs'),path=require('node:path')
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../docs'))
 const read=f=>fs.readFileSync(path.join(root,f),'utf8')
 const langs=['ru','en']
+const sectionCount=JSON.parse(fs.readFileSync(path.join(__dirname,'sections.json'),'utf8')).length
 const slugs=fs.readdirSync(__dirname).filter(s=>s.endsWith('-index.json')).sort().flatMap(s=>JSON.parse(fs.readFileSync(path.join(__dirname,s),'utf8'))).map(q=>q.slug)
 const pages=['index.html','404.html',...langs.flatMap(l=>slugs.map(slug=>l+'/'+slug+'.html'))]
 const links=new Set(), files=new Map(), samples=new Set(), anchors=new Map(), problems=[]
 const check=(ok,message)=>{if(!ok)problems.push(message)}
 const list=dir=>fs.readdirSync(path.join(root,dir),{recursive:true,withFileTypes:true}).filter(d=>d.isFile()).map(d=>path.relative(root,path.join(d.parentPath,d.name)).replaceAll('\\','/'))
 const expected=new Set([...pages,'sitemap.xml','.nojekyll',...list('wiki'),...langs.flatMap(list)])
+const versions=new Map()
+for(const name of ['Planeptune.png','guide.css','guide.js']){
+ const source=fs.readFileSync(path.join(__dirname,name))
+ check(source.equals(fs.readFileSync(path.join(root,'wiki',name))),'Rebuild the guide to update '+name)
+ versions.set(name,'v='+require('node:crypto').createHash('sha256').update(source).digest('hex').slice(0,12))
+}
 function inspect(f){
  const s=read(f)
  check(!/[\uFFFD\u0000]|(?:^|\W)[a-z]:[\\/](?:Users[\\/]|CODEX-WORK|CLAUDE-WORK)|file:\/{2}|localhost:\d+|127\.0\.0\.1:\d+/i.test(s),f+' contains a machine path or bad character')
@@ -21,10 +28,20 @@ for(const f of pages){
  anchors.set(f,new Set(ids))
  check(ids.length===anchors.get(f).size,'Duplicate ids in '+f)
  check((s.match(/<h1>/g)||[]).length===1,'Missing or duplicate title in '+f)
+ check(s.includes('wiki/Planeptune.png?'+versions.get('Planeptune.png')+'"'),f+' missing or outdated Wiki logo')
  if(f.includes('/')){
   check(s.includes('<html lang="'+f.split('/')[0]+'"'),f+' language')
   check((s.match(/aria-current="page"/g)||[]).length===1,f+' navigation')
   check(s.includes('<article>')&&!s.includes('<!-- DIRECTORY -->'),f+' incomplete')
+  check(s.includes('<dialog id="sections"')&&s.includes('id="locale"')&&s.includes('id="theme"'),f+' missing guide controls')
+  check(s.includes('data-index="search.js"')&&!s.includes('src="search.js"'),f+' must load search on demand')
+  check((s.match(/<details(?: open class="current")?><summary>/g)||[]).length===sectionCount,f+' missing topic')
+  check((s.match(/class="current"/g)||[]).length===1,f+' missing active group')
+  if(f.endsWith('/index.html')){
+   check(s.includes('class="book"')&&s.includes('class="search-trigger big"'),f+' missing guide cover')
+   const topics=Array.from(s.matchAll(/<a href="contents\.html#s(\d+)">/g),m=>Number(m[1]))
+   check(topics.length===sectionCount&&topics.every((n,i)=>n===i+1),f+' home directory')
+  }
   const md=inspect(f.replace('.html','.md'))
   check((md.match(/^```/gm)||[]).length%2===0,f+' fenced code')
   check((s.match(/<h2 id=/g)||[]).length===(md.match(/^## /gm)||[]).length,f+' heading count')
@@ -34,10 +51,13 @@ for(const f of pages){
  }
 }
 for(const [file,s] of files){
- for(const [,url] of s.matchAll(/\s(?:href|src|data-(?:gif|poster))="([^"]*)"/g)){
+ for(const [,url] of s.matchAll(/\s(?:href|src|data-(?:gif|poster|index))="([^"]*)"/g)){
   if(/^https:\/\//.test(url))continue
   if(/^mailto:/.test(url))continue
-  const [name,hash]=url.split('#')
+  const [pathQuery,hash]=url.split('#')
+  const [name,query]=pathQuery.split('?')
+  const version=versions.get(path.posix.basename(name))
+  if(version||query!==undefined)check(query===version,file+' unexpected or outdated query '+url)
   const dest=name?path.posix.normalize(path.posix.join(path.posix.dirname(file),decodeURIComponent(name))):file
   const link=dest+'#'+(hash||'')
   if(links.has(link))continue

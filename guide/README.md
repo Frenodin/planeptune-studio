@@ -19,6 +19,8 @@ npm run build
 npm run check
 ```
 
-Open the output in a browser. Test Ctrl+K, language switching at a heading, image enlargement and keyboard navigation. Commit the Markdown sources, guide changes and rebuilt output together. GitHub Pages serves the `docs` directory on `main` directly. Keep `.nojekyll` and existing README screenshots.
+The shared navigation, home page and article layouts live in `layout.cjs`. The illustrated cover comes from `cover.cjs`. The Wiki uses its own `Planeptune.png` for the cover, header and favicon. Edit the artwork, CSS or JavaScript here and rebuild to refresh the versioned links in both languages. Each language has its own search index. The browser requests it when a reader focuses, points to or opens search.
+
+Open the output in a browser at desktop and phone widths. Test Ctrl+K, language switching at a heading, image enlargement and keyboard navigation. Check both themes and increase the text size to 200% to catch crowded controls. Commit the Markdown sources, guide changes and rebuilt output together. GitHub Pages serves the `docs` directory on `main` directly. Keep `.nojekyll` and existing README screenshots.
 
 The build uses [Marked](https://github.com/markedjs/marked) to parse trusted Markdown and [Lucide](https://lucide.dev/) for icons. See [Lucide’s license](Lucide-LICENSE.txt). Example code in this guide is provided under the repository license. Game names and game artwork shown in the application belong to their respective owners.

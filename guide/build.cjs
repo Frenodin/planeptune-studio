@@ -47,7 +47,7 @@ function measure(file){
  allFiles.set(file,val)
  return val
 }
-const sharedFiles=['guide.js','guide.css','Lucide-LICENSE.txt']
+const sharedFiles=['guide.js','guide.css','Lucide-LICENSE.txt','Planeptune.png']
 fs.mkdirSync(path.join(root,'wiki'),{recursive:true})
 for(const file of sharedFiles)fs.copyFileSync(path.join(guide,file),path.join(root,'wiki',file))
 const sampleFiles=['stock.csv','early-hp.svsext.json','scout.lua','scout-runtime.lua','SVS-demo-graphics.csv','radio.json','build_radio.py','HpMargin.cs','uni-polaris.svslook.json','Combat.svsforms.json','rig_demo.py','main.lua','script.json']
@@ -55,27 +55,24 @@ fs.mkdirSync(path.join(root,'wiki/examples'),{recursive:true})
 if(path.resolve(guide,'examples')!==path.resolve(root,'wiki/examples')){
  for(const file of sampleFiles)fs.copyFileSync(path.join(guide,'examples',file),path.join(root,'wiki/examples',file))
 }
-fs.copyFileSync(path.join(guide,partial?'Planeptune.png':'../gui/Assets/Planeptune.png'),path.join(root,'wiki/Planeptune.png'))
-const theme=`<script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
+const layout=require('./layout.cjs')
+// Load matching presentation files when a browser has an earlier release cached.
+function asset(name){
+ const source=fs.readFileSync(path.join(guide,name))
+ return name+'?v='+require('node:crypto').createHash('sha256').update(source).digest('hex').slice(0,12)
+}
+const css=asset('guide.css'),js=asset('guide.js'),logo=asset('Planeptune.png')
+const theme="<script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script>"
 const htmlUrl=(lang,p)=>publicURL+'/'+lang+'/'+(p.slug==='index'?'':p.href)
 for(const lang of langs){
  const ru=lang==='ru',tr=(a,b)=>ru?a:b,other=tr('en','ru')
  const t={search:tr('Поиск по Wiki','Search the wiki'),toc:tr('Разделы Wiki','Wiki sections'),searchBox:tr('Например, #6043 или enemy.spawn','Try #6043 or enemy.spawn'),close:tr('Закрыть','Close'),prev:tr('Назад','Previous'),next:tr('Далее','Next'),theme:tr('Сменить тему','Toggle theme'),expand:tr('Увеличить','Enlarge'),demo:tr('Смотреть GIF','Play GIF'),copy:tr('Копировать','Copy'),local:tr('Скачать Markdown','Save Markdown'),aside:tr('На этой странице','On this page')}
  const search=[]
  const nav=groups.map(g=>({...g,kids:pages.filter(q=>q.group===g.key)})).filter(g=>g.kids.length)
- function side(p){
-  return nav.map(g=>`<details${p.group===g.key?' open class="current"':''}><summary>${svg(g.icon)}<span>${esc(g[lang])}</span>${svg('ChevronRight',15)}</summary>${g.kids.map(q=>`<a${p===q?' aria-current="page"':''} href="${q.href}">${esc(q[lang])}</a>`).join('')}</details>`).join('\n')
- }
+ const context=layout.prepare({tr,lang,other,nav,t,repo,version,svg,esc,logo})
  const catalog=nav.map(g=>`<h2>${esc(g[lang])}</h2><ul class="directory">${g.kids.map(q=>`<li><a href="${q.href}">${esc(q[lang])}</a></li>`).join('')}</ul>`).join('')
- const dialogs=`<dialog id="find" aria-label="${t.search}"><div class="query">${svg('Search',21)}<input type="search" aria-label="${t.search}" autocomplete="off" placeholder="${t.searchBox}"><button class="mini close" aria-label="${t.close}">${svg('X')}</button></div><div id="results"></div><div class="helpkeys"><span>↑ ↓ &nbsp;${tr('Выбрать','Select')}</span><span>Enter &nbsp;${tr('Открыть','Open')}</span><span>Esc &nbsp;${t.close}</span></div></dialog>
-<dialog id="zoom" aria-label="${tr('Изображение','Image')}"><div class="viewer"><div><span id="caption"></span><button aria-label="${t.close}" class="mini close">${svg('X',20)}</button></div><img id="shot" alt=""></div></dialog>`
- const header=p=>`<header><div class="top">
-<button class="mini menu" title="${t.toc}" aria-label="${t.toc}" aria-controls="nav" aria-expanded="false">${svg('Menu',22)}</button>
-<a class="brand" href="index.html"><img src="../wiki/Planeptune.png" width="36" height="36" alt="">Planeptune Studio<span>Wiki</span></a>
-<button id="search" aria-label="${t.search}">${svg('Search',17)}<span>${t.search}</span><kbd>Ctrl K</kbd></button>
-<div class="tools"><a class="gh" href="${repo}" target="_blank" rel="noopener noreferrer">GitHub ${svg('ArrowUpRight',15)}</a>
-<a id="locale" lang="${other}" hreflang="${other}" href="../${other}/${p.href}" title="${tr('English','Русский')}" aria-label="${tr('Read in English','Читать по-русски')}">${svg('Languages',17)} ${other.toUpperCase()}</a>
-<button id="theme" class="mini" aria-label="${t.theme}" title="${t.theme}">${svg('Moon',19)}${svg('Sun',19)}</button></div></div></header>`
+ const dialogs=`<dialog id="find" data-index="search.js" aria-label="${t.search}"><div class="query">${svg('Search',21)}<input type="search" spellcheck="false" aria-label="${t.search}" autocomplete="off" placeholder="${t.searchBox}"><button class="mini close" aria-label="${t.close}">${svg('X')}</button></div><div id="results"></div><span class="sr" id="matches" role="status"></span><div class="helpkeys"><span>↑ ↓ &nbsp;${tr('Выбрать','Select')}</span><span>Enter &nbsp;${tr('Открыть','Open')}</span><span>Esc &nbsp;${t.close}</span></div></dialog>
+<dialog id="zoom" aria-label="${tr('Изображение','Image')}"><div class="viewer"><div><span id="caption"></span><button class="mini scale" aria-label="${t.expand}" title="${t.expand}" aria-pressed="false">${svg('ZoomIn',19)}${svg('ZoomOut',19)}</button><button aria-label="${t.close}" class="mini close">${svg('X',20)}</button></div><img id="shot" alt=""></div></dialog>`
  function picture(item,first){
   const base=(item.shared?'':lang+'/')+item.src
   const path='../wiki/media/'+base
@@ -118,32 +115,22 @@ for(const lang of langs){
    .replaceAll('<a href="../wiki/examples/','<a download href="../wiki/examples/')
    .replace(/<p><em>(.+?)<\/em><\/p>/g,'<p class="note">$1</p>')
   const sectionLinks=sections.map((s,k)=>`<a href="#s${k+1}">${esc(s)}</a>`).join('')
-  if(sections.length>1){
-   const jump='<details class="jump"><summary>'+svg('List',17)+t.aside+svg('ChevronDown',17)+'</summary>'+sectionLinks+'</details>'
-   body=body.replace('</p>','</p>'+jump)
-  }
+  const jump=sections.length>1?'<details class="jump"><summary>'+svg('List',17)+t.aside+svg('ChevronDown',17)+'</summary>'+sectionLinks+'</details>':''
   const pager=(q,back)=>q?`<a href="${q.href}">${back?svg('ArrowLeft',16):''}<div><small>${back?t.prev:t.next}</small>${esc(q[lang])}</div>${back?'':svg('ArrowRight',16)}</a>`:'<span></span>'
   const download=`<a href="${p.slug}.md" download>${svg('FileDown',15)} ${t.local}</a>`
-  const trail=p.slug==='index'?`${tr('Документация','Documentation')}`:`<a href="index.html">Wiki</a>${svg('ChevronRight',14)}<a class="section" href="contents.html#s${nav.findIndex(g=>g.key===p.group)+1}">${esc(p.g[lang])}</a>${svg('ChevronRight',14)}<span>${esc(p[lang])}</span>`
+  const page=context.page({p,body,jump,sectionLinks,download,pager:pager(pages[i-1],true)+pager(pages[i+1],false)})
   write(lang+'/'+p.href,`<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · Planeptune Studio Wiki</title>
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="${esc(intro)}">
 <link rel="canonical" href="${htmlUrl(lang,p)}">
 ${langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${htmlUrl(l,p)}">`).join('\n')}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)} · Planeptune Studio"><meta property="og:description" content="${esc(intro)}">
-<meta property="og:image" content="${publicURL}/wiki/${figures.length?'media/'+(figures[0].shared?'':lang+'/')+figures[0].src+'.png':'Planeptune.png'}">
-<link rel="icon" href="../wiki/Planeptune.png">${theme}<link rel="stylesheet" href="../wiki/guide.css">
-<script defer src="search.js"></script><script defer src="../wiki/guide.js"></script></head>
-<body><a class="skip" href="#content">${tr('К содержанию','Skip to content')}</a>${header(p)}
-<div class="veil"></div>
-<div class="frame"><nav id="nav" aria-label="${t.toc}"><a class="version" href="${repo}/releases/tag/v0.1-beta.1">${svg('Tag',15)}<span>${version}</span></a>${side(p)}</nav>
-<main id="content"><div class="crumb">${trail}</div>
-<article>${body}</article>
-<div class="pager">${pager(pages[i-1],true)}${pager(pages[i+1],false)}</div>
-<footer>Planeptune Studio · ${version} ${download}</footer></main>
-<aside aria-label="${t.aside}"><h3>${t.aside}</h3>${sectionLinks}
-<div class="extras">${download}<a href="contents.html">${svg('List',16)} ${tr('Все статьи','All articles')}</a></div></aside></div>
+<meta property="og:image" content="${publicURL}/wiki/${p.slug!=='index'&&figures.length?'media/'+(figures[0].shared?'':lang+'/')+figures[0].src+'.png':logo}">
+<link rel="icon" type="image/png" href="../wiki/${logo}">${theme}<link rel="stylesheet" href="../wiki/${css}">
+<script defer src="../wiki/${js}"></script></head>
+<body class="${p.slug==='index'?'home':'reader'}"><a class="skip" href="#content">${tr('К содержанию','Skip to content')}</a>${page}
 ${dialogs}</body></html>`)
  }
  write(lang+'/search.js','const chapters='+JSON.stringify(search)+';\n')
@@ -155,7 +142,7 @@ function entry(error){
  const base=error?publicURL+'/':''
  const title=error?'404 · Planeptune Studio Wiki':'Planeptune Studio Wiki'
  const choose=error?'<p>Page not found. Выберите язык руководства.</p>':`<script>let language=navigator.language.startsWith('ru')?'ru':'en';try{const remembered=localStorage.getItem('ps-lang');if(['ru','en'].includes(remembered))language=remembered}catch{}location.replace(language+'/index.html'+location.search+location.hash)</script>`
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>${theme}<link rel="stylesheet" href="${base}wiki/guide.css"><link rel="icon" href="${base}wiki/Planeptune.png"></head><body><main class="start"><img src="${base}wiki/Planeptune.png" width="64" alt=""><h1>${title}</h1>${choose}<p><a lang="en" href="${base}en/index.html">English</a> · <a lang="ru" href="${base}ru/index.html">Русский</a></p></main></body></html>`
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>${theme}<meta property="og:image" content="${publicURL}/wiki/${logo}"><link rel="stylesheet" href="${base}wiki/${css}"><link rel="icon" type="image/png" href="${base}wiki/${logo}"></head><body><main class="start"><img src="${base}wiki/${logo}" width="64" height="64" alt=""><h1>${title}</h1>${choose}<p><a lang="en" href="${base}en/index.html">English</a> · <a lang="ru" href="${base}ru/index.html">Русский</a></p></main></body></html>`
 }
 write('index.html',entry(false))
 write('404.html',entry(true))

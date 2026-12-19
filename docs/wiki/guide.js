@@ -3,38 +3,77 @@ const $=sel=>document.querySelector(sel)
 const $$=sel=>[...document.querySelectorAll(sel)]
 const lang=document.documentElement.lang
 const tr=(a,b)=>lang==='ru'?a:b
-const find=$('#find'),zoom=$('#zoom'),input=$('.query input'),results=$('#results'),nav=$('nav')
-const active=nav.querySelector('[aria-current]')
+const find=$('#find'),zoom=$('#zoom'),input=$('.query input'),results=$('#results'),nav=$('#nav')
+const active=nav.querySelector('[aria-current="page"]')
 try{localStorage.setItem('ps-lang',lang)}catch{}
 const language=$('#locale')
 function sameSection(){language.hash=location.hash}
 sameSection()
 addEventListener('hashchange',sameSection)
-function showActive(){
- if(!active)return
- const y=active.getBoundingClientRect().top-nav.getBoundingClientRect().top
- if(y+50>nav.clientHeight||y<0)nav.scrollTop+=y-nav.clientHeight*.38
+const menu=$('.menu'),bar=$('header'),drawer=$('#sections')
+function reveal(el,box,ratio=.38){
+ if(!el||!el.getClientRects().length)return
+ const y=el.getBoundingClientRect().top-box.getBoundingClientRect().top
+ if(y+el.offsetHeight>box.clientHeight||y<0)box.scrollTop+=y-box.clientHeight*ratio
 }
-showActive()
-function toggle(on){
- document.body.classList.toggle('open',on)
- $('.menu').setAttribute('aria-expanded',String(on))
- if(on){showActive();active?.focus({preventScroll:true})}
+function dismissDrawer(){
+ if(drawer.open)drawer.close()
+ menu.setAttribute('aria-expanded','false')
 }
-$('.menu').onclick=()=>toggle(!document.body.classList.contains('open'))
-$('.veil').onclick=()=>toggle(false)
-$$('nav a').forEach(a=>a.onclick=()=>toggle(false))
-matchMedia('(max-width:820px)').onchange=()=>toggle(false)
+menu.onclick=()=>{
+ nav.querySelector('.current')?.setAttribute('open','')
+ drawer.showModal()
+ menu.setAttribute('aria-expanded','true')
+ reveal(active,nav)
+ active?.focus({preventScroll:true})
+}
+drawer.addEventListener('close',()=>menu.setAttribute('aria-expanded','false'))
+nav.addEventListener('click',e=>{if(e.target.closest('a'))dismissDrawer()})
+function syncAppearance(){
+ const dark=document.documentElement.classList.contains('dark')
+ const label=dark?tr('Светлая тема','Light appearance'):tr('Тёмная тема','Dark appearance')
+ $('#theme').setAttribute('aria-label',label);$('#theme').title=label
+}
 $('#theme').onclick=()=>{
  const dark=document.documentElement.classList.toggle('dark')
  try{localStorage.setItem('ps-guide-theme',dark?'dark':'light')}catch{}
+ syncAppearance()
 }
-for(const dlg of [zoom,find]){
+syncAppearance()
+const apple=/Mac|iPhone|iPad/.test(navigator.platform)
+if(apple)$$('.search-trigger kbd').forEach(k=>k.textContent='⌘ K')
+const toc=$$('.toc a[href^="#"]')
+for(const a of $$('.jump a'))a.addEventListener('click',()=>{a.closest('details').open=false})
+const pairs=toc.map(link=>[link,document.getElementById(link.hash.slice(1))]).filter(([,target])=>target)
+let high,frame=false
+function highlight(){
+ frame=false
+ if(!pairs.length)return
+ const edge=bar.offsetHeight+55
+ const last=window.scrollY+innerHeight>=document.documentElement.scrollHeight-4
+ const current=(last?pairs.at(-1):pairs.filter(([,h])=>h.getBoundingClientRect().top<=edge).at(-1)||pairs[0])[0]
+ if(high===current)return
+ high?.removeAttribute('aria-current')
+ high=current;high.setAttribute('aria-current','location')
+ reveal(current,current.closest('aside'))
+}
+function watchScroll(){if(!frame){frame=true;requestAnimationFrame(highlight)}}
+addEventListener('scroll',watchScroll,{passive:true})
+addEventListener('load',highlight);addEventListener('resize',watchScroll);highlight()
+
+for(const dlg of [zoom,find,drawer]){
  dlg.querySelector('.close').onclick=()=>dlg.close()
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
 }
-zoom.onclose=()=>{$('#shot').removeAttribute('src');zoom.classList.remove('full')}
-$('#shot').onclick=()=>zoom.classList.toggle('full')
+const scale=$('#zoom .scale'),shot=$('#shot')
+function resizeZoom(full){
+ zoom.classList.toggle('full',full)
+ scale.setAttribute('aria-pressed',String(full))
+ const name=full?tr('Вписать в окно','Fit to window'):tr('Увеличить','Enlarge')
+ scale.setAttribute('aria-label',name);scale.title=name
+}
+zoom.onclose=()=>{shot.removeAttribute('src');resizeZoom(false)}
+scale.onclick=shot.onclick=()=>resizeZoom(!zoom.classList.contains('full'))
 for(const el of $$('.enlarge')){
  el.onclick=()=>{
   const img=el.querySelector('img')
@@ -70,21 +109,6 @@ for(const btn of $$('.copy')){
   setTimeout(()=>btn.querySelector('span').textContent=tr('Копировать','Copy'),2100)
  }
 }
-const toc=$$('aside a[href^="#"]')
-for(const a of $$('.jump a'))a.addEventListener('click',()=>{a.closest('details').open=false})
-function highlight(){
- const active=toc.filter(a=>$(a.hash).getBoundingClientRect().top<=128).pop()||toc[0]
- const nearEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-4
- toc.forEach(a=>a.classList.toggle('here',a===(nearEnd?toc.at(-1):active)))
- const mark=$('aside a.here')
- if(mark){
-  const aside=$('aside'),a=mark.getBoundingClientRect(),b=aside.getBoundingClientRect()
-  if(a.bottom>b.bottom+2||a.top<b.top-2)aside.scrollTop+=a.top-b.top-84
- }
-}
-let tick=false
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{highlight();tick=false})}},{passive:true})
-addEventListener('load',highlight);addEventListener('resize',highlight);highlight()
 // Keep character positions aligned with the original text so excerpts and marks agree.
 const fold=s=>s.toLowerCase().replaceAll('ё','е').replaceAll('№','#').replace(/[\u2010-\u2015]/g,'-')
 const norm=s=>fold(s).replace(/re[ ;:-]*birth\s*(?=\d)/g,'rebirth').replace(/re[ ;:-]*birth/g,'rebirth').replace(/(?:\bid\s*[:=]?\s*)?#\s*(?=\d)|\bid\s*[:=]?\s+(?=\d)/g,'#').replace(/\s+/g,' ').trim()
@@ -113,14 +137,24 @@ function mark(node,source,terms,start=0,end=source.length){
  node.append(source.slice(pos,end))
  if(end<source.length)node.append('…')
 }
-let selection=0,sections
+const suggestions=['first-mod','install','world-map','hero-fitting','import-support','script-start','errors'].map(s=>s+'.html')
+let selection=0,sections,loading=false,failed=false,submitPending=false
+const searchNote=$('#matches'),retry=document.createElement('button')
+retry.className='retry'
+retry.hidden=true
+retry.textContent=tr('Повторить','Try again')
+retry.onclick=()=>{failed=false;input.focus();list()}
+searchNote.after(retry)
 input.setAttribute('role','combobox')
 input.setAttribute('aria-autocomplete','list')
 input.setAttribute('aria-controls','results')
 input.setAttribute('aria-expanded','false')
 results.setAttribute('role','listbox')
 results.setAttribute('aria-label',tr('Результаты поиска','Search results'))
-find.addEventListener('close',()=>input.setAttribute('aria-expanded','false'))
+find.addEventListener('close',()=>{
+ submitPending=false
+ input.setAttribute('aria-expanded','false')
+})
 function selectResult(next){
  const old=results.querySelector('.selected')
  if(old){old.classList.remove('selected');old.setAttribute('aria-selected','false')}
@@ -131,17 +165,55 @@ function selectResult(next){
  input.setAttribute('aria-activedescendant',a.id)
  if(find.open)a.scrollIntoView({block:'nearest'})
 }
+// Keep reading, navigation and media independent of the full text index.
+// A local script works on GitHub Pages as well as a downloaded file:// copy.
+function showNote(text,offerRetry=false){
+ results.replaceChildren()
+ input.removeAttribute('aria-activedescendant')
+ input.setAttribute('aria-expanded','false')
+ searchNote.classList.remove('sr')
+ searchNote.textContent=text
+ retry.hidden=!offerRetry
+}
+function loadIndex(){
+ if(loading||sections||failed)return
+ loading=true
+ const script=document.createElement('script')
+ script.src=find.dataset.index
+ script.onerror=()=>{
+  loading=false;failed=true;submitPending=false;script.remove()
+  if(find.open)list()
+ }
+ script.onload=()=>{
+  if(typeof chapters==='undefined'||!Array.isArray(chapters)){script.onerror();return}
+  sections=chapters.map(([url,heading,page,alt,text,group])=>({
+   url,heading,page,text,group,key:url.split('#')[0],label:fold(heading+' '+page),alt:fold(alt),body:fold(text)
+  }))
+  loading=false
+  if(find.open){
+   list()
+   if(submitPending&&document.activeElement===input)results.querySelector('.selected')?.click()
+  }
+  submitPending=false
+ }
+ document.head.append(script)
+}
 function list(){
- sections??=chapters.map(([url,heading,page,alt,text,group])=>({
-  url,heading,page,text,group,key:url.split('#')[0],label:fold(heading+' '+page),alt:fold(alt),body:fold(text)
- }))
+ if(!sections){
+  if(failed)showNote(tr('Поиск не загрузился.','Search could not load.'),true)
+  else{
+   showNote(tr('Загрузка поиска…','Loading search…'))
+   loadIndex()
+  }
+  return
+ }
  const t=norm(input.value),terms=t?[...new Set(t.split(' '))].map(token):[]
  const byNumber=/^#?\d+$/.test(t),event=/^[a-z_]+(?:\.[a-z_]+)+$/.test(t)
  const matches=[],mentions=new Map()
  for(const c of sections){
   let score=0,idx=-1
   const head=c.url===c.key
-  if(!t&&!head)continue
+  if(!t&&(!head||!suggestions.includes(c.key)))continue
   if(t){
    for(const get of terms){
     const j=get(c.body)?.[0]??-1
@@ -169,14 +241,15 @@ function list(){
  }
  // Prefer walkthroughs with multiple sections on a record over passing mentions.
  if(byNumber)for(const m of matches)m.score+=Math.min(3,mentions.get(m.c.key))*5
- matches.sort((a,b)=>b.score-a.score)
- results.replaceChildren()
+ matches.sort((a,b)=>t?b.score-a.score:suggestions.indexOf(a.c.key)-suggestions.indexOf(b.c.key))
  if(!matches.length){
-  const msg=document.createElement('p')
-  msg.setAttribute('role','status')
-  msg.textContent=tr('Совпадений нет. Попробуйте «библиотека», #6043 или Lua.','No results. Try “library”, #6043 or Lua.')
-  results.append(msg)
+  showNote(tr('Совпадений нет. Попробуйте «библиотека», #6043 или Lua.','No results. Try “library”, #6043 or Lua.'))
+  return
  }
+ retry.hidden=true
+ searchNote.classList.add('sr')
+ input.setAttribute('aria-expanded','true')
+ results.replaceChildren()
  const counts=new Map()
  for(const {c,idx} of matches){
   if(results.childElementCount>=24)break
@@ -197,24 +270,28 @@ function list(){
   results.append(a)
  }
  results.scrollTop=0;selectResult(0)
+ searchNote.textContent=tr('Показано результатов: ','Results shown: ')+results.childElementCount
 }
 function search(){
  if(zoom.open)zoom.close()
- toggle(false)
- if(!find.open){input.value='';list();find.showModal()}
- input.setAttribute('aria-expanded','true');input.focus();input.select()
+ dismissDrawer()
+ if(!find.open){input.value='';find.showModal();list()}
+ input.focus();input.select()
 }
 input.maxLength=160
-input.oninput=list
-$('#search').onclick=search
+input.oninput=()=>{submitPending=false;list()}
+for(const button of $$('.search-trigger')){
+ button.onfocus=button.onpointerenter=loadIndex
+ button.onclick=search
+}
 document.addEventListener('keydown',e=>{
  if(e.isComposing)return
- if(e.key==='Escape'&&document.body.classList.contains('open')){toggle(false);$('.menu').focus()}
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'||e.key==='/'&&!find.open&&!zoom.open){
   e.preventDefault();search();return
  }
  if(!find.open||document.activeElement!==input)return
  if(e.key==='Escape'){e.preventDefault();find.close();return}
+ if(e.key==='Enter'&&loading&&input.value.trim()){e.preventDefault();submitPending=true;return}
  const hits=$$('#results a')
  if(!hits.length)return
  if(e.key==='Enter'){e.preventDefault();hits[selection].click();return}
@@ -222,3 +299,10 @@ document.addEventListener('keydown',e=>{
  e.preventDefault()
  selectResult((selection+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length)
 })
+const largeSearch=$('.search-trigger.big')
+if(largeSearch&&'IntersectionObserver' in window){
+ const watch=new IntersectionObserver(entries=>{
+  document.body.classList.toggle('scrolled',entries[0].boundingClientRect.bottom<bar.offsetHeight+12)
+ },{rootMargin:'-76px 0px 0px 0px'})
+ watch.observe(largeSearch)
+}
