@@ -75,6 +75,7 @@
 - [Материалы и текстуры](hero-materials.md)
 - [Анимации и клипы](hero-motion.md)
 - [Обмен с Blender](hero-blender.md)
+- [Практикум в Blender](hero-orbit.md)
 - [Скелет и кисть весов](hero-rig.md)
 
 ## Вещи и магазины

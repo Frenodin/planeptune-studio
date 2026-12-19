@@ -37,3 +37,5 @@ If the forearm was assigned to the hand, for instance, set the left forearm to `
 **Restore automatic** lets you start over. A saved map is tied to the source file path and skeleton structure. Check assignments after renaming the file and save the map again after changing the skeleton. Saving triggers another check.
 
 Once errors are clear, click **Assign form**. Studio builds the model again and compares the result with the checked version. If you changed the file, axes, form or scale, run the check again. Inspect the selected slot in [Models and forms](hero-forms.md), adjust [vertex bindings](hero-rig.md) if needed and save the project. To undo the assignment, restore the previous slot selection and save again. The original scene stays unchanged.
+
+Try [building and importing Orbit](hero-orbit.md) from scratch. The walkthrough includes a scene generator for Blender, reference values and a way to diagnose axis errors.

@@ -1409,5 +1409,42 @@
       "en": "The left forearm is joint #33 on this model. The brush has a 0 mm radius and a 75% target weight. Zoom in to inspect the falloff.",
       "gif": true
     }
+  ],
+  "hero-orbit": [
+    {
+      "src": "orbit-preview",
+      "after": 0,
+      "ru": "Orbit в обычной форме после повторного открытия проекта. Сравните виды спереди, сбоку и сзади.",
+      "en": "Orbit’s normal form after reopening the project. Compare the front, side and back views.",
+      "gif": true
+    },
+    {
+      "src": "orbit-prototype",
+      "after": 2,
+      "ru": "Для Orbit выбран прототип Юни #6. Номер нового героя в учебном проекте — 48.",
+      "en": "Orbit uses Uni #6 as the prototype. The practice project assigns ID 48 to the new hero."
+    },
+    {
+      "src": "orbit-check",
+      "after": 3,
+      "ru": "Ошибка при направлении вперёд по +Y и результат повторной проверки с −Y. Остальные параметры одинаковы.",
+      "en": "The +Y axis warning and a successful check with −Y forward. The other settings are identical.",
+      "gif": true
+    },
+    {
+      "src": "orbit-map",
+      "after": 4,
+      "ru": "Справа от RightForeArm показаны её родитель и кость SvS. Все 16 назначений определены автоматически.",
+      "en": "The parent and SvS target appear to the right of RightForeArm. Studio matched all 16 bones automatically."
+    }
+  ],
+  "import-bones": [
+    {
+      "src": "mapped-arms",
+      "after": 2,
+      "ru": "Юни из Re;Birth2. Сравните левую кисть #40, правый локоть #61 и правую кисть #62 внизу окна.",
+      "en": "Uni from Re;Birth2. Compare the selected left hand #40, right elbow #61 and right hand #62 at the bottom of the window.",
+      "gif": true
+    }
   ]
 }

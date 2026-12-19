@@ -75,6 +75,7 @@ Browse by topic or press **Ctrl+K** to search. New to Studio? Try [First mod](fi
 - [Materials and textures](hero-materials.md)
 - [Animation and clips](hero-motion.md)
 - [Blender exchange](hero-blender.md)
+- [Blender walkthrough](hero-orbit.md)
 - [Rig and weight brush](hero-rig.md)
 
 ## Items & shops

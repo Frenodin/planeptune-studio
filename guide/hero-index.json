@@ -78,6 +78,12 @@
     "group": "models"
   },
   {
+    "slug": "hero-orbit",
+    "ru": "Практикум в Blender",
+    "en": "Blender walkthrough",
+    "group": "models"
+  },
+  {
     "slug": "hero-rig",
     "ru": "Скелет и кисть весов",
     "en": "Rig and weight brush",

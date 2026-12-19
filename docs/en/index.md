@@ -1,6 +1,6 @@
 # Planeptune Studio
 
-Planeptune Studio is a Windows editor and mod manager for **Neptunia: Sisters VS Sisters**. This guide follows **0.1 Beta.1** with tasks you can repeat on your own files. Start with [installation](install.md) or pick a task below. Download the [practice files for seven exercises](exercises.md) to follow along.
+Planeptune Studio is a Windows editor and mod manager for **Neptunia: Sisters VS Sisters**. This guide follows **0.1 Beta.1** with tasks you can repeat on your own files. Start with [installation](install.md) or pick a task below. Download the [practice files for eight exercises](exercises.md) to follow along.
 
 ## Your first ten minutes
 

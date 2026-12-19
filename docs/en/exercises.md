@@ -1,6 +1,6 @@
 # Practice files
 
-These ten small files support seven exercises. Open the walkthrough next to a file, save it in a separate folder and compare your results with the checkpoints on this page. You can keep the game closed for all seven exercises.
+These eleven small files support eight exercises. Open the walkthrough next to a file, save it in a separate folder and compare your results with the checkpoints on this page. You can keep the game closed for all eight exercises.
 
 ## Get ready
 
@@ -59,3 +59,11 @@ Studio saved these two project files against build `11797782`. They contain sett
 2. Configure [Uni’s battle form](hero-transformation.md#s1) and download [Combat.svsforms.json](../wiki/examples/Combat.svsforms.json). Compare entry `6` under `forms`. Expect level 9, threshold 70 and cost 15. The ninth and twelfth entries in `hdd.skills` should be `6043` and `6051`.
 
 If the wings changed while the threshold stayed the same, check that you clicked **Save to project** in the battle forms window. Each window has its own save action.
+
+## Build a hero in Blender
+
+Download [rig_demo.py](../wiki/examples/rig_demo.py) and open the [Orbit walkthrough](hero-orbit.md). Blender generates the scene. Use Uni #6 from SvS as the prototype.
+
+1. Create `Orbit.blend` in a separate folder and choose the normal form in the import wizard.
+2. Check `-Y` forward and `+Z` up. Expect 16 bones, 33,120 triangles and 0 unweighted vertices.
+3. Assign the model, save and reopen the project. Exporting this hero with a single custom model should produce five packages.

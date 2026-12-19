@@ -33,7 +33,7 @@ function measure(file){
 const sharedFiles=['guide.js','guide.css','Lucide-LICENSE.txt']
 fs.mkdirSync(path.join(root,'wiki'),{recursive:true})
 for(const file of sharedFiles)fs.copyFileSync(path.join(guide,file),path.join(root,'wiki',file))
-const sampleFiles=['stock.csv','early-hp.svsext.json','scout.lua','scout-runtime.lua','SVS-demo-graphics.csv','radio.json','build_radio.py','HpMargin.cs','uni-polaris.svslook.json','Combat.svsforms.json']
+const sampleFiles=['stock.csv','early-hp.svsext.json','scout.lua','scout-runtime.lua','SVS-demo-graphics.csv','radio.json','build_radio.py','HpMargin.cs','uni-polaris.svslook.json','Combat.svsforms.json','rig_demo.py']
 fs.mkdirSync(path.join(root,'wiki/examples'),{recursive:true})
 if(path.resolve(guide,'examples')!==path.resolve(root,'wiki/examples')){
  for(const file of sampleFiles)fs.copyFileSync(path.join(guide,'examples',file),path.join(root,'wiki/examples',file))
