@@ -68,13 +68,13 @@
 <ol>
 <li>Close the game. Check that <a href="errors.html">SVS Fix and BepInEx IL2CPP</a> are installed and that <code>BepInEx/interop</code> contains <code>Assembly-CSharp.dll</code>. This file appears after the loader initializes in the game.</li>
 <li>In <strong>Settings → General</strong>, set the source and <strong>Shared editor stand</strong>. Click <strong>Prepare…</strong>. Studio checks the files first. Allow the estimated size, at least 256 MiB of headroom and space for future logs and rollback.</li>
-<li>For a new client, choose a manual save made during free exploration. One example would be <code>SAVELIST/SAVE004.sav</code> after leaving a shop. Select the file in its original account directory with a sibling <code>SYSTEMSAVE</code> folder.</li>
+<li>For a new client, choose a manual save made during free exploration. One example would be <code>SAVELIST/SAVE004.sav</code> after leaving a shop. Choose the original file under the account directory. The <code>SYSTEMSAVE</code> folder next to <code>SAVELIST</code> must contain <code>SAVE000.sav</code>.</li>
 <li>Review the slot, destination and size in GiB. Confirm, wait for the copy to finish, <strong>Apply</strong> settings and reopen the editor.</li>
 <li>Click <strong>Prepare…</strong> on the same client again. The expected message is <strong>Existing client verified</strong>. There is no need to make another copy.</li>
 </ol>
 <p><strong>Prepare…</strong> is a separate write operation. Canceling the settings form after the copy completes leaves the client on disk.</p>
 <h2 id="s3"><a href="#s3">How the starting save works</a></h2>
-<p>In the 17-digit account folder, Studio expects a nonempty <code>SAVELIST/SAVE###.sav</code>. A copy of the selected slot becomes <code>SAVE001.sav</code> inside <code>.studio-fixture/Seed</code>. A test can then start at the same point each time. Studio also copies <code>SYSTEMSAVE/SAVE000.sav</code> and the local autosave <code>SAVELISTAUTO/SAVE000.sav</code> if present. The original manual slot keeps its name.</p>
+<p>In the 17-digit account folder, Studio expects a nonempty <code>SAVELIST/SAVE###.sav</code>. A copy of the selected slot becomes <code>SAVE001.sav</code> inside <code>.studio-fixture/Seed</code>. A test can then start at the same point each time. Studio always needs <code>SYSTEMSAVE/SAVE000.sav</code>. The local autosave <code>SAVELISTAUTO/SAVE000.sav</code> is optional and is copied if present. The original manual slot keeps its name.</p>
 <p><code>SvsStandSaves.dll</code> helps redirect saves on the stand. The file <code>.studio-fixture/Sources/stock-slot.json</code> includes local paths. Keep it out of public reports. The stand uses a defined list of game data, loader components and support files. Do not assume it copies every plugin in your game. Choose the exact <a href="profiles.html">library profile</a> to test your code.</p>
 <h2 id="s4"><a href="#s4">If preparation stops</a></h2>
 <div class="twrap" tabindex="0"><table>

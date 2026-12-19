@@ -1,6 +1,6 @@
 # Practice files
 
-These eight small files support six exercises. Open the walkthrough next to a file, save it in a separate folder and compare your results with the checkpoints on this page. You can keep the game closed for all six exercises.
+These ten small files support seven exercises. Open the walkthrough next to a file, save it in a separate folder and compare your results with the checkpoints on this page. You can keep the game closed for all seven exercises.
 
 ## Get ready
 
@@ -50,3 +50,12 @@ Download [HpMargin.cs](../wiki/examples/HpMargin.cs). Add the SDK source file an
 | #130 | 1,680 | 30 |
 
 To remove it, close the extensions window and move the practice files `HpMargin.svsext.json` and `HpMargin.exe` out of its folder. Keep the sources in the practice folder if you want to change the threshold.
+
+## Build Uni’s look and check the battle rules
+
+Studio saved these two project files against build `11797782`. They contain settings only. All models come from the game. Compare the downloads side by side with your own files. Keep your working `Combat.svsforms.json` intact because it may contain rules for other heroes.
+
+1. Follow [the wing replacement](hero-looks.md) and [the transition tutorial](hero-transformation.md#s2). Save the look. Download [uni-polaris.svslook.json](../wiki/examples/uni-polaris.svslook.json) and compare it with the file of the same name in your `Looks` folder. Check both wings for a Y offset of `0.03` and colour `60CED4`. The `transition.keys` array should hold frames at 30% and 70%.
+2. Configure [Uni’s battle form](hero-transformation.md#s1) and download [Combat.svsforms.json](../wiki/examples/Combat.svsforms.json). Compare entry `6` under `forms`. Expect level 9, threshold 70 and cost 15. The ninth and twelfth entries in `hdd.skills` should be `6043` and `6051`.
+
+If the wings changed while the threshold stayed the same, check that you clicked **Save to project** in the battle forms window. Each window has its own save action.

@@ -62,3 +62,13 @@ In 0.1 Beta, the separate Developer Room is unavailable from the interface. Use 
 - Finish editing any open form and select **Export .svsmod → Open folder**. Studio checks the map against the game assets and packages all edits on that map. Multiple changes to one key can count as one edit. Groups, bookmarks and brush exclusions alone do not enable export.
 - You will find two packages. On map `103001` they contain the map data `local.svs.studio.map.103001` and the shared module `local.svs.studio.transforms`. Import both under **Mods**. To verify the project offline, check the map number, edit count and folder contents.
 - To remove an exported change from your profile, disable the map package and apply the profile. Keep the shared module if other maps depend on it. In the project, undo the action or restore the original value in the relevant panel. Rebuild the package if you are keeping other edits.
+
+## Recreate the scene on the home page
+
+1. In a separate project copy, open map #103001, **Geo Frontier Hill · Lakeside Outskirts**. In detailed mode, enable the **Enemies and variants** layer. Search the instance list for `Dogoo`.
+2. Find **Dogoo #110 · Slot 1 · Formation variant 3** near `−52.23 · 6 · −42.07`. If several rows match, compare their coordinates. Select the instance and press **F** to frame it. Click **Edit** to open the [transform controls](world-transform.md).
+3. Keep the coordinates. Enter `35` for yaw and `0.82` for overall scale. Click **Save**. Dogoo turns and shrinks by 18% along each axis. Other instances of #110 keep their original size.
+4. Use **Undo** and then **Redo**. If the cursor is still in a number field, return focus to the scene first. After redoing the edit, check that Dogoo is facing the new direction again.
+5. Click **Export .svsmod**. Starting from a clean map, Studio reports one edit and writes two packages. If you see more edits, review the other changes saved for this map. You can compare the values in `Maps/103001.svsmap.json` in a text editor without saving it.
+
+In the test project, the `locator/8/0/set/3/0` entry has `angle` set to `35` and `scale` to `0.82`. Zeroes in `x`, `y` and `z` mean the object has no offset. Its world position is recorded separately in `px`, `py` and `pz`.

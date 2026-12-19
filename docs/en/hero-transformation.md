@@ -8,7 +8,7 @@ Built-in heroes #1–8 have two independent editors. **Battle forms…** changes
 2. Enable **Custom HDD requirements**. Set **Minimum level** to `9`, **Required EXE, %** to `70` and **Entry cost, %** to `15`. With a 10,000-point gauge, the threshold is 7,000 and the one-time fee is 1,500. After entry, EXE drains according to the game’s rules.
 3. Leave the normal form unchanged. Set STR in the HDD column to `115`%. STR, VIT, INT, MEN, AGI, TEC, SPD and LUK each accept 1–300%. A value of 100% preserves the current stat.
 4. Find `6043` in **Move or ID** and assign it to SP 1 in HDD. Then find `6051` and assign it to EXE in the same form. Assigned moves are available in battle in that form without learning them. Use **Game default** to retain the standard selection.
-5. Click **Save to project**. Reopen the window and check the threshold, fee, STR and both slots. The rules are stored in `Combat.svsforms.json`. Test and build the release in the project window. The rules require `local.svs.studio.combatforms` and `local.svs.battleforms`.
+5. Click **Save to project**. Reopen the window and check the threshold, fee, STR and both slots. The rules are stored in `Combat.svsforms.json`. [Compare Uni’s entry with the sample](exercises.md#s8). Test and build the release in the project window. The rules require `local.svs.studio.combatforms` and `local.svs.battleforms`.
 
 Minimum level accepts 1–99 and the threshold accepts 1–100%. The fee is a percentage of the full gauge. It must be lower than the threshold and can be zero. Meeting the threshold does not override other game restrictions on transforming.
 

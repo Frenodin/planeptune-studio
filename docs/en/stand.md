@@ -17,7 +17,7 @@ Use an empty folder. Keep the game and stand outside each other's directory tree
 
 1. Close the game. Check that [SVS Fix and BepInEx IL2CPP](errors.md) are installed and that `BepInEx/interop` contains `Assembly-CSharp.dll`. This file appears after the loader initializes in the game.
 2. In **Settings → General**, set the source and **Shared editor stand**. Click **Prepare…**. Studio checks the files first. Allow the estimated size, at least 256 MiB of headroom and space for future logs and rollback.
-3. For a new client, choose a manual save made during free exploration. One example would be `SAVELIST/SAVE004.sav` after leaving a shop. Select the file in its original account directory with a sibling `SYSTEMSAVE` folder.
+3. For a new client, choose a manual save made during free exploration. One example would be `SAVELIST/SAVE004.sav` after leaving a shop. Choose the original file under the account directory. The `SYSTEMSAVE` folder next to `SAVELIST` must contain `SAVE000.sav`.
 4. Review the slot, destination and size in GiB. Confirm, wait for the copy to finish, **Apply** settings and reopen the editor.
 5. Click **Prepare…** on the same client again. The expected message is **Existing client verified**. There is no need to make another copy.
 
@@ -25,7 +25,7 @@ Use an empty folder. Keep the game and stand outside each other's directory tree
 
 ## How the starting save works
 
-In the 17-digit account folder, Studio expects a nonempty `SAVELIST/SAVE###.sav`. A copy of the selected slot becomes `SAVE001.sav` inside `.studio-fixture/Seed`. A test can then start at the same point each time. Studio also copies `SYSTEMSAVE/SAVE000.sav` and the local autosave `SAVELISTAUTO/SAVE000.sav` if present. The original manual slot keeps its name.
+In the 17-digit account folder, Studio expects a nonempty `SAVELIST/SAVE###.sav`. A copy of the selected slot becomes `SAVE001.sav` inside `.studio-fixture/Seed`. A test can then start at the same point each time. Studio always needs `SYSTEMSAVE/SAVE000.sav`. The local autosave `SAVELISTAUTO/SAVE000.sav` is optional and is copied if present. The original manual slot keeps its name.
 
 `SvsStandSaves.dll` helps redirect saves on the stand. The file `.studio-fixture/Sources/stock-slot.json` includes local paths. Keep it out of public reports. The stand uses a defined list of game data, loader components and support files. Do not assume it copies every plugin in your game. Choose the exact [library profile](profiles.md) to test your code.
 

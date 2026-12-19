@@ -296,6 +296,13 @@
       "after": 2,
       "ru": "Поиск переходов на городской карте #107001. Справа виден выбранный локатор.",
       "en": "Finding transitions on city map #107001 with the selected locator on the right."
+    },
+    {
+      "src": "lake-export",
+      "after": 6,
+      "ru": "Слайну у озера. Проверьте угол и размер, отмените и повторите изменение, затем посмотрите число правок при экспорте.",
+      "en": "Dogoo by the lake. Check the rotation and size, undo and redo the change, then check the edit count on export.",
+      "gif": true
     }
   ],
   "world-loot": [
@@ -1137,6 +1144,13 @@
       "after": 1,
       "ru": "В правой панели можно ввести точное значение масштаба, даже если объект закрыт растительностью.",
       "en": "Enter an exact scale in the right panel even if the foliage obscures part of the object."
+    },
+    {
+      "src": "transform-tools",
+      "after": 2,
+      "ru": "Три инструмента для Слайну #110. Клавиша W включает стрелки, E — кольца вращения, R — рукоятки масштаба.",
+      "en": "Three controls on Dogoo #110. W selects arrows, E rotation rings and R scale handles.",
+      "gif": true
     }
   ],
   "world-camera": [
@@ -1204,6 +1218,51 @@
       "ru": "Добавляем «Полярную вспышку» #16562. Поиск по 1656 с фильтром изменённых строк показывает обе новые записи Юни.",
       "en": "Add Polar Flare #16562. Search for 1656 with the Modified filter to see both new moves for Uni.",
       "gif": true
+    }
+  ],
+  "index": [
+    {
+      "src": "lake-dogoo",
+      "after": 0,
+      "ru": "Редактирование Слайну #110 у озера. Слева список объектов, в центре оси перемещения, справа точные координаты.",
+      "en": "Editing Dogoo #110 by the lakeside. The object list is on the left, the movement axes are in the scene and exact coordinates are on the right."
+    }
+  ],
+  "hero-transformation": [
+    {
+      "src": "battle-gate",
+      "after": 1,
+      "ru": "Для Юни установлены порог EXE 70 %, плата 15 % и STR 115 % в форме HDD. В этой же колонке выбраны #6043 и #6051.",
+      "en": "Uni’s HDD column uses a 70% EXE threshold, 15% entry cost and 115% STR. Slots in this column use moves #6043 and #6051.",
+      "gif": true
+    },
+    {
+      "src": "star-cue",
+      "after": 2,
+      "ru": "На 70 % перехода прошло 840 мс. По таблице можно проверить высоту эффекта относительно крыльев.",
+      "en": "The transition reaches 70% at 840 ms. Use the keyframes to check the height of the effect against the wings."
+    }
+  ],
+  "hero-looks": [
+    {
+      "src": "polaris-open",
+      "after": 1,
+      "ru": "После открытия ключа uni-polaris выберите «Рядом». Слева останется исходная Юни.",
+      "en": "After opening uni-polaris, switch to a side-by-side view. The original Uni stays on the left.",
+      "gif": true
+    },
+    {
+      "src": "prism-wings",
+      "after": 2,
+      "ru": "Сначала меняется правое крыло. После отражения бирюзовые кристаллы видны с обеих сторон на правой модели.",
+      "en": "Start with the right wing. After mirroring, the model on the right has turquoise crystals on both sides.",
+      "gif": true
+    },
+    {
+      "src": "processors",
+      "after": 4,
+      "ru": "В библиотеке процессоров отфильтруйте детали по героине, стороне и креплению. У выбранной строки внизу указана совместимость.",
+      "en": "Filter the processor library by character, side and socket. Read the selected part’s compatibility below the list."
     }
   ]
 }

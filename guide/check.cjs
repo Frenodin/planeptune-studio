@@ -68,6 +68,13 @@ for(const lang of langs){
  }
  console.log(lang,slugs.length,'articles,',n,'indexed sections')
 }
+const look=JSON.parse(read('wiki/examples/uni-polaris.svslook.json'))
+const combat=JSON.parse(read('wiki/examples/Combat.svsforms.json'))
+check(look.target.hero===6&&look.id==='uni-polaris'&&look.build==='11797782'&&look.build===combat.build,'Uni example identity')
+check(look.parts.length===2&&look.parts.every((p,i)=>p.slot===['LOC_T08','LOC_T09'][i]&&p.offset[1]===0.03&&p.glow.color==='60CED4'&&p.glow.power===2),'Uni wing settings')
+check(look.transition.ms===1200&&look.transition.count===10&&JSON.stringify(look.transition.keys)==='[[30,22,-18,70,95,90],[70,10,12,120,155,240]]','Uni keyframes')
+const uni=combat.forms['6']
+check(uni.entry.level===9&&uni.entry.threshold===70&&uni.entry.fee===15&&uni.hdd.rates[0]===115&&uni.hdd.skills[8]===6043&&uni.hdd.skills[11]===6051,'Uni combat settings')
 const images=list('wiki/media')
 for(const f of [...images,...list('wiki/examples')])check(links.has(f+'#'),'Unreferenced file '+f)
 for(const f of images){

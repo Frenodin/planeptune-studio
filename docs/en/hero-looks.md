@@ -17,7 +17,7 @@ If the button says **No separate HDD form**, choose a hero from #1–8. A look i
 2. Enter X, Y and Z offsets of `0`, `0.03` and `0` metres. Leave all rotation axes at 0 and scale axes at 1. Each axis allows an offset of −5 to 5 m, rotation of −360 to 360° and scale of 0.01–10.
 3. Under **Glow mask**, choose **Lines and energy**, colour `#60CED4` and intensity `2`. Click **Apply to part**, then **Mirror to paired side**. Check the left wing `LOC_T09`.
 4. Inspect the **Back** and **Side** views. Switch from **Daylight** to **Dusk** and compare with **Glow** unchecked. To save the colour, set a mask on the part itself. The display checkbox only changes the preview.
-5. Click **Save**. The project gains `Looks/uni-polaris.svslook.json`. To reopen it, select the key and click **Open / +**.
+5. Click **Save**. The project gains `Looks/uni-polaris.svslook.json`. To reopen it, select the key and click **Open / +**. After setting up the transition, compare it with the [saved Polaris file](exercises.md#s8).
 
 Intensity ranges from 0 to 8. Stock parts offer **Game mask** when the material has emission data. Prism offers **Neon lines**. Wings also offer **Wing energy** and **Lines and energy**. If a paired part lacks the required mask, remove the glow or configure that part separately.
 

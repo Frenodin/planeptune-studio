@@ -1,6 +1,6 @@
 # Planeptune Studio
 
-Planeptune Studio is a Windows editor and mod manager for **Neptunia: Sisters VS Sisters**. This guide follows **0.1 Beta.1** with tasks you can repeat on your own files. Start with [installation](install.md) or pick a task below. Download the [practice files for six exercises](exercises.md) to follow along.
+Planeptune Studio is a Windows editor and mod manager for **Neptunia: Sisters VS Sisters**. This guide follows **0.1 Beta.1** with tasks you can repeat on your own files. Start with [installation](install.md) or pick a task below. Download the [practice files for seven exercises](exercises.md) to follow along.
 
 ## Your first ten minutes
 
@@ -14,6 +14,7 @@ You can leave the game closed for all three exercises. The battle, in-game scrip
 
 | Task | Start here | Check the result |
 | --- | --- | --- |
+| Recreate the scene above | [Dogoo by the lake](world-map.md#s6) | Turn one instance of #110 by 35° and scale it to 82% |
 | Change a chest’s contents | [Map loot](world-loot.md) | Check the locator, item, quantity and currency |
 | Place a group of opponents | [Build an encounter](world-encounter.md) | Inspect the radius, roster and ground height |
 | Prepare a new hero | [Character wizard](hero-wizard.md) | Check the ID, base hero, forms and growth |

@@ -30,7 +30,7 @@ BepInEx/core/BepInEx.Unity.IL2CPP.dll
 - If all four are missing, check the game root again and follow [installation](install.md).
 - If only some are missing, run Frenodin's installer for that same root. If another loader conflicts, identify what installed it first and restore a matching set through that tool or your own backup. Avoid replacing individual DLLs from unrelated archives.
 - If all four exist, check the plugin itself. Studio Beta.1 expects exactly one active copy at `BepInEx/plugins/SvsFix.dll` or `BepInEx/plugins/SvsFix/SvsFix.dll`. Keep backup copies outside `plugins`. If the origin is unknown, check the file against a trusted release first.
-- The Beta.1 check recognizes plugin fingerprints for **1.0.0** and **0.16.12**. **1.0.1** is the Setup release number. Return to Studio and click **Check**.
+- The Beta.1 check recognizes plugin fingerprints for **1.0.0** and **0.16.12**. **1.0.1** is the Setup release number. Click **Check again** in Studio Setup or **Check SvS Fix** in the first mod wizard.
 
 If the catalog works but stand preparation asks for `BepInEx/interop/Assembly-CSharp.dll`, let the correctly installed loader complete its first game launch. Then close the client and repeat [stand preparation](stand.md).
 

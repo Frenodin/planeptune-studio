@@ -6,7 +6,7 @@ Send a short greeting from Lastation. First check the message in a simulated map
 
 The three-step wizard opens on first launch. To repeat it, press **F1** in the main manager window and choose **Build your first mod**. If the path comes from settings, change it in [General → Folders](settings.md).
 
-Select the folder containing `neptunia-sisters-vs-sisters.exe` and click **Check SvS Fix**. On first launch, **Skip** skips the exercise after verifying the installation. For failed checks see [startup errors](errors.md).
+On first launch click **Browse…** and select `neptunia-sisters-vs-sisters.exe`. Its parent folder fills the path field. When opened from F1 the field is read-only. Use Settings to select another game folder directly. Click **Check SvS Fix**. On first launch, **Skip** skips the exercise after verifying the installation. For failed checks see [startup errors](errors.md).
 
 ## Change the greeting
 

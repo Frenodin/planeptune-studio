@@ -16,7 +16,7 @@ The packaged release needs **64-bit Windows 10 or 11**, **.NET Framework 4.8**, 
 1. Close the game and Studio. [Back up](recovery.md) mods, projects and saves. Use Steam’s option to browse the game’s local files.
 2. Look for `neptunia-sisters-vs-sisters.exe` at the top of the folder. Select that folder in SVS Fix Setup. If Setup identifies a conflicting file, pause and [resolve the conflict](errors.md).
 3. Extract the editor ZIP to a separate directory. Run `Planeptune Studio Setup 0.1 Beta.exe`. The Beta.1 archive still uses this executable name.
-4. Select the same game folder as in step 2. Choose a separate writable location for **Studio**, such as `D:\Tools\Planeptune Studio`. Keep it outside the game, `BepInEx` and `plugins` folders.
+4. Select the same game folder as in step 2. For a first installation, choose a new or empty local folder you can write to, such as `D:\Tools\Planeptune Studio`. The full path must be at most 155 characters. A drive root is invalid. The game and Studio folders must be separate, with neither inside the other.
 5. If you still need the fix, **Open Frenodin’s SVS Fix on GitHub** opens the release page. After installing it, return to Studio Setup and click **Check again**.
 6. Click **Install**, wait for verification and select **Open**. For later launches, use `Planeptune Studio.exe` in the installation root or its shortcut.
 
@@ -29,6 +29,8 @@ Building the catalog for the first time may take a while. If you see `Unknown fi
 ## Update, verify or restore
 
 Run Setup from the new archive. Choose the existing **Studio root** containing `Planeptune Studio.exe` and `active-version.txt`. Setup chooses the `v-…` subfolder itself.
+
+Check the game folder before **Verify files**, **Update** and **Restore previous version**. Select the same SvS installation you intend to use. Setup checks the fix there and can save that game path to `UserData/manager-settings.json`, even during verification or rollback.
 
 | Button | When to use it |
 | --- | --- |
@@ -44,3 +46,13 @@ After an update, verify your language, library location and active project. Swit
 - For [audio and video](settings.md), point Studio to a folder containing `ffmpeg.exe` and `ffprobe.exe` if automatic detection fails.
 - For [imports](import-start.md), supply your local files for the title you want to open. You can leave these paths empty when working only with SvS.
 - For battle tests, prepare the [shared test client](stand.md) first. You can browse the catalog and build mods with the game closed.
+
+## Data was found in a version folder
+
+After an update, Studio may ask “Data found in a version folder. Use this folder?” It compares locations for projects, the library, exports and the shared test client. Check the path, directory contents, current project ID or library fingerprint in the dialog.
+
+- **Yes** selects the detected version folder for that setting. If it contains the only working copy of a project, back it up before cleaning up the disk.
+- **No** skips this candidate. Another folder may be offered for the same setting.
+- **Cancel** exits without saving a selection. Compare the folders in Explorer and start again.
+
+The choice changes paths. Files stay where they were. After opening Studio, check your [project location](settings.md) and [library contents](library.md). For settings read errors, see [recovery](recovery.md).

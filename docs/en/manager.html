@@ -67,7 +67,7 @@
 <p>Editing samples inside the active version can complicate updates. Copy the sources into a working project first. See the <a href="script-start.html">Lua guide</a> to start with a clean file.</p>
 <h2 id="s2"><a href="#s2">Two kinds of profiles</a></h2>
 <p>Open <strong>Mods → Import and profiles…</strong> for the <strong>.svsmod library</strong>. This is where you create package profiles such as Lastation. The library stores their contents. Deployment from this window uses the <strong>shared test client</strong>.</p>
-<p><strong>Test client profiles</strong> appear on the home screen when a separate profile client with its marker and <code>profiles.json</code> definitions directory is configured. This view displays the active profile and its packages and lets you switch profiles. Creating a library profile does not automatically add it to this list.</p>
+<p>Studio looks for the <code>.svs-test-stand</code> marker on the profile client. If present, the home screen shows <strong>Active profile</strong> and <strong>Select profile</strong>. Reading profile contents also requires the <code>profiles.json</code> definitions file. Creating a library profile does not automatically add it to this list.</p>
 <blockquote>
 <p>If Lastation appears in one view and is missing from the home screen, check where you created it. The <strong>Mods</strong> view is sufficient for your first mod. You can leave the second client unconfigured.</p>
 </blockquote>
@@ -76,7 +76,7 @@
 <li>Click <strong>Refresh</strong>. Check the active profile name and package versions. If reading fails, check the <a href="stand.html">test client folders</a>.</li>
 <li>Select a different profile in the list. Wait for the current-to-selected transition and list of affected files. <strong>Apply</strong> is unavailable while Studio calculates the plan.</li>
 <li>If planning fails, check the required dependency, installed version and overlapping paths. Refresh the state after correcting the issue.</li>
-<li>To inspect changes only, stop at the plan. To switch, close the client and confirm <strong>Apply</strong>. Recheck the new active profile name and package list.</li>
+<li>To inspect changes only, stop at the plan. To switch, close the client and click <strong>Apply</strong>. This starts the switch immediately. The separate <strong>Review executable files</strong> dialog appears only if executable code is being added or replaced. Recheck the new active profile name and package list.</li>
 </ol>
 <p><strong>Refresh</strong> reads the current state again. To update Studio itself, use <a href="install.html">Setup</a>.</p>
 <h2 id="s4"><a href="#s4">Help and diagnostics</a></h2>

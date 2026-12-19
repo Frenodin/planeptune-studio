@@ -30,7 +30,7 @@ Clicking a column heading changes the view. To confirm the installation order, o
 
 Filter the list by all, enabled, disabled, installed or outside the profile. Installation status refers to the selected folder. Enter an ID, package number, name or author details. If the results are empty, clear the category and group filter. Check the selected version’s name, signature, paths, files and dependencies beside or below the table. Copy the ID for a report.
 
-**Verify profile** checks the current set. **Verify library** is useful if you suspect damage to other versions. Avoid removing files from the shared object store manually.
+**Verify profile** checks the current set. **Audit library** is useful if you suspect damage to other versions. Avoid removing files from the shared object store manually.
 
 ## Add a local details card
 

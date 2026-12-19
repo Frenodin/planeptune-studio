@@ -36,3 +36,16 @@ To practice recovery, save a project version with Polaris priced at 880. Change 
 - Preserve package versions and the profile state. Use [library relocation](storage.md) to move the library. To transfer a set to another machine, check the [exchange format](transfer.md). A mod list alone lacks package archives.
 - Back up game saves separately. Where possible, finish active deployments before moving the client. Relocating the library leaves rollback history beside the client.
 - After restarting, open a project with an external asset, check the profile contents and run [preflight](project-review.md). Keep the original copy until you confirm the result.
+
+## Studio cannot read the settings file
+
+1. Close all Studio windows. For an installed copy, open the folder containing `Planeptune Studio.exe` and back up `UserData/manager-settings.json` in a separate location. Keep the original file for diagnosis. If you run a development build, check the actual [data directory](layout.md).
+2. If you have a known good copy, restore it while Studio is closed. This is especially helpful if the wizard cannot find the game and you cannot reach Settings. Setup also reads this JSON file and can stop on invalid data.
+3. If you have no backup but can open Settings, choose **General → Reset**. Resetting General specifically unlocks Apply after a read error. Re-enter your language, theme, game, project, test client and library paths. Review the other settings before saving.
+4. Click **Apply**, close and restart the manager. Open a familiar project and check the profile contents. If another window has written a newer settings file, reopen Settings to read its changes.
+
+## Installation verification failed
+
+**Verify files** checks the current version. If a component inside `v-…` is damaged, preserve the old root, `UserData` and any external working folders. If a working previous version is available, use **Restore previous version**. Another option is to [install](install.md) from the original release archive into a new empty directory. Select the same game and verify your paths before applying a profile.
+
+The source utility `Copy-Workspace.py` is for two separate portable builds. The destination must be a fresh extraction with no `UserData` before migration. Use the installer for a Setup installation.

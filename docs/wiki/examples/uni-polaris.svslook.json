@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "id": "uni-polaris",
+  "ru": "Полярис",
+  "en": "Polaris",
+  "build": "11797782",
+  "target": {
+    "hero": 6,
+    "attachment": 250601,
+    "form": "HDD",
+    "model": "C0610_001",
+    "prefab": "Assets/Project/AppData/Patch/105/Game/Model/Chara/C0610/Prefab/C0610_001.prefab",
+    "skeleton": "a9bc800986da0129e74c31b0aa25c0058c19a4055fde2087c6d694a387559557"
+  },
+  "marks": [],
+  "parts": [
+    {
+      "mode": "replace",
+      "slot": "LOC_T08",
+      "socket": "LOC_T08",
+      "address": "studio.prism",
+      "offset": [
+        0,
+        0.03,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "glow": {
+        "mask": "both",
+        "color": "60CED4",
+        "power": 2
+      }
+    },
+    {
+      "mode": "replace",
+      "slot": "LOC_T09",
+      "socket": "LOC_T09",
+      "address": "studio.prism",
+      "offset": [
+        0,
+        0.03,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "glow": {
+        "mask": "both",
+        "color": "60CED4",
+        "power": 2
+      }
+    }
+  ],
+  "transition": {
+    "ms": 1200,
+    "count": 10,
+    "shape": "nova",
+    "color": "60CED4",
+    "keys": [
+      [
+        30,
+        22,
+        -18,
+        70,
+        95,
+        90
+      ],
+      [
+        70,
+        10,
+        12,
+        120,
+        155,
+        240
+      ]
+    ]
+  }
+}
