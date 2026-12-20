@@ -12,12 +12,17 @@ using System.Windows.Threading;
 
 namespace Svs.ModManager {
     internal sealed partial class CrossGame {
-        static readonly string[] apps = { "282900","351710","353270","460120","571530","GMR","Riders","ActionU","MegaTag","1836860","Noire","VirtualStars","4GO","BLUS30701","BLUS30901","BLUS31150","PPSA02721","0100A9001C042000","01005A901EE3E000" };
+        static readonly string[] apps = { "282900","351710","353270","460120","571530","GMR","Riders","ActionU","MegaTag","1836860","Noire","VirtualStars","4GO","BLUS30701","BLUS30901","BLUS31150","PPSA02721","0100A9001C042000","01005A901EE3E000","SuperNeptuniaRPG","VIIR" };
         readonly Window w;
         bool converting;
         readonly string cli,pythonExe,gmrScript;
         static readonly string[] PsTitles={"Hyperdimension Neptunia (2010) · PS3","Hyperdimension Neptunia mk2 · PS3","Hyperdimension Neptunia Victory · PS3","Neptunia ReVerse · PS5","Neptunia Sisters VS Sisters · Switch","Hyperdimension Neptunia Unlimited · Switch"};
         static readonly int[] PsNormal={1,21,1,5,100,100}, PsHdd={1001,95,71,315,110,190};
+        static string DefaultPlayerAsset(int game,string slot){
+            string mesh=game==19?(slot=="normal"?"fighters/characters/neptune/neptune.skel":"fighters/characters/purpleheart/purple_heart.skel"):
+                slot=="normal"?"MODEL/CHARA/C001/C001.mdlx":slot=="hdd"?"MODEL/CHARA/C301/C301.mdlx":"MODEL/CHARA/C303/C303.mdlx";
+            return "@player/"+(game+1)+"/1/"+slot+"/"+mesh;
+        }
         static string PsModel(int game,bool hdd){
             if(game==18)return "Data/StreamingAssets/aa/Switch/chara_c"+(hdd?"0190":"0100")+"__qual_low_assets_all.bundle";
             if(game==17)return "Data/StreamingAssets/aa/Switch/chara_quality_low_c"+(hdd?"0110":"0100")+"_assets_all.bundle";
@@ -263,8 +268,8 @@ namespace Svs.ModManager {
             public void Classify(int game,HashSet<string> faces) {
                 string path=Name.Split('#')[0].Replace('\\','/').ToLowerInvariant();
                 string ext=Path.GetExtension(path);
-                bool image=ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
-                bool model=ext==".ism2" || ext==".tmd2" || ext==".tmd0" || ext==".mdl" ||
+                bool image=game==20 && ext==".tex" || ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
+                bool model=game==19 && IsSpine(this) || game==20 && ext==".mdlx" || ext==".ism2" || ext==".tmd2" || ext==".tmd0" || ext==".mdl" ||
                     (ext==".pssg" && Path.GetFileName(path).StartsWith("model")) ||
                     (ext==".prefab" && path.Contains("/model/")) ||
                     (game==12 && System.Text.RegularExpressions.Regex.IsMatch(path,@"^wep/([ng]\d\d)/[^/]+/[^/]+/\1wep\d\d_\d\d(?:_[lr])?\.uasset$")) ||
@@ -276,7 +281,7 @@ namespace Svs.ModManager {
                 // Some processor slots are zero bytes. Some accessories have only an ISM2
                 // header, name table and empty node list (100 bytes), without a mesh section.
                 EmptyModel=model && (Bytes=="0" || ext==".ism2" && Bytes=="100");
-                Picture=game<5 && image;
+                Picture=(game<5 || game>=19) && image;
                 if(image || ext==".gxt" || ext==".tex" || path.Contains("/texture") || path.Contains("/tex/")){
                     Kind=Group.Textures;Icon="\uEB9F";
                     Role=path.Contains("icon")?L("Значок","Icon"):path.Contains("picture/chara") || path.Contains("portrait") || path.Contains("status_")?L("Портрет","Portrait"):L("Текстура","Texture");
@@ -284,9 +289,9 @@ namespace Svs.ModManager {
                     Kind=Group.Video;Icon="\uE714";Role=L("Видеоролик","Video");
                 }else if(path.Contains("voice") || path.Contains("sound/") || path.Contains("bgm") || ext==".adx" || ext==".at3" || ext==".acb" || ext==".awb" || ext==".wav" || ext==".ogg"){
                     Kind=Group.Audio;Icon="\uE8D6";Role=path.Contains("bgm")?L("Музыка","Music"):path.Contains("voice")?L("Озвучка","Voice"):L("Звук","Audio");
-                }else if(path.Contains("facial") || path.Contains("motion") || path.StartsWith("mot/") || path.Contains("/mot/") || ext==".tmo2" || ext==".anim" || ext==".ismp" || ext==".anm"){
+                }else if(path.Contains("facial") || path.Contains("motion") || path.StartsWith("mot/") || path.Contains("/mot/") || ext==".tmo2" || ext==".mpk" || ext==".lip" || ext==".envelope" || ext==".anim" || ext==".ismp" || ext==".anm"){
                     Kind=Group.Animations;Icon="\uE768";Role=path.Contains("face") || path.Contains("facial")?L("Мимика","Facial animation"):L("Анимация","Animation");
-                }else if(path.Contains("database/") || path.Contains("database_db") || ext==".gbin"){
+                }else if(path.Contains("database/") || path.Contains("database_db") || ext==".gbin" || ext==".gstr" || game==19 && ext==".asset" || game==20 && ext==".csh"){
                     Kind=Group.Tables;Icon="\uE8A5";Role=path.Contains("charaplayer")?L("Герои и формы","Players and forms"):path.Contains("stitem")?L("Предметы","Items"):path.Contains("skill")?L("Навыки","Skills"):L("Таблица данных","Data table");
                 }else if(path.Contains("scenario") || path.Contains("script/") || path.Contains("event_talk")){
                     Kind=Group.Scripts;Icon="\uE8BD";Role=L("Сценарий","Script");
@@ -305,7 +310,11 @@ namespace Svs.ModManager {
                 }else {
                     Icon="\uE8A5";Role=L("Данные","Data")+(ext.Length>1 && ext.Length<12?" · "+ext.Substring(1).ToUpperInvariant():"");
                 }
-                if(model && Kind==Group.Other && !EmptyModel)Kind=Group.Models;
+                if(model && (Kind==Group.Other || game>=19) && !EmptyModel)Kind=Group.Models;
+                if(game==19 && IsSpine(this)){
+                    Include(Group.Animations);
+                    Role=L("Модель Spine · 2D","Spine model · 2D");
+                }
                 if(EmptyModel)Role=L("Без геометрии","No geometry");
                 SubjectGroup=Subject(path,game,faces,Kind,Hero!=null);
                 if(game==13 && path.StartsWith("3d/unit/") || path.Contains("chara")){
@@ -329,6 +338,25 @@ namespace Svs.ModManager {
         T E<T>(string id) where T:DependencyObject{return (T)w.FindName("Cross"+id);}
         Button B(string id){return E<Button>(id);}
         public static void Validate(string path,int game){
+            if(game==19){
+                var root=Path.Combine(path,"SuperNeptuniaRPG_Data");
+                var info=new FileInfo(Path.Combine(root,"app.info"));
+                if(!info.Exists || info.Length>1024 || !File.ReadAllLines(info.FullName).SequenceEqual(new[]{"Artisan Studios","Super Neptunia™ RPG"}) ||
+                   !File.Exists(Path.Combine(root,"resources.assets")) || !File.Exists(Path.Combine(root,"globalgamemanagers")) ||
+                   !File.Exists(Path.Combine(root,"StreamingAssets","skinned","neptune.default")))
+                    throw new InvalidDataException(L("Выберите папку Super Neptunia RPG, содержащую SuperNeptuniaRPG_Data.",
+                        "Select the Super Neptunia RPG folder containing SuperNeptuniaRPG_Data."));
+                return;
+            }
+            if(game==20){
+                var root=Path.Combine(path,"resource");
+                if(!File.Exists(Path.Combine(root,"masterWin64","GxArchivedFile051.dat")) ||
+                   !File.Exists(Path.Combine(root,"masterWin64","GxArchivedTable051.csh")) ||
+                   !File.Exists(Path.Combine(root,"finalizedWin64","SOUND","BGM00.xwb")))
+                    throw new InvalidDataException(L("Выберите папку Megadimension Neptunia VIIR, содержащую resource.",
+                        "Select the Megadimension Neptunia VIIR folder containing resource."));
+                return;
+            }
             if(game==18){
                 if(!File.Exists(Path.Combine(path,PsModel(game,false))) || !File.Exists(Path.Combine(path,PsModel(game,true))) ||
                     !File.Exists(Path.Combine(path,"Data/StreamingAssets/aa/Switch/database_dbcharaplayer__qual_high_assets_all.bundle")))
@@ -561,7 +589,7 @@ namespace Svs.ModManager {
                 gear.Visibility=Visibility.Collapsed;
                 pose.Text="0";motion.ItemsSource=null;
                 expressive.IsChecked=false;
-                bool faces=title.SelectedIndex<5 || title.SelectedIndex>=14 && title.SelectedIndex<=16;
+                bool faces=title.SelectedIndex<5 || title.SelectedIndex>=14 && title.SelectedIndex<=16 || title.SelectedIndex==20;
                 expressive.Visibility=pose.Visibility=E<TextBlock>("FaceTitle").Visibility=faces?Visibility.Visible:Visibility.Collapsed;
                 if(Player==null || Player.clips==null || slot.SelectedIndex<0)return;
                 var key=Player.forms.Keys.ElementAt(slot.SelectedIndex);
@@ -636,12 +664,12 @@ namespace Svs.ModManager {
             B("Neptune").Click+=delegate {
                 int game=title.SelectedIndex;
                 Func<int,string,GameAsset> form=(id,role)=>new GameAsset{
-                    asset=game>=13?PsModel(game,role=="hdd"):game==12?(role=="normal"?FourNormal:FourHdd):game==11?(role=="normal"?StarsNormal:StarsHdd):game==10?(role=="normal"?SdBase:SdHdd):game==9?Shinobi:game==8?(role=="normal"?School:Purple):game==7?(role=="normal"?"cos/n00c00.cat":"cos/g00c00.cat"):game==6?RiderAsset:game==5?MakerAsset(id):"model/chara/"+id.ToString("000")+"/002.ism2",role=role,modelId=id
+                    asset=game>=19?DefaultPlayerAsset(game,role):game>=13?PsModel(game,role=="hdd"):game==12?(role=="normal"?FourNormal:FourHdd):game==11?(role=="normal"?StarsNormal:StarsHdd):game==10?(role=="normal"?SdBase:SdHdd):game==9?Shinobi:game==8?(role=="normal"?School:Purple):game==7?(role=="normal"?"cos/n00c00.cat":"cos/g00c00.cat"):game==6?RiderAsset:game==5?MakerAsset(id):"model/chara/"+id.ToString("000")+"/002.ism2",role=role,modelId=id
                 };
                 string edition=game==12?"4 Goddesses Online":game==10?Noire:game==9?"Ninja Wars":game==8?"MegaTagmension":game==7?"Action Unleashed":game==6?"Riders VS Dogoos":game==5?"Game Maker REvolution":game==4?"Sega Hard Girls":title.SelectedItem.ToString();
                 var hero=new CatalogRecord{kind="hero",name="Нептун · "+edition,en="Neptune · "+edition,
-                    id=game>=13?(game==14?5:1):game==11?11:game==10?2:game>=7?0:game==4?2:1,prefab=form(game>=13?PsNormal[game-13]:game==12?0:game==11?510:game==10?2:game==8?3:game==7?0:game==6?101:game==5?100:game==2||game==3?1:5,"normal"),prefabVariants=game==6?new GameAsset[0]:game==3?
-                        new[]{form(301,"hdd"),form(303,"next")}:new[]{form(game>=13?PsHdd[game-13]:game==12?8:game==11?550:game==10?7:game==8?6:game==7?3:game==5?110:game>=2?301:315,"hdd")}};
+                    id=game>=13?(game==14?5:1):game==11?11:game==10?2:game>=7?0:game==4?2:1,prefab=form(game>=19?1:game>=13?PsNormal[game-13]:game==12?0:game==11?510:game==10?2:game==8?3:game==7?0:game==6?101:game==5?100:game==2||game==3?1:5,"normal"),prefabVariants=game==6?new GameAsset[0]:game==3 || game==20?
+                        new[]{form(301,"hdd"),form(303,"next")}:new[]{form(game==19?101:game>=13?PsHdd[game-13]:game==12?8:game==11?550:game==10?7:game==8?6:game==7?3:game==5?110:game>=2?301:315,"hdd")}};
                 if(game==9){
                     hero.name="Пурпурное Сердце · Ninja Wars";
                     hero.en="Purple Heart · Ninja Wars";
@@ -1004,7 +1032,7 @@ namespace Svs.ModManager {
                 info.Text=L("Сборка комплекта для мастера…","Building outfit for the wizard…");
                 try{
                     var options=new {slot=link.slot,targetPath=link.path,
-                        costume=game<=7 && link.kind=="costume"?link.id:0,fitting=fittingParts.Values.ToArray()};
+                        costume=(game<=7 || game==21) && link.kind=="costume"?link.id:0,fitting=fittingParts.Values.ToArray()};
                     await import(w,SourcePath(game),game,link.player,options);
                     Filter();
                 }catch(Exception ex){info.Text=ex.GetBaseException().Message;}
@@ -1025,6 +1053,8 @@ namespace Svs.ModManager {
                 var selected=ModelRecord(row,game,resource,Player,choices);
                 ModelPreview.ShowSource(w,python,Path.Combine(scripts,"rebirth_preview.py"),SourcePath(game),selected,cli);
             };
+            B("Spine").Content=L("Анимация Spine","Spine animation");
+            B("Spine").Click+=delegate{ShowSpine(list.SelectedItem as Row);};
             B("Curves").Content=L("Дорожки движения","Motion tracks");
             B("Curves").Click+=delegate{ShowCurves();};
             B("Clip").Content=L("Подобрать скелет","Find skeleton");
@@ -1070,7 +1100,7 @@ namespace Svs.ModManager {
                 B("Watch").Focus();
             };
             Action previewRow=delegate{
-                var button=B("Curves").Visibility==Visibility.Visible?B("Curves"):B("Data").Visibility==Visibility.Visible?B("Data"):B("Cell").Visibility==Visibility.Visible?B("Cell"):B("Media").Visibility==Visibility.Visible?B("Play"):B("Clip").Visibility==Visibility.Visible?B("Clip"):modelButton.Visibility==Visibility.Visible?modelButton:B("Picture");
+                var button=B("Spine").Visibility==Visibility.Visible?B("Spine"):B("Curves").Visibility==Visibility.Visible?B("Curves"):B("Data").Visibility==Visibility.Visible?B("Data"):B("Cell").Visibility==Visibility.Visible?B("Cell"):B("Media").Visibility==Visibility.Visible?B("Play"):B("Clip").Visibility==Visibility.Visible?B("Clip"):modelButton.Visibility==Visibility.Visible?modelButton:B("Picture");
                 if(button.Visibility==Visibility.Visible && button.IsEnabled)button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,button));
             };
             list.MouseDoubleClick+=delegate(object sender,System.Windows.Input.MouseButtonEventArgs e){
@@ -1096,6 +1126,7 @@ namespace Svs.ModManager {
             list.SelectionChanged+=delegate {
                 var row=list.SelectedItem as Row;
                 SaveRow(row);
+                B("Spine").Visibility=title.SelectedIndex==19 && sourceRows==null && IsSpine(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Curves").Visibility=CanReadCurves(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Clip").Visibility=row!=null && !row.Dlc && title.SelectedIndex<5 && sourceRows==null &&
                     System.Text.RegularExpressions.Regex.IsMatch(KeyPath(row),@"^model/chara/\d+/motion/\d{3,4}\.cl3$")?Visibility.Visible:Visibility.Collapsed;
@@ -1103,7 +1134,7 @@ namespace Svs.ModManager {
                 B("Copy").IsEnabled=row!=null;
                 B("Picture").IsEnabled=row!=null && row.Picture;
                 B("MediaPath").Visibility=Visibility.Collapsed;
-                B("Media").Visibility=row!=null && (sourceRows!=null || title.SelectedIndex<5 &&
+                B("Media").Visibility=row!=null && (sourceRows!=null || (title.SelectedIndex<5 || title.SelectedIndex==19) &&
                     System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"\.(acb|hca|adx|wav|ogg|usm|mp4|wmv|bik|bk2)$",System.Text.RegularExpressions.RegexOptions.IgnoreCase))?
                     Visibility.Visible:Visibility.Collapsed;
                 SelectStream(row);
@@ -1120,6 +1151,8 @@ namespace Svs.ModManager {
                         selectedGame==11?@"^Model/Map/Battle/btmap\d+\.pck/[^/]+\.mdl#0$":
                         selectedGame==14?@"^3D/Dungeon/\d{4}/\d{4}/(?:Model\d+|Collision)\.PSSG(?:#\d+)?$":
                         selectedGame==18?@"/low_map_\d{4}_\d{3}_finalizescene_scenes_all\.bundle(?:#\d+)?$":
+                        selectedGame==20?@"^levels/\d{3}/[^/]+\.unity$":
+                        selectedGame==21?@"^0(?:57|58|61|62)/MODEL(?:_L)?/(?:MAP|ROOM)/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl[x]?)#\d+$":
                         selectedGame==19?@"/map_\d{4}_\d{3}__qual_low_scenes_all\.bundle(?:#\d+)?$":null;
                     locationRow=selectionPattern!=null && System.Text.RegularExpressions.Regex.IsMatch(row.Name,selectionPattern,System.Text.RegularExpressions.RegexOptions.IgnoreCase);
                 }
@@ -1189,7 +1222,7 @@ namespace Svs.ModManager {
         }
         static bool Regular(string path){return (File.GetAttributes(path)&FileAttributes.ReparsePoint)==0;}
         internal static string[] SourceTitles(){
-            return new[]{"Re;Birth1","Re;Birth2","Re;Birth3","Megadimension Neptunia VII","Superdimension Neptune VS Sega Hard Girls","Neptunia Game Maker REvolution","Neptunia Riders VS Dogoos",ActionU,MegaTag,Ninja,Noire,Stars,FourTitle}.Concat(PsTitles).ToArray();
+            return new[]{"Re;Birth1","Re;Birth2","Re;Birth3","Megadimension Neptunia VII","Superdimension Neptune VS Sega Hard Girls","Neptunia Game Maker REvolution","Neptunia Riders VS Dogoos",ActionU,MegaTag,Ninja,Noire,Stars,FourTitle}.Concat(PsTitles).Concat(new[]{"Super Neptunia RPG","Megadimension Neptunia VIIR"}).ToArray();
         }
         static IEnumerable<string> Archives(string folder,CancellationToken token){
             token.ThrowIfCancellationRequested();
@@ -1201,10 +1234,10 @@ namespace Svs.ModManager {
         }
         Row[] ReadResources(string folder,CancellationToken token,int game){
             bool riders=game==6;
-            string product=game>=13?PsTitles[game-13]:game==12?FourTitle:game==11?Stars:game==10?Noire:game==9?Ninja:game==8?MegaTag:game==7?ActionU:riders?Riders:Maker;
-            string script=game==5?gmrScript:Path.Combine(Path.GetDirectoryName(gmrScript),riders?"riders.py":game>=13?"ps3_disc.py":game==12?"four_go.py":game==11?"virtual_stars.py":game==10?"noire.py":game==9?"ninja_wars.py":game==8?"megatag.py":"action_u.py");
+            string product=SourceTitles()[game];
+            string script=game==5?gmrScript:Path.Combine(Path.GetDirectoryName(gmrScript),riders?"riders.py":game==19?"super_rpg.py":game==20?"viir.py":game>=13?"ps3_disc.py":game==12?"four_go.py":game==11?"virtual_stars.py":game==10?"noire.py":game==9?"ninja_wars.py":game==8?"megatag.py":"action_u.py");
             var rows=new List<Row>();
-            var start=EditorRuntime.Command(pythonExe,script,StatusScreen.Argument(folder)+(game>=11?" "+StatusScreen.Argument(cli):"")+(game>=13?" "+(game+1):""));
+            var start=EditorRuntime.Command(pythonExe,script,StatusScreen.Argument(folder)+(game>=11?" "+StatusScreen.Argument(cli):"")+(game>=13 && game<19?" "+(game+1):""));
             using(var p=Process.Start(start))
             using(token.Register(delegate {try{if(!p.HasExited)p.Kill();}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}})){
                 var error=p.StandardError.ReadToEndAsync();
@@ -1216,6 +1249,11 @@ namespace Svs.ModManager {
                     string name=v[1];
                     if(game>=7){
                         string path=v[2];
+                        if(game>=19){
+                            rows.Add(new Row{Index=v[0],Name=name,Archive=path,Bytes=v[3],Stored="",Offset=v[4],Dlc=v[5]=="1",
+                                Id=apps[game]+"/"+path+"#"+v[0]});
+                            continue;
+                        }
                         if(game>=13){
                             string note=name.StartsWith(PsModel(game,false)+"#",StringComparison.Ordinal)?L("Нептун","Neptune"):
                                 name.StartsWith(PsModel(game,true)+"#",StringComparison.Ordinal)?L("Нептун · Пурпурное Сердце · HDD","Neptune · Purple Heart · HDD"):null;
@@ -1333,10 +1371,12 @@ namespace Svs.ModManager {
             B("People").IsEnabled=false;
             var columns=((GridView)list.View).Columns;
             columns[2].Header=game>=5 && game<=6?L("В пакете","Bundle size"):L("Размер","Size");
-            columns[3].Header=game==17?L("Блоки","Blocks"):game>=13?L("В архиве","Stored"):game>=7?L("Смещение","Offset"):game>=5?L("Зависимости","Dependencies"):L("В архиве","Stored");
+            columns[3].Header=game>=19?L("Смещение","Offset"):game==17?L("Блоки","Blocks"):game>=13?L("В архиве","Stored"):game>=7?L("Смещение","Offset"):game>=5?L("Зависимости","Dependencies"):L("В архиве","Stored");
             E<TextBlock>("Hint").Text=game>=4?L("Имя, путь или ID","Name, path or ID"):L("Путь, архив или ID","Path, archive or ID");
             B("Neptune").Content=game==9?"HDD · 3D":L("Нептун · 3D","Neptune · 3D");
-            B("Wizard").ToolTip=game>=13?L("Обе формы Нептун и портреты из выбранной игры. Голос, анимации и навыки из SvS. Сборщик встроен.",
+            B("Wizard").ToolTip=game==20?L("Обычная форма, HDD и NEXT. Выберите в списке героя, затем форму и движение.",
+                "Base, HDD and NEXT. Select a character, form and motion from the roster."):game==19?L("Двумерные персонажи Spine. Выберите форму и движение перед созданием проекта.",
+                "2D Spine characters. Choose a form and motion before creating the project."):game>=13?L("Обе формы Нептун и портреты из выбранной игры. Голос, анимации и навыки из SvS. Сборщик встроен.",
                 "Both Neptune forms and portraits from the selected game. Voice, animations and skills from SvS. Built-in packager."):game==12?L("Нептун и Пурпурное Сердце из 4GO. Голос, анимации и навыки из SvS. Сборщик встроен.",
                 "Neptune and Purple Heart from 4GO. Voice, animations and skills from SvS. Built-in packager."):game==11?L("Нептун и Пурпурное Сердце из Virtual Stars. Анимации, голос и навыки из SvS. Сборщик встроен.",
                 "Neptune and Purple Heart from Virtual Stars. SvS animations, voice and skills. Built-in packager."):game==10?L("Нептун и Пурпурное Сердце с комплектом Lost Purple. Сборщик встроен.",

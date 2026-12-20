@@ -114,7 +114,7 @@ def verify(store,assets,draft,forms,reports):
         result=[]
         for t,row in zip(table,rows):
             require(isinstance(row,dict) and row.get("skill")==t["skill"] and row.get("code")==t["code"] and
-                type(row.get("game")) is int and 1<=row["game"]<=19,"Skill / event")
+                type(row.get("game")) is int and 1<=row["game"]<=21,"Skill / event")
             item=dict(t,game=row["game"])
             if "motion" in row:
                 require(t["available"] and isinstance(row.get("clip"),str) and 0<len(row["clip"])<=256,"Motion")

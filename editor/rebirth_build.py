@@ -41,7 +41,7 @@ def png(image):
 def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect_rig=False,draft=None,track_report=None):
     mapping=(options or {}).get("boneMap")
     if inspect_rig or mapping is not None:
-        if source.game not in (1,2,3,4,5,8,9,10,14,15,16,17):
+        if source.game not in (1,2,3,4,5,8,9,10,14,15,16,17,21):
             raise ValueError("Unsupported skeleton")
         from rebirth_rig import layout
     images={}
@@ -53,7 +53,7 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
         from donor_people import resolve
         profile=resolve(source,int(person),collect,options)
         if options and options.get("slot") not in profile["forms"]:raise ValueError("Form")
-    elif source.game in (6,7,8,9,10,11,12,13,14,15,16,17,18,19):
+    elif 6 <= source.game <= 21:
         import game_maker_mesh
         if person is not None:
             from donor_people import selected_profile
@@ -62,11 +62,14 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
             profile,portraits=source.profile()
     else:
         profile=neptune(source,collect)
-    if (inspect_rig or mapping is not None or options and options.get("motion")) and options.get("slot") not in profile["forms"]:
+    if (inspect_rig or mapping is not None or options and options.get("motion")) and (options or {}).get("slot") not in profile["forms"]:
         raise ValueError("Motion form")
     if source.game in (6,7):
         import game_maker_gear
         game_maker_gear.select(source,profile,options)
+    if source.game==21 and options:
+        import viir_people
+        viir_people.select(source,profile,options)
     fit=(options or {}).get("fitting")
     moves={}
     if folder is not None and (options or {}).get("moves"):
@@ -79,7 +82,8 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
         slot=options["slot"]
         if slot not in profile["forms"] or not any(
             x["player"]==str(person) and x["slot"]==slot and x["path"]==options["targetPath"]
-            and x["kind"] in ("body","costume") and (x["id"] if x["kind"]=="costume" and source.game<=7 else 0)==options.get("costume",0)
+            and x["kind"] in ("body","costume") and (x["id"] if x["kind"]=="costume" and
+                (source.game<=7 or source.game==21) else 0)==options.get("costume",0)
             for x in catalogue(source)):
             raise ValueError("Outfit target")
     for kind,form in profile["forms"].items():
@@ -94,8 +98,12 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
             apply(source.game,view,images[kind],fit,bin_dir)
             if source.game in unity_sources:
                 game_maker_mesh.preview(view)  # Return to Unity coordinates before binding.
-        if source.game in (11,12,13,14,15,16,17,18,19):
-            if source.game==19:
+        if 11 <= source.game <= 21:
+            if source.game==21:
+                from viir_mesh import geometry as read_model,bind
+            elif source.game==20:
+                from super_rpg import geometry as read_model,bind
+            elif source.game==19:
                 from unlimited_switch import geometry as read_model,bind
             elif source.game==18:
                 from svs_switch import geometry as read_model,bind
@@ -113,6 +121,9 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
             if source.game in (15,16,17) and options and options.get("slot")==kind:
                 from donor_people import console_face
                 console_face(source,form,options,images[kind])
+            if source.game==21 and options and options.get("slot")==kind:
+                from viir_face import select as select_face
+                select_face(source,form,options,images[kind])
             if inspect_rig:return layout(view)
             spec,geometry,rig=bind_view(bind,form)
             profile["sources"]=list(source.sources.values())
@@ -234,7 +245,13 @@ def verify(folder,form):
 
 
 def open_donor(request,bin_dir,strict=False):
-    if request["game"]==19:
+    if request["game"]==21:
+        from viir import VIIR
+        source=VIIR(request["folder"],bin_dir/"svs-mod-manager.exe")
+    elif request["game"]==20:
+        from super_rpg import SuperRPG
+        source=SuperRPG(request["folder"])
+    elif request["game"]==19:
         from unlimited_switch import Unlimited
         source=Unlimited(request["folder"])
     elif request["game"]==18:
@@ -288,15 +305,15 @@ def import_project(game,bin_dir,request,projects):
     source=open_donor(request,bin_dir,True)
     store=projects/"Heroes"
     cache=store/"Rebirth"
-    edition={4:"Megadimension VII",5:"Sega Hard Girls",6:"Game Maker REvolution",7:"Riders VS Dogoos",8:"Action Unleashed",9:"MegaTagmension",10:"Ninja Wars",11:"Hyperdevotion Noire",12:"Virtual Stars",13:"4 Goddesses Online",14:"PS3 2010",15:"PS3 mk2",16:"PS3 Victory",17:"ReVerse PS5",18:"SvS Switch",19:"Unlimited Switch"}.get(source.game,f"Re;Birth{source.game}")
+    edition={4:"Megadimension VII",5:"Sega Hard Girls",6:"Game Maker REvolution",7:"Riders VS Dogoos",8:"Action Unleashed",9:"MegaTagmension",10:"Ninja Wars",11:"Hyperdevotion Noire",12:"Virtual Stars",13:"4 Goddesses Online",14:"PS3 2010",15:"PS3 mk2",16:"PS3 Victory",17:"ReVerse PS5",18:"SvS Switch",19:"Unlimited Switch",20:"Super Neptunia RPG",21:"Megadimension VIIR"}.get(source.game,f"Re;Birth{source.game}")
     name=tr("Нептун","Neptune")+" · "+edition
     number=next((i for i in [source.game+15,*range(15,100)] if not (store/f"{i}.svshero.json").exists()),None)
     draft=dict(format=1,build=BUILD,prototype=1,id=number,name=name,decorateModel=False,
                metal="C6D9FF",crystal="86EAF7",media={},rigs=[],
                description=tr("Нептун и Пурпурное Сердце","Neptune and Purple Heart")+" · "+edition+(" · NEXT Purple" if source.game==4 else ""))
-    if source.game in (8,9,11,12,13,14,15,16,17,18,19):
+    if 8 <= source.game <= 21 and source.game!=10:
         draft["name"]=tr("Нептун","Neptune")+" - "+edition
-        draft["description"]=tr("Нептун и Пурпурное Сердце","Neptune and Purple Heart")+" - "+edition
+        draft["description"]=tr("Нептун и Пурпурное Сердце","Neptune and Purple Heart")+" - "+edition+(" - NEXT Purple" if source.game==21 else "")
     if source.game==10:
         draft["name"]=tr("Нептун","Neptune")+" - Ninja Wars"
         draft["description"]=tr("Тело Нептун из SvS. Пурпурное Сердце и портреты из Ninja Wars.",
@@ -391,7 +408,7 @@ def import_project(game,bin_dir,request,projects):
         source_info=dict(app=profile["app"],version=profile.get("version"),playerId=profile.get("playerId"),sources=profile["sources"],forms={
             slot:dict(key=f["key"],target=f["target"],itemId=f["itemId"],modelId=f["modelId"])
             for slot,f in profile["forms"].items()})
-        if source.game in (11,12,13,14,15,16,17,18,19):
+        if 11 <= source.game <= 21:
             for k,form in profile["forms"].items():
                 source_info["forms"][k].update(entries=form["entries"],portrait=form["portrait"],
                                                scale=form["scale"],linkOffset=form["linkOffset"])

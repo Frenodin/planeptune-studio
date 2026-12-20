@@ -12,6 +12,7 @@ ARCHIVE=CONTENT+"Paks/"+TITLE+"-WindowsNoEditor.pak"
 NAME="BluePrint/Text/CharaNameTable.uasset"
 DATA="BluePrint/Chara/Table/CharaDataTable.uasset"
 ICONS="Town/CharacterIconTeble.uasset"
+LARGE_MESH="bg/Maps/map02/map02_stage3_mesh/map02_heri.uasset"
 
 
 def check(ok,what):
@@ -154,6 +155,7 @@ class FourGO:
         check(path in self.rows,path)
         index,pos,n,digest=self.rows[path]
         limit=576 if path.startswith('bg/Maps/') and path.endswith('.umap') else 32
+        if path==LARGE_MESH:limit=64
         check(0<n<=limit<<20,path)
         with self.pak.open("rb") as f:
             f.seek(pos)

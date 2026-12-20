@@ -53,7 +53,8 @@ namespace Svs.ModManager {
             public int levels {get;set;}
             public int alphaMin {get;set;}
             public int alphaMax {get;set;}
-            public string pixels {get;set;}
+            public int faces {get;set;}
+            public int layers {get;set;}
             internal byte[] bgra;
 
             internal static Level Embedded(string png){
@@ -95,15 +96,36 @@ namespace Svs.ModManager {
             using(var child=Process.Start(start))
             using(cancel.Register(delegate{try{if(!child.HasExited)child.Kill();}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}})){
                 var errors=child.StandardError.ReadToEndAsync();
-                var raw=child.StandardOutput.ReadToEnd();
-                child.WaitForExit();cancel.ThrowIfCancellationRequested();
-                if(child.ExitCode!=0)throw new InvalidDataException(errors.Result.Trim());
-                var data=new System.Web.Script.Serialization.JavaScriptSerializer{MaxJsonLength=100*1024*1024}.Deserialize<Level>(raw);
-                data.bgra=Convert.FromBase64String(data.pixels);
-                data.pixels=null;
-                if(data.width<1 || data.height<1 || (long)data.width*data.height*4!=data.bgra.Length ||
-                   data.levels<1 || data.levels>14)throw new InvalidDataException("RGBA");
-                return data;
+                try{
+                    using(var reader=new BinaryReader(child.StandardOutput.BaseStream)){
+                        if(reader.ReadUInt32()!=0x31584554)throw new InvalidDataException("TEX1");
+                        int size=reader.ReadInt32();
+                        if(size<2 || size>65536)throw new InvalidDataException("TEX1 header");
+                        var header=System.Text.Encoding.UTF8.GetString(reader.ReadBytes(size));
+                        var data=new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Level>(header);
+                        if(data.width<1 || data.height<1 || (long)data.width*data.height>40000000 ||
+                           data.levels<1 || data.levels>16 || data.layers<0 || data.layers>4096 ||
+                           (data.faces!=0 && data.faces!=6))throw new InvalidDataException("RGBA");
+                        data.bgra=new byte[data.width*data.height*4];
+                        for(int pos=0;pos<data.bgra.Length;){
+                            cancel.ThrowIfCancellationRequested();
+                            int got=reader.Read(data.bgra,pos,data.bgra.Length-pos);
+                            if(got==0)throw new EndOfStreamException("BGRA");
+                            pos+=got;
+                        }
+                        if(reader.BaseStream.ReadByte()!=-1)throw new InvalidDataException("TEX1 length");
+                        child.WaitForExit();cancel.ThrowIfCancellationRequested();
+                        if(child.ExitCode!=0)throw new InvalidDataException(errors.Result.Trim());
+                        return data;
+                    }
+                }catch(EndOfStreamException){
+                    child.WaitForExit();cancel.ThrowIfCancellationRequested();
+                    var message=errors.Result.Trim();
+                    if(message.Length>0)throw new InvalidDataException(message);
+                    throw;
+                }finally{
+                    try{if(!child.HasExited)child.Kill();}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}
+                }
             }
         }
 
@@ -114,7 +136,7 @@ namespace Svs.ModManager {
         sealed class Inspector {
             internal readonly Window window;
             readonly string python,script,folder,cli;
-            readonly ComboBox map,channel,level;
+            readonly ComboBox map,channel,level,layer;
             readonly ScrollViewer canvas;
             readonly Image image;
             readonly WrapPanel tools;
@@ -139,6 +161,8 @@ namespace Svs.ModManager {
                 window.MaxWidth=SystemParameters.WorkArea.Width;window.MaxHeight=SystemParameters.WorkArea.Height;
                 UI<TextBlock>("Title").Text=title;
                 map=UI<ComboBox>("Map");channel=UI<ComboBox>("Channel");level=UI<ComboBox>("Level");
+                layer=UI<ComboBox>("Layer");
+                AutomationProperties.SetName(layer,en?"Image or cube face":"Изображение или грань куба");
                 canvas=UI<ScrollViewer>("Canvas");image=UI<Image>("Image");tools=UI<WrapPanel>("Tools");
                 foreach(var name in new[]{"Map","Channel","Level","Size","Image","Back","Fit","Actual","In","Out","Background"})
                     AutomationProperties.SetAutomationId(UI<FrameworkElement>(name),"Texture"+name);
@@ -171,6 +195,7 @@ namespace Svs.ModManager {
                 window.Closed+=delegate{closed=true;if(loading!=null)loading.Cancel();if(painting!=null)painting.Cancel();};
                 window.Loaded+=delegate{Load(true);};
                 map.SelectionChanged+=delegate{Load(true);};
+                layer.SelectionChanged+=delegate{if(!updating && layer.SelectedIndex>=0)Load(true,true);};
                 level.SelectionChanged+=delegate{if(!updating && level.SelectedIndex>=0)Load(false);};
                 channel.SelectionChanged+=delegate{Paint();};
             }
@@ -190,13 +215,15 @@ namespace Svs.ModManager {
                     (data.alphaMin==255?(en?"Opaque":"Непрозрачная"):"A "+data.alphaMin+"–"+data.alphaMax)+"   ·   "+scale.ToString("P0");
             }
 
-            async void Load(bool first){
+            async void Load(bool first,bool changingLayer=false){
                 if(closed)return;
                 if(loading!=null)loading.Cancel();
                 if(painting!=null)painting.Cancel();
                 var request=loading=new CancellationTokenSource();
                 var chosen=(Map)map.SelectedItem;
                 int index=first?0:level.SelectedIndex;
+                int sub=first && !changingLayer?0:Math.Max(0,layer.SelectedIndex);
+                if(first && !changingLayer){layer.Visibility=Visibility.Collapsed;layer.Items.Clear();}
                 if(first){updating=true;level.Items.Clear();updating=false;auto=true;}
                 data=null;bitmap=null;image.Source=null;
                 tools.IsEnabled=false;
@@ -209,8 +236,8 @@ namespace Svs.ModManager {
                     Level loaded;
                     if(chosen.embedded!=null)loaded=await Task.Run(()=>Level.Embedded(chosen.embedded),request.Token);
                     else{
-                        var args=new[]{folder,cli,chosen.game.ToString(),chosen.archive,chosen.path,chosen.index.ToString(),index.ToString()};
-                        var start=EditorRuntime.Command(python,script,"--level "+String.Join(" ",Array.ConvertAll(args,StatusScreen.Argument)));
+                        var args=new[]{folder,cli,chosen.game.ToString(),chosen.archive,chosen.path,chosen.index.ToString(),index.ToString(),sub.ToString()};
+                        var start=EditorRuntime.Command(python,script,"--pixels "+String.Join(" ",Array.ConvertAll(args,StatusScreen.Argument)));
                         loaded=await Task.Run(()=>Read(start,request.Token),request.Token);
                     }
                     if(request.IsCancellationRequested)return;
@@ -218,6 +245,13 @@ namespace Svs.ModManager {
                     if(first){
                         updating=true;
                         try{
+                            if(!changingLayer && (data.layers>1 || data.faces==6)){
+                                if(data.faces==6){
+                                    foreach(var axis in new[]{"+X","−X","+Y","−Y","+Z","−Z"})layer.Items.Add(axis);
+                                }else for(int i=1;i<=data.layers;i++)layer.Items.Add((en?"Image ":"Кадр ")+i);
+                                layer.SelectedIndex=0;
+                                layer.Visibility=Visibility.Visible;
+                            }
                             for(int i=0;i<data.levels;i++)level.Items.Add("Mip "+i+"  ·  "+Math.Max(1,data.width>>i)+" × "+Math.Max(1,data.height>>i));
                             level.SelectedIndex=0;
                         }finally{updating=false;}

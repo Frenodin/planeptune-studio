@@ -22,7 +22,8 @@ namespace Svs.ModManager {
         }
 
         async Task<MaterialSlot[]> ReadSlots(Row row,int game,CancellationToken cancel){
-            if(!(game<=5 || game>=15 && game<=17) || !KeyPath(row).EndsWith(".ism2") || row.EmptyModel)
+            bool special=game==20 && IsSpine(row) || game==21 && (KeyPath(row).EndsWith(".mdl") || KeyPath(row).EndsWith(".mdlx"));
+            if(!special && (!(game<=5 || game>=15 && game<=17) || !KeyPath(row).EndsWith(".ism2")) || row.EmptyModel)
                 return new MaterialSlot[0];
             return await ReadIndexed<MaterialSlot[]>(row,game,cancel,"donor_links.py");
         }

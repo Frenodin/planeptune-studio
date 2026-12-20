@@ -118,7 +118,7 @@ namespace Svs.ModManager {
         void QueueImages(){
             imageGeneration++;
             imageTimer.Stop();
-            if(rows!=null && sourceRows==null && title.SelectedIndex<5 && w.IsVisible)imageTimer.Start();
+            if(rows!=null && sourceRows==null && w.IsVisible)imageTimer.Start();
         }
         IEnumerable<Row> VisibleImages(){
             // The virtualized GridView scrolls in rows. Inspect only realized containers in the viewport.
@@ -142,7 +142,7 @@ namespace Svs.ModManager {
             hint.Text=L("Миниатюра","Preview")+"   ·   "+largeImage.PixelWidth+" × "+largeImage.PixelHeight;
         }
         async void FetchVisible(){
-            if(fetching || rows==null || sourceRows!=null || title.SelectedIndex>=5 || !w.IsVisible)return;
+            if(fetching || rows==null || sourceRows!=null || !w.IsVisible)return;
             int version=imageGeneration;
             fetching=true;
             try{

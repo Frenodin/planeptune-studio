@@ -5,6 +5,10 @@ import struct
 
 def enemy_models(source):
     n=source.game
+    if n==20:return set()  # Named enemies have their own fighters/enemies/ path.
+    if n==21:
+        from viir import enemy_models as viir_enemies
+        return viir_enemies(source)
     if n in (6,7,18,19):
         if n==18:
             from svs_switch import DB

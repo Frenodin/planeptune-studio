@@ -15,6 +15,29 @@ from unlimited_switch import Unlimited,palette
 
 
 class ImportTests(unittest.TestCase):
+    def test_texture_stream_bgra_and_last_chunk(self):
+        import json
+        from donor_image import write_level
+        im=Image.new("RGBA",(5,257),(255,2,1,39))
+        im.putpixel((4,256),(13,14,15,16))
+        meta={"width":5,"height":257,"codec":"試験","levels":1}
+        stream=io.BytesIO()
+        write_level(stream,meta,im)
+        stream.seek(0)
+        tag,size=struct.unpack("<4sI",stream.read(8))
+        self.assertEqual(tag,b"TEX1")
+        self.assertEqual(json.loads(stream.read(size)),meta)
+        self.assertEqual(stream.read(),bytes([1,2,255,39])*1284+bytes([15,14,13,16]))
+        for value in (float("nan"),"a"*65537):
+            with self.assertRaises(ValueError):
+                write_level(io.BytesIO(),dict(meta,codec=value),im)
+
+    def test_texture_rejects_mismatched_selection(self):
+        from donor_image import indexed_image
+        for game,level,layer in [(20,0,1),(21,-1,0),(21,16,0),(21,0,-1),(21,0,4096)]:
+            with self.subTest(game=game,level=level,layer=layer),self.assertRaises(ValueError):
+                indexed_image(SimpleNamespace(game=21),game,"pack","entry",3,level,{},layer)
+
     def test_awb_ranges(self):
         from donor_streams import awb
         raw=struct.pack("<4s4BIHHHII",b"AFS2",2,4,2,0,1,16,0,42,26,38)+bytes(12)

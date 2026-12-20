@@ -26,7 +26,7 @@ namespace Svs.ModManager {
                 case Group.Quests:return L("Квесты","Quests");
                 case Group.Maps:return L("Локации","Locations");
                 case Group.Effects:return L("Эффекты","Effects");
-                case Group.Models:return L("3D-модели","3D models");
+                case Group.Models:return L("Модели 2D и 3D","2D and 3D models");
                 case Group.Textures:return L("Текстуры","Textures");
                 case Group.Animations:return L("Анимации","Animations");
                 case Group.Audio:return L("Звук","Audio");
@@ -47,6 +47,23 @@ namespace Svs.ModManager {
         static readonly Regex unitPath=new Regex(@"^3d/unit/(\d+)(?:_|/)",RegexOptions.Compiled);
         static bool GearGroup(Group g){return g==Group.Accessories || g==Group.Outfits || g==Group.Processors;}
         static Group Subject(string path,int game,HashSet<string> faces,Group kind,bool hero){
+            if(game==19){
+                if(path.StartsWith("levels/") || path.StartsWith("data/scenes/"))return Group.Maps;
+                if(path.StartsWith("effects/"))return Group.Effects;
+                if(path.StartsWith("fighters/enemies/") || path.Contains("/enemies/"))return Group.Enemies;
+                if(path.StartsWith("fighters/characters/") || path.Contains("/characterprofiles/"))return Group.Characters;
+                if(path.Contains("/quests/") || path.Contains("/quest"))return Group.Quests;
+                if(path.Contains("/cutscenes/"))return Group.Scripts;
+                if(path.Contains("/skills/") || path.Contains("passiveskill"))return Group.Skills;
+                if(path.Contains("/items/"))return Group.Items;
+            }
+            if(game==20){
+                if(path.Contains("/room/") || path.Contains("/map/"))return Group.Maps;
+                if(path.Contains("/skill/"))return Group.Skills;
+                if(path.Contains("/script/"))return Group.Scripts;
+                if(path.Contains("/weapon/"))return Group.Weapons;
+                if(path.Contains("/chara/") || path.Contains("/motion/c0"))return Group.Characters;
+            }
             if(path.Contains("weapon") || path.StartsWith("wep/") || path.Contains("/wep/") ||
                (game==8 && embeddedWeapon.IsMatch(path)))return Group.Weapons;
             var slot=attachment.Match(path);
@@ -105,7 +122,7 @@ namespace Svs.ModManager {
             }
             foreach(var r in entries){
                 cancel.ThrowIfCancellationRequested();
-                r.StoredIsSize=game<5 || game>=13;
+                r.StoredIsSize=game<5 || game>=13 && game<19;
                 r.Classify(game,faces);
             }
         }

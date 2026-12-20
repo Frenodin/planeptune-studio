@@ -138,6 +138,9 @@ def action_set(source,form,selected):
 
 def catalogue(source):
     # Preserve all owners and all colour variants of a shared model.
+    if source.game==21:
+        from viir_people import catalogue as viir_catalogue
+        return viir_catalogue(source)
     links=[]
     actions=action_parts(source) if source.game in (8,9,10,13) else {}
     sd=sd_weapons(source) if source.game==11 else {}
@@ -271,6 +274,9 @@ def assemble(source,person,slot,options=None,selected=None):
     """Only preview uses the game's default outfit. Project load/save remains explicit."""
     n=source.game
     if n<=5:return rebirth_set(source,person,slot,options)
+    if n==21:
+        from viir_mesh import assemble as viir_assemble
+        return viir_assemble(source,person,slot,options,selected)
     from donor_people import selected_profile
     if n in (6,7):
         from game_maker_mesh import geometry
@@ -293,6 +299,7 @@ def assemble(source,person,slot,options=None,selected=None):
     else:
         p,_=selected_profile(source,person,False)
         if n in (18,19):from svs_switch import geometry
+        elif n==20:from super_rpg import geometry
         elif n==14:from ps3_mesh import geometry
         elif n==13:from four_go_mesh import geometry
         elif n==12:from virtual_stars_mesh import geometry

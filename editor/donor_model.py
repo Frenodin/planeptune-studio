@@ -184,7 +184,7 @@ def preview_file(root, reader, asset):
     _,game,index,encoded,name=asset.split("/",4)
     game,index=int(game),int(index)
     archive=base64.b64decode(encoded,altchars=b"-_",validate=True).decode("utf8")
-    check(1<=game<=19 and all(k and not set(k.replace("\\","/").split("/")) & {"",".",".."}
+    check(1<=game<=21 and all(k and not set(k.replace("\\","/").split("/")) & {"",".",".."}
                               and ":" not in k for k in (archive,name)),"model path")
     source=open_donor(dict(game=game,folder=root),Path(reader).parent)
     if game<=5 or game in (15,16,17):
@@ -307,6 +307,12 @@ def tmd(source,path,archive,ordinal):
 
 def other(source,archive,name,index):
     game=source.game
+    if game==20:
+        from super_rpg import preview
+        return preview(source,archive,name,index)
+    if game==21:
+        from viir_mesh import preview
+        return preview(source,archive,name,index)
     path,sep,number=name.rpartition("#")
     if not sep:path=name
     ordinal=int(number) if sep else 0

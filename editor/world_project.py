@@ -15,6 +15,12 @@ from donor_world import check,collect,encode,open_scene,DiscMap,np
 
 
 def location(source,asset):
+    if source.game==20:
+        from super_rpg import cells
+        return cells(source,asset)
+    if source.game==21:
+        from viir_world import cells
+        return cells(source,asset)
     if source.game==13:
         from four_world import cells
         return cells(source,asset)

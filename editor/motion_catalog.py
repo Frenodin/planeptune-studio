@@ -18,11 +18,15 @@ def indexed_paths(source):
 
 
 def choices(source,rows):
+    if source.game==20:
+        import super_rpg
+        return super_rpg.choices(source,rows)
     if source.game in UNITY:
         import unity_motion
         return unity_motion.choices(source,rows)
-    if source.game in (8,9,10,11,12,13,14):
-        if source.game==14:from pssg_motion import entries
+    if source.game in (8,9,10,11,12,13,14,21):
+        if source.game==21:from viir_motion import entries
+        elif source.game==14:from pssg_motion import entries
         elif source.game==12:from virtual_stars_motion import entries
         elif source.game==13:from four_go_motion import entries
         elif source.game==11:from sd_motion import entries
@@ -30,6 +34,9 @@ def choices(source,rows):
         for row in rows:
             options={k:[i for i,_ in entries(source,f)] for k,f in row["forms"].items()}
             if any(options.values()):row["clips"]=options
+        if source.game==21:
+            from viir_people import choices as viir_choices
+            return viir_choices(source,rows)
         return rows
     if source.game not in GAMES:return rows
     paths=indexed_paths(source)
@@ -43,8 +50,10 @@ def build_motion(source,form,view,target,selection,animation):
     if source.game in UNITY:
         import unity_motion
         return unity_motion.build_motion(source,form,selection,animation)
-    if source.game in (8,9,10,11,12,13,14):
-        if source.game==14:from pssg_motion import build_motion as build
+    if source.game in (8,9,10,11,12,13,14,20,21):
+        if source.game==20:from super_rpg import build_motion as build
+        elif source.game==21:from viir_motion import build_motion as build
+        elif source.game==14:from pssg_motion import build_motion as build
         elif source.game==12:from virtual_stars_motion import build_motion as build
         elif source.game==13:from four_go_motion import build_motion as build
         elif source.game==11:from sd_motion import build_motion as build

@@ -7,14 +7,45 @@ import sys
 from pathlib import Path
 
 
+def source_for(root, cli, game):
+    if 1 <= game <= 5:
+        from rebirth import Install
+        return Install(cli, root)
+    from rebirth_build import open_donor
+    return open_donor(dict(game=game,folder=root), Path(cli).parent)
+
+
 def preview(root, cli, game, archive, name, index):
-    from rebirth import Install
-    if not 1 <= game <= 5:
-        raise ValueError("DW_PACK")
-    return render(Install(cli, root), game, archive, name, index, 512)
+    return render(source_for(root, cli, game), game, archive, name, index, 512)
+
+
+def indexed_image(source, game, archive, name, index, level, info, layer=0):
+    if source.game!=game or not 0<=level<16 or not 0<=layer<4096:
+        raise ValueError("Image identity")
+    if game==20:
+        from super_rpg import image
+        if layer:raise ValueError("Sprite layer")
+        return image(source,archive,name,index,level,info)
+    if game==21:
+        from viir import image
+        if layer:
+            from viir_image import texture
+            i,j,_=source.resolve(archive,name,index,("tex",))
+            return texture(source.read(i,j,"tex"),level=level,info=info,face=layer)
+        return image(source,archive,name,index,level,info)
+    raise ValueError("Image source")
+
+
+def thumbnail(img,pixels):
+    img.thumbnail((pixels,pixels))
+    buf=io.BytesIO()
+    img.save(buf,"PNG")
+    return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
 def render(source, game, archive, name, index, pixels):
+    if game>5:
+        return thumbnail(indexed_image(source,game,archive,name,index,0,{}),pixels)
     entry = source.choose(name, archive)
     if source.game != game or entry.index != index or entry.size > 64*1024*1024:
         raise ValueError("ID / 64 MB")
@@ -42,10 +73,7 @@ def decode(data, game, name, pixels=512, *, level=0, info=None):
         if level:raise ValueError("Image level")
         if info is not None:info.update(levels=1,codec=img.format)
     if info is not None:return img
-    img.thumbnail((pixels, pixels))
-    buf=io.BytesIO()
-    img.save(buf,"PNG")
-    return base64.b64encode(buf.getvalue()).decode("ascii")
+    return thumbnail(img,pixels)
 
 
 def material_maps(source, archive, path, refs=()):
@@ -75,24 +103,41 @@ def material_maps(source, archive, path, refs=()):
     return result
 
 
-def inspect_level(source,game,archive,name,index,level):
-    entry=source.choose(name,archive)
-    if source.game!=game or entry.index!=index or entry.size>64*1024*1024:
-        raise ValueError("ID / 64 MB")
-    data=source.read(entry)
+def level_image(source,game,archive,name,index,level,layer=0):
     meta={}
-    img=decode(data,game,name,level=level,info=meta)
-    img=img.convert("RGBA")
+    if game>5:
+        img=indexed_image(source,game,archive,name,index,level,meta,layer)
+    else:
+        entry=source.choose(name,archive)
+        if source.game!=game or entry.index!=index or entry.size>64*1024*1024 or layer:
+            raise ValueError("ID / 64 MB")
+        data=source.read(entry)
+        img=decode(data,game,name,level=level,info=meta)
+    if img.width*img.height>40000000:
+        raise ValueError("40 MP")
+    if img.mode!="RGBA":img=img.convert("RGBA")
     low,high=img.getchannel("A").getextrema()
-    return dict(meta,width=img.width,height=img.height,alphaMin=low,alphaMax=high,
-                pixels=base64.b64encode(img.tobytes("raw","BGRA")).decode("ascii"))
+    return dict(meta,width=img.width,height=img.height,alphaMin=low,alphaMax=high),img
+
+
+def inspect_level(source,game,archive,name,index,level,layer=0):
+    meta,img=level_image(source,game,archive,name,index,level,layer)
+    return dict(meta,pixels=base64.b64encode(img.tobytes("raw","BGRA")).decode("ascii"))
+
+
+def write_level(stream,meta,img):
+    """Length-prefixed metadata and BGRA rows. Avoid two giant base64 copies."""
+    header=json.dumps(meta,allow_nan=False,separators=(",",":")).encode("utf8")
+    if len(header)>65536:raise ValueError("Texture header")
+    stream.write(struct.pack("<4sI",b"TEX1",len(header)))
+    stream.write(header)
+    for y in range(0,img.height,128):
+        tile=img.crop((0,y,img.width,min(img.height,y+128)))
+        stream.write(tile.tobytes("raw","BGRA"))
 
 
 def serve(root, cli, game, commands, output):
-    from rebirth import Install
-    if not 1 <= game <= 5:
-        raise ValueError("DW_PACK")
-    source = Install(cli, root)
+    source = source_for(root,cli,game)
     for line in commands:
         try:
             request = json.loads(line)
@@ -108,11 +153,12 @@ def serve(root, cli, game, commands, output):
 
 
 if __name__=="__main__":
-    if sys.argv[1]=="--level":
-        from rebirth import Install
-        root,cli,game,archive,name,index,level=sys.argv[2:]
+    if sys.argv[1] in ("--level","--pixels"):
+        root,cli,game,archive,name,index,level,*layer=sys.argv[2:]
         try:
-            print(json.dumps(inspect_level(Install(cli,root),int(game),archive,name,int(index),int(level))))
+            args=(source_for(root,cli,int(game)),int(game),archive,name,int(index),int(level),*map(int,layer))
+            if sys.argv[1]=="--pixels":write_level(sys.stdout.buffer,*level_image(*args))
+            else:print(json.dumps(inspect_level(*args)))
         except (ValueError,OSError,KeyError,struct.error) as error:
             raise SystemExit(str(error))
         raise SystemExit

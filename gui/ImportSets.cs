@@ -43,7 +43,7 @@ namespace Svs.ModManager {
             }
             public string Asset(int game,int[] choices=null){
                 string options="";
-                if(slot=="normal" && game<=7 && ((id>0 && kind!="body") || choices!=null)){
+                if(slot=="normal" && (game<=7 || game==21) && ((id>0 && kind!="body") || choices!=null)){
                     var gear=choices==null?new int[3]:(int[])choices.Clone();
                     if(kind=="costume")gear[0]=id;
                     if(kind=="accessory")gear[1]=id;
@@ -96,7 +96,7 @@ namespace Svs.ModManager {
                 if(r.Dlc || (r.Kind!=Group.Models && game!=17 && game!=18))continue;
                 string path=r.Name.Split('#')[0].Replace('\\','/');
                 int archiveId=0;
-                if(game==11 && path.Length>4){
+                if((game==11 || game==20) && path.Length>4){
                     if(!Int32.TryParse(path.Substring(0,3),out archiveId))continue;
                     path=path.Substring(4);
                 }

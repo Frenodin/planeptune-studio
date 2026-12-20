@@ -286,6 +286,8 @@ namespace Svs.ModManager {
             if(row==null){QueueImages();return;}
             E<ScrollViewer>("PreviewScroll").ScrollToHome();
             if(row.Picture){hint.Text=L("Загружается изображение…","Loading image…");RestorePreview(row);}
+            else if(B("Spine").Visibility==Visibility.Visible)hint.Text=L("Откройте анимацию, чтобы выбрать движение и внешний вид персонажа.","Open the animation to choose a clip and a skin.");
+            else if(B("Curves").Visibility==Visibility.Visible)hint.Text=L("Двойной щелчок откроет график движения, кадры и ключи.","Double-click to inspect curves, frames and key values.");
             else if(row.MorphTable)hint.Text=L("Здесь хранятся названия и веса мимики. Откройте таблицу двойным щелчком.","This bundle contains expression names and weights. Double-click to view the table.");
             else if(row.NodesOnly)hint.Text=L("Двойной щелчок откроет узлы и их параметры.","Double-click to inspect the nodes and their properties.");
             else if(B("Data").Visibility==Visibility.Visible)hint.Text=L("Поля и команды доступны только для чтения.","Read-only fields and commands.");

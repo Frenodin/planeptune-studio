@@ -80,6 +80,10 @@ def from_disc(s,k):
 
 
 def entries(s,root,g,only=None):
+    if g==20:
+        from super_rpg import media
+        yield from media(s,only)
+        return
     if g in range(14,18):
         for k in s.archives:
             if k.lower() in ("movie","sound","game","game2") and (only is None or k==only):
@@ -108,7 +112,9 @@ def entries(s,root,g,only=None):
                 rows=list(cpk(part,size))
             for i,name,offset,n in rows:yield Entry(k,name,i,n,None,lo+offset,"switch")
         return
-    for p in sorted(root.rglob("*"),key=lambda x:x.as_posix().lower()):
+    if g==21:root=s.root
+    search=root/"finalizedWin64" if g==21 else root
+    for p in sorted(search.rglob("*"),key=lambda x:x.as_posix().lower()):
         ext=p.suffix.lower()
         if ext not in MOVIES.keys()|AUDIO|{".cpk",".pck",".awb",".wwb",".xwb"} or not p.is_file():continue
         k=p.relative_to(root).as_posix()
@@ -138,13 +144,20 @@ def entries(s,root,g,only=None):
         elif ext in AUDIO|MOVIES.keys():
             if ext==".acb" and p.with_suffix(".awb").exists():continue
             yield Entry(k,p.name,0,size,p)
+    if g==21:
+        from viir_media import entries as embedded
+        yield from embedded(s,only)
     if g in (6,7) and (only is None or only=="Unity"):
         for i,k in enumerate(sorted(s.ids)):
             if k.lower().endswith(".acb.bytes"):yield Entry("Unity",k,i,0,None,0,"unity")
 
 
 def blocks(s,r):
-    if r.method=="xwb":
+    if r.method in ("rpg","viir"):
+        if r.method=="rpg":from super_rpg import audio
+        else:from viir_media import audio
+        yield audio(s,r)
+    elif r.method=="xwb":
         from donor_media import xwb
         yield xwb(r.path,r.index)
     elif r.method=="unity":
@@ -191,7 +204,7 @@ def movie(s,r,dest,label,ext):
 
 def transfer(root,cli,g,archive,name,index,dest,track):
     from rebirth_build import open_donor
-    check(g in range(6,20),"Source")
+    check(g in range(6,22),"Source")
     source=open_donor(dict(game=g,folder=root),cli.parent)
     if archive=="@banks":return dict(clips=[r.record() for r in entries(source,root,g)])
     return extract(source,root,g,archive,name,index,dest,track)

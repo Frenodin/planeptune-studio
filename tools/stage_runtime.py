@@ -12,6 +12,13 @@ COMPILED = {"Planeptune Studio.exe", "Planeptune Studio.exe.config", "svs-mod-ma
 # List them explicitly so tests, local probes and game data stay out of packages.
 IMPORT_MODULES = (
     "donor_cl3", "donor_gbin", "donor_ps3_tables", "donor_stcm", "motion_channels",
+    "donor_structured", "donor_unity_data", "donor_cri_data", "donor_ue_data",
+    "donor_legacy_data", "donor_action_data",
+    "super_rpg", "super_rpg_atlas", "super_rpg_audio", "super_rpg_data", "super_rpg_json",
+    "super_rpg_model", "super_rpg_playback", "super_rpg_pose", "super_rpg_render",
+    "super_rpg_spine", "super_rpg_world",
+    "viir", "viir_data", "viir_face", "viir_image", "viir_material", "viir_media", "viir_mesh",
+    "viir_motion", "viir_names", "viir_people", "viir_world", "viir_gear", "viir_layout",
 )
 
 

@@ -176,6 +176,7 @@ try {
     $sources += Join-Path $PSScriptRoot 'ImportMedia.cs'
     $sources += Join-Path $PSScriptRoot 'ImportData.cs'
     $sources += Join-Path $PSScriptRoot 'ImportCurves.cs'
+    $sources += Join-Path $PSScriptRoot 'ImportSpine.cs'
     $sources += Join-Path $PSScriptRoot 'CatalogExtensions.cs'
     $sources += Join-Path $PSScriptRoot 'EditorModules.cs'
     $sources += Join-Path $PSScriptRoot '../SDK/Extensions/StudioExtension.cs'

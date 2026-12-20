@@ -284,7 +284,7 @@ public sealed partial class HeroSkins : MonoBehaviour {
                     }
                 }
                 sd=own.ContainsKey("RB_NoireSD");
-                if(sd || own.ContainsKey("RB_VirtualStars") || own.ContainsKey("RB_FourGO")){
+                if(sd || own.ContainsKey("RB_VirtualStars") || own.ContainsKey("RB_FourGO") || own.ContainsKey("RB_VIIR")){
                     // Keep the native wings and hair accessories of the imported model.
                     foreach(var part in root.GetComponentsInChildren<Renderer>(true))
                         if(!part.forceRenderingOff && PrototypeArmor(part.transform,root.transform,true))hidden.Add(part);

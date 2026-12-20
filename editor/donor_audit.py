@@ -19,9 +19,11 @@ def kind(game, name):
     """Match CrossGame.Row.Classify, keeping empty records for a separate count."""
     path = name.split("#")[0].replace("\\", "/").lower()
     ext = path.rsplit(".", 1)[-1]
-    if ext in ("tid", "png", "jpg", "bmp", "dds"):
+    if ext in ("tid", "png", "jpg", "bmp", "dds") or game==21 and ext=="tex":
         return "texture"
     if (ext in ("ism2", "tmd2", "tmd0", "mdl")
+        or game==21 and ext=="mdlx"
+        or game==20 and (ext=="skel" or ext=="json" and path.startswith("effects/"))
         or ext == "pssg" and path.rsplit("/", 1)[-1].startswith("model")
         or ext == "prefab" and "/model/" in path
         or game == 13 and (re.fullmatch(r"wep/([ng]\d\d)/[^/]+/[^/]+/\1wep\d\d_\d\d(?:_[lr])?\.uasset", path)
@@ -53,7 +55,7 @@ def inventory(source):
 def preview(source, row):
     from donor_model import ism, other
     category, archive, index, name, size = row
-    if category != "model" or source.game not in range(1, 20):
+    if category != "model" or source.game not in range(1, 22):
         raise ValueError("Invalid model selection")
     reader = ism if source.game <= 5 or source.game in (15, 16, 17) else other
     return reader(source, archive, name, index)

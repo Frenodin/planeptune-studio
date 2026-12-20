@@ -17,7 +17,7 @@ namespace Svs.ModManager {
         readonly Dictionary<string,FittedPart> fittingParts=new Dictionary<string,FittedPart>();
         static string FitKind(ModelLink m,int game){
             if(m.kind=="weapon" || m.kind=="accessory")return m.kind;
-            if(m.slot=="normal" && (m.kind=="costume" || m.kind=="body" && m.id>0) && game<=7)return "costume";
+            if(m.slot=="normal" && (m.kind=="costume" || m.kind=="body" && m.id>0) && (game<=7 || game==21))return "costume";
             return null;
         }
         static bool FitTarget(ModelLink m){return m.kind=="body" || m.kind=="costume";}

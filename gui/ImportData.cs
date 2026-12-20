@@ -41,6 +41,16 @@ namespace Svs.ModManager {
             if(row==null || sourceRows!=null)return false;
             if(row.NodesOnly)return true;
             string path=KeyPath(row);
+            if(game==6 || game==7)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|csv|bytes|json|playable|controller|overridecontroller|spriteatlas)$");
+            if(game==8 || game==9)return path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
+                path.EndsWith(".cat/5") || path.EndsWith(".cat/11") || path=="bootstrap/bootstrap.cat/9" ||
+                (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
+                    path=="text/text.cat/9" || path.StartsWith("dlc/") && path.EndsWith("_cos_name.cat/9"))) ||
+                (game==9 && path=="bootstrap/text.cat/9");
+            if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
+            if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
+            if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
+            if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|nodes|anm|lip|envelope)$");
             if(!(game<=5 || game==12 || game>=14 && game<=17))return false;
             return path.EndsWith(".gbin") || path.EndsWith(".gstr") || path.EndsWith(".cl3") ||
                 game!=12 && (path.EndsWith("/main.dat") || path=="main.dat" || path.EndsWith(".stcm2"));

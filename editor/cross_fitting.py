@@ -129,7 +129,7 @@ def apply(game,view,images,items,tools):
     # Normalize order so repinning the same parts reuses the same asset.
     for item in sorted(items,key=lambda i:KINDS.index(i["kind"])):
         n,folder,kind=item["game"],item["folder"],item["kind"]
-        require(type(n)==int and 1<=n<=19 and kind in KINDS and kind not in seen,
+        require(type(n)==int and (1<=n<=19 or n==21) and kind in KINDS and kind not in seen,
                 "Недопустимый источник или повтор детали.","Invalid source or duplicate slot.")
         seen.add(kind)
         if (n,folder) not in loaded:
@@ -141,7 +141,7 @@ def apply(game,view,images,items,tools):
         require(link and (link["kind"]==kind or (kind=="costume" and link["kind"]=="body" and link["id"]>0)),
                 "Выбранная деталь не найдена в каталоге.","Selected part not found in the catalog.")
         options={"slot":link["slot"]}
-        if n<=7 and link["id"]:options[kind]=link["id"]
+        if (n<=7 or n==21) and link["id"]:options[kind]=link["id"]
         mesh,tex,_=assemble(source,link["player"],link["slot"],options,link["path"])
         replace(view,images,game,mesh,tex,n,kind)
         labels.append(item["title"])
@@ -155,7 +155,7 @@ def recipe(data,forms):
         raise ValueError("Outfit / model SHA-256")
     def origin(item):
         game=item["game"]
-        if type(game)!=int or not 1<=game<=19:raise ValueError("Outfit source")
+        if type(game)!=int or not (1<=game<=19 or game==21):raise ValueError("Outfit source")
         result=dict(game=game)
         for key in ("slot","player","path"):
             value=item[key]

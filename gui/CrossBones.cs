@@ -32,7 +32,7 @@ namespace Svs.ModManager {
             public string[] required {get;set;}
         }
         static bool HasBones(int game){
-            return game>=1 && game<=5 || game>=8 && game<=10 || game>=14 && game<=17;
+            return game>=1 && game<=5 || game>=8 && game<=10 || game>=14 && game<=17 || game==21;
         }
         static string BonePath(int game,string person,string form,int costume){
             var name=game+"-"+person+"-"+form+"-"+costume;

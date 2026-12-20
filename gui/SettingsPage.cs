@@ -568,7 +568,7 @@ namespace Svs.ModManager
             fields.Clear();
             notes.Clear();
             UI<StackPanel>("SettingsPaths").Children.Clear();
-            foreach (string key in new[] {"Game", "Shared", "Stand", "Profiles", "Library", "Projects", "Export", "Media", "Rb1", "Rb2", "Rb3", "Rb4", "Rb5", "Rb6", "Rb7", "Rb8", "Rb9", "Rb10", "Rb11", "Rb12", "Rb13", "Rb14", "Rb15", "Rb16", "Rb17", "Rb18", "Rb19"})
+            foreach (string key in new[] {"Game", "Shared", "Stand", "Profiles", "Library", "Projects", "Export", "Media", "Rb1", "Rb2", "Rb3", "Rb4", "Rb5", "Rb6", "Rb7", "Rb8", "Rb9", "Rb10", "Rb11", "Rb12", "Rb13", "Rb14", "Rb15", "Rb16", "Rb17", "Rb18", "Rb19", "Rb20", "Rb21"})
                 AddPath(key, Label(key == "Stand" ? "ProfileStand" : "Path" + key));
             InstallationPicker();
             UI<TextBlock>("CliPath").Text = "CLI · " + Label(preferences.Argument("Cli") == null ? "PathAutomatic" : "PathArgument") + " · " + paths.Cli;
@@ -777,7 +777,7 @@ namespace Svs.ModManager
                 path = Path.GetFullPath(path);
                 string required = null;
                 switch (key) {
-                    case "Rb1": case "Rb2": case "Rb3": case "Rb4": case "Rb5": case "Rb6": case "Rb7": case "Rb8": case "Rb9": case "Rb10": case "Rb11": case "Rb12": case "Rb13": case "Rb14": case "Rb15": case "Rb16": case "Rb17": case "Rb18": case "Rb19":
+                    case "Rb1": case "Rb2": case "Rb3": case "Rb4": case "Rb5": case "Rb6": case "Rb7": case "Rb8": case "Rb9": case "Rb10": case "Rb11": case "Rb12": case "Rb13": case "Rb14": case "Rb15": case "Rb16": case "Rb17": case "Rb18": case "Rb19": case "Rb20": case "Rb21":
                         CrossGame.Validate(path, Int32.Parse(key.Substring(2)) - 1);
                         break;
                     case "Game":
