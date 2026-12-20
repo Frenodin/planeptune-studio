@@ -242,6 +242,21 @@ class ScriptTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(decode(prefix,"skill/00124/main.cl3",4))
 
+    def test_viir_entry_without_separator_is_local_to_this_edition(self):
+        data = script()
+        for prefix in (b"1234", b"00123"):
+            archive = cl3("<", [(prefix+b"main.DAT",data)])
+            row, = decode(archive,"053/scene.cl3#1",21)
+            self.assertEqual(row["kind"], "OP")
+            with self.assertRaises(ValueError):
+                list(decode(archive,"053/scene.cl3#1",12))
+        for prefix in (b"123", b"123456", b"123x"):
+            with self.assertRaises(ValueError):
+                list(decode(cl3("<", [(prefix+b"main.DAT",data)]),"053/scene.cl3#1",21))
+        multi = cl3("<", [(b"1234main.DAT",data),(b"00123_main.DAT",data)])
+        with self.assertRaises(ValueError):
+            list(decode(multi,"053/scene.cl3#1",21))
+
     def test_ps3_data_table_keeps_identity_and_width(self):
         raw = pack(">58I", 77,77,*range(56))
         data = script(">",global_data=raw,name=b"GD_ROOT_CHARA")

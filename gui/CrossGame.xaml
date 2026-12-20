@@ -150,6 +150,7 @@
                         <WrapPanel Margin="-6,0,0,8">
                             <Button x:Name="CrossData" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
                             <Button x:Name="CrossCell" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
+                            <Button x:Name="CrossCurves" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
                             <Button x:Name="CrossClip" Margin="6,0,0,4" Visibility="Collapsed"/>
                             <Button x:Name="CrossModel" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
                             <Button x:Name="CrossPicture" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>

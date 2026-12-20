@@ -1025,6 +1025,8 @@ namespace Svs.ModManager {
                 var selected=ModelRecord(row,game,resource,Player,choices);
                 ModelPreview.ShowSource(w,python,Path.Combine(scripts,"rebirth_preview.py"),SourcePath(game),selected,cli);
             };
+            B("Curves").Content=L("Дорожки движения","Motion tracks");
+            B("Curves").Click+=delegate{ShowCurves();};
             B("Clip").Content=L("Подобрать скелет","Find skeleton");
             B("Clip").ToolTip=L("Выбрать героя и форму для этого движения","Select a character and form for this clip");
             B("Clip").Click+=async delegate{
@@ -1068,7 +1070,7 @@ namespace Svs.ModManager {
                 B("Watch").Focus();
             };
             Action previewRow=delegate{
-                var button=B("Data").Visibility==Visibility.Visible?B("Data"):B("Cell").Visibility==Visibility.Visible?B("Cell"):B("Media").Visibility==Visibility.Visible?B("Play"):B("Clip").Visibility==Visibility.Visible?B("Clip"):modelButton.Visibility==Visibility.Visible?modelButton:B("Picture");
+                var button=B("Curves").Visibility==Visibility.Visible?B("Curves"):B("Data").Visibility==Visibility.Visible?B("Data"):B("Cell").Visibility==Visibility.Visible?B("Cell"):B("Media").Visibility==Visibility.Visible?B("Play"):B("Clip").Visibility==Visibility.Visible?B("Clip"):modelButton.Visibility==Visibility.Visible?modelButton:B("Picture");
                 if(button.Visibility==Visibility.Visible && button.IsEnabled)button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,button));
             };
             list.MouseDoubleClick+=delegate(object sender,System.Windows.Input.MouseButtonEventArgs e){
@@ -1094,6 +1096,7 @@ namespace Svs.ModManager {
             list.SelectionChanged+=delegate {
                 var row=list.SelectedItem as Row;
                 SaveRow(row);
+                B("Curves").Visibility=CanReadCurves(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Clip").Visibility=row!=null && !row.Dlc && title.SelectedIndex<5 && sourceRows==null &&
                     System.Text.RegularExpressions.Regex.IsMatch(KeyPath(row),@"^model/chara/\d+/motion/\d{3,4}\.cl3$")?Visibility.Visible:Visibility.Collapsed;
                 UpdateFitting(row);

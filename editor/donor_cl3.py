@@ -104,7 +104,8 @@ def entry_point(files, path, game):
             if alias:
                 candidates.append(alias+"_main.dat")
     matches = [i for i,f in enumerate(files) if f.name.lower() in candidates or
-               game in (12, 21) and re.fullmatch(r"[\w.-]+_main\.dat", f.name, re.I)]
+               game in (12, 21) and re.fullmatch(r"[\w.-]+_main\.dat", f.name, re.I) or
+               game == 21 and re.fullmatch(r"[0-9]{4,5}main\.dat", f.name, re.I)]
     require(len(matches) <= 1, "CL3 duplicate main.DAT")
     if matches:
         return matches[0]

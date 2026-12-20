@@ -1,0 +1,243 @@
+using System;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Markup;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using System.Windows.Threading;
+
+namespace Svs.ModManager {
+    internal sealed partial class CrossGame {
+        bool CanReadCurves(Row row){
+            int game=title.SelectedIndex+1;
+            return row!=null && sourceRows==null && (game<=5 || game>=15 && game<=17) &&
+                Regex.IsMatch(KeyPath(row),@"^model/(?:chara|weapon|dungeon/map/object)/\d+/motion/(?:\d{3,4}(?:_\d+)?|base|battle)\.(?:cl3|ism2)$");
+        }
+
+        sealed class ClipData {
+            public string[] members {get;set;}
+            public string member {get;set;}
+            public int tracks {get;set;}
+            public double step {get;set;}
+            public double seconds {get;set;}
+            public int frames {get;set;}
+            public CurveRow[] channels {get;set;}
+        }
+
+        sealed class CurveRow {
+            public int track {get;set;}
+            public string name {get;set;}
+            public int axis {get;set;}
+            public int offset {get;set;}
+            public int components {get;set;}
+            public double variation {get;set;}
+            public string values {get;set;}
+            public string keys {get;set;}
+            public string Title {
+                get {
+                    string label=axis==1?L("Смещение","Position"):
+                        axis>=2 && axis<=4?L("Поворот ","Rotation ")+"XYZ"[axis-2]:
+                        axis==5?L("Масштаб","Scale"):L("Управление","Control")+" 0x"+offset.ToString("X");
+                    return (track+1)+"   "+name+"  ·  "+label;
+                }
+            }
+            public static float[] Read(string s){
+                var raw=Convert.FromBase64String(s);
+                var result=new float[raw.Length/4];
+                Buffer.BlockCopy(raw,0,result,0,raw.Length);
+                return result;
+            }
+        }
+
+        void ShowCurves(){
+            var row=list.SelectedItem as Row;
+            if(!CanReadCurves(row))return;
+            timer.Stop();
+            int game=title.SelectedIndex+1;
+            using(var player=new CurveInspector(this,row,game))player.Show();
+        }
+
+        sealed class CurveInspector : IDisposable {
+            readonly CrossGame owner;
+            readonly Window dialog;
+            readonly Row source;
+            readonly int game;
+            readonly CancellationTokenSource cancel=new CancellationTokenSource();
+            readonly DispatcherTimer timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(15)};
+            readonly Stopwatch clock=new Stopwatch();
+            readonly ComboBox members;
+            readonly ListBox channels;
+            readonly Slider frame;
+            readonly Canvas plot;
+            readonly Line marker=new Line{Stroke=Brushes.White,StrokeThickness=1.5};
+            readonly Brush[] palette={Brushes.DeepSkyBlue,Brushes.LightGreen,Brushes.Orange};
+            ClipData data;
+            CurveRow selected;
+            float[] values;
+            int startFrame;
+            bool updating;
+
+            T Find<T>(string name){return (T)dialog.FindName(name);}
+            TextBlock Text(string name){return Find<TextBlock>(name);}
+
+            public CurveInspector(CrossGame parent,Row row,int number){
+                owner=parent;source=row;game=number;
+                using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("ImportCurves.xaml"))
+                    dialog=(Window)XamlReader.Load(stream);
+                dialog.Owner=parent.w;
+                dialog.MaxWidth=SystemParameters.WorkArea.Width;
+                dialog.MaxHeight=SystemParameters.WorkArea.Height;
+                dialog.Title=Text("Heading").Text=L("Дорожки движения","Motion tracks")+" · "+row.Name;
+                Find<Button>("Back").Content=L("← Назад","← Back");
+                Find<Label>("ClipLabel").Content=L("Клип","Clip");
+                Find<Label>("FindLabel").Content=L("Поиск","Search");
+                Find<Expander>("Details").Header=L("Ключи и контрольные точки","Keys and control points");
+                members=Find<ComboBox>("Members");channels=Find<ListBox>("Channels");
+                frame=Find<Slider>("Frame");plot=Find<Canvas>("Plot");
+                AutomationProperties.SetName(frame,L("Кадр","Frame"));
+                AutomationProperties.SetName(channels,L("Каналы движения","Motion channels"));
+                Find<TextBox>("Query").TextChanged+=delegate{Filter();};
+                channels.SelectionChanged+=delegate{Select();};
+                frame.ValueChanged+=delegate{if(!updating)Seek();};
+                frame.PreviewMouseDown+=delegate{Stop();};
+                frame.PreviewKeyDown+=delegate{Stop();};
+                plot.SizeChanged+=delegate{Draw();};
+                plot.MouseLeftButtonDown+=delegate(object sender,System.Windows.Input.MouseButtonEventArgs e){
+                    Stop();
+                    frame.Value=Math.Round(frame.Maximum*Math.Min(1,Math.Max(0,(e.GetPosition(plot).X-8)/Math.Max(1,plot.ActualWidth-16))));
+                };
+                Find<Button>("Play").Click+=delegate{
+                    if(timer.IsEnabled){Stop();return;}
+                    if(data==null || data.frames<2)return;
+                    startFrame=frame.Value>=frame.Maximum?0:(int)frame.Value;
+                    Find<Button>("Play").Content=L("Пауза","Pause");
+                    clock.Restart();timer.Start();
+                };
+                timer.Tick+=delegate{
+                    if(data==null)return;
+                    frame.Value=(startFrame+(int)(clock.Elapsed.TotalSeconds/data.step))%data.frames;
+                };
+                members.SelectionChanged+=async delegate{
+                    var selectedName=members.SelectedItem as string;
+                    if(!updating && selectedName!=null)await Load(selectedName);
+                };
+                dialog.Loaded+=async delegate{await Load(null);};
+                dialog.Closed+=delegate{Stop();cancel.Cancel();};
+            }
+
+            public void Show(){dialog.ShowDialog();}
+            public void Dispose(){Stop();cancel.Dispose();}
+            void Stop(){
+                timer.Stop();clock.Reset();
+                Find<Button>("Play").Content=L("Пуск","Play");
+            }
+
+            async Task Load(string name){
+                var token=cancel.Token;
+                Stop();updating=true;members.IsEnabled=false;
+                data=null;channels.ItemsSource=null;Select();
+                Text("Summary").Text="";
+                Text("Status").Text=L("Чтение дорожек…","Reading tracks…");
+                try{
+                    var next=await owner.ReadIndexed<ClipData>(source,game,token,"motion_channels.py",
+                        name==null?new string[0]:new[]{name});
+                    if(token.IsCancellationRequested)return;
+                    data=next;
+                    if(name==null)members.ItemsSource=data.members;
+                    members.SelectedItem=data.member;
+                    frame.Maximum=data.frames-1;frame.Value=0;
+                    Text("Summary").Text=L("Дорожки ","Tracks ")+data.tracks+"   ·   "+L("Каналы ","Channels ")+data.channels.Length+
+                        "   ·   "+(1/data.step).ToString("0.##")+" fps   ·   "+data.seconds.ToString("0.###")+L(" с"," s");
+                    Text("Status").Text=L("Выберите дорожку. Щёлкните на графике для перехода к кадру.",
+                                           "Select a track. Click the plot to jump to a frame.");
+                    Filter();
+                }catch(Exception e){
+                    if(!token.IsCancellationRequested)Text("Status").Text=e.GetBaseException().Message;
+                }finally{
+                    updating=false;members.IsEnabled=members.Items.Count>1;
+                }
+            }
+
+            void Filter(){
+                if(data==null)return;
+                string query=Find<TextBox>("Query").Text.Trim();
+                var result=data.channels.Where(x=>x.Title.IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0).ToArray();
+                channels.ItemsSource=result;
+                // Root and helper tracks often stay still throughout an attack.
+                // Start with a moving joint and keep the original file order.
+                channels.SelectedItem=result.FirstOrDefault(x=>x.variation>.0001 && x.axis==1)
+                    ??result.FirstOrDefault(x=>x.variation>.0001)
+                    ??result.FirstOrDefault(x=>!String.IsNullOrEmpty(x.values))
+                    ??result.FirstOrDefault();
+                if(result.Length==0)Select();
+                else channels.ScrollIntoView(channels.SelectedItem);
+            }
+
+            void Select(){
+                selected=channels.SelectedItem as CurveRow;
+                values=selected==null?new float[0]:CurveRow.Read(selected.values);
+                var keys=selected==null?new float[0]:CurveRow.Read(selected.keys);
+                frame.IsEnabled=values.Length>0 && data!=null && data.frames>1;
+                Find<Button>("Play").IsEnabled=frame.IsEnabled;
+                if(!frame.IsEnabled)Stop();
+                Text("Name").Text=selected==null?L("Выберите канал","Select a channel"):selected.Title;
+                Text("Bounds").Text="";
+                var text=new StringBuilder();
+                if(selected!=null){
+                    int width=1+4*selected.components;
+                    Text("Bounds").Text="0x"+selected.offset.ToString("X")+"   ·   "+L("Ключи ","Keys ")+(keys.Length/width)+
+                        (values.Length>0?"   ·   min "+values.Min().ToString("G6")+"   ·   max "+values.Max().ToString("G6"):L("   ·   Пустой канал","   ·   Empty channel"));
+                    text.AppendLine(L("Время (с)    Контрольные точки P0, P1, P2, P3","Time (s)     Control points P0, P1, P2, P3"));
+                    for(int i=0;i<keys.Length;i+=width){
+                        text.Append(keys[i].ToString("G7").PadRight(13));
+                        for(int j=1;j<width;j++)text.Append(((j-1)%4==0 && j>1?"  |  ":"  ")+keys[i+j].ToString("G7"));
+                        text.AppendLine();
+                    }
+                }
+                Find<TextBox>("Keys").Text=text.ToString();
+                Draw();
+            }
+
+            double Left(int i){return 8+Math.Max(1,plot.ActualWidth-16)*i/Math.Max(1,frame.Maximum);}
+            void Draw(){
+                plot.Children.Clear();
+                Text("Values").Text=Text("Cursor").Text="";
+                if(values==null || values.Length==0 || selected==null || data==null)return;
+                double h=Math.Max(1,plot.ActualHeight-24),lo=values.Min(),hi=values.Max();
+                for(int i=0;i<=4;i++){
+                    var y=12+i*h*.25;
+                    plot.Children.Add(new Line{Stroke=Brushes.SlateGray,Opacity=.38,X1=8,X2=plot.ActualWidth-8,Y1=y,Y2=y});
+                }
+                for(int j=0;j<selected.components;j++){
+                    var line=new Polyline{Stroke=palette[j],StrokeThickness=1.8};
+                    for(int i=0;i<data.frames;i++){
+                        double t=hi==lo?.5:(hi-values[i*selected.components+j])/(hi-lo);
+                        line.Points.Add(new Point(Left(i),12+t*h));
+                    }
+                    if(data.frames==1)line.Points.Add(new Point(plot.ActualWidth-8,line.Points[0].Y));
+                    plot.Children.Add(line);
+                }
+                marker.Y2=plot.ActualHeight;
+                plot.Children.Add(marker);
+                Seek();
+            }
+
+            void Seek(){
+                if(data==null || values==null || values.Length==0)return;
+                int i=(int)frame.Value;
+                marker.X1=marker.X2=Left(i);
+                Text("Cursor").Text=(i+1)+" / "+data.frames+" · "+(i*data.step).ToString("0.000")+L(" с"," s");
+                var names=selected.components==1?new[]{L("Значение","Value")}:new[]{L("X синий","X blue"),L("Y зелёный","Y green"),L("Z оранжевый","Z orange")};
+                Text("Values").Text=String.Join("   ",names.Select((x,j)=>x+" "+values[i*selected.components+j].ToString("G7")));
+            }
+        }
+    }
+}

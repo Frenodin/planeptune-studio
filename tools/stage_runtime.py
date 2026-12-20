@@ -11,7 +11,7 @@ COMPILED = {"Planeptune Studio.exe", "Planeptune Studio.exe.config", "svs-mod-ma
 # New source modules are not listed in the signed-off 0.1 dependency inventory.
 # List them explicitly so tests, local probes and game data stay out of packages.
 IMPORT_MODULES = (
-    "donor_cl3", "donor_gbin", "donor_ps3_tables", "donor_stcm",
+    "donor_cl3", "donor_gbin", "donor_ps3_tables", "donor_stcm", "motion_channels",
 )
 
 

@@ -61,6 +61,7 @@ try {
         "/resource:$(Join-Path $PSScriptRoot 'TexturePreview.xaml'),TexturePreview.xaml",
         "/resource:$(Join-Path $PSScriptRoot 'ImportItems.xaml'),ImportItems.xaml",
         "/resource:$(Join-Path $PSScriptRoot 'ImportData.xaml'),ImportData.xaml",
+        "/resource:$(Join-Path $PSScriptRoot 'ImportCurves.xaml'),ImportCurves.xaml",
         "/resource:$(Join-Path $PSScriptRoot 'ImportLinks.xaml'),ImportLinks.xaml",
                  "/resource:$(Join-Path $PSScriptRoot 'ModsPage.xaml'),ModsPage.xaml",
                  "/resource:$(Join-Path $PSScriptRoot 'StudioTheme.xaml'),StudioTheme.xaml",
@@ -174,6 +175,7 @@ try {
     $sources += Join-Path $PSScriptRoot 'ImportItems.cs'
     $sources += Join-Path $PSScriptRoot 'ImportMedia.cs'
     $sources += Join-Path $PSScriptRoot 'ImportData.cs'
+    $sources += Join-Path $PSScriptRoot 'ImportCurves.cs'
     $sources += Join-Path $PSScriptRoot 'CatalogExtensions.cs'
     $sources += Join-Path $PSScriptRoot 'EditorModules.cs'
     $sources += Join-Path $PSScriptRoot '../SDK/Extensions/StudioExtension.cs'

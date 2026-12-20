@@ -27,8 +27,8 @@ namespace Svs.ModManager {
             return await ReadIndexed<MaterialSlot[]>(row,game,cancel,"donor_links.py");
         }
 
-        async Task<T> ReadIndexed<T>(Row row,int game,CancellationToken cancel,string script){
-            var args=new[]{SourcePath(game),cli,game.ToString(),row.Archive,row.Name,row.Index};
+        async Task<T> ReadIndexed<T>(Row row,int game,CancellationToken cancel,string script,params string[] extra){
+            var args=new[]{SourcePath(game),cli,game.ToString(),row.Archive,row.Name,row.Index}.Concat(extra);
             var start=EditorRuntime.Command(pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),script),
                 String.Join(" ",args.Select(StatusScreen.Argument)));
             return await Task.Run(()=>{

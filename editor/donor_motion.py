@@ -11,28 +11,45 @@ def check(ok,key):
     if not ok:raise ValueError("CL3 · "+key)
 
 
-def curve(data,q,frames,dt,order="<"):
+def controls(data,q,dt,order="<",*,inspect=False):
+    """Return times in seconds and four cubic controls per component."""
     tag,width,n,_,fmt,k,_,_=unpack_from(order+"8I",region(data,q+64,32))
     extended=fmt in (65548,65554)
     if extended:fmt-=65536
-    check((tag,width)==(68,32) and fmt in (12,18) and k-int(extended) in (5,13) and 1<=n//k<=4096,"Bezier")
+    check((tag,width)==(68,32) and fmt in (12,18) and k-int(extended) in (3,5,7,13) and 1<=n//k<=4096,"Bezier")
     tail=n%k
-    check(tail==0 or (tail==2 and order==">" and not extended),"Bezier END")
+    check(tail==0 or (tail==2 and not extended and k in (5,13)),"Bezier END")
     size=2 if fmt==18 else 4
     raw=np.frombuffer(region(data,q+96,n*size),dtype=order+"f"+str(size)).astype(float)
     a=raw[:n-tail].reshape(-1,k)
+    if extended:
+        # Frame-number keys include a packed flags word after the time.
+        a=np.delete(a,1,1)
+        a[:,0]*=dt
+    if a.shape[1] in (3,7):
+        # Linear segments store two endpoints per component. Degree-elevate
+        # to a cubic so the renderer and the inspector use the same path.
+        pair=a[:,1:].reshape(len(a),-1,2)
+        first,last=pair[:,:,0],pair[:,:,1]
+        values=np.stack([first,(first*2+last)/3,(first+last*2)/3,last],axis=2)
+        a=np.column_stack((a[:,0],values.reshape(len(a),-1)))
     if tail:
-        # Some mk2 tracks carry a terminal time and the last component,
+        # Some mk2 and Sega Hard Girls tracks carry a terminal time and the last component,
         # without another complete Bezier segment.
         check(np.isfinite(raw[-2:]).all() and raw[-2]>=a[-1,0],"terminal key")
         end=np.r_[raw[-2],np.repeat(a[-1,4::4],4)]
         a=np.vstack((a,end))
         if abs(a[0,0]-dt)<.001:a[:,0]-=a[0,0]
-    if extended:
-        a=np.delete(a,1,1)
-        a[:,0]*=dt
     t=a[:,0]
-    check(np.isfinite(a).all() and (np.diff(t)>=0).all() and abs(a).max()<100000,"keys")
+    # Preserve out-of-scale source values in the read-only inspector. They
+    # must still be rejected before applying a transform to a game skeleton.
+    check(np.isfinite(a).all() and (np.diff(t)>=0).all() and
+          (inspect or abs(a).max()<100000),"keys")
+    return a
+
+
+def interpolate(a,frames):
+    t=a[:,0]
     # Each row starts a cubic segment with four controls per axis.
     i=(np.searchsorted(t,frames+1.e-6,side="right")-1).clip(0,len(t)-1)
     start=t[i]
@@ -43,10 +60,14 @@ def curve(data,q,frames,dt,order="<"):
     return np.einsum("nk,njk->nj",basis,a[i,1:].reshape(len(i),-1,4))
 
 
+def curve(data,q,frames,dt,order="<"):
+    return interpolate(controls(data,q,dt,order),frames)
+
+
 def tracks(data,*,mesh=None,report=None):
-    order=byte_order(data)
     clip,sections,count,dt,seconds=motion(data,True)
-    check(0<count<=512 and .008<=dt<=1 and 0<seconds<=60,"timing")
+    order=byte_order(clip)
+    check(0<count<=1024 and .008<=dt<=1 and 0<seconds<=60,"timing")
     frames=np.arange(min(3600,int(round(seconds/dt))),dtype=float)*dt
     check(2<=len(frames)<=3600 and abs(len(frames)*dt-seconds)<dt,"duration")
     pos=sections[33]
@@ -65,11 +86,20 @@ def tracks(data,*,mesh=None,report=None):
         helpers.difference_update(mesh.get("sourceBones",()))
     for offset in unpack_from(order+f"{count}I",region(clip,sections[52]+32,count*4)):
         tag,width,n,index=unpack_from(order+"4I",region(clip,offset,16))
-        check((tag,width)==(80,32) and n<=16 and index<total,"track")
+        check((tag,width)==(80,32) and n<=8192 and index<total,"track")
         start=strings[index]
         check(start<len(clip),"name")
         key=label(clip[start:start+256])
         check(key and key not in result,"joint "+key)
+        if n>16:
+            # VII skinCluster nodes may carry thousands of morph channels.
+            # These are data tracks, never skeleton transforms.
+            check(key.startswith("skinCluster") and all(
+                unpack_from(order+"I",region(clip,q+48,4))[0]&65535==12
+                for q in unpack_from(order+f"{n}I",region(clip,offset+width,4*n))),
+                "morph track")
+            if report is not None:report.append(f"channel|{key} · {n} × 12")
+            continue
         curves={}
         for q in unpack_from(order+f"{n}I",region(clip,offset+width,4*n)):
             channel=unpack_from(order+"13I",region(clip,q,52))

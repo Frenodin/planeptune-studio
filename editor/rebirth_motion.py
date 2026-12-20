@@ -34,7 +34,13 @@ def face(data):
 def byte_order(data):
     signature=bytes(region(data,0,4))
     if signature==b"CL3L":return "<"
-    if signature in (b"CL3B",b"ISM2"):return ">"
+    if signature==b"CL3B":return ">"
+    if signature==b"ISM2":
+        # A PC CL3 can hold a big-endian clip. Inspect the inner header.
+        for order in ("<",">"):
+            length,num=unpack_from(order+"II",region(data,16,8))
+            if length==len(data) and 0<num<=128:
+                return order
     raise ValueError("Unknown motion container")
 
 
@@ -64,10 +70,18 @@ def collection(data,order,only=None):
     return members
 
 
-def motion(data,details=False):
+def clips(data):
+    """Keep member names when a VII base/battle archive has many motions."""
     order=byte_order(data)
-    members=collection(data,order)
-    clip,=[v for k,v in members.items() if k.endswith(".ism2")]
+    return {k:v for k,v in collection(data,order).items() if k.lower().endswith(".ism2")}
+
+
+def motion(data,details=False,*,member=None):
+    members=collection(data,byte_order(data))
+    choices=[v for k,v in members.items() if k.lower().endswith(".ism2") and (member is None or member==k)]
+    if len(choices)!=1:raise ValueError("Select one ISM2 motion in the collection")
+    clip=choices[0]
+    order=byte_order(clip)
     length,num=unpack_from(order+"II",region(clip,16,8))
     if clip[:4]!=b"ISM2" or length!=len(clip) or num>128:
         raise ValueError("Unknown CL3 animation")
@@ -75,9 +89,18 @@ def motion(data,details=False):
     pos,=[off for key,off in sections if key==0x34]
     kind,header,tracks,_,dt,duration=unpack_from(order+"4I2f",region(clip,pos,24))
     fps,=unpack_from(order+"I",region(clip,pos+28,4))
-    # mk2 stores times in seconds. Its frame interval is in the next field.
-    if dt==0 and fps==0 and data[:4]==b"ISM2":
-        dt,=unpack_from(order+"f",region(clip,pos+24,4))
+    # Older ISM2 writers sometimes put the start time (zero, a small
+    # rounding remainder or one frame of pre-roll) in the first time field.
+    # Verify the next time against the 24/30 Hz key intervals. Using it
+    # directly halves the frame rate.
+    if fps==0 and -.042<=dt<=.001:
+        second,=unpack_from(order+"f",region(clip,pos+24,4))
+        for rate in (24,30,60):
+            if abs(second-2/rate)<.0005:
+                dt=1/rate
+                break
+        else:
+            raise ValueError("Bad clip timing")
     if dt==0 and 1<=fps<=120:
         dt=1/fps
         duration=(duration+1)*dt
