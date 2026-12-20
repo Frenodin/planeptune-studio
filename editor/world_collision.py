@@ -86,11 +86,15 @@ def from_visual(objects):
 
 def write(z,put,key,objects,meta):
     native=meta.pop("_colliders",{})
+    # Menu panels and marker-only source scenes have no walkable surface.
+    # Keep any explicit source layer without deriving another from their art.
+    allow_visual=not meta.pop("_noVisualCollision",False)
     layers={}
     for kind in ("ground","camera"):
         data=pack(native.get(kind,()))
         mode="source"
         if not data:
+            if not allow_visual:continue
             mode="generated"
             if kind=="camera" and layers:
                 layers[kind]=dict(layers["ground"],mode="shared")

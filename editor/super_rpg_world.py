@@ -355,14 +355,20 @@ def collect(source, arc, name):
 
 
 def location(source, asset):
-    arcs = [k for k,v in source.scenes.items() if v == asset and v.endswith(".unity")]
+    arcs = [k for k,v in source.scenes.items() if v == asset]
     check(len(arcs)==1,"map selection")
     arc = arcs[0]
+    if asset.startswith("data/scenes/"):
+        from super_rpg_ui import location as ui
+        return ui(source,arc,asset)
     code = f"{int(arc[5:]):04}"
     return code,"000",((key,collect(source,arc,asset)) for key in ("000",))
 
 
 def preview(source, entry):
     from donor_world import encode,open_scene
-    objects,images,meta = collect(source,entry.archive,entry.name)
+    if entry.name.startswith("data/scenes/"):
+        _,_,pages=location(source,entry.name)
+        objects,images,meta=next(pages)[1]
+    else:objects,images,meta = collect(source,entry.archive,entry.name)
     return open_scene(encode(objects,images,{k:v for k,v in meta.items() if not k.startswith("_")}))

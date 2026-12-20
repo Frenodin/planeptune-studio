@@ -296,7 +296,7 @@ namespace Svs.ModManager {
                     Role=path.Contains("icon")?L("Значок","Icon"):path.Contains("picture/chara") || path.Contains("portrait") || path.Contains("status_")?L("Портрет","Portrait"):L("Текстура","Texture");
                 }else if(ext==".usm" || ext==".mp4" || ext==".wmv" || ext==".bik" || ext==".pam" || path.Contains("movie/")){
                     Kind=Group.Video;Icon="\uE714";Role=L("Видеоролик","Video");
-                }else if(path.Contains("voice") || path.Contains("sound/") || path.Contains("bgm") || ext==".adx" || ext==".at3" || ext==".acb" || ext==".awb" || ext==".wav" || ext==".ogg"){
+                }else if(path.Contains("voice") || path.Contains("sound/") || path.Contains("bgm") || ext==".adx" || ext==".at3" || ext==".at9" || ext==".acb" || ext==".awb" || ext==".wav" || ext==".ogg"){
                     Kind=Group.Audio;Icon="\uE8D6";Role=path.Contains("bgm")?L("Музыка","Music"):path.Contains("voice")?L("Озвучка","Voice"):L("Звук","Audio");
                 }else if(path.Contains("facial") || path.Contains("motion") || path.StartsWith("mot/") || path.Contains("/mot/") || ext==".tmo2" || ext==".mpk" || ext==".lip" || ext==".envelope" || ext==".anim" || ext==".ismp" || ext==".anm"){
                     Kind=Group.Animations;Icon="\uE768";Role=path.Contains("face") || path.Contains("facial")?L("Мимика","Facial animation"):L("Анимация","Animation");
@@ -324,6 +324,12 @@ namespace Svs.ModManager {
                     Role=L("Анимация на модели","Animated model")+" · ANM";
                 }
                 if(model && (Kind==Group.Other || game>=19) && !EmptyModel)Kind=Group.Models;
+                if(game==19 && (path.StartsWith("levels/") || path.StartsWith("data/scenes/"))){
+                    Kind=Group.Models;
+                    Include(Group.Tables);
+                    Icon="\uE707";
+                    Role=path.StartsWith("levels/")?L("Уровень","Level"):L("Сцена интерфейса","Interface scene");
+                }
                 if(game==19 && IsSpine(this)){
                     Include(Group.Animations);
                     Role=L("Модель Spine · 2D","Spine model · 2D");
@@ -1182,7 +1188,7 @@ namespace Svs.ModManager {
                 B("Picture").IsEnabled=row!=null && row.Picture;
                 B("MediaPath").Visibility=Visibility.Collapsed;
                 B("Media").Visibility=row!=null && (sourceRows!=null || (title.SelectedIndex<5 || title.SelectedIndex==19) &&
-                    System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"\.(acb|hca|adx|wav|ogg|usm|mp4|wmv|bik|bk2)$",System.Text.RegularExpressions.RegexOptions.IgnoreCase))?
+                    System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"\.(acb|hca|adx|at9|wav|ogg|usm|mp4|wmv|bik|bk2)$",System.Text.RegularExpressions.RegexOptions.IgnoreCase))?
                     Visibility.Visible:Visibility.Collapsed;
                 SelectStream(row);
                 int selectedGame=title.SelectedIndex+1;
@@ -1198,7 +1204,7 @@ namespace Svs.ModManager {
                         selectedGame==11?@"^Model/Map/Battle/btmap\d+\.pck/[^/]+\.mdl#0$":
                         selectedGame==14?@"^3D/Dungeon/\d{4}/\d{4}/(?:Model\d+|Collision)\.PSSG(?:#\d+)?$":
                         selectedGame==18?@"/low_map_\d{4}_\d{3}_finalizescene_scenes_all\.bundle(?:#\d+)?$":
-                        selectedGame==20?@"^levels/\d{3}/[^/]+\.unity$":
+                        selectedGame==20?@"^(?:levels/\d{3}/[^/]+\.unity|data/scenes/\d{3}/[^/]+\.asset)$":
                         selectedGame==21?@"^0(?:57|58|61|62)/MODEL(?:_L)?/(?:MAP|ROOM)/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl[x]?)#\d+$":
                         selectedGame==19?@"/map_\d{4}_\d{3}__qual_low_scenes_all\.bundle(?:#\d+)?$":null;
                     locationRow=selectionPattern!=null && System.Text.RegularExpressions.Regex.IsMatch(row.Name,selectionPattern,System.Text.RegularExpressions.RegexOptions.IgnoreCase);

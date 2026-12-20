@@ -32,7 +32,7 @@ IMPORT_MODULES = (
     "virtual_stars_layout",
     "super_rpg", "super_rpg_atlas", "super_rpg_audio", "super_rpg_data", "super_rpg_json",
     "super_rpg_model", "super_rpg_playback", "super_rpg_pose", "super_rpg_render",
-    "super_rpg_spine", "super_rpg_world",
+    "super_rpg_spine", "super_rpg_ui", "super_rpg_world", "donor_legacy_layout",
     "viir", "viir_data", "viir_face", "viir_image", "viir_material", "viir_media", "viir_mesh",
     "viir_motion", "viir_names", "viir_people", "viir_world", "viir_gear", "viir_layout",
 )

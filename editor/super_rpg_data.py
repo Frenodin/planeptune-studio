@@ -320,6 +320,9 @@ def rows(source, entry):
         for key,(title,parent,visible,mat) in nodes(objects).items():
             fields = f"Active = {visible}\nWorld XYZ = "+"    ".join(f"{v:g}" for v in mat[:3,3])
             yield _row(key,"node",0,title,fields,parent=parent or None)
+        if entry.name.startswith("data/scenes/"):
+            from super_rpg_ui import rows as canvas_rows
+            yield from canvas_rows(source,entry.archive,entry.name)
         return
     obj = source.obj(entry.archive,entry.path_id)
     if entry.kind == "MonoBehaviour":
