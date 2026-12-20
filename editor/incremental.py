@@ -54,3 +54,30 @@ def publish(path,parts):
             os.fsync(stream.fileno())
         os.replace(pending,path)
     return True
+
+
+def publish_sdk(root, destination, package_id):
+    """Keep installed SDK lookup paths stable. Only name new exports after the signed manifest."""
+    import io
+    import json
+    import re
+    from zipfile import ZipFile
+    installed = {"local.svs.extender": "1.0.0", "local.svs.heroes": "1.2.0"}
+    original = root / "SDK/Runtime" / f"{package_id}-{installed[package_id]}.svsmod"
+    payload = original.read_bytes()
+    with ZipFile(io.BytesIO(payload)) as archive:
+        info = archive.getinfo("manifest.json")
+        if info.file_size > 1024 * 1024 or archive.namelist().count(info.filename) != 1:
+            raise ValueError(f"{package_id} · manifest.json")
+        manifest = json.loads(archive.read(info))
+    version = manifest.get("version") if isinstance(manifest, dict) else None
+    if (not isinstance(version, str) or manifest.get("id") != package_id
+            or not re.fullmatch(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}", version)):
+        raise ValueError(f"{package_id} · manifest.json")
+    current = destination / f"{package_id}-{version}.svsmod"
+    legacy = destination / original.name
+    if legacy != current and not current.exists() and identical(legacy, [payload]):
+        # A previous export may still be referenced by a profile or build report.
+        return legacy
+    publish(current, [payload])
+    return current

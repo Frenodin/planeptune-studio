@@ -392,9 +392,7 @@ def definition(creatures, location):
 
 
 def export_groups(groups, folder, bin_dir, multiple):
-    core = MOD / "SDK/Runtime/local.svs.extender-1.0.0.svsmod"
-    core_out = folder / core.name
-    incremental.publish(core_out,[core.read_bytes()])
+    core_out = incremental.publish_sdk(MOD, folder, CORE_ID)
     adapter = package(folder, ADAPTER_ID, "1.3.0", [(CORE_ID, ">=1.0.0 <2.0.0")],
                       {"SvsCreatures/SvsCreatures.dll": (bin_dir / "Editor/SvsCreatures.dll").read_bytes()})
     files = {"SvsEditorEncounter/SvsEditorEncounter.dll": (bin_dir / "Editor/SvsEditorEncounter.dll").read_bytes()}
@@ -426,13 +424,12 @@ def build_room(game, bin_dir, output):
     from developer_room import room
     with game_assets(game) as assets:
         catalog = room(assets)
-    core = MOD / "SDK/Runtime/local.svs.extender-1.0.0.svsmod"
-    incremental.publish(output / core.name,[core.read_bytes()])
+    core = incremental.publish_sdk(MOD, output, CORE_ID)
     archive = package(output, "local.svs.editor.devroom", "1.1.0", [(CORE_ID, ">=1.0.0 <2.0.0")], {
         "SvsDeveloperRoom/SvsDeveloperRoom.dll": (bin_dir / "Editor/SvsDeveloperRoom.dll").read_bytes(),
         "SvsDeveloperRoom/Resources/room.json": json_bytes(catalog)})
-    cli(bin_dir, "verify", output / core.name, archive)
-    return dict(path=str(archive), files=[str(output/core.name), str(archive)])
+    cli(bin_dir, "verify", core, archive)
+    return dict(path=str(archive), files=[str(core), str(archive)])
 
 
 def main():

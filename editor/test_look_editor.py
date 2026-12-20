@@ -1,4 +1,4 @@
-"""Run with SVS_LOOK_GAME pointing to build 11797782. No changes to the game."""
+"""Use SVS_LOOK_GAME for build 11797782 and SVS_TEST_RUNTIME for the staged Studio directory."""
 from copy import deepcopy
 import os
 from pathlib import Path
@@ -9,6 +9,12 @@ import look_editor as look
 import workspace as ws
 import project_versions
 from catalog import game_assets
+
+
+def studio_template():
+    root = os.environ.get("SVS_TEST_RUNTIME")
+    editor = Path(root) / "Tools/ModManager/editor" if root else Path(__file__).parent
+    return editor / "Rebirth/studio_template.bundle"
 
 
 class LookTests(unittest.TestCase):
@@ -113,7 +119,7 @@ class LookTests(unittest.TestCase):
         check(None,dict(edit,socket="LOC_T02",glow=dict(glow,mask="lines",power=0)),None)
 
     def test_bundle(self):
-        part = look.inspect_part((Path(__file__).parent/"Rebirth/studio_template.bundle").read_bytes())
+        part = look.inspect_part(studio_template().read_bytes())
         self.assertEqual(len(part["scene"]["meshes"]), 1)
         with self.assertRaises(ValueError):
             look.inspect_part(b"invalid")
@@ -173,7 +179,7 @@ class LookTests(unittest.TestCase):
                 next(s for s in bad["parts"] if s["slot"] == slot).update(change)
                 with self.assertRaises(ValueError):
                     look.checked(root, Path(first["path"]), bad, data["target"], opened["slots"])
-            source = Path(__file__).parent/"Rebirth/studio_template.bundle"
+            source = studio_template()
             part = call("look-import", key=key, path=str(source))["resources"][0]
             self.assertEqual(call("look-import", key=key, path=str(source))["added"], 0)
             data["parts"] = [dict(mode="replace", slot="LOC_T01", socket="LOC_T01",

@@ -11,6 +11,20 @@ HERO=dict(format=1,build=BUILD,id=15,prototype=1,name="Ирис",description="П
           crystal="#65CEEC",metal="#99AADD",decorateModel=True)
 
 class HeroProjects(unittest.TestCase):
+    def test_version_follows_packaged_content(self):
+        from hero_editor import hero_version
+        dep=[("local.svs.studio.heroes",">=1.17.1 <2.0.0")]
+        data={"normal.svsanim":b"walk","hero15.json":b"{}"}
+        auto=hero_version({},dep,data)
+        self.assertRegex(auto,r"^1\.[1-9]\d{0,5}\.(?:0|[1-9]\d{0,5})$")
+        self.assertEqual(auto,hero_version({"packageVersion":"","revision":"xxx"},dep,data))
+        self.assertNotEqual(auto,hero_version({},dep,dict(data,**{"normal.svsanim":b"run"})))
+        self.assertNotEqual(auto,hero_version({},[],data))
+        self.assertEqual(hero_version({"packageVersion":"1.0.2"},dep,data),"1.0.2")
+        for value in ("1.0", "1.00.0", "-1.0.0", "1.0.0/../../", "1.1000000.1", "v1.0.0", [], True, 0):
+            with self.assertRaises(ValueError):
+                hero_version({"packageVersion":value},dep,data)
+
     def test_form_routes(self):
         from hero_assets import check_routes
         from rebirth_rig import MAP

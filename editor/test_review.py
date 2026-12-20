@@ -82,7 +82,8 @@ class ReviewTests(unittest.TestCase):
         from editor import package
         for key in ("first","second"):
             (self.root/(key+".svsdata.json")).write_text(json.dumps(dict(build=BUILD,format=1,changes={"x":1})))
-        def build(a,bin_dir,path,doc,temp):
+        def build(a,bin_dir,path,doc,temp,*,claim):
+            self.assertFalse(claim)
             first=path.name.startswith("first")
             package(temp,"local."+path.stem,"1.0.0",[],{"Maps/Zone.json" if first else "maps/zone.json":path.name.encode()})
         with patch("project_review.rehearsal",build):

@@ -15,6 +15,28 @@ RUNTIME="local.svs.studio.heroes"
 VERSION="1.17.1"
 
 
+def manual_version(value):
+    if value is None or value == "":
+        return None
+    if not isinstance(value, str) or not re.fullmatch(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}", value):
+        raise ValueError(tr("Укажите версию пакета, например 1.0.2, или оставьте поле пустым.",
+                            "Enter a package version such as 1.0.2 or leave this field empty."))
+    return value
+
+
+def hero_version(draft, required, assets):
+    """Derive a stable local version when no release number is assigned in the wizard."""
+    override = manual_version(draft.get("packageVersion"))
+    if override is not None:
+        return override
+    from hashlib import sha256
+    # Keep both components within the six-digit limit of the Studio version fields.
+    # Only exported content matters. No paths, timestamps or project history enter the ID.
+    identity = [BUILD, required, [(name, sha256(body).hexdigest()) for name, body in assets.items()]]
+    value = int.from_bytes(sha256(json.dumps(identity,separators=(",",":")).encode()).digest()[:8], "big")
+    return f"1.{1 + value // 1000000 % 999999}.{value % 1000000}"
+
+
 def next_mode(config,forms):
     limits={"duration":(1,300),"recharge":(1,600),"attack":(100,300),"defense":(100,300)}
     if "nextRig" not in forms or "hddRig" not in forms:
@@ -91,6 +113,7 @@ def definition(a, draft):
 def export_hero(a, draft, bin_dir, destination,store,forms,media):
     from editor import cli,package,json_bytes
     import incremental
+    manual_version(draft.get("packageVersion"))
     def stamp(path):
         st=path.stat()
         return (st.st_ino,st.st_size,st.st_mtime_ns)
@@ -144,11 +167,8 @@ def export_hero(a, draft, bin_dir, destination,store,forms,media):
             hero["voices"].append(voice)
             assets[root+"-"+slot+".wav"]=data
     assets[root+".json"]=json_bytes(hero)
-    dependencies=[]
-    for name in ("local.svs.extender-1.0.0.svsmod","local.svs.heroes-1.2.0.svsmod"):
-        srcfile=MOD/"SDK/Runtime"/name
-        incremental.publish(destination/name,[srcfile.read_bytes()])
-        dependencies.append(destination/name)
+    dependencies=[incremental.publish_sdk(MOD,destination,identifier)
+                  for identifier in ("local.svs.extender","local.svs.heroes")]
     runtime=package(destination,RUNTIME,VERSION,[("local.svs.heroes",">=1.2.0 <2.0.0")],
         {"StudioHeroes/StudioHeroes.dll":(bin_dir/"Editor/StudioHeroes.dll").read_bytes()})
     dependencies.append(runtime)
@@ -162,13 +182,15 @@ def export_hero(a, draft, bin_dir, destination,store,forms,media):
         if hero_assets.digest(data)!=key:raise ValueError("SHA-256")
         dependencies.append(package(destination,name,"1.0.0",[],{f"StudioHeroes/Resources/{key}.bundle":data}))
         required.append((name,">=1.0.0 <2.0.0"))
-    archive=package(destination,f"local.svs.studio.hero.{number}","1.0.1",required,assets)
+    assets=dict(sorted(assets.items()))
+    version=hero_version(draft,required,assets)
+    archive=package(destination,f"local.svs.studio.hero.{number}",version,required,assets)
     cli(bin_dir,"verify",*dependencies,archive)
     with ZipFile(archive) as z:
         if any(z.read("payload/BepInEx/plugins/"+k)!=v for k,v in assets.items()):
             raise ValueError("Hero archive")
     files=dependencies+[archive]
-    return dict(archive=str(archive),size=archive.stat().st_size,files=[str(p) for p in files],
+    return dict(archive=str(archive),packageVersion=version,size=archive.stat().st_size,files=[str(p) for p in files],
                 totalBytes=sum(p.stat().st_size for p in files),packageCount=len(files),
                 reused=sum(previous.get(p)==stamp(p) for p in files))
 
@@ -213,6 +235,7 @@ def command(verb,game,bin_dir,request,projects=PROJECTS,output=None):
             moves=list(attacks(a))
             experience={str(i):[r["exp_"] for r in a.rows(f"DbCharaLevelUp_{i:05}")[1]] for i in range(1,9)}
         return dict(entries=entries,experience=experience,attacks=moves,categories=hero_media.CATEGORIES,mediaFolder=str(store/"Assets"))
+    version=manual_version(request.get("packageVersion"))
     with game_assets(game) as a:
         src,hero=definition(a,request)
         target=path(hero["id"])
@@ -220,6 +243,7 @@ def command(verb,game,bin_dir,request,projects=PROJECTS,output=None):
         if (sha(target) if target.exists() else "")!=previous:
             raise ValueError(tr("ID занят или проект изменился. Откройте мастер заново.","ID in use or project modified. Reopen the wizard."))
         draft=dict(format=1,build=BUILD,**{k:hero[k] for k in ("id","prototype","name","description","decorateModel","crystal","metal")})
+        if version is not None:draft["packageVersion"]=version
         for key in ("growth","resources"):
             if key in hero:draft[key]=hero[key]
         if "progression" in hero:draft["progression"]=hero["progression"]

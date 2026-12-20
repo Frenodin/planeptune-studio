@@ -50,15 +50,14 @@ def compile_set(a, bin_dir, root, paths, output, version="1.0.0"):
             payload[f"StudioLooks/Assets/{owner}/{digest}.bundle"] = blob
     if not payload:
         raise ValueError(tr("Облики без изменений.", "No look edits."))
-    core = MOD/"SDK/Runtime/local.svs.extender-1.0.0.svsmod"
-    incremental.publish(output/core.name, [core.read_bytes()])
+    core = incremental.publish_sdk(MOD, output, "local.svs.extender")
     adapter_id = "local.svs.studio.looks"
     adapter = package(output, adapter_id, "1.6.0", [("local.svs.extender", ">=1.0.0 <2.0.0")],
                       {"StudioLooks/StudioLooks.dll": (bin_dir/"Editor/StudioLooks.dll").read_bytes()})
     archive = package(output, owner, version, [(adapter_id, ">=1.6.0 <2.0.0")], payload)
-    cli(bin_dir, "verify", output/core.name, adapter, archive)
+    cli(bin_dir, "verify", core, adapter, archive)
     with ZipFile(archive) as z:
         for path, data in payload.items():
             if z.read("payload/BepInEx/plugins/" + path) != data:
                 raise ValueError(path)
-    return [output/core.name, adapter, archive]
+    return [core, adapter, archive]

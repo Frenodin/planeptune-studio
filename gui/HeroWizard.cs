@@ -78,7 +78,7 @@ namespace Svs.ModManager
             public Combat combat;
             public Progression progression;
             public int id,prototype,format=1;
-            public string build="11797782",name,description,revision,metal,crystal;
+            public string build="11797782",name,description,revision,metal,crystal,packageVersion;
             public bool decorateModel;
             public Rig normalRig,hddRig,nextRig;
             public Rig[] extraRigs;
@@ -89,7 +89,7 @@ namespace Svs.ModManager
         }
         public class Listing {public System.Collections.Generic.Dictionary<string,long[]> experience;public Move[] attacks;public Project[] entries;public string[] categories;public string mediaFolder;}
         public class Result {
-            public string revision,path,archive;
+            public string revision,path,archive,packageVersion;
             public int unlocks,normal,hdd;
             public long size,totalBytes;
             public int packageCount,reused;
@@ -137,6 +137,11 @@ namespace Svs.ModManager
             Field("Base","HeroBase","Прототип","Prototype");
             Field("Name","PlayableName","Имя","Name");
             Field("Id","PlayableId","ID · 15–99","ID · 15–99");
+            Field("PackageVersion","HeroVersion","Версия мода","Mod version");
+            Input("HeroVersion").ToolTip=D(
+                "Оставьте поле пустым для автоматической версии по содержимому. Для публикации укажите свой номер, например 1.0.2. Меняйте его при каждом обновлении.",
+                "Leave blank for a version based on the content. To publish, enter a release number such as 1.0.2. Update it each time you release a change.");
+            Label("AutoVersion").Text=D("Авто","Auto");
             Field("Description","PlayableDescription","Описание","Description");
             Field("Crystal","HeroCrystal","Кристаллы","Crystals");
             Field("Metal","HeroMetal","Отделка","Trim");
@@ -243,6 +248,7 @@ namespace Svs.ModManager
             OpenGrowth(p.growth,p.resources);OpenTactics(p.tactics);OpenCombat(p.combat);
             ShowSource();
             Input("PlayableId").Text=p.id>0?p.id.ToString():"";Input("PlayableId").IsReadOnly=i>=0;
+            Input("HeroVersion").Text=p.packageVersion??"";
             Input("PlayableName").Text=p.name;Input("PlayableDescription").Text=p.description;
             Decorate.IsChecked=p.decorateModel;E<FrameworkElement>("HeroColors").IsEnabled=p.decorateModel;
             Input("HeroMetal").Text="#"+p.metal;Input("HeroCrystal").Text="#"+p.crystal;
@@ -261,6 +267,7 @@ namespace Svs.ModManager
                     crystal=Input("HeroCrystal").Text.Trim().TrimStart('#').ToUpperInvariant(),
                     metal=Input("HeroMetal").Text.Trim().TrimStart('#').ToUpperInvariant(),revision=revision};
                 SaveForms(p);
+                p.packageVersion=Input("HeroVersion").Text.Trim();
                 if(currentFitting!=null && currentFitting.Matches(p))p.fitting=currentFitting;
                 p.media=new System.Collections.Generic.Dictionary<string,string>(media);
                 p.lipSync=lipTracks;
@@ -273,7 +280,7 @@ namespace Svs.ModManager
                 openingHero=p;Refresh(p.id);Input("PlayableId").IsReadOnly=true;
                 Input("HeroFile").Text=result.archive??result.path;
                 Status.Text=(export?D("Экспортирован","Exported"):D("Сохранён","Saved"))+" #"+p.id+" · "+result.normal+" / "+result.hdd+
-                    (export ? D(" · файлов "," · files ")+result.packageCount+" · "+ModDisplay.Size(result.totalBytes)+D(" · без пересборки "," · reused ")+result.reused :
+                    (export ? " · v"+result.packageVersion+D(" · файлов "," · files ")+result.packageCount+" · "+ModDisplay.Size(result.totalBytes)+D(" · без пересборки "," · reused ")+result.reused :
                         D(" · правил изучения "," · unlocks ")+result.unlocks);
             }catch(Exception e){EditActions.Feedback(Status,true);Status.Text=e.GetBaseException().Message;}
             finally{inProgress=false;view.IsEnabled=true;}
