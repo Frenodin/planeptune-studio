@@ -18,14 +18,20 @@ namespace Svs.ModManager {
             public string link {get;set;}
             public int? parent {get;set;}
             public string TypeName {get{return kind=="skill"?L("Навык","Skill"):kind=="quest"?L("Квест","Quest"):
+                kind=="dialogue"?L("Реплика","Dialogue"):kind=="portrait"?L("Портрет","Portrait"):
+                kind=="item"?L("Предмет","Item"):kind=="player"?L("Персонаж","Player"):kind=="enemy"?L("Враг","Enemy"):
+                kind=="GSTR"?L("Строка","String"):kind=="CL3"?L("Файл CL3","CL3 entry"):
+                kind=="GLOBAL"?L("Данные","Global data"):kind=="COLLECTION"?L("Связь","Reference"):
                 kind=="camera"?L("Камера","Camera"):kind=="node"?L("Узел","Node"):
                 kind=="material"?L("Материал","Material"):kind=="morph"?L("Мимика","Expression"):kind=="collider"?L("Коллизия","Collider"):kind;}}
             public string Address {get{return "0x"+offset.ToString("X6");}}
-            public string Title {get{return text.Split('\n')[0];}}
+            public string Title {get{return (text??"").Split('\n')[0];}}
             public bool Match(string q){
+                if(q.Length==0)return true;
                 if(q.StartsWith("#"))return key==q.Substring(1);
                 return key.Contains(q) || Address.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0 ||
-                    text.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0 ||
+                    (text!=null && text.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0) ||
+                    (fields!=null && fields.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0) ||
                     (link!=null && link.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0);
             }
         }
@@ -34,10 +40,10 @@ namespace Svs.ModManager {
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
             if(row.NodesOnly)return true;
-            if(!(game<=5 || game>=15 && game<=17))return false;
-            string path=KeyPath(row).Split('#')[0];
-            return path.EndsWith(".gbin") || path.EndsWith(".gstr") ||
-                (path.Contains("script/") || path.StartsWith("skill/")) && (path.EndsWith(".dat") || path.EndsWith("/main.cl3"));
+            string path=KeyPath(row);
+            if(!(game<=5 || game==12 || game>=14 && game<=17))return false;
+            return path.EndsWith(".gbin") || path.EndsWith(".gstr") || path.EndsWith(".cl3") ||
+                game!=12 && (path.EndsWith("/main.dat") || path=="main.dat" || path.EndsWith(".stcm2"));
         }
 
         void ShowData(){
@@ -52,7 +58,7 @@ namespace Svs.ModManager {
             dialog.Title=(row.NodesOnly?row.Role:L("Чтение данных","Data viewer"))+" · "+row.Name;
             ((TextBlock)dialog.FindName("DataHeading")).Text=dialog.Title;
             ((Button)dialog.FindName("DataBack")).Content=L("← Назад","← Back");
-            ((Label)dialog.FindName("DataHint")).Content=unityData?L("Имя или #ID","Name or #ID"):L("Текст, адрес или #ID","Text, offset or #ID");
+            ((Label)dialog.FindName("DataHint")).Content=unityData?L("Имя, поле или #ID","Name, field or #ID"):L("Текст, поле, адрес или #ID","Text, field, offset or #ID");
             var entries=(ListView)dialog.FindName("DataList");
             var status=(TextBlock)dialog.FindName("DataCount");
             var kind=(ComboBox)dialog.FindName("DataKind");
@@ -72,7 +78,8 @@ namespace Svs.ModManager {
                 var item=entries.SelectedItem as DataLine;
                 target=null;
                 if(item!=null && !String.IsNullOrEmpty(item.link)){
-                    var matches=rows.Where(r=>KeyPath(r)==item.link && (r.Archive==row.Archive || !r.Dlc))
+                    var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
+                    var matches=rows.Where(r=>KeyPath(r)==targetKey && (r.Archive==row.Archive || !r.Dlc))
                         .OrderByDescending(r=>r.Archive==row.Archive).Take(2).ToArray();
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];
@@ -80,7 +87,7 @@ namespace Svs.ModManager {
                 link.Visibility=target!=null?Visibility.Visible:Visibility.Collapsed;
                 link.Content=target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
-                body.Text=item==null?"":(item.text.Length>0?item.text+"\n\n":"")+
+                body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
                     (target==null && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
                 if(item!=null && item.parent.HasValue){
                     var parent=records.FirstOrDefault(x=>x.key==item.parent.Value.ToString());
@@ -105,20 +112,23 @@ namespace Svs.ModManager {
                     row.NodesOnly && game!=11?L("Узлы и материалы · в файле ISM2 нет геометрии","Nodes and materials · this ISM2 has no mesh"):
                     row.NodesOnly?L("Исходные координаты · смещения в архиве PCK · в записи нет геометрии","Initial coordinates · offsets in the PCK archive · no mesh in this entry"):
                     records[0].kind=="OP" || records[0].kind=="CALL"?L("Команды не исполняются","Commands are never executed"):
-                    L("Поля по смещению и типу T","Fields by byte offset and type T"));
+                    L("Только чтение · # ищет точный ID","Read-only · use # for an exact ID"));
             };
-            search.TextChanged+=delegate{filter();};
-            kind.SelectionChanged+=delegate{filter();};
+            var delay=new System.Windows.Threading.DispatcherTimer{Interval=TimeSpan.FromMilliseconds(150)};
+            delay.Tick+=delegate{delay.Stop();filter();};
+            search.TextChanged+=delegate{delay.Stop();delay.Start();};
+            kind.SelectionChanged+=delegate{delay.Stop();filter();};
             using(var cancel=new CancellationTokenSource()){
                 var token=cancel.Token;
-                dialog.Closed+=delegate{cancel.Cancel();};
+                dialog.Closed+=delegate{delay.Stop();cancel.Cancel();};
                 dialog.Loaded+=async delegate{
                     search.Focus();
                     status.Text=L("Чтение…","Reading…");
                     try{
                         records=await ReadIndexed<DataLine[]>(row,game,token,"donor_data.py");
                         if(token.IsCancellationRequested)return;
-                        if(records[0].kind=="OP" || records[0].kind=="CALL")cols[0].Header=L("Код","Opcode");
+                        if(records==null || records.Length==0)throw new System.IO.InvalidDataException(L("Нет записей","No records"));
+                        if(records[0].kind=="OP" || records[0].kind=="CALL")cols[0].Header=L("Код / ID","Code / ID");
                         kind.ItemsSource=new[]{L("Все типы","All types")}.Concat(records.Select(r=>r.TypeName).Distinct()).ToArray();
                         kind.SelectedIndex=0;
                     }catch(Exception e){

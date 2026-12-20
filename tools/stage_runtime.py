@@ -8,6 +8,11 @@ SUMS = "b45466a5d370ca8257b99eace795e48682dd4f96ee91769989c1476bd4f5c490"
 HOTFIX_SUMS = "c238f0ad37555872598793b559f5713aba77c5fde91b5d68cfed2a950d814434"
 COMPILED = {"Planeptune Studio.exe", "Planeptune Studio.exe.config", "svs-mod-manager.exe",
             "svs-lua.exe", "SceneGpu.dll"}
+# New source modules are not listed in the signed-off 0.1 dependency inventory.
+# List them explicitly so tests, local probes and game data stay out of packages.
+IMPORT_MODULES = (
+    "donor_cl3", "donor_gbin", "donor_ps3_tables", "donor_stcm",
+)
 
 
 def source_path(name):
@@ -34,6 +39,7 @@ def stage(base, dest):
     if manifest == SUMS:
         # This source module did not ship with the original runtime.
         entries.append("  Tools/ModManager/editor/steam_11797782.py")
+    entries.extend(f"  Tools/ModManager/editor/{name}.py" for name in IMPORT_MODULES)
     for line in entries:
         digest, name = line.split("  ", 1)
         if name in COMPILED:

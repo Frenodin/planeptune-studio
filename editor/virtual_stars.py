@@ -170,7 +170,7 @@ class VirtualStars:
         name,rows=self.table(i)
         check(0<=j<len(rows),(i,j))
         off,n,typ,size,path,fmt=rows[j]
-        limit=(96 if kind=="mdl" else 32)<<20
+        limit=(96 if kind in ("mdl", "CL3") else 32)<<20
         check(typ==(kind or "bin") and n<=limit and size<=limit,(i,j,typ))
         if anchor is not None:check(path==HASHES[anchor],(i,j,"CSH"))
         with self.path(name).open("rb") as f:
