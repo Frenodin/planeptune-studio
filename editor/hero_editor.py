@@ -12,7 +12,7 @@ from stand import BUILD, MANAGER, MOD, PROJECTS, export_folder
 from catalog import game_assets, sha
 
 RUNTIME="local.svs.studio.heroes"
-VERSION="1.17.0"
+VERSION="1.17.1"
 
 
 def next_mode(config,forms):
@@ -162,7 +162,7 @@ def export_hero(a, draft, bin_dir, destination,store,forms,media):
         if hero_assets.digest(data)!=key:raise ValueError("SHA-256")
         dependencies.append(package(destination,name,"1.0.0",[],{f"StudioHeroes/Resources/{key}.bundle":data}))
         required.append((name,">=1.0.0 <2.0.0"))
-    archive=package(destination,f"local.svs.studio.hero.{number}","1.0.0",required,assets)
+    archive=package(destination,f"local.svs.studio.hero.{number}","1.0.1",required,assets)
     cli(bin_dir,"verify",*dependencies,archive)
     with ZipFile(archive) as z:
         if any(z.read("payload/BepInEx/plugins/"+k)!=v for k,v in assets.items()):

@@ -9,7 +9,7 @@ using Svs.Heroes;
 namespace Planeptune.Characters;
 
 [BepInProcess("neptunia-sisters-vs-sisters.exe")]
-[BepInPlugin(Id,"Planeptune Studio · Playable heroes","1.17.0")]
+[BepInPlugin(Id,"Planeptune Studio · Playable heroes","1.17.1")]
 [BepInDependency(HeroAdapter.Guid,">=1.2.0 <2.0.0")]
 public sealed class StudioHeroes:BasePlugin,IModPackage {
     public const string Id="local.svs.studio.heroes";
