@@ -36,6 +36,7 @@ This example requires the English `NEPVSSEGAHADLC01` package. In **DLC**, severa
 
 ## Base game map, texture and sound
 
+- Find `model/dungeon/map/0300/001/col_camera.ism2`. Select `#5643` in `GAME200000.pac` and click **Preview cell**. Close the window and repeat with `#7604` in `GAME200001.pac`. Both should show section `001`, with a rocky platform and three blocks on the right. The two files are byte-for-byte identical. To identify which copy you opened, keep the archive name with the record number.
 - In **Base game**, select `model/dungeon/map/0300/001/col_ground.ism2` for a [map](import-maps.md). Click **Whole map** to collect 52 objects across five sections from `001` through `005`.
 - For a standalone texture, find `571530/data/GAME200001.pac#191` and click **Image**. The file `game2/chara/002/texture/001/eyelid_00.tid` is 1,024 × 1,024.
 - In **Audio and video**, find `571530/data/SND/JP_EVENT.xwb#2959`. The recording lasts 2.99 seconds.

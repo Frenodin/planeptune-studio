@@ -41,6 +41,14 @@ The project keeps the original 2D meshes, texture coordinates and vertex weights
 
 Search the [media library](import-media.md) for `08_m022_0730.wav`. Compare `voices/jp/character_06/` with `voices/en/character_06/`. Both are mono, 48,000 Hz, with durations of about 0.70 and 0.83 seconds respectively. Try `1_10_BGM08_item_shop.wav` for music and `ending_60fps_ch.mp4` for video. The latter contains story spoilers. Audio import needs FFmpeg with libvorbis.
 
+## Compare battle platforms
+
+1. Clear the category filter and find `meshes/resources.assets/Plane001.mesh`, record `#2262`. **View data** shows 81 vertices and 128 triangles. Close the table and open the same row in 3D.
+2. Choose `lastation_road_fight` in **Scene**. Look for the snowy road on the platform. Switch to `leanbox_forest_fight` to see the same surface with grass and hanging roots.
+3. Click the platform or select **Inspect materials**. The road uses image `#1169` and the forest uses `#2093`. Both originals are 4096 × 4096. The `forest_cutscenes` placement also uses `#2093`. These three scenes share one mesh and two textures.
+
+The scene object stores the link between the mesh and the material. This is why a change of scene can change the appearance of the same model. To inspect surrounding objects and collision shapes, return to a playable `.unity` entry and choose **Whole map**.
+
 ## What was checked
 
 Editor checks covered 358 skeletons, 7,033 animations at three points per clip, 682 body motion options and all 12 form builds. All 37 playable scenes reopened with markers and collisions. Eleven utility scenes expose their node trees. These checks cover project preparation without starting an SvS battle.

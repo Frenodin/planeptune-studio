@@ -385,6 +385,12 @@
       "after": 2,
       "ru": "Нептун в окне Spine. Движение Run и облик cat можно менять независимо друг от друга.",
       "en": "Neptune in the Spine player. The Run animation and the cat skin can be selected independently."
+    },
+    {
+      "src": "rpg-forest-stage",
+      "after": 7,
+      "ru": "Лесная площадка Линбокса. Вверху можно сменить сцену, справа открывается исходная текстура.",
+      "en": "The Leanbox forest platform. Switch scenes at the top or inspect the original texture on the right."
     }
   ],
   "import-viir": [
@@ -873,6 +879,13 @@
       "after": 2,
       "ru": "Mega Drive в окне 3D. Внизу видны источник модели и выбранный костюм.",
       "en": "Mega Drive in the 3D viewer. The footer identifies the model source and outfit."
+    },
+    {
+      "src": "shg-cell-0300",
+      "after": 5,
+      "ru": "Участок 001 карты 0300 открыт через вторую запись из GAME200001.pac.",
+      "en": "Section 001 of map 0300 opened from the second copy in GAME200001.pac.",
+      "fold": true
     }
   ],
   "import-riders": [
