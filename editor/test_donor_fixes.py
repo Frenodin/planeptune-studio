@@ -7,6 +7,25 @@ from unlimited_switch import palette
 
 
 class DonorFixes(unittest.TestCase):
+    def test_cpk_lookup_cache_follows_the_selected_table_and_validates_each_source_id(self):
+        from donor_model import ism_source
+        from pathlib import Path
+        a = {"hero.ism2":(5,18,0,2,2), "Image.TID":(6,19,2,2,2)}
+        b = {"hero.ism2":(5,28,0,2,2), "IMAGE.tid":(6,29,2,2,2)}
+        tables = {0:a, 1:b}
+        source = SimpleNamespace(game=17,archives={0:Path("A.cpk"),1:Path("B.cpk")},
+            table=tables.__getitem__,read=lambda k,p:(k,p))
+        _,first,read_first=ism_source(source,"A.cpk","hero.ism2#5",18)
+        self.assertIs(first,ism_source(source,"A.cpk","hero.ism2#5",18)[1])
+        _,second,read_second=ism_source(source,"B.cpk","hero.ism2#5",28)
+        self.assertIsNot(first,second)
+        self.assertEqual(read_second("image.tid"),(1,"IMAGE.tid"))
+        self.assertEqual(read_first("image.tid"),(0,"Image.TID"))
+        with self.assertRaises(ValueError):
+            ism_source(source,"B.cpk","hero.ism2#5",18)
+        b["new.tid"]=(7,30,4,2,2)
+        self.assertIn("new.tid",ism_source(source,"B.cpk","hero.ism2#5",28)[1])
+
     def test_media_control_pipe_allows_late_native_imports(self):
         import json,subprocess,sys
         from pathlib import Path

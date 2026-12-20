@@ -70,7 +70,15 @@ def ism_source(source, archive, name, index):
     row,ident,offset,stored,size=table[path]
     limit=144 if source.game==17 and path.lower().endswith(".tid") else 96
     check((row,ident)==(int(ordinal),index) and 0<size<=limit<<20,"CPK ID / size")
-    paths={p.lower():p for p in table}
+    # A CPK directory can have more than 60,000 entries. Reuse its name
+    # index for the selected mesh, related images and nested clips.
+    cached=getattr(source,"_donor_paths",None)
+    if cached is not None and cached[0] is table and cached[1]==len(table):
+        paths=cached[2]
+    else:
+        paths={p.lower():p for p in table}
+        if hasattr(source,"__dict__"):
+            source._donor_paths=(table,len(table),paths)
     def read(item):
         actual=paths[item]
         check(0<table[actual][-1]<=96<<20,"resource size")
