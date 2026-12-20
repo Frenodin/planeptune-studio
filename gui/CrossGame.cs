@@ -342,6 +342,10 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;Icon="\uE768";
                     Role=ext==".amb"?L("Кривые AMB","AMB curves"):L("Огибающая голоса","Voice envelope");
                 }
+                if(LipTracks(game+1,path)){
+                    Include(Group.Animations);Include(Group.Tables);
+                    Role=L("Движение губ · LIP","Lip motion · LIP");
+                }
                 if(game==5 || game==6){
                     if(ext==".tif"){
                         Picture=true;Kind=Group.Textures;Icon="\uEB9F";

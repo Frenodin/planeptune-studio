@@ -75,6 +75,10 @@ def read(root,cli,game,archive,name,index,member=None):
     from donor_model import ism_source
     from rebirth_build import open_donor
     from donor_sample_channels import supported
+    import donor_lip
+    if donor_lip.supported(game,name):
+        source=open_donor(dict(game=game,folder=root),Path(cli).parent)
+        return donor_lip.inspect_samples(source,archive,name,index,member)
     if supported(game,name):
         from donor_sample_channels import inspect_samples
         source=open_donor(dict(game=game,folder=root),Path(cli).parent)

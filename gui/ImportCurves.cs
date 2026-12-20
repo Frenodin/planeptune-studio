@@ -20,10 +20,19 @@ namespace Svs.ModManager {
             public bool HasCurves {get;set;}
         }
 
+        static bool LipTracks(int game,string path){
+            // Virtual Stars also has unrelated loose subtitle TXT files.
+            if(game==12)return path.EndsWith("-78f0f4ac.txt",StringComparison.Ordinal) &&
+                Regex.IsMatch(path,@"^[0-9]{3}/[0-9a-f]{8}-78f0f4ac\.txt$");
+            return (game>=1 && game<=5 || game>=15 && game<=17 || game==21) &&
+                path.EndsWith(".lip",StringComparison.Ordinal);
+        }
+
         bool CanReadCurves(Row row){
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
             string path=KeyPath(row);
+            if(LipTracks(game,path))return true;
             if((game<=3 || game==5 || game==11 || game==16 || game==17) && path.EndsWith(".amb") ||
                (game==4 || game==11 || game==14) && path.EndsWith(".env") ||
                game==21 && path.EndsWith(".envelope"))return true;
@@ -51,6 +60,8 @@ namespace Svs.ModManager {
             public int tracks {get;set;}
             public double step {get;set;}
             public double seconds {get;set;}
+            public string[] lipFrames {get;set;}
+            public string lipInfo {get;set;}
             public int[] sampleIndices {get;set;}
             public bool normalizedTime {get;set;}
             public int frames {get;set;}
@@ -67,6 +78,7 @@ namespace Svs.ModManager {
             public string richKeys {get;set;}
             public int richStride {get;set;}
             public string storage {get;set;}
+            public bool discrete {get;set;}
             public double variation {get;set;}
             public string values {get;set;}
             public string keys {get;set;}
@@ -202,6 +214,7 @@ namespace Svs.ModManager {
                         next.channels.Any(c=>c.components<1 || c.components>4 ||
                             c.keyStride<0 || c.keyStride>128 || c.keyStride==1) ||
                         (next.sampleIndices!=null && next.sampleIndices.Length!=next.frames) ||
+                        (next.lipFrames!=null && next.lipFrames.Length!=next.frames) ||
                         (next.channels.Length>0 && (next.step<=0 && next.sampleIndices==null || next.frames==0)))
                         throw new System.IO.InvalidDataException(L("Повреждённые каналы","Invalid channels"));
                     data=next;
@@ -227,6 +240,7 @@ namespace Svs.ModManager {
                     Text("Status").Text=L("Выберите дорожку. Щёлкните на графике для перехода к кадру.",
                                            "Select a track. Click the plot to jump to a frame.");
                     if(data.channels.Length==0)Text("Status").Text=L("В исходном клипе нет ключей движения.","The source clip has no motion keys.");
+                    else if(!String.IsNullOrEmpty(data.lipInfo))Text("Status").Text=data.lipInfo;
                     else if(data.sampleIndices!=null)Text("Status").Text=L("Точки в порядке записи. Номер из файла указан у курсора.",
                         "Samples in record order. The cursor shows the original index.");
                     else if(data.reference)Text("Status").Text=L("Исходная поза скелета","Skeleton reference pose")+" · "+data.skeleton;
@@ -300,7 +314,7 @@ namespace Svs.ModManager {
                 plot.Children.Clear();
                 Text("Values").Text=Text("Cursor").Text="";
                 if(values==null || values.Length==0 || selected==null || data==null)return;
-                double h=Math.Max(1,plot.ActualHeight-24),lo=values.Min(),hi=values.Max();
+                double h=Math.Max(1,plot.ActualHeight-24),lo=selected.discrete?0:values.Min(),hi=selected.discrete?1:values.Max();
                 for(int i=0;i<=4;i++){
                     var y=12+i*h*.25;
                     plot.Children.Add(new Line{Stroke=Brushes.SlateGray,Opacity=.38,X1=8,X2=plot.ActualWidth-8,Y1=y,Y2=y});
@@ -309,6 +323,8 @@ namespace Svs.ModManager {
                     var line=new Polyline{Stroke=palette[j],StrokeThickness=1.8};
                     for(int i=0;i<data.frames;i++){
                         double t=hi==lo?.5:(hi-values[i*selected.components+j])/(hi-lo);
+                        if(selected.discrete && i>0 && values[i*selected.components+j]!=values[(i-1)*selected.components+j])
+                            line.Points.Add(new Point(Left(i),line.Points[line.Points.Count-1].Y));
                         line.Points.Add(new Point(Left(i),12+t*h));
                     }
                     if(data.frames==1)line.Points.Add(new Point(plot.ActualWidth-8,line.Points[0].Y));
@@ -331,6 +347,7 @@ namespace Svs.ModManager {
                     new[]{L("Азимут","Azimuth"),L("Высота","Elevation"),L("Половина угла","Half angle")}:
                     new[]{L("X синий","X blue"),L("Y зелёный","Y green"),L("Z оранжевый","Z orange"),L("W лиловый","W purple")};
                 Text("Values").Text=String.Join("   ",names.Take(selected.components).Select((x,j)=>x+" "+values[i*selected.components+j].ToString("G7")));
+                if(data.lipFrames!=null)Text("Values").Text+="   ·   "+data.lipFrames[i];
             }
         }
     }
