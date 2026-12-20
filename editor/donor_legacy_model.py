@@ -30,13 +30,14 @@ def _identity(source,archive,name,index):
 
 def node_files(source):
     """Recognise TMDs by actual signature, including UI and effect CAT records."""
+    from donor_cat_model import candidate
     check(source.game in (8,9,10),"CAT game")
     entries={}
     for i,(arc,key,size,offset) in _records(source).items():
         if not arc.lower().endswith(".cat") or size<160:continue
         stem=key.partition("#")[0]
         if source.game in (8,9):
-            if not stem.endswith(("/data",".tmd0")):continue
+            if not stem.endswith(("/data",".tmd0")) and not candidate(source.game,key):continue
         elif not (stem.endswith(".cat/0") and arc.startswith("FxED/") or
                   stem.endswith("_mdl.cat/1") and arc.startswith("ui/")):continue
         entries.setdefault(arc,[]).append((i,int(offset)))
@@ -47,7 +48,7 @@ def node_files(source):
             for i,offset in rows:
                 stream.seek(offset)
                 head=stream.read(12)
-                if head[:4]==b"tmd0" or (source.game==10 and nested(_records(source)[i][1])
+                if head[:4]==b"tmd0" or (source.game in (8,9) and head[:4]==b"BR3M") or (source.game==10 and nested(_records(source)[i][1])
                     and head[:8]==b"\1\0\0\0\1\0\0\0"):result.add((arc,i))
     return result
 
@@ -69,6 +70,9 @@ def image(source,archive,name,index,level=0,info=None):
     file,marker,slot=name.rpartition("@texture/")
     check(marker and re.fullmatch(r"[0-9]{1,5}\.dds",slot) and 0<=level<16,"image reference")
     _identity(source,archive,file,index)
+    if source.game in (8,9):
+        import donor_cat_model as cat
+        if cat.candidate(source.game,file):return cat.image(source,archive,file,index,int(slot[:-4]),level,info)
     if source.game==10:
         from donor_ninja_fx import nested,bank
         if nested(file):return bank(source,archive).images.read(int(slot[:-4]),level,info)
@@ -85,6 +89,9 @@ def _scene(source,archive,name,index,render):
             ordinal=int(matched[1]) if matched[1] else None
             return bank(source,archive).model(base,index,render,ordinal)
     _identity(source,archive,name,index)
+    if source.game in (8,9):
+        import donor_cat_model as cat
+        if cat.candidate(source.game,name):return cat.scene(source,archive,name,index,render)
     return _module(source.game).scene(source,archive,name,index,render)
 
 

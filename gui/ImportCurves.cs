@@ -49,6 +49,7 @@ namespace Svs.ModManager {
             public int tracks {get;set;}
             public double step {get;set;}
             public double seconds {get;set;}
+            public bool normalizedTime {get;set;}
             public int frames {get;set;}
             public CurveRow[] channels {get;set;}
         }
@@ -215,7 +216,8 @@ namespace Svs.ModManager {
                     members.SelectedItem=data.member;
                     frame.Maximum=Math.Max(data.frames-1,0);frame.Value=0;
                     Text("Summary").Text=L("Дорожки ","Tracks ")+data.tracks+"   ·   "+L("Каналы ","Channels ")+data.channels.Length+
-                        (data.step>0?"   ·   "+(1/data.step).ToString("0.##")+" fps":"")+"   ·   "+data.seconds.ToString("0.###")+L(" с"," s");
+                        (data.normalizedTime?L("   ·   Доля времени от 0 до 100 %","   ·   Normalized time from 0 to 100%"):
+                            (data.step>0?"   ·   "+(1/data.step).ToString("0.##")+" fps":"")+"   ·   "+data.seconds.ToString("0.###")+L(" с"," s"));
                     Text("Summary").ToolTip=data.skeleton;
                     Text("Status").Text=L("Выберите дорожку. Щёлкните на графике для перехода к кадру.",
                                            "Select a track. Click the plot to jump to a frame.");
@@ -314,7 +316,8 @@ namespace Svs.ModManager {
                 int i=(int)frame.Value;
                 marker.X1=marker.X2=Left(i);
                 int start=data.firstFrame;
-                Text("Cursor").Text=(start+i+1)+" / "+Math.Max(data.frames,data.sourceFrames)+" · "+
+                Text("Cursor").Text=data.normalizedTime?"t/T   ·   "+(100.0*(data.start+(start+i)*data.step)).ToString("0.0")+" %":
+                    (start+i+1)+" / "+Math.Max(data.frames,data.sourceFrames)+" · "+
                     (data.start+(start+i)*data.step).ToString("0.000")+L(" с"," s");
                 var names=selected.components==1?new[]{L("Значение","Value")}:selected.axis==7?
                     new[]{L("Азимут","Azimuth"),L("Высота","Elevation"),L("Половина угла","Half angle")}:

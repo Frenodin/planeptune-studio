@@ -84,7 +84,7 @@ namespace Svs.ModManager {
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas|fbx|tif|bmp|mat|shader|shadergraph|compute)$");
             if(game==8 || game==9)return CanLocateMedia(game,row) || path.EndsWith(".xai") || row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"(?:\.cat/(?:2|3|5|6|11)|^(?:lipsync/lipsync_mp(?:en)?|adv/lipsync_mp(?:_l)?)\.cat/9)$") ||
-                path=="bootstrap/bootstrap.cat/9" ||
+                path.StartsWith("sfx/") && path.EndsWith(".cat/9") || path=="bootstrap/bootstrap.cat/9" ||
                 (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
                     path=="text/text.cat/9" || path.StartsWith("dlc/") && path.EndsWith("_cos_name.cat/9"))) ||
                 (game==9 && path=="bootstrap/text.cat/9");
@@ -146,12 +146,14 @@ namespace Svs.ModManager {
             Func<DataLine,bool> innerModel=r=>r!=null && (game==14 && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION") ||
                 game==10 && r.kind=="CAT_MODEL");
             Func<DataLine,bool> isMip=r=>r!=null && (game==12 || game==21) && r.kind=="SSKK_MIP";
-            Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
+            Func<DataLine,bool> isFxImage=r=>r!=null && (game==8 || game==9) && r.kind=="BR_IMAGE";
+            Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || isFxImage(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
                 KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
             Action<DataLine> showTexture=r=>{
                 if(!isTexture(r))return;
-                var map=new TexturePreview.Map{path=isGlyph(r) || isMip(r)?row.Name:row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:0,
+                var map=new TexturePreview.Map{path=isGlyph(r) || isMip(r)?row.Name:
+                    isFxImage(r)?row.Name+"@texture/"+r.key+".dds":row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:0,
                     initialLevel=isMip(r)?Int32.Parse(r.key):0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
                 try{
                     TexturePreview.Show(dialog,r.text+" · "+row.Name,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"donor_image.py"),

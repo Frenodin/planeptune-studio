@@ -33,14 +33,18 @@ def motion_files(source):
     for i,(arc,key,size,offset) in _records(source).items():
         if source.game in (8,9) and (lip(key) or material(key)):
             if size>=40:hits.add((arc,i))
-        elif size>=16 and _candidate(source.game,key):
+        elif size>=16 and (_candidate(source.game,key) or source.game in (8,9) and
+                           key.startswith("sfx/") and ".cat/9#" in key and size<=8<<20):
             groups.setdefault(arc,[]).append((i,size,offset))
     for arc,items in groups.items():
         package=arc.lower().endswith(PACKAGES)
         with source.path(arc).open("rb") as f:
             for i,size,offset in items:
                 f.seek(offset)
-                if package:
+                if source.game in (8,9) and arc.startswith("sfx/") and ".cat/9#" in _records(source)[i][1]:
+                    from donor_cat_effects import has_motion
+                    if has_motion(f.read(size)):hits.add((arc,i))
+                elif package:
                     # Every shipped package starts its first complete TMO before
                     # 26 KiB. Continue in overlapping blocks for other builds.
                     rest=size
@@ -311,6 +315,9 @@ def describe(source,archive,name,index,member=None):
     if source.game in (8,9):
         import donor_cat_channels as cat
         if cat.lip(name) or cat.material(name):return cat.describe(source,archive,name,index,member)
+        if name.startswith("sfx/") and ".cat/9#" in name:
+            from donor_cat_effects import describe as effect
+            return effect(source,archive,name,index,member)
     from donor_legacy_rig import plan
     clip,members,title,ordinal=_select(source,archive,name,index,member)
     target=name if ordinal is None else f"{name}@motion/{ordinal}.tmo"

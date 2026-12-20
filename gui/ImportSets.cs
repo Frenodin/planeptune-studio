@@ -139,7 +139,7 @@ namespace Svs.ModManager {
                 }
                 if(models.Contains(r.Index) && models[r.Index].Any(x=>x.archive==r.Archive)){
                     r.Kind=Group.Models;r.Icon="\uE809";
-                    r.Role=L("Модель","Model")+" · TMD0";
+                    r.Role=L("Модель","Model")+(r.Name.StartsWith("sfx/",StringComparison.OrdinalIgnoreCase)?" · BR3M":game==9?" · TMD2":" · TMD0");
                 }
                 if(banks.Contains(r.Name) && banks[r.Name].Any(x=>x.archive==r.Archive)){
                     r.Picture=true;r.Kind=Group.Textures;r.Icon="\uEB9F";
