@@ -4,7 +4,7 @@ Re;Birth2 lets you follow a single character from the item table to a movement a
 
 ## Connect the game
 
-In [settings](import-start.md), select the folder with `Steam_appid.txt` containing `351710` and `data/GAME200000.pac`. Keep the original directories under `DLC` for add-on items. All exercises except the last example with `NRB2DLC000000013` work with the base game.
+In [settings](import-start.md), select the folder with `Steam_appid.txt` containing `351710` and `data/GAME200000.pac`. Keep the original directories under `DLC` for add-on items. Exercises that use an add-on give its package number.
 
 ## Find Uni’s equipment
 
@@ -60,3 +60,17 @@ The script `event/script/0001/main.cl3` has the same extension. Click **View dat
 1. Open `351710/data/SYSTEM00000.pac#46`, the table `database/stmotionportrait.gbin`. It has 879 rows. Searching for `#1` inside the table leaves 31 rows. One portrait has several expressions, so also check the expression number on the right.
 2. If you have the `NRB2DLC000000013` add-on, choose **DLC**. Find `skill/43101/main.cl3`, entry `#408` in this archive, and click **View data**.
 3. Choose **CL3 entry** in the type list and enter `nep_syougeki_tex.tid`. Select the row and click **Open image**. The embedded texture is 64 × 64. It lives inside the skill archive, so search for its name in the second window.
+
+## Find the Guard Break crystal and lettering
+
+In 0.1 Beta.2 you can open individual parts of this effect. Choose **Base game → All categories** in the [browser](import-browser.md). All three files below are under `battle/parts/cguardbreak/_main/`.
+
+1. Paste `351710/data/GAME00000.pac#22` and click **View data**. The `main.cwd` file has 15 objects and 123 keys. Select type `CW_FILE` and enter `#0`. Click the arrow pointing to `znp_ba_crystal.mgp2`. The browser selects entry 29.
+2. Click **View in 3D** to rotate the crystal. Return to its row and click **View data**. The model contains 18 source points and 64 triangles. Select **Surface**. Both rows lead to the same image, `znp_ba_crystal.tid` at entry 30.
+3. Click **View data** for `351710/data/GAME00000.pac#25`, the file `r2np_sy_guardbreak_02.ti`. Select **Sprite**, enter `#9` and click **Open image**. The region starts at X = 512 even though the texture is only 128 pixels wide. The image repeats horizontally, so you see one complete 128 × 64 tile.
+
+## Open thumbnails, a sound and add-on files
+
+- Click **View data** for `351710/data/GAME00001.pac#538`. In `picture/chara/trans/thumbs.db` select **Thumbnail → #7 → Open image**. This is the eighth PNG, measuring 256 × 256. The `world/cursor/thumbs.db` file at entry 926 in the same archive holds two thumbnails.
+- Open `wavnamelist.dat` at `351710/data/SYSTEM00000.pac#210`. Search for `CURSOR` and select the row with track `#1723`. Click **Show in media library**. The sound is in `data/SOUND_S.xwb` and its position in the name table is 0.
+- For `NRB2DLC000000017` switch to **DLC**. Click **View data** for `event/script/9001/eventbattle.h`. Enter `#H` and click the arrow to the adjacent `main.cl3`. The header has 72 lines including blank ones. Package `NRB2DLC000000005` also contains `sce_sys/param.sfo.backup`. Its six fields include `CATEGORY` with the value `ac`. Reading this backup leaves the original files unchanged.

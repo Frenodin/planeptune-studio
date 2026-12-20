@@ -48,3 +48,18 @@ Open [Select character…](import-heroes.md). The tested edition lists 16 profil
 |---|---|
 | Base + HDD | `#1` Neptune, `#3` Noire, `#4` Blanc, `#5` Vert, `#6` Nepgear, `#8` Uni, `#9` Rom, `#10` Ram |
 | Base | `#11` IF, `#12` Compa, `#13` Falcom, `#14` MAGES., `#15` CyberConnect2, `#16` Broccoli, `#17` MarvelousAQL, `#18` Tekken |
+
+## Inspect the battle area boundary
+
+In 0.1 Beta.2 you can follow an effect command to its model inside the [data viewer](import-data.md). Choose **Base game → All categories** for this exercise.
+
+1. Paste `282900/data/GAME00000.pac#11` in the browser. Click **View data** for `battle/parts/careamax/main.cl3`. Select the **CWD effect** named `main.CWD` and click **Open data**.
+2. Set the type to **Effect key** and enter `#13`. This command belongs to `HEX` at frame 0. Click **Open 3D** to inspect `01.mgp2` with 198 triangles. The viewer shows one component of the effect. It does not play the battle sequence.
+3. Close the 3D view and click **Vertices and materials** on the same row. Select **Surface**, then **Open image**. The row preserves the original name `tex1.dds`. The image comes from the linked TID.
+4. For comparison, go back to the browser and open `282900/data/GAME00000.pac#14`. Select **TI atlas → texture.TI → Open data**. The **Sprite** list has nine entries. **Open image** shows the selected region. Use the same button on the `TI_FILE` row for the full sheet.
+
+## Compare shaders and find a sound by name
+
+- Click **View data** for `282900/data/SYSTEM00000.pac#1`. The `ism2default_dungeon_vp.cg` shader has 122 lines. Enter `#1` for the first line and its offset. Search for `#H` to see file details and an arrow to the matching version under `sw_custom_shader`, entry 270. Studio displays both sources without compiling them.
+- Open `wavnamelist.dat`, entry 389 in the same archive. Choose **Sound track**, enter `#1301` and check the name `kaa`. Click **Show in media library** to select track 1301 in `data/SOUND_S.xwb`. Its position in the name table is 0. The entries named `dummy` and `gfn` have no confirmed track.
+- If you explored add-on 7, open the project next to `dl01.cpk`, entry 9 named `dl01.cpkproj`. Follow `CPK_FILE` to the file in the PAC or `CPK_LAYOUT` to its entry inside the CPK. The project opens read-only.

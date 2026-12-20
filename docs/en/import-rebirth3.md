@@ -49,3 +49,18 @@ Open [Select character…](import-heroes.md). The tested edition lists 10 profil
 | Forms | ID and name in this game |
 |---|---|
 | Base + HDD | `#1` Neptune, `#2` Plutia, `#3` Noire, `#4` Blanc, `#5` Vert, `#6` Nepgear, `#7` Peashy, `#8` Uni, `#9` Rom, `#10` Ram |
+
+## Inspect an effect inside one archive
+
+In 0.1 Beta.2 you can explore this effect from a single file. Choose **Base game → All categories** in the [browser](import-browser.md) and paste `353270/data/GAME00000.pac#53`. Click **View data** for `battle/parts/cguardbreak/main.cl3`.
+
+1. Choose **CWD effect → main.CWD → Open data**. Select **Effect key** and find `#16`. This command at frame 0 references `ZNP_ba_crystal`. Click **Open 3D** to inspect the crystal. **Vertices and materials** opens a separate list of points, polygons and surfaces.
+2. Go back to the CL3 contents. Select **TI atlas** and enter `#9`. Click **Open data** for `R2NP_sy_GUARDBREAK_moji.TI`. Choose **Sprite**, then `#0` and **Open image**. The region measures 1,024 × 256. To see the entire 1,024 × 512 sheet, select `TI_FILE` and clear the search.
+3. For comparison, open `353270/data/GAME200001.pac#759`, the file `model/dungeon/map/2000/effect/002/main.cl3`. Its embedded `main.CWD` has a single object and no keys. This static entry has no **Effect key** filter.
+
+## Check a backup and supporting files
+
+- Click **View data** for `353270/data/GAME00000.pac#85`. The backup `discmake/title.ssa.bak` contains 640 rows. Enter `#H` for the `SSAD` header showing 60 Hz or `#0` for the first `PART`. The backup stays in place.
+- At `353270/data/GAME200001.pac#966` click **View data** and select **Empty entry**. The `_l` suffix in `equip_02_l.ism2` marks the left part. Follow the arrow to the right part, `equip_02_r.ism2` at entry 967. Both files are 0 bytes long, so there is no model here.
+- At `353270/data/SYSTEM00000.pac#255` search inside `wavnamelist.dat` for `dlc_aaa`. Click **Show in media library**. Name 0 opens track 1595 in `data/SOUND_S.xwb`.
+- If you have package `NRB3DLC000000023`, choose **DLC** and search for `event/script/9991/eventbattle.h`. Click **View data** and select `#H`. The arrow leads to `event/script/9991/main.cl3` at entry 4 in the same package. You can search the header for variable names and inspect their numeric values.
