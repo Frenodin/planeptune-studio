@@ -23,6 +23,27 @@ namespace Svs.ModManager {
                 || (row.Name.StartsWith("effects/",StringComparison.Ordinal) && row.Name.EndsWith(".json",StringComparison.Ordinal)));
         }
 
+        static bool IsMotionPortrait(Row row,int game) {
+            if(row==null || String.IsNullOrEmpty(row.Name))return false;
+            if(game==8)return System.Text.RegularExpressions.Regex.IsMatch(row.Name,
+                @"^adv/[^/]+/[^/]+\.cat/9#(?:[2-9]|\d{2,})$");
+            if(game!=1 && game!=2 && game!=3 && game!=5 && game!=11 && game!=16 && game!=17)return false;
+            return row.Name.Split('#')[0].EndsWith(".amb",StringComparison.OrdinalIgnoreCase);
+        }
+
+        void ShowMotionPortrait(Row row) {
+            int game=title.SelectedIndex+1;
+            if(!IsMotionPortrait(row,game))return;
+            try {
+                string script=Path.Combine(Path.GetDirectoryName(gmrScript),"donor_portrait_playback.py");
+                var args=new[]{SourcePath(game),cli,game.ToString(),row.Archive,row.Name,row.Index};
+                var start=EditorRuntime.Command(pythonExe,script,String.Join(" ",args.Select(StatusScreen.Argument)),true);
+                using(var dialog=new SpineWindow(w,row,start,true))dialog.Show();
+            } catch(Exception error) {
+                MessageBox.Show(w,error.Message,L("Движение портрета","Portrait motion"),MessageBoxButton.OK,MessageBoxImage.Warning);
+            }
+        }
+
         void ShowSpine(Row row) {
             if(!IsSpine(row) || title.SelectedIndex!=19)return;
             try {
@@ -46,6 +67,7 @@ namespace Svs.ModManager {
             public int start {get;set;}
             public int pages {get;set;}
             public int bones {get;set;}
+            public bool partial {get;set;}
             public string error {get;set;}
             internal BitmapImage[] pictures;
         }
@@ -54,6 +76,7 @@ namespace Svs.ModManager {
         // invalidates its outstanding short batch, without re-reading the bundle.
         sealed class SpineWindow:IDisposable {
             readonly ProcessStartInfo start;
+            readonly bool portrait;
             readonly Window dialog;
             readonly ComboBox variants=new ComboBox(), rate=new ComboBox();
             readonly ListBox motions=new ListBox();
@@ -101,10 +124,12 @@ namespace Svs.ModManager {
                 return new TextBlock{Text=text,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,6)};
             }
 
-            internal SpineWindow(Window owner,Row row,ProcessStartInfo info) {
+            internal SpineWindow(Window owner,Row row,ProcessStartInfo info,bool isPortrait=false) {
                 start=info;
+                portrait=isPortrait;
                 string name=Path.GetFileNameWithoutExtension(row.Name);
-                dialog=new Window{Owner=owner,Title=L("Анимация Spine","Spine animation")+" · "+name,
+                string headingText=portrait?L("Движение портрета","Portrait motion"):L("Анимация Spine","Spine animation");
+                dialog=new Window{Owner=owner,Title=headingText+" · "+name,
                     Width=900,Height=670,MinWidth=650,MinHeight=420,MaxWidth=SystemParameters.WorkArea.Width,
                     MaxHeight=SystemParameters.WorkArea.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,
                     FontFamily=new FontFamily("Segoe UI"),FontSize=14,UseLayoutRounding=true};
@@ -158,7 +183,8 @@ namespace Svs.ModManager {
                 Identify(seek,"SpineSeek",L("Номер кадра","Frame number"));
                 DockTo(main,seek,Dock.Bottom);
                 status.Margin=new Thickness(0,8,0,0);
-                status.Text=L("Чтение скелета и атласов…","Reading skeleton and atlases…");
+                status.Text=portrait?L("Чтение слоёв и сеток портрета…","Reading portrait layers and meshes…"):
+                    L("Чтение скелета и атласов…","Reading skeleton and atlases…");
                 AutomationProperties.SetAutomationId(status,"SpineStatus");
                 DockTo(main,status,Dock.Bottom);
                 var surface=new Border{CornerRadius=new CornerRadius(7),Padding=new Thickness(6),Child=image};
@@ -269,7 +295,7 @@ namespace Svs.ModManager {
                 using(var timeout=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token)){
                     if(await Task.WhenAny(task,Task.Delay(30000,timeout.Token)).ConfigureAwait(false)!=task) {
                         timeout.Token.ThrowIfCancellationRequested();
-                        throw new TimeoutException(L("Долгое чтение Spine","Spine read timed out"));
+                        throw new TimeoutException(L("Время чтения анимации истекло","Animation read timed out"));
                     }
                     timeout.Cancel();
                 }
@@ -280,7 +306,7 @@ namespace Svs.ModManager {
                     if(batch.error!=null)throw new InvalidDataException(batch.error);
                     if(batch.frames==null || batch.frames.Length<1 || batch.frames.Length>count || batch.start!=first ||
                        batch.total<first+batch.frames.Length || batch.fps<1 || batch.fps>120 || batch.clips==null || batch.skins==null)
-                        throw new InvalidDataException("Spine · frames");
+                        throw new InvalidDataException(portrait?"MotionPortrait · frames":"Spine · frames");
                     batch.pictures=batch.frames.Select(raw=>{
                         using(var bytes=new MemoryStream(Convert.FromBase64String(raw))){
                             var pic=new BitmapImage();
@@ -321,8 +347,12 @@ namespace Svs.ModManager {
                                 Filter();
                             }
                             header.Text=Path.GetFileNameWithoutExtension(((string)header.ToolTip).Split('\n')[0])+"   ·   "+clip;
-                            details=L("Костей ","Bones ")+batch.bones+"   ·   "+L("Атласов ","Atlas pages ")+batch.pages+
+                            string count=portrait?L("Каналов деформации ","Deformation controls "):L("Костей ","Bones ");
+                            details=count+batch.bones+"   ·   "+(portrait?L("Слоёв ","Layers "):L("Атласов ","Atlas pages "))+batch.pages+
                                 "   ·   "+L("Движений ","Motions ")+labels.Length+"   ·   "+fps+" fps";
+                            if(portrait)details+=batch.partial?
+                                L("   ·   Часть каналов не совпала с сеткой","   ·   Some controls have no matching mesh"):
+                                L("   ·   Сетки и прозрачность слоёв","   ·   Meshes and layer opacity");
                             seek.IsEnabled=previous.IsEnabled=next.IsEnabled=toggle.IsEnabled=total>1;
                             if(total<2)playing=false;
                             UpdateButton();

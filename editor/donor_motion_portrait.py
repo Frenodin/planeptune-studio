@@ -154,7 +154,7 @@ class Portrait:
         require(0 < w <= 8192 and 0 < h <= 8192 and w * h <= 16777216, "Portrait size")
         return int(w), int(h)
 
-    def layout(self, size):
+    def layout(self, size, layers=None):
         """Draw in native layer order. Eye and brow tiles use a local quarter-size frame."""
         w, h = size
         def tile(key, control=None, dy=0):
@@ -172,8 +172,8 @@ class Portrait:
             if x1 > x0 and y1 > y0:
                 require(x1 - x0 <= w * 2 and y1 - y0 <= h * 2, "Portrait layer size")
                 yield key, (x0, h - y1, x1, h - y0)
-        for layer in self.layers:
-            if not layer[0]:
+        for layer in (self.layers if layers is None else layers):
+            if layers is None and not layer[0]:
                 continue
             kind = int(layer[1])
             if kind == 0:
