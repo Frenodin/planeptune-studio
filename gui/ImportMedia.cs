@@ -182,7 +182,11 @@ namespace Svs.ModManager {
                                         settingTracks=true;
                                         try{
                                             Tracks.ItemsSource=TrackChoices(media);
-                                            Tracks.SelectedIndex=0;
+                                            if(row.PreferredWave==null)Tracks.SelectedIndex=0;
+                                            else{
+                                                Tracks.SelectedValue=row.PreferredWave;
+                                                if(Tracks.SelectedIndex<0)throw new InvalidDataException(L("Дорожка не найдена","Track not found"));
+                                            }
                                             Tracks.Visibility=Visibility.Visible;
                                             args[7]=(string)Tracks.SelectedValue;
                                         }finally{settingTracks=false;}

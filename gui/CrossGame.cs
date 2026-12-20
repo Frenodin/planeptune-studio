@@ -401,6 +401,16 @@ namespace Svs.ModManager {
                         Kind=Group.Scripts;Role=L("Текст командного файла","Batch file source");
                     }
                 }
+                if((game==1 || game==14) && leaf=="thumbs.db"){
+                    Picture=true;Kind=Group.Textures;Include(Group.Tables);
+                    Icon="\uEB9F";Role=L("Миниатюры","Thumbnails");
+                }else if((game<5 || game==16) && (path=="sehashindex.dat" || path=="sehashlist.dat" || path=="wavnamelist.dat")){
+                    Kind=Group.Tables;Include(Group.Audio);Icon="\uE8D6";Role=L("Указатель звуков","Sound index");
+                }else if(game==0 && ext==".cg" || (game==1 || game==2) && leaf=="eventbattle.h"){
+                    Kind=Group.Scripts;Icon="\uE8BD";Role=ext==".cg"?L("Шейдер Cg","Cg shader"):L("Параметры боя","Battle settings");
+                }else if((game==0 || game==4) && ext==".cpkproj"){
+                    Kind=Group.Tables;Role=L("Содержимое проекта CPK","CPK project contents");
+                }
                 if((game==1 || game==3 || game==16) && (ext==".mgp2" || ext==".ti" || ext==".cwd")){
                     Kind=ext==".mgp2"?Group.Models:Group.Effects;Include(Group.Effects);Include(Group.Tables);
                     Icon=ext==".mgp2"?"\uE809":"\uE768";
@@ -945,7 +955,7 @@ namespace Svs.ModManager {
                     int g=title.SelectedIndex+1;
                     string script=Path.Combine(scripts,"donor_media.py");
                     string[] args={SourcePath(g),cli,g.ToString(),row.Archive,row.Name,row.Index,
-                        Path.Combine(EditorRuntime.Projects,"Imports","Media"),Tracks.SelectedValue as string??"-1"};
+                        Path.Combine(EditorRuntime.Projects,"Imports","Media"),Tracks.SelectedValue as string??row.PreferredWave??"-1"};
                     var result=await Transfer(script,args);
                     if(result.waves!=null){
                         var pick=new ComboBox{ItemsSource=result.waves,DisplayMemberPath="Value",SelectedValuePath="Key",SelectedIndex=0,Margin=new Thickness(10)};

@@ -43,6 +43,9 @@ def indexed_image(source, game, archive, name, index, level, info, layer=0):
     if game==13:
         from donor_ue_preview import image
         return image(source,archive,name,index,level,info,layer)
+    if game in (2,15) and name.partition("#")[0].lower().endswith("thumbs.db"):
+        from donor_auxiliary import image
+        return image(source,archive,name,index,level,info,layer)
     if game==14 and "@image/" in name:
         from donor_inner_pssg import image
         if layer:raise ValueError("PSSG image layer")
@@ -104,7 +107,7 @@ def thumbnail(img,pixels):
 
 
 def render(source, game, archive, name, index, pixels):
-    if game>5 or is_font(game,name) or is_portrait(game,name) or (game==4 and name.lower().endswith(".mpd")):
+    if game>5 or (game==2 and name.lower().endswith("thumbs.db")) or is_font(game,name) or is_portrait(game,name) or (game==4 and name.lower().endswith(".mpd")):
         return thumbnail(indexed_image(source,game,archive,name,index,0,{}),pixels)
     entry = source.choose(name, archive)
     if source.game != game or entry.index != index or entry.size > (96 if game==3 else 64)*1024*1024:
@@ -173,7 +176,7 @@ def level_image(source,game,archive,name,index,level,layer=0):
         else:
             from donor_cl3_image import indexed
             img=indexed(source,archive,name,index,level,meta,layer)
-    elif game>5 or is_font(game,name) or is_portrait(game,name) or (game==4 and name.lower().endswith(".mpd")):
+    elif game>5 or (game==2 and name.lower().endswith("thumbs.db")) or is_font(game,name) or is_portrait(game,name) or (game==4 and name.lower().endswith(".mpd")):
         img=indexed_image(source,game,archive,name,index,level,meta,layer)
     elif game==4 and ".cl3#" in name and not layer:
         from donor_ism_materials import inner_image

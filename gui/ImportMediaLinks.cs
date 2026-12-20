@@ -7,6 +7,10 @@ using System.Windows.Controls;
 
 namespace Svs.ModManager {
     internal sealed partial class CrossGame {
+        sealed partial class Row {
+            public string PreferredWave;
+        }
+
         Row mediaOrigin;
         int? mediaTrack;
 
@@ -63,9 +67,28 @@ namespace Svs.ModManager {
             B("Banks").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         }
 
+        void OpenIndexedCue(Row origin,DataLine cue){
+            int id;
+            if(converting || sourceRows!=null || String.IsNullOrEmpty(cue.link) ||
+                !Int32.TryParse(cue.key,out id) || id<0)return;
+            mediaOrigin=new Row{Name=cue.link,Archive=origin.Archive,PreferredWave=cue.key};
+            mediaTrack=null;
+            B("Banks").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }
+
         void FocusMedia(int game,Row[] sounds,Row origin,int? track){
             var labels=sounds.ToLookup(x=>x.Archive,StringComparer.OrdinalIgnoreCase);
-            var found=ResolveMedia(game,origin,labels);
+            Row found;
+            if(origin.PreferredWave==null)found=ResolveMedia(game,origin,labels);
+            else if(game==17){
+                // ReVerse lists one ACB per row. Pick the wave inside it at playback.
+                found=labels[Path.GetFileNameWithoutExtension(origin.Archive)].SingleOrDefault(
+                    x=>String.Equals(x.Name,origin.Name,StringComparison.OrdinalIgnoreCase));
+                if(found!=null)found.PreferredWave=origin.PreferredWave;
+            }else{
+                // XACT lists each track separately. The DAT ordinal is not a wave ID.
+                found=labels[origin.Name].SingleOrDefault(x=>x.Index==origin.PreferredWave);
+            }
             if(found!=null && track.HasValue)
                 found=labels[found.Archive].SingleOrDefault(x=>x.Index==track.Value.ToString());
             if(found==null)throw new InvalidDataException(L("Нет однозначной связи с медиатекой. Проверьте комплект игры.",

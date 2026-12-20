@@ -32,6 +32,9 @@ namespace Svs.ModManager {
                 kind=="CMS_UNUSED"?L("Параметры без слоя","Unassigned presets"):
                 kind=="CMS_FACES"?L("Треугольники","Triangles"):
                 kind=="CMS_XYZ"?L("Вершины","Vertices"):
+                kind=="EMPTY"?L("Пустая запись","Empty entry"):kind=="THUMB"?L("Миниатюра","Thumbnail"):
+                kind=="SE_WAVE"?L("Звуковая дорожка","Sound track"):kind=="SE_INDEX"?L("Указатель","Index"):
+                kind=="SE_LIST"?L("Ссылка на звук","Sound reference"):kind=="SE_NAME"?L("Имя звука","Sound name"):
                 kind=="MGP2_MODEL"?L("Геометрия эффекта","Effect geometry"):
                 kind=="MGP2_SURFACE"?L("Поверхность","Surface"):kind=="MGP2_POLYGON"?L("Полигон","Polygon"):
                 kind=="MGP2_POINT"?L("Вершина","Vertex"):kind=="CW_CLIP"?L("Фрагмент","Clip"):
@@ -92,6 +95,14 @@ namespace Svs.ModManager {
             if(row==null || sourceRows!=null)return false;
             if(row.NodesOnly || row.Picture && KeyPath(row).EndsWith(".ffu"))return true;
             string path=KeyPath(row);
+            if((game<=5 || game==17) && (path=="sehashindex.dat" || path=="sehashlist.dat" || path=="wavnamelist.dat" ||
+                row.Bytes=="0" && path.EndsWith(".ism2")) ||
+                (game==2 || game==15) && path.EndsWith("/thumbs.db") ||
+                game==4 && row.Bytes=="0" && path.EndsWith(".tmp") ||
+                game==5 && row.Bytes=="0" && path.StartsWith("model/dungeon/object/gimmick/") ||
+                game==1 && path.EndsWith(".cg") && (path.StartsWith("custom_shader/") || path.StartsWith("sw_custom_shader/")) ||
+                (game==1 || game==5) && path.EndsWith(".cpkproj") ||
+                (game==2 || game==3) && path.EndsWith("/eventbattle.h"))return true;
             if((game==2 || game==4 || game==17) && (path.EndsWith(".mgp2") || path.EndsWith(".ti") || path.EndsWith(".cwd")) ||
                 game==3 && path.EndsWith(".ssa.bak") || game==2 && path=="sce_sys/param.sfo.backup")return true;
             if(UnityGame(game) && path.EndsWith(".cpk"))return true;
@@ -204,6 +215,7 @@ namespace Svs.ModManager {
             DataLine[] records=null;
             Row target=null;
             int? selectedTrack=null;
+            DataLine selectedCue=null;
             int game=title.SelectedIndex+1;
             Func<DataLine,bool> isRegistry=r=>game==13 && r!=null && r.link!=null &&
                 r.link.StartsWith("ue4/"+row.Index+"/registry/",StringComparison.Ordinal);
@@ -217,14 +229,14 @@ namespace Svs.ModManager {
                 game==11 && r.kind=="EXI_MODEL" || game==10 && r.kind=="CAT_MODEL" || (game==12 || game==21) && r.kind=="CMS_GROUP" || isVariant(r));
             Func<DataLine,bool> isMip=r=>r!=null && (game==12 || game==21) && r.kind=="SSKK_MIP";
             Func<DataLine,bool> isFxImage=r=>r!=null && (game==8 || game==9) && r.kind=="BR_IMAGE";
-            Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || isFxImage(r) || r!=null && r.kind=="TI_SPRITE" || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
+            Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || isFxImage(r) || r!=null && (r.kind=="TI_SPRITE" || r.kind=="THUMB") || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
                 KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
             Action<DataLine> showTexture=r=>{
                 if(!isTexture(r) && (member==null || !member.Contains("@image/")))return;
-                var map=new TexturePreview.Map{path=isGlyph(r) || isMip(r)?row.Name:
+                var map=new TexturePreview.Map{path=isGlyph(r) || isMip(r) || r.kind=="THUMB"?row.Name:
                     member!=null && member.StartsWith(root+"@image/",StringComparison.Ordinal) && r.kind!="TI_SPRITE"?member:
-                    isFxImage(r)?row.Name+"@texture/"+r.key+".dds":row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:0,
+                    isFxImage(r)?row.Name+"@texture/"+r.key+".dds":row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:r.kind=="THUMB"?Int32.Parse(r.key):0,
                     initialLevel=isMip(r)?Int32.Parse(r.key):0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
                 try{
                     TexturePreview.Show(dialog,r.text+" · "+row.Name,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"donor_image.py"),
@@ -239,7 +251,8 @@ namespace Svs.ModManager {
                 bool image=member!=null && member.Contains("@image/");
                 if(member==row.Name || depth>=3 && !mesh && !image)member=null;
                 geometry.Visibility=mesh && depth<3?Visibility.Visible:Visibility.Collapsed;
-                if(member==null && item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item) && !innerModel(item)){
+                bool cue=item!=null && item.kind=="SE_WAVE";
+                if(!cue && member==null && item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item) && !innerModel(item)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
                     bool numbered=(game==8 || game==9 || game==10 || game==11 || game==12 || game==14 || game==17 || game==21) && item.link.IndexOf('#')>=0;
                     var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
@@ -249,17 +262,17 @@ namespace Svs.ModManager {
                         target=matches[0];
                 }
                 bool motion=item!=null && (game==10 && item.kind=="NINJA_TMO" || game==14 && item.kind=="MHF_EVENT" && target!=null);
-                link.Visibility=member!=null || motion || target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
+                link.Visibility=cue || member!=null || motion || target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
                 link.Content=mesh?L("Открыть 3D","Open 3D"):image?L("Открыть изображение","Open image"):
                     member!=null?L("Открыть данные","Open data"):motion?L("Открыть дорожки","Open tracks"):
-                    item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
+                    cue || item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
                     isRegistry(item)?L("Открыть в реестре","Open in registry"):
                     innerModel(item)?(item.kind=="PS3_MOTION" || item.kind=="ISM2_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
                     isMip(item)?L("Открыть уровень ","Open mip ")+item.key:
                     isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
-                    (member==null && target==null && !isRegistry(item) && !isTexture(item) && !innerModel(item) && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
+                    (!cue && member==null && target==null && !isRegistry(item) && !isTexture(item) && !innerModel(item) && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
                 if(item!=null && item.parent.HasValue){
                     var parent=records.FirstOrDefault(x=>x.key==item.parent.Value.ToString());
                     body.Text+="\n\n"+(parent==null?L("Корневой узел","Root node"):
@@ -269,7 +282,10 @@ namespace Svs.ModManager {
             };
             link.Click+=delegate{
                 var item=entries.SelectedItem as DataLine;
-                if(item!=null && item.track.HasValue){
+                if(item!=null && item.kind=="SE_WAVE"){
+                    selectedCue=item;
+                    dialog.DialogResult=true;
+                }else if(item!=null && item.track.HasValue){
                     selectedTrack=item.track.Value;
                     dialog.DialogResult=true;
                 }else if(item!=null && (game==10 && item.kind=="NINJA_TMO" || game==14 && item.kind=="MHF_EVENT" && target!=null)){
@@ -336,6 +352,7 @@ namespace Svs.ModManager {
                     }
                 };
                 if(dialog.ShowDialog()!=true)return;
+                if(selectedCue!=null){OpenIndexedCue(row,selectedCue);return;}
                 if(selectedTrack.HasValue){OpenMediaForSelection(selectedTrack);return;}
                 if(target==null)return;
             }
