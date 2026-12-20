@@ -252,9 +252,10 @@ def image(source,archive,name,index,level=0,info=None,layer=0):
 
 def pictures(source):
     """Probe CAT members with ambiguous numeric tags using only their bank header."""
+    from donor_legacy_model import _records
     groups={}
     suffixes=(".cat/0",".cat/1",".cat/6") if source.game==10 else (".cat/9",)
-    for i,name,a,size,pos,_ in source.index():
+    for i,(a,name,size,pos) in _records(source).items():
         path=name.partition("#")[0].lower()
         if size<144:continue
         if path.endswith((".gxt",".lds",".cat/texture")):

@@ -1,6 +1,6 @@
 """Ninja Wars PC · GameData index and pl000 (Purple Heart)."""
 from pathlib import Path
-import io, hashlib, sys, struct
+import io, hashlib, os, stat, sys, struct
 from action_u import ActionU, require, directory, words, dds
 
 TITLE="Neptunia x SENRAN KAGURA Ninja Wars"
@@ -62,18 +62,39 @@ class NinjaWars(ActionU):
         require(p.stat().st_size<=128 and p.read_text("utf-8-sig").strip()==self.app,TITLE)
         for file in (LINK,ADF,BODY,FACE):self.path(file)
 
+    def _files(self):
+        # Windows directory entries already contain file sizes. Walking the
+        # full absolute path of every loose image and voice file repeatedly
+        # takes far longer than reading the actual CAT directories.
+        pending=[self.root]
+        while pending:
+            folder=pending.pop()
+            with os.scandir(folder) as entries:
+                for entry in entries:
+                    if entry.is_dir(follow_symlinks=False):
+                        meta=entry.stat(follow_symlinks=False)
+                        if getattr(meta,"st_file_attributes",0)&stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                            continue
+                        pending.append(Path(entry.path))
+                        continue
+                    suffix=entry.name.rpartition(".")[2].lower()
+                    if suffix not in TYPES or not entry.is_file():continue
+                    path=Path(entry.path)
+                    meta=entry.stat(follow_symlinks=False)
+                    if entry.is_symlink() or getattr(meta,"st_file_attributes",0)&stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                        meta=self.path(path.relative_to(self.root)).stat()
+                    yield path,meta.st_size
+
     def index(self):
         idx=0
-        for p in sorted(self.root.rglob("*")):
+        for p,size in sorted(self._files()):
             ext=p.suffix.lower()[1:]
-            if ext not in TYPES or not p.is_file():continue
+            if ext not in TYPES:continue
             name=p.relative_to(self.root).as_posix()
             require(not any(c in name for c in "\t\r\n"),name)
-            file=self.path(name)
-            size=file.stat().st_size
             dlc=int("dlc" in name.lower())
             if ext=="cat":
-                with file.open("rb") as stream:
+                with self.path(name).open("rb") as stream:
                     for k,i,at,n in directory(stream,size,ninja=True):
                         yield idx,f"{name}/{k}#{i}",name,n,at,dlc
                         idx+=1
