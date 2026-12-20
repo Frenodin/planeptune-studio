@@ -72,19 +72,26 @@ def events(raw):
 
 
 def itom(raw):
-    """MotionPortrait v39 control points. Following meshes and weights are separate."""
-    require(len(raw) >= 128 + 20*260 and len(raw)%4 == 0 and raw[:4] == b"ITOM", "ITOM")
-    header = struct.unpack_from("<32I", raw)
-    require(header[4] == 39 and header[12] == 13424 and header[28] in (0, 1)
-            and all(v == 0 for i,v in enumerate(header) if i%4), "ITOM v39")
-    for group in range(20):
-        pos = 128 + group*260
-        n, = struct.unpack_from("<I", raw, pos)
+    """MotionPortrait control points. Following meshes and weights are separate."""
+    require(len(raw) >= 128 and len(raw)%4 == 0 and raw[:4] in (b"ITOM", b"MOTI"), "ITOM")
+    order = ">" if raw[:4] == b"MOTI" else "<"
+    header = struct.unpack_from(order+"32I", raw)
+    version = header[4]
+    if version == 19 and order == ">":
+        start,groups = 48,18
+    else:
+        require((version,header[12]) in ((37,13416),(39,13424)) and header[28] in (0, 1), "ITOM version")
+        start,groups = 128,20
+    require(len(raw)>=start+groups*260 and all(v == 0 for i,v in enumerate(header[:start//4]) if i%4),
+            "ITOM directory")
+    for group in range(groups):
+        pos = start + group*260
+        n, = struct.unpack_from(order+"I", raw, pos)
         require(1 <= n <= 32, "ITOM points")
         for i in range(n):
             at = pos + 4 + i*8
-            x,y = struct.unpack_from("<ff", raw, at)
+            x,y = struct.unpack_from(order+"ff", raw, at)
             require(math.isfinite(x) and math.isfinite(y), "ITOM point")
             key = f"{group}.{i}"
             yield dict(key=key, kind="ITOM", offset=at, text=f"X  {x:.7g}   Y  {y:.7g}",
-                       fields=f"ITOM 39   ·   #{group}   ·   {i+1}/{n}\nX   {x}\nY   {y}")
+                       fields=f"ITOM {version}   ·   #{group}   ·   {i+1}/{n}\nX   {x}\nY   {y}")

@@ -28,7 +28,11 @@ def read(root, cli, game, archive, name, index):
         elif game==20:from super_rpg import slots as indexed_slots
         else:from viir import slots as indexed_slots
         return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)
-    if game not in (1, 2, 3, 4, 5, 15, 16, 17) or not name.split("#")[0].lower().endswith(".ism2"):
+    # Two VII attachments retain an asset number after the ISM2 extension.
+    numbered=game==4 and name.lower() in (
+        "model/attach/t2440/model.ism2a05756", "model/attach/t5210/model.ism2a01116")
+    if not numbered and (game not in (1, 2, 3, 4, 5, 15, 16, 17)
+                         or not name.split("#")[0].lower().endswith(".ism2")):
         raise ValueError("ISM2")
     source = open_donor(dict(game=game, folder=root), Path(cli).parent)
     return slots(ism_layout(source, archive, name, index)[0])

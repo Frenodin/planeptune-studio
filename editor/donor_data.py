@@ -49,6 +49,11 @@ def indexed_data(source, archive, name, index):
         selected = tables(raw, name)
         if selected is not None:
             return selected
+    if game in (1,2,3,4,5,14,15,16,17):
+        from donor_legacy_tables import tables
+        selected = tables(raw,name,game)
+        if selected is not None:
+            return selected
     if game >= 14 and re.search(r"(?:motionportrait|skill)\d*\.gbin#", name, re.I):
         paths = paths.keys() | {key.lower() for key in source.table("GAME2" if game == 17 else "game")}
 
@@ -78,6 +83,10 @@ def read(root, cli, game, archive, name, index):
     if is_font(game,name):
         from donor_ffu import font
         lines=font(source,archive,name,index).rows()
+    elif game==11 and name.lower().partition("#")[0].endswith((".env",".mpb",".amb",".ma",".ssa")):
+        from donor_legacy_data import indexed
+        from donor_legacy_tables import tables
+        lines=tables(indexed(source,archive,name,index)[0],name,game)
     elif game in (20,21):
         if game == 20:from super_rpg import data_rows
         else:from viir_data import data_rows

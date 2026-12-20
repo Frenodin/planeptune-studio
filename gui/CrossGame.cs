@@ -273,9 +273,14 @@ namespace Svs.ModManager {
                        (g==Group.Gear && GearGroup(SubjectGroup)) || (Also & (1<<(int)g))!=0;
             }
             public string CategoryLabel { get { return GroupName(SubjectGroup); } }
+            public static bool NumberedAttachment(string path){
+                return path=="model/attach/t2440/model.ism2a05756" || path=="model/attach/t5210/model.ism2a01116";
+            }
+
             public void Classify(int game,HashSet<string> faces) {
                 string path=Name.Split('#')[0].Replace('\\','/').ToLowerInvariant();
                 string ext=Path.GetExtension(path);
+                if(game==3 && NumberedAttachment(path))ext=".ism2";
                 bool image=(game==10 || game==11 || game==20) && ext==".tex" || ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
                 string leaf=Path.GetFileName(path);
                 bool surface=game==13 && ext==".pssg" && Bytes!="262" && leaf!="collision.pssg" &&
@@ -327,7 +332,14 @@ namespace Svs.ModManager {
                     Role=L("Анимация на модели","Animated model")+" · ANM";
                 }
                 if(model && (Kind==Group.Other || game>=19) && !EmptyModel)Kind=Group.Models;
-                if(ext==".ffu" && (game<5 || game==11 || game>=14 && game<=16 || game==20)){
+                if(game==14 && ext==".ism2" && (path.Contains("/texture/") || path.EndsWith("/motion/model.ism2")) && !EmptyModel){
+                    Kind=Group.Models;Icon="\uE809";Role=L("Модель","Model");
+                }
+                if(ext==".env" || ext==".envelope" || ext==".amb"){
+                    Kind=Group.Animations;Icon="\uE768";
+                    Role=ext==".amb"?L("Кривые AMB","AMB curves"):L("Огибающая голоса","Voice envelope");
+                }
+                if(ext==".ffu" && (game<5 || game==11 || game>=13 && game<=16 || game==20)){
                     Kind=Group.Textures;Picture=true;Include(Group.Tables);
                     Icon="\uE8D2";Role=L("Шрифт · FFU","Font · FFU");
                 }

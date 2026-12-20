@@ -3,7 +3,7 @@ import struct
 from donor_gbin import require
 
 
-GAMES = (1, 2, 3, 4, 5, 12, 15, 16, 17, 21)
+GAMES = (1, 2, 3, 4, 5, 12, 14, 15, 16, 17, 21)
 
 
 def supported(game, name):
@@ -51,6 +51,10 @@ class Font:
 
     def character(self, key):
         code = self.codes[key]
+        # The PS3 message font also has standalone CP932 lead-byte slots.
+        # Keep their original numeric codes. No Unicode value is inferred.
+        if self.encoding == "cp932" and 0xe0 <= code <= 0xfc:
+            return None
         text = code.to_bytes(max(1, (code.bit_length()+7)//8), "big").decode(self.encoding)
         require(len(text) == 1, "FFU character")
         return text
@@ -60,7 +64,7 @@ class Font:
             char = self.character(i)
             page, cell = divmod(i,64)
             row, column = divmod(cell,8)
-            text = f"{char}   U+{ord(char):04X}"
+            text = f"{char}   U+{ord(char):04X}" if char is not None else f"0x{self.codes[i]:X}"
             fields = (f"{text}   ·   {self.encoding.upper()} 0x{self.codes[i]:X}\n"
                       f"▦   {page+1}/{self.pages}   ·   X {column+1}   Y {row+1}\n"
                       f"{w} × {h}   ·   {self.bits} bpp   ·   0x{offset:X}   ·   {size} B")

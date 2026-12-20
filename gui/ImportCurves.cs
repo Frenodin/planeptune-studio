@@ -23,13 +23,17 @@ namespace Svs.ModManager {
         bool CanReadCurves(Row row){
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
+            string path=KeyPath(row);
+            if((game<=3 || game==5 || game==11 || game==16 || game==17) && path.EndsWith(".amb") ||
+               (game==4 || game==11 || game==14) && path.EndsWith(".env") ||
+               game==21 && path.EndsWith(".envelope"))return true;
             if(game>=8 && game<=10 || game==14)return row.HasCurves;
             if(game==11)return KeyPath(row).EndsWith(".anm") && row.Bytes!="96";
             if(game==12 || game==21)return KeyPath(row).EndsWith(".mpk");
             if(game==13)return row.UeKind=="AnimSequence" || row.UeKind=="AnimMontage" || row.UeKind=="Skeleton";
             if(UnityGame(game) || game==20)return KeyPath(row).EndsWith(".anim");
             return (game<=5 || game>=15 && game<=17) &&
-                Regex.IsMatch(KeyPath(row),@"^model/(?:chara|weapon|dungeon/map/object)/\d+/motion/(?:\d{3,4}(?:_\d+)?|base|battle)\.(?:cl3|ism2)$");
+                Regex.IsMatch(path,@"^(?:(?:dl[0-9]{2}\.cpk/)?model/(?:chara|weapon|dungeon/map/object)/\d+/motion/(?:\d{3,4}(?:_\d+)?|base|battle)\.(?:cl3|ism2)|model/map/\d+/object/\d+/motion\.ism2)$");
         }
 
         sealed class ClipData {

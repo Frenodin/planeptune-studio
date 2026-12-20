@@ -43,6 +43,13 @@ namespace Svs.ModManager {
             if(row==null || sourceRows!=null)return false;
             if(row.NodesOnly || row.Picture && KeyPath(row).EndsWith(".ffu"))return true;
             string path=KeyPath(row);
+            if((game<=5 || game>=14 && game<=17 || game==11) &&
+                System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:mpb|ma|ssa|amb)$"))return true;
+            if((game==4 || game==11 || game==14) && path.EndsWith(".env"))return true;
+            if((game<=5 || game>=15 && game<=17) && (path.EndsWith(".lip") || path.EndsWith(".acf") || path.EndsWith(".anm")))return true;
+            if((game==1 || game>=15 && game<=17) && path.Contains("/scope/") && path.EndsWith(".bin"))return true;
+            if((game<=3 || game==5) && (path=="sce_sys/param.sfo" ||
+                System.Text.RegularExpressions.Regex.IsMatch(path,@"^(?:ver[0-9]{3}/)?dlc[0-9]{3}\.txt$")))return true;
             if(game==6 || game==7)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas)$");
             if(game==8 || game==9)return row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
                 path.EndsWith(".cat/5") || path.EndsWith(".cat/11") || path=="bootstrap/bootstrap.cat/9" ||
@@ -56,7 +63,7 @@ namespace Svs.ModManager {
             if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg")))return true;
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
-            if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|nodes|anm|lip|envelope|itom)$");
+            if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|tip|tik|nodes|anm|lip|envelope|itom)$");
             if((game==1 || game==3 || game==5) && row.Dlc &&
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"^dl\d{2}\.cpk$"))return true;
             if(game==4 && System.Text.RegularExpressions.Regex.IsMatch(path,

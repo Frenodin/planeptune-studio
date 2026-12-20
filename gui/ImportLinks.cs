@@ -22,7 +22,7 @@ namespace Svs.ModManager {
         }
 
         async Task<MaterialSlot[]> ReadSlots(Row row,int game,CancellationToken cancel){
-            bool special=UnityGame(game) && row.Kind==Group.Models && !row.NodesOnly ||
+            bool special=game==4 && Row.NumberedAttachment(KeyPath(row)) || UnityGame(game) && row.Kind==Group.Models && !row.NodesOnly ||
                          game==13 && (row.Kind==Group.Models || row.UeKind=="Material" || row.UeKind=="MaterialInstanceConstant") ||
                          game==12 && !row.NodesOnly && KeyPath(row).EndsWith(".mdl") || (game>=8 && game<=11 || game==14) && row.Kind==Group.Models ||
                          game==20 && IsSpine(row) || game==21 && (KeyPath(row).EndsWith(".mdl") || KeyPath(row).EndsWith(".mdlx"));

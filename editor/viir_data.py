@@ -84,16 +84,25 @@ def lip_rows(raw):
         offset += len(line)
 
 
-def envelope_rows(raw):
+def envelope(raw):
     check(len(raw)>=44 and raw[:4] in (b"RRRR",b"RIFF") and raw[8:16]==b"WAVEfmt "
-          and raw[36:40]==b"data" and struct.unpack_from("<I",raw,4)[0]==len(raw),"envelope")
+          and struct.unpack_from("<I",raw,4)[0]==len(raw),"envelope")
+    length, = struct.unpack_from("<I",raw,16)
+    start = 28+length
+    check(length in (16,18) and start<=len(raw) and raw[start-8:start-4]==b"data"
+          and (length==16 or raw[36:38]==b"\0\0"),"envelope header")
     fmt,channels,rate,avg,align,bits = struct.unpack_from("<HHIIHH",raw,20)
-    n, = struct.unpack_from("<I",raw,40)
+    n, = struct.unpack_from("<I",raw,start-4)
     check(fmt==1 and (channels,align) in ((1,1),(2,0)) and rate==avg==120 and bits==8
-          and 0<n==len(raw)-44,"envelope samples")
+          and 0<n==len(raw)-start,"envelope samples")
+    return start,n,channels,rate,bits
+
+
+def envelope_rows(raw):
+    start,n,channels,rate,bits = envelope(raw)
     for pos in range(0,n,30):
-        values = raw[44+pos:44+min(pos+30,n)]
-        yield dict(key=str(pos),kind="envelope",offset=44+pos,text=f"{pos/rate:.3f} s   ·   {rate} Hz",
+        values = raw[start+pos:start+min(pos+30,n)]
+        yield dict(key=str(pos),kind="envelope",offset=start+pos,text=f"{pos/rate:.3f} s   ·   {rate} Hz",
                    fields=f"{channels} ch   ·   {bits} bit\n"+" ".join(map(str,values)))
 
 
@@ -103,7 +112,7 @@ def anm_table(raw):
     version,count = struct.unpack_from(order+"fI",raw)
     version = round(version,3)
     start = 12+count*96
-    check(version in (1.4,1.5) and 1<=count<=4096 and start<=len(raw),"ANM poses")
+    check(version in (1.3,1.4,1.5) and 1<=count<=4096 and start<=len(raw),"ANM poses")
     total, = struct.unpack_from(order+"I",raw,start-4)
     table = start+57*total
     check(1<=total<=8192 and table+4<=len(raw),"ANM layers")
@@ -172,7 +181,9 @@ def dlc_text(raw):
 def data_rows(source,archive,name,index):
     from donor_data import decode
     from donor_data_vii import itom
-    readers = dict(csh=csh_rows,lip=lip_rows,envelope=envelope_rows,anm=anm_rows,mdl=controls,mdlx=controls,itom=itom)
+    from virtual_stars_data import scene_rows, lines
+    readers = dict(csh=csh_rows,lip=lip_rows,envelope=envelope_rows,anm=anm_rows,mdl=controls,mdlx=controls,
+                   itom=itom,csd=scene_rows,tip=lambda b:lines(b,"TIP"),tik=lambda b:lines(b,"TIK"))
     i,j,k = source.resolve(archive,name,index,(*readers,"gbin","gstr","cl3","mpk"))
     check(k is None,"data identity")
     kind = source.entry(i,j)[1][2]
