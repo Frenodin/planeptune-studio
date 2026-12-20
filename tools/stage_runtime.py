@@ -21,7 +21,7 @@ IMPORT_MODULES = (
     "donor_ninja_world", "donor_ninja_layout", "donor_pssg_world", "donor_inner_pssg", "donor_co3",
     "donor_cat_model", "donor_cat_effects", "donor_cat_world", "donor_cat_channels", "donor_legacy_world", "donor_ffu",
     "donor_legacy_model", "donor_legacy_pssg", "donor_legacy_tmd", "donor_legacy_noire", "donor_legacy_anm",
-    "donor_switch_index",
+    "donor_switch_index", "donor_console_gear", "donor_costume_motion",
     "gx_motion_channels", "gx_sequences", "gx_material_data", "gx_sskk", "gx_sskk_image", "donor_ue_motion", "donor_ue_timeline", "donor_ue_pose",
     "donor_unity_motion", "donor_unity_motion_storage", "donor_unity_motion_legacy",
     "donor_pose", "donor_unity_rig", "donor_unity_sample", "donor_unity_prefab", "donor_unity_prefab_catalog",

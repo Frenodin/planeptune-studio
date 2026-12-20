@@ -49,7 +49,9 @@ def fit_piece(piece,source,source_game,target,target_game,kind):
             "Для примерки нужен совместимый скелет.","Fitting requires a compatible skeleton.")
     if kind=="costume":
         joints=piece["joints"]
-        valid=piece["weights"]>0
+        # Victory includes a duplicated UV seam with signed coefficients.
+        # Its negative influence still references a real joint.
+        valid=piece["weights"]!=0
         mapping=np.zeros(len(src),dtype=np.uint16)
         # The garment already includes its own skirt and shoe offsets. Keep
         # those instead of collapsing their rest geometry to the target hem.
@@ -71,6 +73,10 @@ def fit_piece(piece,source,source_game,target,target_game,kind):
     used=np.unique(piece["joints"][piece["weights"]>0])
     require(len(used)==1,"У детали несколько креплений.","The part uses multiple bones.")
     socket=src[used[0]]
+    if source_game in (15,16,17) and socket in ("L_weapon","R_weapon"):
+        parent=source["parents"][used[0]]
+        if parent>=0 and src[parent] in ("L_hand","R_hand"):
+            socket=src[parent]
     left=socket.startswith(("L_","LOC_WL","hand_L")) or "Left" in socket
     a,b=anchor(source,kind,left),anchor(target,kind,left)
     require(None not in (a,b),"Отсутствует совместимая точка крепления.","No compatible attachment point.")
@@ -106,17 +112,36 @@ def replace(target,images,game,source,textures,other,kind):
         del target["parts"][key]
         # The replacement can come from a different game and archive.
         target.get("sourceMaps",{}).pop(key,None)
+        target.get("partLabels",{}).pop(key,None)
         images.pop(key+"_c",None)
     for k,piece,faces,image in prepared:
-        target["parts"][k]=faces+len(target["vertices"])
+        start=len(target["vertices"])
+        target["parts"][k]=faces+start
+        if kind!="costume" and game in (1,2,3,4,5,15,16,17):
+            target.setdefault("rigidAttachments",[]).append(
+                (start,start+len(piece["vertices"]),int(piece["joints"][0,0])))
+        if k in source.get("partLabels",{}):
+            target.setdefault("partLabels",{})[k]=source["partLabels"][k]
         images[k+"_c"]=image
         for key in ARRAYS:target[key]=np.concatenate((target[key],piece[key]))
     # Drop unused vertices, retaining shared faces and their original weights.
     used=np.unique(np.concatenate([f.reshape(-1) for f in target["parts"].values()]))
     lookup=np.zeros(len(target["vertices"]),dtype="<i4")
     lookup[used]=np.arange(len(used))
+    if "rigidAttachments" in target:
+        # Removed slots leave no vertices. Surviving ranges can shift when
+        # a body is replaced before the next attachment in this recipe.
+        ranges=[]
+        for start,end,bone in target["rigidAttachments"]:
+            a,b=np.searchsorted(used,[start,end])
+            if a<b:ranges.append((int(a),int(b),bone))
+        target["rigidAttachments"]=ranges
     for k,faces in target["parts"].items():target["parts"][k]=lookup[faces]
     for key in ARRAYS:target[key]=target[key][used]
+    if "signedWeightVertices" in target or "signedWeightVertices" in source:
+        signed=np.flatnonzero((target["weights"]<0).any(axis=1)).tolist()
+        if signed:target["signedWeightVertices"]=signed
+        else:target.pop("signedWeightVertices",None)
 
 
 def apply(game,view,images,items,tools):
@@ -141,7 +166,8 @@ def apply(game,view,images,items,tools):
         require(link and (link["kind"]==kind or (kind=="costume" and link["kind"]=="body" and link["id"]>0)),
                 "Выбранная деталь не найдена в каталоге.","Selected part not found in the catalog.")
         options={"slot":link["slot"]}
-        if (n<=7 or n==21) and link["id"]:options[kind]=link["id"]
+        if (n<=7 or n==21 or n in (15,16,17) and link["slot"]=="normal") and link["id"]:
+            options[kind]=link["id"]
         mesh,tex,_=assemble(source,link["player"],link["slot"],options,link["path"])
         replace(view,images,game,mesh,tex,n,kind)
         labels.append(item["title"])

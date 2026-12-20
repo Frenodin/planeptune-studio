@@ -35,7 +35,9 @@ def players(source):
     if n==12:
         from virtual_stars import characters
         return characters(source)
-    if n in (15,16,17):return source.characters(preview=True)
+    if n in (15,16,17):
+        from donor_console_gear import players as console_players
+        return console_players(source)
     return source.characters()
 
 
@@ -193,7 +195,7 @@ def catalogue(source):
                     if kind=="costume" and primary and title:continue
                     link(item["mesh"],kind,item["name"],item["id"],primary,resource=item)
                     for part in item.get("parts",[]):
-                        if part["mesh"]!=item["mesh"]:link(part["mesh"],kind,item["name"],item["id"],primary)
+                        if part["mesh"]!=item["mesh"]:link(part["mesh"],kind,item["name"],item["id"],primary,resource=item)
     return links
 
 
@@ -300,6 +302,9 @@ def assemble(source,person,slot,options=None,selected=None):
             game_maker_gear.select(source,p,choices,items=items)
     elif n in (15,16,17):
         p,=[x for x in source.characters(preview=True) if x["playerId"]==int(person)]
+        if slot=="normal":
+            import donor_console_gear
+            donor_console_gear.select(source,p,options if (options or {}).get("slot")==slot else {},preview=True)
         if n==17:from reverse_ps5 import geometry
         else:from ps3_mesh import geometry
     else:
@@ -330,6 +335,13 @@ def assemble(source,person,slot,options=None,selected=None):
         return view,images,[form["label"]]+[Path(path).stem for path in pair]
     view,images=geometry(source,form)
     details=[form.get("label") or ("C%04d" % form["modelId"] if n in (18,19) else str(form["itemId"]))]
+    if n in (15,16,17) and slot=="normal":
+        from donor_people import console_face
+        donor_console_gear.equip(source,form,view,images)
+        details.extend(item["name"] for item in form["outfit"])
+        if (options or {}).get("slot")==slot:
+            console_face(source,form,options,images)
+        return view,images,details
     if n==14:
         from profile_parts import equip
         part=equip(source,form,view,images)

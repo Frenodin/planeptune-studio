@@ -8,6 +8,31 @@ def require(test, label):
         raise ValueError(f"ISM2 · {label}")
 
 
+def skin_parents(offsets,by_offset,unweighted):
+    """Keep global inverse binds intact while omitting unbound intermediaries."""
+    links=[]
+    for i in range(len(offsets)):
+        pos=offsets[i]
+        seen=set()
+        while pos not in by_offset and pos in unweighted:
+            require(pos not in seen and len(seen)<256,"unweighted parent chain")
+            seen.add(pos)
+            pos=unweighted[pos]
+        links.append(by_offset.get(pos,-2))
+    return links
+
+
+def signed_seam(ps3,vertices,normals,uv,joints,weights):
+    """Victory has one repeated UV seam with signed, normalized coefficients."""
+    rows=np.flatnonzero((weights<0).any(axis=1))
+    if not len(rows):return []
+    require(ps3==16 and len(rows)==2 and weights.min()>=-1.28 and weights.max()<=2.03,"weights")
+    i,j=rows
+    require(all(np.array_equal(a[i],a[j]) for a in (vertices,normals,joints,weights))
+            and not np.array_equal(uv[i],uv[j]),"signed seam")
+    return rows.tolist()
+
+
 def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
     order='>' if ps3 else '<'
     if ps3:
@@ -59,6 +84,7 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
     bones=[None]*count
     parent_offsets={}
     by_offset={0:-1}
+    unweighted={}
     materials={}
     for offset in children(sections[3],3):
         node=ints(offset,16)
@@ -68,6 +94,10 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
             bones[idx]=name(node[3])
             parent_offsets[idx]=node[7]
             by_offset[offset]=idx
+        elif not vii and ps3!=16 and node[0]==5 and node[7]:
+            # Some skirt chains have a real intermediate joint that is
+            # intentionally absent from the vertex binding table.
+            unweighted[offset]=node[7]
         for child in children(offset):
             if ints(child)[0]==0x4c:
                 for link in children(child):
@@ -83,7 +113,7 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
             aliases.update({side+"arm_01":side+"arm",side+"arm_02":side+"elbow"})
         bones=[aliases.get(b,b).replace("_pinky_","_pinkey_") for b in bones]
         require(len(set(bones))==count,"ambiguous VII skeleton")
-    parents=[by_offset.get(parent_offsets[i],-2) for i in range(count)]
+    parents=skin_parents(parent_offsets,by_offset,unweighted)
     if (ps3==15 or reverse) and "root" in bones and parents[bones.index("root")]==-2:
         root=bones.index("root")
         # mk2 has an unweighted scene node above the root.
@@ -122,7 +152,11 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
         vertices=raw[:,:12].copy().view(">f4").astype(float)
         normals=raw[:,12:18].copy().view(">f2").astype(float)
         field,=children(texcoord,89)
-        require(ints(texcoord+16)[0]==n and ints(field,5)==(8,2,18,0 if ps3==15 else 4,0),"PS3 UV")
+        # A zero stride denotes the tightly packed half2 stream, including
+        # the mk2 costumes retained in Victory. Verify both descriptors.
+        step=ints(texcoord+20)[0]
+        require(ints(texcoord+16)[0]==n and step in (0,4)
+                and ints(field,5)==(8,2,18,step,0),"PS3 UV")
         uv=array(ints(field+20)[0],2*n,"<f2").reshape(-1,2).astype(float)
     else:
         raw=stream(geom,[(0,3,12,32,0),(2,4,18,32,12),(14,4,18,32,20),(3,4,3,32,28)])
@@ -146,8 +180,9 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
         raw=stream(skin,[(7,4,3,32,0),(1,4,12,32,4)])
         joints=raw[:,:4].copy()
         weights=raw[:,4:20].view("<f4").copy()
-    require(np.isfinite(weights).all() and np.min(weights)>=0 and
-            np.allclose(weights.sum(axis=1),1,atol=.0001) and joints[weights>0].max()<count,"weights")
+    require(np.isfinite(weights).all() and np.allclose(weights.sum(axis=1),1,atol=.0001)
+            and joints[weights!=0].max()<count,"weights")
+    signed=signed_seam(ps3,vertices,normals,uv,joints,weights)
     joints[weights==0]=0
     if ps3:joints=joints.astype("u1")
     if vii:
@@ -174,6 +209,7 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
         require(label not in parts,"duplicate material")
         parts[label]=faces.astype("<i4")
     # Some meshes keep unused vertices with zero normals or invalid padding.
+    dropped=0
     if (vii or reverse) and not np.isfinite(vertices).all():
         # Discard only faces that refer to unusable positions, with a hard loss limit.
         valid=np.isfinite(vertices).all(axis=1)
@@ -181,6 +217,7 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
         for key,faces in parts.items():
             kept=faces[valid[faces].all(axis=1)]
             require(len(kept)>0 and len(kept)>=len(faces)*.98,"invalid triangles")
+            dropped+=len(faces)-len(kept)
             parts[key]=kept
     if reverse:
         normals[~np.isfinite(normals).all(axis=1)]=0
@@ -203,10 +240,27 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
         norm=np.linalg.norm(calculated[mask],axis=1,keepdims=True)
         normals[mask]=np.where(norm>1.e-10,calculated[mask]/np.maximum(norm,1.e-10),[0,1,0])
     require(np.allclose(np.linalg.norm(normals,axis=1),1,atol=.003),"normals")
+    if "a_hair" in parts and "hair" not in parts and not (vii or ps3 or equipment or reverse):
+        # The source material name in Re;Birth 1 and 2 differs from its
+        # linked hair_c.psd. Require the actual surface before using hair_c.
+        from donor_static import rigid
+        refs=rigid(data,bind_pose=True)["surfaces"]
+        require(refs.get("a_hair")==["hair_c.psd"],"hair material")
+        parts["hair"]=parts.pop("a_hair")
+    if vii and "hair_s" in parts and "hair" in parts:
+        from donor_static import rigid
+        refs=rigid(data,bind_pose=True)["surfaces"]
+        require(refs.get("hair_s")==refs.get("hair")==["hair_c.dds","hair_m.dds"],"VII hair surfaces")
+        parts["hair"]=np.concatenate((parts["hair"],parts.pop("hair_s")))
     if equipment:
-        require(not (ps3 or vii or reverse) and len(parts)==1,"equipment material set")
+        require(not (ps3 or reverse) and len(parts)==1,"equipment material set")
     elif ps3:
-        require({"body","hair","face"}<=set(parts)<={"body","hair","face","logo","book","item_model","tel"},list(parts))
+        if ps3==15 and "eye" in parts and "face" not in parts:
+            from donor_static import rigid
+            refs=rigid(data,ps3=True,bind_pose=True)["surfaces"]
+            require(refs.get("eye")==["face_c.dds"],"mk2 face material")
+            parts["face"]=parts.pop("eye")
+        require({"body","hair","face"}<=set(parts)<={"body","hair","face","logo","book","item_model","tel","ling"},list(parts))
     elif reverse:
         require({"body","hair","face"}<=set(parts)<={"body","hair","face","skin","tel","lambert1","case1","case","acce","body1","special_02","weapon"},list(parts))
     elif vii:
@@ -220,4 +274,10 @@ def parse(data, *, vii=False, ps3=0, reverse=False, equipment=False):
               inverse=inverse,rest=rest,joints=joints,weights=weights)
     if vii:
         mesh["sourceBones"]=source_bones
+    if reverse:
+        mesh["reverse"]=True
+    if signed:
+        mesh["signedWeightVertices"]=signed
+    if dropped:
+        mesh.update(skippedTriangles=dropped,invalidPositions=int((~valid).sum()))
     return mesh

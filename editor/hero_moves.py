@@ -63,8 +63,8 @@ def compile_set(source,form,view,target,animation,rows,folder,kind,profile):
                 data=unity_motion.bake(pool[key],animation)
             elif source.game<=5:
                 require(re.fullmatch(r"[0-9]{3,4}",key),"CL3")
-                path=form["mesh"].rsplit("/",1)[0]+f"/motion/{int(key):03}.cl3"
-                entry=source.choose(path,form.get("meshArchive"))
+                from donor_costume_motion import pc_entry
+                entry=pc_entry(source,form,key)
                 raw=source.read(entry)
                 data=sample(raw,view,target)
                 profile["sources"].append(source.provenance(entry,raw))

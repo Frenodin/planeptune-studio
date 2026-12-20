@@ -70,6 +70,9 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
     if source.game==12:
         import virtual_stars_gear
         virtual_stars_gear.select(source,profile,options)
+    if source.game in (15,16,17):
+        import donor_console_gear
+        donor_console_gear.select(source,profile,options)
     if source.game==21 and options:
         import viir_people
         viir_people.select(source,profile,options)
@@ -86,7 +89,7 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
         if slot not in profile["forms"] or not any(
             x["player"]==str(person) and x["slot"]==slot and x["path"]==options["targetPath"]
             and x["kind"] in ("body","costume") and (x["id"] if x["kind"]=="costume" and
-                (source.game<=7 or source.game in (12,21)) else 0)==options.get("costume",0)
+                (source.game<=7 or source.game in (12,15,16,17,21)) else 0)==options.get("costume",0)
             for x in catalogue(source)):
             raise ValueError("Outfit target")
     for kind,form in profile["forms"].items():
@@ -123,6 +126,8 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
             if not use_fit:view,images[kind]=read_model(source,form)
             if source.game in (15,16,17) and options and options.get("slot")==kind:
                 from donor_people import console_face
+                if not use_fit and form.get("outfit"):
+                    donor_console_gear.equip(source,form,view,images[kind])
                 console_face(source,form,options,images[kind])
             if source.game==21 and options and options.get("slot")==kind:
                 from viir_face import select as select_face
@@ -154,14 +159,10 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
             spec,geometry,rig=bind_view(convert)
             if options and options.get("slot")==kind and options.get("motion"):
                 from donor_motion import sample
-                code=int(options["motion"])
-                if not 0<=code<=9999:raise ValueError("CL3 ID")
-                ident=str(options["motion"])
-                if not (ident.isascii() and ident.isdecimal() and len(ident)<=4):raise ValueError("CL3 ID")
-                path=form["mesh"].rsplit("/",1)[0]+"/motion/"+ident.zfill(3)+".cl3"
-                entry=source.choose(path,form.get("meshArchive"))
+                from donor_costume_motion import pc_entry
+                entry=pc_entry(source,form,options["motion"])
                 raw=source.read(entry)
-                if track_report is not None:track_report.append("source|"+path)
+                if track_report is not None:track_report.append("source|"+entry.name)
                 clip=sample(raw,view,target,report=track_report)
                 profile["sources"].append(source.provenance(entry,raw))
         if options and options.get("slot")==kind and options.get("motion"):

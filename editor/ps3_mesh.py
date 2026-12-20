@@ -192,7 +192,7 @@ def geometry(source,form):
     else:
         mesh=parse(source.read("game",form["mesh"]),ps3=source.game)
         images={}
-        prefix=form["mesh"].rsplit("/",1)[0]+"/TEXTURE/001/"
+        prefix=form["mesh"].rsplit("/",1)[0]+f"/TEXTURE/{form.get('textureSet',1):03}/"
         for name,faces in mesh["parts"].items():
             file={"book":"Book_Tex","item_model":"item_c"}.get(name,name+"_c")
             if prefix+file+".tid" not in source.table("game"):file=name
@@ -204,6 +204,8 @@ def geometry(source,form):
     mesh["vertices"]=mesh["vertices"].astype(float)
     mesh["uv"]=mesh["uv"].astype(float)
     if source.game!=16:
+        if source.game==15:
+            mesh["mk2Bones"]=mesh["bones"]
         mesh["bones"]=[mk2_name(n) for n in mesh["bones"]]
         # mk2 uses two unit systems. Candidate meshes (001..016, 091..094)
         # already have metre-scale coordinates. Apply the same unit to bind poses.
@@ -217,6 +219,8 @@ def geometry(source,form):
     form.update(entries=[source.sources[k]["index"] for k in source.sources if k not in before],
                 vertices=len(mesh["vertices"]),triangles=sum(len(f) for f in mesh["parts"].values()),
                 sourceBones=mesh["bones"],materials=list(mesh["parts"]),textures={k:list(v.size) for k,v in images.items()})
+    if "signedWeightVertices" in mesh:
+        form["signedWeightVertices"]=mesh["signedWeightVertices"]
     return mesh,images
 
 

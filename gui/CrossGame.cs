@@ -219,6 +219,8 @@ namespace Svs.ModManager {
             public int id {get;set;}
             public string name {get;set;}
             public string mesh {get;set;}
+            public string[] clips {get;set;}
+            public string[] nativeClips {get;set;}
             public override string ToString(){return "#"+id+"  ·  "+name;}
         }
         int GearId(string key){
@@ -648,6 +650,26 @@ namespace Svs.ModManager {
                 var record=new CatalogRecord{kind="resource",name=label,en=label,
                     prefab=new GameAsset{asset="@motion/"+encoded,PreviewCaption=label,bundle=Player.forms[form],pathID=motion.SelectedItem.ToString()}};
                 ModelPreview.ShowSource(w,pythonExe,Path.Combine(scripts,"rebirth_preview.py"),SourcePath(game),record,cli);
+            };
+            var outfits=E<ComboBox>("Costume");
+            Action updateOrigin=delegate{
+                var picked=outfits.SelectedItem as OutfitPart;
+                bool native=gear.Visibility==Visibility.Visible && picked!=null && picked.nativeClips!=null &&
+                    motion.SelectedIndex>0 && picked.nativeClips.Contains((string)motion.SelectedItem);
+                E<TextBlock>("MotionHint").Text=native?
+                    L("Движение из основной модели героя","Motion from the character’s base model"):
+                    L("Ctrl+M · воспроизвести на карте после экспорта","Ctrl+M · play on the field after export");
+            };
+            motion.SelectionChanged+=delegate{updateOrigin();};
+            outfits.SelectionChanged+=delegate{
+                if(Player==null || slot.SelectedIndex<0 || gear.Visibility!=Visibility.Visible ||
+                   Player.forms.Keys.ElementAt(slot.SelectedIndex)!="normal" || Player.clips==null)return;
+                var selected=outfits.SelectedItem as OutfitPart;
+                var codes=(selected==null?null:selected.clips)??Player.clips["normal"];
+                var last=motion.SelectedItem as string;
+                motion.ItemsSource=new[]{L("Из SvS","SvS")}.Concat(codes).ToArray();
+                motion.SelectedIndex=Array.IndexOf(codes,last)+1;
+                updateOrigin();
             };
             E<TextBlock>("CostumeLabel").Text=L("Костюм","Outfit");
             E<TextBlock>("AccessoryLabel").Text=L("Аксессуар","Accessory");
@@ -1125,7 +1147,7 @@ namespace Svs.ModManager {
                 info.Text=L("Сборка комплекта для мастера…","Building outfit for the wizard…");
                 try{
                     var options=new {slot=link.slot,targetPath=link.path,
-                        costume=(game<=7 || game==12 || game==21) && link.kind=="costume"?link.id:0,fitting=fittingParts.Values.ToArray()};
+                        costume=(game<=7 || game==12 || game>=15 && game<=17 || game==21) && link.kind=="costume"?link.id:0,fitting=fittingParts.Values.ToArray()};
                     await import(w,SourcePath(game),game,link.player,options);
                     Filter();
                 }catch(Exception ex){info.Text=ex.GetBaseException().Message;}
@@ -1165,18 +1187,26 @@ namespace Svs.ModManager {
             B("Clip").Click+=async delegate{
                 var row=list.SelectedItem as Row;
                 if(row==null || converting)return;
-                var match=System.Text.RegularExpressions.Regex.Match(KeyPath(row),@"^(model/chara/\d+/)motion/(\d{3,4})\.cl3$");
+                var match=System.Text.RegularExpressions.Regex.Match(KeyPath(row),@"^(model/chara/\d+/)motion/(\d{3,4})\.(?:cl3|ism2)$");
                 if(!match.Success || row.Dlc)return;
                 var picker=E<ComboBox>("Person");
                 if(picker.Items.Count==0)await loadPeople(false);
                 if(picker.Items.Count==0 || !w.IsVisible)return;
                 var code=match.Groups[2].Value;
-                var compatible=(from p in picker.Items.Cast<Person>()
-                    where p.clips!=null
+                var people=picker.Items.Cast<Person>().Where(p=>p.clips!=null).ToArray();
+                Func<string,bool> inFolder=path=>path!=null && path.StartsWith(match.Groups[1].Value,StringComparison.OrdinalIgnoreCase);
+                var forms=from p in people
                     from pair in p.forms
-                    where pair.Value.StartsWith(match.Groups[1].Value,StringComparison.OrdinalIgnoreCase) &&
-                        p.clips.ContainsKey(pair.Key) && p.clips[pair.Key].Contains(code)
-                    select new{person=p,form=pair.Key,label=p+" · "+pair.Key+" · "+pair.Value}).ToArray();
+                    where inFolder(pair.Value) && p.clips.ContainsKey(pair.Key) && p.clips[pair.Key].Contains(code)
+                    select new{person=p,form=pair.Key,outfit=(OutfitPart)null,label=p+" · "+pair.Key+" · "+pair.Value};
+                var costumes=from p in people
+                    where p.gear!=null && p.gear.ContainsKey("costume") && p.forms.ContainsKey("normal") &&
+                        !inFolder(p.forms["normal"]) && p.clips.ContainsKey("normal")
+                    from o in p.gear["costume"]
+                    where inFolder(o.mesh) && (o.clips??p.clips["normal"]).Contains(code) &&
+                        (o.nativeClips==null || !o.nativeClips.Contains(code))
+                    select new{person=p,form="normal",outfit=o,label=p+" · "+o+" · "+o.mesh};
+                var compatible=forms.Concat(costumes).ToArray();
                 if(compatible.Length==0){
                     info.Text=L("Для этой папки движения нет совместимой формы в таблице героев.","No matching character form for this clip folder.");
                     return;
@@ -1198,6 +1228,8 @@ namespace Svs.ModManager {
                 choosingClip=true;
                 try{picker.SelectedItem=choice.person;}finally{choosingClip=false;}
                 slot.SelectedIndex=choice.person.forms.Keys.ToList().IndexOf(choice.form);
+                if(choice.outfit!=null)outfits.SelectedItem=choice.outfit;
+                else if(choice.form=="normal" && gear.Visibility==Visibility.Visible)outfits.SelectedIndex=0;
                 motion.SelectedItem=code;
                 info.Text=choice.label+"   ·   "+row.Name+"   ·   "+L("Нажмите «В 3D» для проверки дорожек.","Select Preview to check tracks.");
                 B("Watch").Focus();
@@ -1244,8 +1276,9 @@ namespace Svs.ModManager {
                 SaveRow(row);
                 B("Spine").Visibility=title.SelectedIndex==19 && sourceRows==null && IsSpine(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Curves").Visibility=CanReadCurves(row)?Visibility.Visible:Visibility.Collapsed;
-                B("Clip").Visibility=row!=null && !row.Dlc && title.SelectedIndex<5 && sourceRows==null &&
-                    System.Text.RegularExpressions.Regex.IsMatch(KeyPath(row),@"^model/chara/\d+/motion/\d{3,4}\.cl3$")?Visibility.Visible:Visibility.Collapsed;
+                B("Clip").Visibility=row!=null && !row.Dlc && (title.SelectedIndex<5 || title.SelectedIndex>=14 && title.SelectedIndex<=16) && sourceRows==null &&
+                    System.Text.RegularExpressions.Regex.IsMatch(KeyPath(row),title.SelectedIndex==14?
+                        @"^model/chara/\d+/motion/\d{3,4}\.ism2$":@"^model/chara/\d+/motion/\d{3,4}\.cl3$")?Visibility.Visible:Visibility.Collapsed;
                 UpdateFitting(row);
                 B("Copy").IsEnabled=row!=null;
                 B("Picture").IsEnabled=row!=null && row.Picture;

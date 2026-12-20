@@ -11,8 +11,9 @@ from types import SimpleNamespace
 
 class ExtraMotion(unittest.TestCase):
     def test_spherical_turn(self):
+        # The MPK parameters select rotation axes X, Y, Z respectively.
         actual=spherical(np.array([[0,0,.25],[.5,0,.25],[0,.5,.25]]))
-        np.testing.assert_allclose(actual@np.array([1.,0,0]),[[1,0,0],[0,1,0],[0,0,-1]],atol=1.e-6)
+        np.testing.assert_allclose(actual@np.array([1.,0,0]),[[1,0,0],[0,0,-1],[0,1,0]],atol=1.e-6)
         np.testing.assert_allclose(np.linalg.det(actual),1)
 
     def test_mpk_ranges(self):

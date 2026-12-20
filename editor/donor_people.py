@@ -89,17 +89,27 @@ def rows(source,read,preview=False):
                     path=root+("head.ism2" if kind=="accessory" else "r_weapon.ism2")
                 socket=None
                 expected=path
-                if preview and not vii and path not in source.entries:
-                    if kind=="weapon":
-                        path=root+"l_weapon.ism2"
-                        socket="L_weapon"
-                    if kind=="accessory":
-                        path=root+"equip_06.ism2"
-                        socket="head"
+                parts=[]
+                if not vii and kind in ("weapon","accessory"):
+                    # Preserve both halves of a paired item. Some left-handed
+                    # weapons and hairpieces have no right or head file.
+                    candidates=(("r_weapon","R_hand"),("l_weapon","L_hand")) if kind=="weapon" else (
+                                ("head","head"),("equip_06","head"))
+                    for stem,anchor in candidates:
+                        asset=root+stem+".ism2"
+                        try:
+                            record=source.choose(asset,"data/GAME200000.pac" if shg else None)
+                        except ValueError:
+                            continue
+                        if record.size>100:parts.append(dict(mesh=asset,socket=anchor))
+                    if parts:
+                        path=parts[0]["mesh"]
+                        if path!=expected:socket=parts[0]["socket"]
                 prefix=root+f"texture/{color:03}"
                 tex=prefix+(".cl3" if vii else "/")
                 required=tex if vii else tex+{"costume":"body","weapon":"tex","accessory":"acce"}[kind]+"_c.tid"
-                if path not in source.entries or required not in source.entries:
+                if (path not in source.entries or required not in source.entries or
+                        not vii and kind in ("weapon","accessory") and not parts):
                     if preview:
                         unavailable[ident]=([expected] if path not in source.entries else [])+(
                             [required] if required not in source.entries else [])
@@ -107,7 +117,7 @@ def rows(source,read,preview=False):
                 label=labels[number(r,8,4):].partition(b"\0")[0].decode("cp932","replace")
                 if not label or "<BLANK>" in label:continue
                 gear[kind].append(dict(id=ident,name=label,mesh=path,textureRoot=tex,textureSet=color,modelId=model,
-                                       **({"socket":socket} if socket else {})))
+                                       **({"socket":socket} if socket else {}),**({"parts":parts} if len(parts)>1 else {})))
             result=dict(playerId=pid,player=name,forms=forms,gear=gear)
             if preview:
                 base=90 if vii else 372 if shg else 184+off
@@ -198,7 +208,7 @@ def extra_mouth(images,raw,layer,pose,game):
 def console_face(source,form,options,images):
     """mk2, Victory and ReVerse use big-endian ANM and their own TID layouts."""
     from functools import lru_cache
-    from donor_world import console_texture
+    from console_tid import texture as console_texture
     from editor_text import tr
     pose=int(options.get("pose") or 0)
     moving=options.get("expressive") and options.get("motion")
@@ -215,7 +225,9 @@ def console_face(source,form,options,images):
         raise ValueError(tr("Для этой формы нет лицевой анимации.","No facial animation for this form."))
     raw=read("face.anm")
     @lru_cache(maxsize=12)
-    def layer(name):return console_texture(read("TEXTURE/001/"+name))
+    def layer(name):
+        prefix=f"TEXTURE/{form.get('textureSet',1):03}/"
+        return console_texture(read(prefix+name),source.game)
     def frame(i):return face_atlas(expression(raw,layer,pose,i>=3,i%3*2),source.game)
     if moving:
         cells=[frame(i) for i in range(6)]
@@ -252,8 +264,10 @@ def resolve(source, player_id=None, collect=None, options=None, *, preview_slot=
             if options.get("slot")!="normal":raise ValueError("Equipment · normal")
             item,=[c for c in choices if c["id"]==int(options[kind])]
             if kind=="costume":
-                person["forms"]["normal"].update(itemId=item["id"],item=item["name"],
-                    **{k:item[k] for k in ("mesh","textureRoot","modelId","textureSet")})
+                from donor_costume_motion import replace_mesh
+                normal=person["forms"]["normal"]
+                replace_mesh(normal,item)
+                normal.update(itemId=item["id"],item=item["name"])
             else:selected[kind]=item
         person["forms"]["normal"]["attachments"]=selected
     from rebirth_tid import texture
@@ -506,14 +520,14 @@ def roster(root,cli,game):
     if 1<=game<=5:
         source=Install(cli,root)
         if source.game!=game:raise ValueError("Steam AppID")
-        import re
-        clips={}
-        for path in source.entries:
-            match=re.fullmatch(r"(model/chara/\d+/)motion/(\d{3,4})\.cl3",path)
-            if match:clips.setdefault(match[1],[]).append(match[2])
+        from donor_costume_motion import directory,outfit_clips,pc_paths
+        clips=pc_paths(source)
+        people=resolve(source)
+        for p in people:
+            outfit_clips(p["gear"]["costume"],p["forms"]["normal"]["mesh"],clips)
         return [dict(id=str(p["playerId"]),name=display(p["player"]),forms={k:f["mesh"] for k,f in p["forms"].items()},
-                     gear=p["gear"],clips={k:sorted(clips.get(f["mesh"].rsplit("/",1)[0]+"/",[])) for k,f in p["forms"].items()})
-                for p in resolve(source)]
+                     gear=p["gear"],clips={k:sorted(clips.get(directory(f["mesh"]),{})) for k,f in p["forms"].items()})
+                for p in people]
     if game in (6,7):
         from game_maker import GameMaker
         from riders import Riders

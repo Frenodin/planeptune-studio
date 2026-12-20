@@ -137,6 +137,36 @@ def resolved_bones(mesh):
     return names
 
 
+def target_weights(mesh,names,rest,world):
+    """Keep Victory's signed source seam intact and verify an equivalent SvS driver."""
+    joints,weights=mesh["joints"],mesh["weights"]
+    if not mesh.get("signedWeightVertices"):
+        return joints,weights,[]
+    joints,weights=joints.copy(),weights.copy()
+    changes=[]
+    for row in np.flatnonzero((weights<0).any(axis=1)):
+        drivers=set()
+        active=joints[row][weights[row]!=0]
+        for i in active:
+            while i>=0 and names[i] not in MAP:
+                i=mesh["parents"][i]
+            drivers.add(i)
+        if len(drivers)!=1 or -1 in drivers or not np.isclose(weights[row].sum(),1,atol=1.e-6):
+            raise ValueError("Signed weights · incompatible drivers")
+        driver=int(drivers.pop())
+        # All three strands are fixed children of the same head in SvS.
+        # Every target pose applies the same world delta to all three.
+        delta=world[driver]@np.linalg.inv(rest[driver])
+        if names[driver]!="head" or not np.allclose(
+                world[active]@np.linalg.inv(rest[active]),delta,rtol=0,atol=1.e-7):
+            raise ValueError("Signed weights · inconsistent bind matrices")
+        changes.append(dict(index=int(row),joints=joints[row].tolist(),weights=weights[row].tolist(),
+                            driver=driver))
+        joints[row]=driver,0,0,0
+        weights[row]=1,0,0,0
+    return joints,weights,changes
+
+
 def convert(mesh,target,*,own_rest=False):
     # Source geometry faces +Z, left hand at +X. Unity's LeftHand is on -X.
     reflection=np.diag([-1.,1.,1.,1.])
@@ -225,12 +255,15 @@ def convert(mesh,target,*,own_rest=False):
     uv=mesh["uv"].copy()
     uv[:,1]=1-uv[:,1]
     result=dict(bones=bones,vertexCount=len(xyz),boneCount=len(names))
-    arrays=[xyz.astype("<f4"),normals.astype("<f4"),uv.astype("<f4"),mesh["joints"],mesh["weights"].astype("<f4")]
+    joints,weights,collapsed=target_weights(mesh,names,rest,world)
+    arrays=[xyz.astype("<f4"),normals.astype("<f4"),uv.astype("<f4"),joints,weights.astype("<f4")]
     result["parts"]=[]
     for k,f in mesh["parts"].items():
         result["parts"].append(dict(name=k,count=int(f.size)))
         arrays.append(f[:,::-1].astype("<i4"))
     return result,b"".join(v.tobytes() for v in arrays),dict(
+        **({"signedSeams":collapsed} if collapsed else {}),
+        **{k:mesh[k] for k in ("skippedTriangles","invalidPositions") if k in mesh},
         mapping={n:"Character1_"+m for n,m in MAP.items()},prototypeOnly=sorted(missing),
         repairs=[dict(index=i,source=old,target=k) for i,(old,k) in enumerate(zip(mesh["bones"],names)) if old!=k],
         inherited=[n for n in names if n not in MAP],floor=float(xyz[:,1].min()),

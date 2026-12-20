@@ -86,7 +86,7 @@ def geometry(source,form):
     parts=v["parts"]
     for part in ("skin","lambert1"):
         if part in parts:parts["body"]=np.concatenate([parts["body"],parts.pop(part)])
-    prefix=path.rsplit("/",1)[0]+"/TEXTURE/001/"
+    prefix=path.rsplit("/",1)[0]+f"/TEXTURE/{form.get('textureSet',1):03}/"
     files={p[len(prefix):].lower():p for p in source.table("GAME2") if p.startswith(prefix)}
     maps={k+"_c":texture(load(files[("case" if k=="case1" else k)+"_c.tid"])) for k in parts}
     form.update(vertices=len(v["vertices"]),triangles=sum(map(len,parts.values())),textures={k:list(t.size) for k,t in maps.items()})

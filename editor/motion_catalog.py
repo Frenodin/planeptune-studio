@@ -7,13 +7,17 @@ UNITY={6,7,18,19}
 
 
 def indexed_paths(source):
+    if hasattr(source,"_console_motion_paths"):
+        return source._console_motion_paths
     archive="GAME2" if source.game==17 else "game"
     ext="ism2" if source.game==15 else "cl3"
     grouped={}
-    for path in source.table(archive):
+    table=source.table(archive)
+    for path in table:
         match=re.fullmatch(r"(MODEL/CHARA/\d+)/MOTION/(\d{3,4})\."+ext,path)
-        if match:
+        if match and table[path][-1]>0:
             grouped.setdefault(match[1],{})[match[2]]=(archive,path)
+    source._console_motion_paths=grouped
     return grouped
 
 
@@ -46,7 +50,43 @@ def choices(source,rows):
     for row in rows:
         clips={kind:sorted(paths.get(mesh.rsplit("/",1)[0],{})) for kind,mesh in row["forms"].items()}
         if any(clips.values()):row["clips"]=clips
-    return rows
+    from donor_console_gear import choices as console_choices
+    return console_choices(source,rows,paths)
+
+
+def mk2_channels(view,channels,selection):
+    """Resolve the source clip's own toe and spine conventions before retargeting."""
+    from ps3_mesh import mk2_name
+    from rebirth_rig import canonical_bones
+    source=set(view["mk2Bones"])
+    unused=set()
+    for side in "LR":
+        pair={side+"_foot_02",side+"_toe"}
+        if pair<=channels.keys():
+            # Some 9xx files have the bound toe plus a separate tip. Only
+            # one of these two exact names occurs in the selected bind pose.
+            if len(pair & source)!=1:raise ValueError("mk2 toe alias")
+            unused.update(pair-source)
+    labels=[mk2_name(k) for k in channels if k not in unused]
+    canonical=canonical_bones(labels)
+    if len(set(canonical))!=len(labels):raise ValueError("mk2 joint alias")
+    mapped=dict(zip(canonical,(v for k,v in channels.items() if k not in unused)))
+    # Blanc's second take set explicitly names the head joint neck_head,
+    # next to the neck and its separate Head_Collision helper.
+    if ("head" not in mapped and {"neck","neck_head","Head_Collision"}<=mapped.keys()
+            and {2,3,4}<=mapped["neck_head"].keys()):
+        mapped["head"]=mapped.pop("neck_head")
+    # Mesh and motion can start their spine numbering at different offsets.
+    # Keep manual bone remaps on the mesh while resolving each side once.
+    local=dict(view,sourceBones=canonical_bones(view["bones"],view["parents"]))
+    if (selection in ("901","930","931","932","933","934","935")
+            and view.get("motionScale")==71):
+        root=mapped.get("root",{}).get(1)
+        # These takes use the metre-scale authoring rig even on a 1:100
+        # character. Confirm the authored pelvis height before scaling travel.
+        if root is not None and .5<=root[0,1]<=1.5:
+            local["motionScale"]=.71
+    return local,mapped
 
 
 def build_motion(source,form,view,target,selection,animation):
@@ -63,19 +103,14 @@ def build_motion(source,form,view,target,selection,animation):
         else:from cat_motion import build_motion as build
         return build(source,form,view,target,selection)
     if source.game not in GAMES or not isinstance(selection,str):raise ValueError("Motion source")
-    paths=indexed_paths(source).get(form["mesh"].rsplit("/",1)[0],{})
-    if selection not in paths:raise ValueError("Unknown motion for character and form")
-    archive,path=paths[selection]
+    from donor_costume_motion import locate
+    archive,path=locate(indexed_paths(source),form,selection)
     data=source.read(archive,path)
     if source.game==15:
-        from ps3_mesh import mk2_name
         from donor_motion import sample_tracks,tracks
-        dt,frames,channels=tracks(data)
-        # Match the aliases already used for the mesh. Otherwise forearm and
-        # toe curves were silently replaced by the reference pose on mk2 rigs.
-        mapped={mk2_name(k):v for k,v in channels.items()}
-        if len(mapped)!=len(channels):raise ValueError("mk2 joint alias")
-        clip=sample_tracks(view,target,dt,frames,mapped)
+        dt,frames,channels=tracks(data,mesh=view)
+        local,mapped=mk2_channels(view,channels,selection)
+        clip=sample_tracks(local,target,dt,frames,mapped)
     else:clip=sample(data,view,target)
     validate(clip)
     return clip

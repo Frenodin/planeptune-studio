@@ -135,7 +135,7 @@ def _mirrored_patch(xyz,normals,uv,groups,bad):
     return len(repairs)
 
 
-def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,preview=False):
+def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,preview=False,vii=False):
     order='>' if ps3 else '<'
     ints,children,sections=_layout(data,ps3)
     if equipment and 50 in sections:
@@ -143,7 +143,7 @@ def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,previ
         # its rest geometry. The character clip drives the grip, not the prop rig.
         from rebirth_ism import parse
         require(not ps3 and not collision,"equipment layout")
-        return parse(data,equipment=True)
+        return parse(data,equipment=True,vii=vii)
     # A standalone mesh can use its group name directly, with no scene bindings.
     preview=preview and bind_pose and not (ps3 or collision or equipment)
     standalone=preview and ints(20)[0]==4 and sections.keys()=={11,33,97,98}
@@ -269,18 +269,22 @@ def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,previ
     return result
 
 
-def attach(view,images,part,textures,kind,socket=None):
+def attach(view,images,part,textures,kind,socket=None,*,rigid_part=False,driver=None):
     # The source provides local-space coordinates at the head and the hand.
     socket=socket or ("head" if kind=="accessory" else "R_hand")
     if socket not in view["bones"]:
         socket={"R_hand":"hand_R","L_hand":"hand_L","L_elbow":"L_arm_02","R_elbow":"R_arm_02"}.get(socket,socket)
     bone=view["bones"].index(socket)
     matrix=view["rest"][bone]
+    if driver is not None:
+        # A grip stored in world space fixes the placement. Its matching
+        # hand supplies motion on the destination rig.
+        bone=view["bones"].index(driver)
     points=part["vertices"]@matrix[:3,:3].T+matrix[:3,3]
     normals=part["normals"]@matrix[:3,:3].T
     count=len(points)
     base=len(view["vertices"])
-    if "rest" in part:
+    if "rest" in part or rigid_part:
         view.setdefault("rigidAttachments",[]).append((base,base+count,bone))
     ids=np.zeros((count,4),dtype=view["joints"].dtype)
     weights=np.zeros((count,4))
@@ -306,15 +310,31 @@ def equip(source,profile,form,view,images,*,preview=False):
         profile["sources"].append(source.provenance(entry,data))
         return data
     for kind,item in form["attachments"].items():
-        part=rigid(load(item["mesh"]),bind_pose=preview,
-                   equipment=not preview and source.game in (1,2,3) and kind=="weapon")
         prefix=item["textureRoot"]
         if source.game==4:
-            textures={k.lower():v for k,v in colors(load(prefix)).items()}
+            palette=load(prefix)
+            textures={k.lower():v for k,v in colors(palette).items()}
         else:
             decode=tid if source.game==5 else texture
             textures={k[len(prefix):-4]:decode(load(k)) for k in source.entries
                       if k.startswith(prefix) and k.endswith("_c.tid")}
             if preview:
                 for key,img in textures.items():img.info["sourceTid"]=prefix+key+".tid"
-        attach(view,images,part,textures,kind,item.get("socket") if preview else None)
+        for j,entry in enumerate(item.get("parts",[item])):
+            part=rigid(load(entry["mesh"]),bind_pose=preview,
+                       equipment=not preview and kind in ("weapon","accessory"),vii=source.game==4)
+            if source.game==4 and not textures:
+                # VII uses acce_c1.dds for a handful of accessories. Require
+                # a matching member in the selected palette's own CL3.
+                from donor_ism_materials import _members
+                paths=_members(palette)
+                for slot in part["parts"]:
+                    leaves=part.get("surfaces",{}).get(slot,[])
+                    require(len(leaves)==1 and re.fullmatch(r"[a-z0-9_]+_c[0-9]+\.dds",leaves[0]),
+                            "VII accessory reference")
+                    name=leaves[0][:-4]+".tid"
+                    require(name in paths,"VII accessory palette")
+                    textures[slot+"_c"]=tid(bytes(paths[name]))
+            socket=entry.get("socket")
+            attach(view,images,part,textures,kind if not j else kind+"_"+str(j),socket,
+                   rigid_part=len(item.get("parts",[]))>1)

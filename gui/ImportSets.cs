@@ -44,7 +44,7 @@ namespace Svs.ModManager {
             }
             public string Asset(int game,int[] choices=null){
                 string options="";
-                if(slot=="normal" && (game<=7 || game==12 || game==21) && ((id>0 && kind!="body") || choices!=null)){
+                if(slot=="normal" && (game<=7 || game==12 || game>=15 && game<=17 || game==21) && ((id>0 && kind!="body") || choices!=null)){
                     var gear=choices==null?new int[3]:(int[])choices.Clone();
                     if(kind=="costume")gear[0]=id;
                     if(kind=="accessory")gear[1]=id;

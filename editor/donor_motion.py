@@ -64,6 +64,23 @@ def curve(data,q,frames,dt,order="<"):
     return interpolate(controls(data,q,dt,order),frames)
 
 
+def auxiliary_track(mesh,key):
+    """Keep ambiguous controls in the inspector only if no target joint uses them."""
+    if not mesh or key in ("point","root"):
+        return False
+    source=mesh.get("sourceBones",mesh["bones"])
+    names=resolved_bones(mesh)
+    if key in MAP or key in names and key not in source:
+        return False
+    drivers=set()
+    for i,name in enumerate(names):
+        if name in MAP:
+            while i!=-1 and i not in drivers:
+                drivers.add(i)
+                i=mesh["parents"][i]
+    return all(key!=source[i] for i in drivers)
+
+
 def tracks(data,*,mesh=None,report=None):
     clip,sections,count,dt,seconds=motion(data,True)
     order=byte_order(clip)
@@ -101,6 +118,7 @@ def tracks(data,*,mesh=None,report=None):
             if report is not None:report.append(f"channel|{key} · {n} × 12")
             continue
         curves={}
+        auxiliary=set()
         for q in unpack_from(order+f"{n}I",region(clip,offset+width,4*n)):
             channel=unpack_from(order+"13I",region(clip,q,52))
             check(channel[:3]==(15,64,1) and (channel[12]&65535) in (1,2,3,4,5,12),"channel · "+key+" · "+str(channel[12]))
@@ -108,14 +126,51 @@ def tracks(data,*,mesh=None,report=None):
             if axis<=4:
                 try:values=curve(clip,q,frames,dt,order)
                 except ValueError as exc:raise ValueError(f"{exc} · {key} · {axis}") from exc
+                if (mesh and mesh.get("reverse") and key=="L_elbow_hojo_02" and n==1
+                        and axis==1 and values.shape[1]==1 and auxiliary_track(mesh,key)):
+                    # ReVerse 603 stores a scalar helper translation without
+                    # an axis. The target rig has no such helper.
+                    if report is not None:report.append(f"aux|{key} · 1")
+                    continue
+                # The camera in a character take can use a scalar control
+                # on tag 1. It is still decoded above and remains available
+                # in motion_channels, but cannot drive a joint translation.
+                if (mesh is not None and key not in mesh["bones"] and key not in mesh.get("sourceBones",())
+                        and (axis==1 and values.shape[1]==1 and n==1
+                             and key in ("ROT_Z","FOVY","ZOOM","FOVY_dummy")
+                             or axis==4 and values.shape[1]==3 and n==5 and axis in curves
+                             and key in ("camerarotateZ","camerarotateZ_con"))):
+                    if report is not None:report.append(f"channel|{key} · {axis}")
+                    continue
                 check(values.shape[1]==(3 if axis==1 else 1),f"axis size · {key} · {axis}")
                 if axis==2 and channel[12]==0x60002 and key in helpers:
+                    continue
+                if axis in auxiliary:
+                    check(channel[12] in (0x60001,0x60002),"auxiliary axis")
+                    continue
+                if (axis in curves and channel[12] in (0x60001,0x60002) and mesh
+                        and "sourceBones" in mesh and auxiliary_track(mesh,key)):
+                    # Preserve the three identically tagged hair controls in
+                    # the chart. No reliable XYZ order is declared for them.
+                    del curves[axis]
+                    auxiliary.add(axis)
+                    if report is not None:report.append(f"aux|{key} · {axis}")
                     continue
                 check(axis not in curves,f"duplicate axis · {key} · {axis}")
                 curves[axis]=values
             elif report is not None:
                 report.append(f"channel|{key} · {axis}")
         result[key]=curves
+    if (mesh and mesh.get("reverse") and "head" not in result and "head" in mesh["bones"]
+            and {2,3,4}<=result.get("neck",{}).keys()):
+        # Two ReVerse 601 clips explicitly list head among the unanimated
+        # joints. Its own rest transform follows the animated neck.
+        head=mesh["bones"].index("head")
+        neck=mesh["parents"][head]
+        if (neck>=0 and mesh["bones"][neck]=="neck" and
+                any(clip[pos:pos+5]==b"head\0" for pos in strings)):
+            result["head"]={}
+            if report is not None:report.append("joint|head · rest")
     return dt,frames,result
 
 
