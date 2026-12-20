@@ -9,6 +9,14 @@ from rebirth_hero import neptune
 from rebirth_ism import parse
 
 
+def cell_entry(source, game, index, path):
+    """Some base PACs contain the same map paths at different catalogue indices."""
+    matches = [r for r in source.entries.get(path.lower(), ()) if not r.dlc and r.index == index]
+    if source.game != game or len(matches) != 1:
+        raise ValueError("Map ID")
+    return matches[0]
+
+
 def scene(view, textures):
     def binary(x):
         return base64.b64encode(x.astype("<f4" if x.dtype.kind=="f" else "<i4",copy=False).tobytes()).decode("ascii")
@@ -67,10 +75,8 @@ if __name__=="__main__":
             root, key = opts.game.rsplit("|@cell/", 1)
             game, index, path = key.split("/", 2)
             source = Install(opts.reader, root)
-            entry, = [r for r in source.entries[path.lower()] if not r.dlc]
-            if source.game != int(game) or entry.index != int(index):
-                raise ValueError("Map ID")
-            objects, images, meta = collect(source, path)
+            entry = cell_entry(source, int(game), int(index), path)
+            objects, images, meta = collect(source, entry.name)
             print(json.dumps(open_scene(encode(overview(objects), images, meta)), separators=(",",":")))
             raise SystemExit
         if "|" in opts.game:
