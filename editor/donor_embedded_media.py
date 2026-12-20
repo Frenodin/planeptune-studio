@@ -7,7 +7,7 @@ from donor_streams import Entry,check
 
 BASE = 0x20000000
 STEP = 1024
-AUDIO = (".acb",".hca",".adx",".wav",".ogg",".mp3")
+AUDIO = (".acb",".hca",".adx",".wav",".ogg",".mp3",".at9")
 
 
 def token(parent,member,*,arc=False):

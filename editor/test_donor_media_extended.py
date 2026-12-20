@@ -76,6 +76,29 @@ def packet(kind,data):
 
 
 class CollectionTests(unittest.TestCase):
+    def test_pac_atrac9_keeps_jingle_id_and_checks_wave_guid(self):
+        from donor_embedded_media import pac_entries
+        from donor_media import original
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root/"Steam_appid.txt").write_text("353270", "ascii")
+            r = SimpleNamespace(archive="DLC/One.pac", name="jingle/00004.at9", index=122, size=64, offset=123)
+            raw = bytearray(64)
+            raw[:4],raw[8:16],raw[20:22] = b"RIFF",b"WAVEfmt ",b"\xfe\xff"
+            raw[44:60] = bytes.fromhex("d242e147ba368d4d88fc61654f8c836c")
+            with patch("rebirth.Install") as install, patch("donor_media.export") as export:
+                s = install.return_value
+                s.game, s.entries = 3, {r.name:[r]}
+                s.choose.return_value = r
+                s.read.return_value = raw
+                asset, = pac_entries(s)
+                self.assertEqual(asset.record(), [r.archive, 122, 64, r.name, "music"])
+                original(root, root, 3, r.archive, r.name, 122, root, -1)
+                self.assertEqual(export.call_args[0][0], raw)
+                raw[45] = 0
+                with self.assertRaisesRegex(ValueError, "ATRAC9"):
+                    original(root, root, 3, r.archive, r.name, 122, root, -1)
+
     def test_member_identity_and_bounds(self):
         for parent,member in ((-1,0),(65536,0),(0,1024),(0,-1)):
             with self.assertRaises(ValueError):

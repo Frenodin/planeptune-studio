@@ -193,6 +193,11 @@ def original(root,cli,game,archive,name,index,dest,track):
             label+="-"+str(track)
         elif ext in (".usm",".mp4",".wmv",".bik",".bk2"):
             return export(raw,dest,label,True)
+        elif ext==".at9":
+            # Re;Birth3 DLC jingles are ATRAC9 in a RIFF/WAVE container.
+            if not (raw[:4]==b"RIFF" and raw[8:16]==b"WAVEfmt " and raw[20:22]==b"\xfe\xff"
+                    and raw[44:60]==bytes.fromhex("d242e147ba368d4d88fc61654f8c836c")):
+                raise ValueError("ATRAC9")
         elif ext not in (".hca",".adx",".wav",".ogg",".mp3"):raise ValueError(ext)
     return export(raw,dest,label)
 
