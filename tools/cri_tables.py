@@ -3,7 +3,7 @@ import struct
 from pathlib import Path
 
 
-def utf(data):
+def utf(data, *, encoding="utf-8"):
     if data[:4] != b"@UTF":
         raise ValueError(f"Expected @UTF, found {data[:4]!r}")
     _, rows_at, strings_at, binary_at, table_name, cols, row_size, count = struct.unpack_from(">IIIIIHHI", data, 4)
@@ -13,7 +13,7 @@ def utf(data):
 
     def string(offset):
         begin = strings_at + offset
-        return data[begin:data.index(b"\0", begin)].decode("utf-8")
+        return data[begin:data.index(b"\0", begin, binary_at)].decode(encoding)
 
     types = ("B", "b", "H", "h", "I", "i", "Q", "q", "f", "d", "I", "II")
     def read_at(pos, kind):
@@ -37,12 +37,18 @@ def utf(data):
         store, kind = divmod(flag, 16)
         if store == 1:
             fixed[key] = b"" if kind == 11 else ("" if kind == 10 else 0)
-        elif store == 3:
+        elif store in (3, 7):
+            # Some ACB synth/track tables set both storage bits. The value
+            # lives inline in the column descriptor and takes no row bytes.
             fixed[key], pos = read_at(pos, kind)
         elif store == 5:
             variable.append((key, kind))
         else:
             raise ValueError(f"Unknown @UTF column mode {flag:x}")
+    if pos > rows_at or sum(struct.calcsize(">"+types[k]) for _, k in variable) > row_size:
+        raise ValueError("Invalid @UTF column layout")
+    if not (32 <= rows_at <= rows_at+count*row_size <= strings_at <= binary_at <= len(data)):
+        raise ValueError("Invalid @UTF table offsets")
     result = []
     for row in range(count):
         pos = rows_at + row * row_size

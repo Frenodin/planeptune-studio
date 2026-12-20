@@ -6,7 +6,15 @@ from cri_tables import utf
 
 def table(blob):
     # ACB uses a version in the upper half of the UTF row-offset word.
-    return utf(blob[:8]+bytes(2)+blob[10:]) if blob else []
+    if not blob:
+        return []
+    payload = blob[:8]+bytes(2)+blob[10:]
+    try:
+        return utf(payload)
+    except UnicodeDecodeError:
+        # Older Japanese cue tables in PC releases use Windows-31J.
+        # Retry this nested table only. Leave unrelated archive names UTF-8.
+        return utf(payload, encoding="cp932")
 
 
 def names(bank):
