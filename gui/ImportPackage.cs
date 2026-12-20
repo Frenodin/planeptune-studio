@@ -68,7 +68,8 @@ namespace Svs.ModManager {
             if(row==null || sourceRows!=null)return false;
             string path=KeyPath(row);
             int game=title.SelectedIndex+1;
-            if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap");
+            if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap") ||
+                path=="cyberdimensionneptunia4goddessesonline/assetregistry.bin";
             if(game==6 || game==7)return row.Archive.EndsWith(".bundle",StringComparison.OrdinalIgnoreCase) || path=="data.unity3d" ||
                 path=="resources/unity default resources" || path=="resources/unity_builtin_extra";
             return game==18 && SwitchStartup(path) || (game==18 || game==19) && (path.EndsWith(".bundle") ||
@@ -246,10 +247,15 @@ namespace Svs.ModManager {
                 };
                 dialog.ContentRendered+=Start;
             }
-            public void Show(){dialog.ShowDialog();}
+            string initialPath;
+            public void Show(Window parent=null,string path=null){
+                if(parent!=null)dialog.Owner=parent;
+                initialPath=path;
+                dialog.ShowDialog();
+            }
             async void Start(object sender,EventArgs e){
                 dialog.ContentRendered-=Start;
-                await OpenRoot(new Visit{Root=root});
+                await OpenRoot(new Visit{Root=root,Path=initialPath});
             }
             CancellationToken Next(){
                 inspect.Stop();search.Stop();
@@ -304,6 +310,10 @@ namespace Svs.ModManager {
                         kinds.ToolTip=String.Format(L("{0:N0} типов · {1:N0} объектов","{0:N0} types · {1:N0} objects"),types.Length,types.Sum(x=>x.Count));
                         if(types.Length==0){status.Text=L("В пакете нет объектов.","No objects in this package.");Working(false);return;}
                     }
+                    if(game==13 && target.Kind==null && !String.IsNullOrEmpty(target.Path)){
+                        target.Kind=await reader.Detail<string>("#LOCATE\t"+target.Path,token);
+                        if(token.IsCancellationRequested)return;
+                    }
                     kinds.SelectedItem=types.FirstOrDefault(x=>x.Key==target.Kind)??types[0];
                     query.Text=target.Query??"";
                     updating=false;
@@ -329,10 +339,11 @@ namespace Svs.ModManager {
                             var v=line.Split('\t');
                             if(v.Length!=6 || v[0]!=root.Index || v[2]!=root.Archive)throw new InvalidDataException("Object reference");
                             var parts=v[1].Split('/');
-                            if(parts.Length!=(game==13?4:6) || parts[1]!=v[0])throw new InvalidDataException("Object path");
+                            bool registry=game==13 && parts.Length==5 && parts[2]=="registry";
+                            if(parts.Length!=(game==13?(registry?5:4):6) || parts[1]!=v[0])throw new InvalidDataException("Object path");
                             var title=Path.GetFileNameWithoutExtension(v[1]);
                             if(title.EndsWith(".sprite",StringComparison.Ordinal))title=Path.GetFileNameWithoutExtension(title);
-                            return new Item{Name=v[1],Title=title,Id=parts[game==13?2:3],Size=ModDisplay.SizeText(v[3])};
+                            return new Item{Name=v[1],Title=title,Id=parts[game==13 && !registry?2:3],Size=ModDisplay.SizeText(v[3])};
                         }).ToArray();
                     },token);
                     if(token.IsCancellationRequested)return;

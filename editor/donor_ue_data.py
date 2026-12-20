@@ -485,8 +485,21 @@ def _properties(pkg, obj):
 
 
 def ue_rows(source, archive, name, index):
+    if name.startswith(f"ue4/{index}/registry/") or name.partition("#")[0].endswith("/AssetRegistry.bin"):
+        from donor_ue_registry import selected
+        registry = selected(source,archive,name,index)
+        if name.startswith("ue4/"):
+            yield from registry.rows(name)
+        else:
+            yield from registry.summary()
+        return
     if name.split("#")[0].lower().endswith(".locres"):
         yield from _locres(_payload(source, archive, name, index))
+        return
+    path = name.partition("#")[0]
+    if not path.lower().endswith((".uasset",".umap")):
+        from donor_ue_resources import resource_rows
+        yield from resource_rows(source,path,_payload(source,archive,name,index))
         return
     pkg = package(source, archive, name, index)
     if name.partition("#")[0].endswith(".umap"):

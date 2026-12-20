@@ -17,6 +17,13 @@ def image(source,archive,name,index,level=0,info=None,layer=0):
 
 def data_rows(source,archive,name,index):
     from donor_ue_data import _data_rows, _properties, ue_rows
+    if name.startswith(f"ue4/{index}/registry/"):
+        from donor_ue_registry import selected
+        yield from selected(source,archive,name,index).rows(name)
+        return
+    if name.partition("#")[0].endswith("/AssetRegistry.bin"):
+        yield from ue_rows(source,archive,name,index)
+        return
     pkg,obj,number = select(source,archive,name,index)
     if obj is None:
         yield from ue_rows(source,archive,name,index)
@@ -73,6 +80,10 @@ def _detail(source,archive,index,query):
 
 
 def serve(source,archive,name,index,commands,output):
+    if name.partition("#")[0].endswith("/AssetRegistry.bin"):
+        from donor_ue_registry import selected
+        selected(source,archive,name,index).serve(commands,output)
+        return
     pkg,obj,_ = select(source,archive,name,index)
     require(obj is None, "4GO catalog row")
     from donor_ue_world import choices
@@ -116,6 +127,10 @@ if __name__=="__main__":
     source = open_donor(dict(game=int(game),folder=root),Path(cli).parent)
     if interactive:
         serve(source,archive,name,int(index),sys.stdin.buffer,sys.stdout)
+    elif name.partition("#")[0].endswith("/AssetRegistry.bin"):
+        from donor_ue_registry import selected
+        for row in selected(source,archive,name,int(index)).entries():
+            print(*row,sep="\t")
     else:
         for row in entries(source,archive,name,int(index)):
             print(*row,sep="\t")

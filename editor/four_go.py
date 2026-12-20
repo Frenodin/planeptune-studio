@@ -155,8 +155,8 @@ class FourGO:
         check(path in self.rows,path)
         index,pos,n,digest=self.rows[path]
         limit=576 if path.startswith('bg/Maps/') and path.endswith('.umap') else 32
-        if path==LARGE_MESH:limit=64
-        check(0<n<=limit<<20,path)
+        if path in (LARGE_MESH,TITLE+"/AssetRegistry.bin"):limit=64
+        check(0<n<=limit<<20 or (n==0 and path=="Engine/Config/BaseEditorLayout.ini"),path)
         with self.pak.open("rb") as f:
             f.seek(pos)
             check(f.read(53)==struct.pack("<QQQI20sBI",0,n,n,0,digest,0,0),path)

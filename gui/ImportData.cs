@@ -93,7 +93,8 @@ namespace Svs.ModManager {
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if((game==12 || game==21) && (GxMaterial(path) || path.EndsWith("-6c786150.raw")))return true;
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|msqp|mtsq|csh|csd|txt|xml|tip|tik)$");
-            if(game==13)return path.EndsWith(".ttf") || path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
+            if(game==13)return System.Text.RegularExpressions.Regex.IsMatch(path,
+                @"\.(?:ttf|uasset|umap|locres|res|brk|nrm|icu|cnv|cfu|ini|txt|uproject|uplugin|tps|vdf|bin)$");
             if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3")))return true;
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".assets") || path.EndsWith(".json") ||
                 game==18 && (SwitchStartup(path) || path.EndsWith(".ress") || path.EndsWith(".config") ||
@@ -140,6 +141,8 @@ namespace Svs.ModManager {
             Row target=null;
             int? selectedTrack=null;
             int game=title.SelectedIndex+1;
+            Func<DataLine,bool> isRegistry=r=>game==13 && r!=null && r.link!=null &&
+                r.link.StartsWith("ue4/"+row.Index+"/registry/",StringComparison.Ordinal);
             Func<DataLine,bool> isGlyph=r=>r!=null && r.page.HasValue && (r.kind=="FFU" && KeyPath(row).EndsWith(".ffu") ||
                 game==13 && r.kind=="TTF" && KeyPath(row).EndsWith(".ttf") ||
                 game==14 && KeyPath(row).EndsWith(".co3") && (r.kind=="CO3_ATLAS" || r.kind=="CO3_FRAME" || r.kind=="CO3_POLYGON"));
@@ -163,7 +166,7 @@ namespace Svs.ModManager {
             entries.SelectionChanged+=delegate{
                 var item=entries.SelectedItem as DataLine;
                 target=null;
-                if(item!=null && !String.IsNullOrEmpty(item.link)){
+                if(item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
                     bool numbered=(game==8 || game==9 || game==12 || game==21) && item.link.IndexOf('#')>=0;
                     var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
@@ -172,14 +175,15 @@ namespace Svs.ModManager {
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];
                 }
-                link.Visibility=target!=null || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
+                link.Visibility=target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
                 link.Content=item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
+                    isRegistry(item)?L("Открыть в реестре","Open in registry"):
                     innerModel(item)?(item.kind=="PS3_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
                     isMip(item)?L("Открыть уровень ","Open mip ")+item.key:
                     isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
-                    (target==null && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
+                    (target==null && !isRegistry(item) && !isTexture(item) && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
                 if(item!=null && item.parent.HasValue){
                     var parent=records.FirstOrDefault(x=>x.key==item.parent.Value.ToString());
                     body.Text+="\n\n"+(parent==null?L("Корневой узел","Root node"):
@@ -192,6 +196,9 @@ namespace Svs.ModManager {
                 if(item!=null && item.track.HasValue){
                     selectedTrack=item.track.Value;
                     dialog.DialogResult=true;
+                }else if(isRegistry(item)){
+                    try{using(var view=new PackageInspector(this,row,game)){view.Show(dialog,item.link);}}
+                    catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(innerModel(item)){
                     var child=new Row{Name=row.Name+"@model/"+item.key+(game==10?".tmd2":".pssg"),Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
                     try{
