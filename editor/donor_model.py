@@ -260,45 +260,8 @@ def other(source,archive,name,index):
                     part["sourcePart"]=layer
         return scene
     if game==12:
-        from virtual_world import geometry
-        from virtual_stars_mesh import decode
-        from virtual_stars import texture as read_image
-        from virtual_preview import preview_object
-        i=int(path.split("/")[0])
-        check(source.table(i)[0]==archive,"MDL archive")
-        if "/MODEL/ATTACH/" in path:
-            source.label_descriptors(i)
-            source.register(i)
-            check(source.labels.get((i,ordinal))==path.split("/",1)[1],"attachment ID")
-            data=source.read(i,ordinal,"mdl")
-            try:view=geometry(data,attachment=True)
-            except ValueError:
-                return single(*preview_object(source,i,ordinal,path.split("/",1)[1],data))
-            folder=path.split("/",1)[1].rsplit("/",1)[0]+"/TEXTURE/001/"
-            diffuse=next((j for (arc,j),name in source.labels.items() if arc==i and name.startswith(folder) and name.endswith("_c.dds")),None)
-            if diffuse is None:return single(view,{})
-            pixels=png(read_image(source.read(i,diffuse,"tex")))
-            return single(view,{k:pixels for k in view["parts"]})
-        data=source.read(i,ordinal,"mdl")
-        if not any(struct.unpack_from("<3I",data)):
-            return single(geometry(data),{})
-        if "/MODEL/CHARA/" in path:
-            from virtual_stars_mesh import character_preview
-            view,images=character_preview(source,i,ordinal,path.split("/",1)[1],data)
-            return single(view,{key:png(image) for key,image in images.items()})
-        try:view=decode(data,"face" in path.lower())
-        except ValueError:
-            return single(*preview_object(source,i,ordinal,path.split("/",1)[1],data))
-        source.register(i)
-        images={}
-        folder=path.split("/",1)[1].rsplit("/",1)[0].lower()+"/"
-        for (arc,j),tex in source.labels.items():
-            if arc!=i or not tex.lower().startswith(folder):continue
-            label=tex.lower().rsplit("/",1)[-1].removesuffix("_c.dds")
-            if label in view["parts"]:
-                try:images[label]=png(read_image(source.read(i,j,"tex")))
-                except (ValueError,KeyError):pass
-        return single(view,images)
+        from virtual_preview import preview
+        return preview(source,archive,name,index)
     if game==13:
         from four_go_mesh import decode,Package,texture as read_texture
         check(source.rows[path][0]==ordinal==index,"UAsset ID")

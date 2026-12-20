@@ -34,7 +34,8 @@ def flags(data,labels):
     return out
 
 
-def layers(data,presets):
+def cms(data):
+    """Gx triangle groups shared with Virtual Stars. Preset semantics differ by game."""
     check(len(data)>=56,"CMS header")
     v,f,a,b,tree,lo,hi,nv,nf,size,table,n,names,lengths = struct.unpack_from("<14I",data)
     check(v==56 and 0<nv<=2000000 and 0<nf<=6000000 and nf%3==0 and 0<n<=512
@@ -53,6 +54,11 @@ def layers(data,presets):
     for length in sizes:
         labels.append(data[pos:pos+length])
         pos += length
+    return xyz,indices,counts,labels
+
+
+def layers(data,presets):
+    xyz,indices,counts,labels = cms(data)
     mask = flags(presets,labels)
     result = {"ground":[],"camera":[]}
     pos = 0

@@ -34,6 +34,9 @@ def choices(source,rows):
         for row in rows:
             options={k:[i for i,_ in entries(source,f)] for k,f in row["forms"].items()}
             if any(options.values()):row["clips"]=options
+        if source.game==12:
+            from virtual_stars_gear import choices as stars_choices
+            return stars_choices(source,rows)
         if source.game==21:
             from viir_people import choices as viir_choices
             return viir_choices(source,rows)

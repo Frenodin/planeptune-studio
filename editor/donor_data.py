@@ -18,25 +18,6 @@ def decode(raw, path, game, *, related=None, paths=None, archive=""):
     return table(raw, path, game, related=related, paths=paths, archive=archive)
 
 
-def stars_data(source, archive, name, index):
-    from virtual_stars import MASTER
-    match = re.fullmatch(r"(\d{3})/([^#]+)#(0|[1-9]\d*)", name)
-    require(match, "Virtual Stars path")
-    i, j = int(match[1]), int(match[3])
-    actual, items = source.table(i)
-    require(actual == archive and 0 <= j < len(items), "Virtual Stars archive")
-    ordinal = j
-    for p in sorted((source.root/MASTER).glob("GxArchivedFile???.dat")):
-        if p.stem[-3:] == match[1]:
-            break
-        ordinal += len(source.table(int(p.stem[-3:]))[1])
-    _, _, kind, _, key, fmt = items[j]
-    expected = source.labels.get((i, j), f"{key:08x}-{fmt:08x}.{kind}")
-    require(index == ordinal and expected == match[2] and kind in ("gbin", "gstr", "CL3"),
-            "Virtual Stars identity")
-    return decode(source.read(i, j, kind), name, source.game, archive=archive)
-
-
 def indexed_data(source, archive, name, index):
     from donor_model import ism_source
     raw, paths, local = ism_source(source, archive, name, index)
@@ -73,11 +54,9 @@ def read(root, cli, game, archive, name, index):
     elif game == 11 and name.lower().split("#")[0].endswith(".mdl"):
         from noire_mdl import node_rows
         lines = node_rows(source, archive, name)
-    elif game == 12 and name.lower().split("#")[0].endswith((".gbin", ".gstr", ".cl3")):
-        lines = stars_data(source, archive, name, index)
     elif game == 12:
-        from virtual_nodes import node_rows
-        lines = node_rows(source, archive, name)
+        from virtual_stars_data import data_rows
+        lines = data_rows(source, archive, name, index)
     elif game in (6,7,8,9,10,11,13,18,19):
         from donor_structured import data_rows
         lines = data_rows(source, archive, name, index)

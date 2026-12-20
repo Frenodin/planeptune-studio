@@ -140,3 +140,50 @@ def preview_object(source, i, j, path, raw):
         if name in cache:
             images[index] = cache[name]
     return view, images
+
+
+def surface(source,i,j):
+    from virtual_stars_material import materials
+    from virtual_nodes import SIZES,controls
+    raw = source.read(i,j,"mdl")
+    if len(raw) in SIZES:
+        controls(raw)
+        raise ValueError("Virtual Stars · camera controls")
+    labels = materials(source,i,j,raw)
+    text,palette,n = struct.unpack_from("<3I",raw)
+    if palette:
+        view = decode(raw,False,range(len(labels)),preview=True,world=True)
+    else:
+        pos = 52+text+192*n+384*struct.unpack_from("<I",raw,24)[0]
+        check(pos+56<=len(raw),"MDL record")
+        long_uv = n>0 and struct.unpack_from("<I",raw,pos+16)[0]==92
+        view = geometry(raw,attachment=bool(n),preview=long_uv)
+    check(view["parts"].keys()<=labels.keys(),"material ID")
+    return view,{k:labels[k] for k in view["parts"]}
+
+
+def slots(source,archive,name,index):
+    i,j,_ = source.resolve(archive,name,index,("mdl",))
+    view,labels = surface(source,i,j)
+    return [dict(name=labels[k][0],triangles=len(f),images=[a["path"] for a in labels[k][1] if a["role"]!="constant"])
+            for k,f in view["parts"].items()]
+
+
+def preview(source,archive,name,index):
+    from donor_model import pack
+    from virtual_stars_material import colour
+    i,j,_ = source.resolve(archive,name,index,("mdl",))
+    view,labels = surface(source,i,j)
+    links,images,by_name = {},{},{}
+    for k,(label,refs) in labels.items():
+        check(refs,"material")
+        path = refs[0]["path"]
+        links[label] = path
+        by_name[label] = [r for r in refs if r["role"]!="constant"]
+        if path not in images:
+            images[path] = png(colour(source,refs))
+    view["parts"] = {labels[k][0]:f for k,f in view["parts"].items()}
+    report = pack([(name,view,links)],images)
+    for part in report["meshes"][0]["parts"]:
+        part["sourceMaps"] = by_name[part["sourcePart"]]
+    return report

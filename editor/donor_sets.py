@@ -138,6 +138,9 @@ def action_set(source,form,selected):
 
 def catalogue(source):
     # Preserve all owners and all colour variants of a shared model.
+    if source.game==12:
+        from virtual_stars_gear import catalogue as stars_catalogue
+        return stars_catalogue(source)
     if source.game==21:
         from viir_people import catalogue as viir_catalogue
         return viir_catalogue(source)
@@ -156,7 +159,7 @@ def catalogue(source):
                             details[key] = resource[key]
                 links.append(dict(**details,path=path,player=str(p["playerId"]),name=display(p["player"]),alias=p["player"],
                                   slot=slot,kind=kind,title=title or "",id=ident,primary=default,
-                                  archiveId=f.get("archive",0) if source.game==12 else 0))
+                                  archiveId=0))
         for slot,f in p["forms"].items():
             title=f.get("item") or f.get("label") or ""
             if title==p["player"]:title=""
@@ -165,9 +168,9 @@ def catalogue(source):
             for path,label in sd.get(f.get("modelId"),{}).items():link(path,"weapon",label)
             for kind,path in actions.get(f["itemId"] if source.game==13 else f.get("modelId"),[]):
                 if path not in (f["mesh"],f.get("head")):link(path,kind,Path(path).stem)
-            if source.game in (12,14):
-                from profile_parts import stars,original
-                part=(stars if source.game==12 else original)(source,f)
+            if source.game==14:
+                from profile_parts import original
+                part=original(source,f)
                 if part:link(part["mesh"],"weapon",part["name"],part["id"])
             if source.game in (18,19):
                 from switch_gear import outfit
@@ -274,6 +277,9 @@ def assemble(source,person,slot,options=None,selected=None):
     """Only preview uses the game's default outfit. Project load/save remains explicit."""
     n=source.game
     if n<=5:return rebirth_set(source,person,slot,options)
+    if n==12:
+        from virtual_stars_gear import assemble as stars_assemble
+        return stars_assemble(source,person,slot,options,selected)
     if n==21:
         from viir_mesh import assemble as viir_assemble
         return viir_assemble(source,person,slot,options,selected)
@@ -302,7 +308,6 @@ def assemble(source,person,slot,options=None,selected=None):
         elif n==20:from super_rpg import geometry
         elif n==14:from ps3_mesh import geometry
         elif n==13:from four_go_mesh import geometry
-        elif n==12:from virtual_stars_mesh import geometry
         elif n==11:from noire_mesh import geometry
         elif n in (8,9,10):return action_set(source,p["forms"][slot],selected)
         else:raise ValueError("Unknown source")
@@ -325,7 +330,7 @@ def assemble(source,person,slot,options=None,selected=None):
         return view,images,[form["label"]]+[Path(path).stem for path in pair]
     view,images=geometry(source,form)
     details=[form.get("label") or ("C%04d" % form["modelId"] if n in (18,19) else str(form["itemId"]))]
-    if n in (12,14):
+    if n==14:
         from profile_parts import equip
         part=equip(source,form,view,images)
         if part:details.append(part["name"]+(" #"+str(part["id"]) if part["id"] else ""))

@@ -24,7 +24,10 @@ def check(valid,which):
 def inflate(data,kind,limit):
     check(len(data)>144 and data[:4][::-1].rstrip(b"\0")==kind and data[128:132]==b"BILZ",kind)
     n,m,flag=struct.unpack_from(">III",data,132)
-    check(0<n<=limit and m==len(data)-144 and flag==7,"BILZ header")
+    check(0<n<=limit and m==len(data)-144 and flag in (0,7),"BILZ header")
+    if flag==0:
+        check(m==n,"BILZ raw size")
+        return data[144:]
     z=zlib.decompressobj()
     raw=z.decompress(memoryview(data)[144:],n+1)
     check(len(raw)==n and z.eof and not z.unused_data,"BILZ size")
@@ -101,7 +104,8 @@ def characters(source):
             if not (source.root/(MASTER+f"GxArchivedFile{i:03}.dat")).is_file():continue
             icon=1627+code//10-50 if 510<=code<=580 else 1623+code//10 if code<=40 else None
             if icon:source.labels[53,icon]=f"Cards/C{code:03}.tex"
-            forms[slot]=dict(modelId=code,itemId=f"C{code:03}",mesh=path_for(code),face=path_for(code,True),
+            weapon,=struct.unpack_from("<H",raw,off+(16 if slot=="normal" else 20))
+            forms[slot]=dict(modelId=code,itemId=f"C{code:03}",weaponId=weapon,mesh=path_for(code),face=path_for(code,True),
                 portrait=source.labels[53,icon] if icon else None,icon=icon,archive=i,linkOffset=off,scale=1,entries=[])
         if forms:yield dict(format=1,app=source.app,game=source.game,database=source.labels[DB],playerId=pid,player=name,forms=forms)
 
@@ -142,6 +146,21 @@ class VirtualStars:
         self.tables={}
         self.labels=labels()
         self.registered=set()
+        self.archives,self.starts,self.groups,self.lookup={},{},{},{}
+        total=0
+        for p in sorted((self.root/MASTER).glob("GxArchivedFile???.dat")):
+            if not p.stem[-3:].isdigit():continue
+            i=int(p.stem[-3:])
+            name=p.relative_to(self.root).as_posix()
+            with self.path(name).open("rb") as f:
+                header=f.read(8)
+            check(len(header)==8 and header[:4]==b"GDAT","archive header")
+            count,=struct.unpack_from("<I",header,4)
+            check(0<count<=65536 and i not in self.archives,"archive count")
+            self.archives[i]=name
+            self.starts[i]=total
+            total+=count
+        self.count=total
 
     def path(self,name):
         p=(self.root/name).resolve(strict=True)
@@ -177,48 +196,54 @@ class VirtualStars:
             f.seek(off)
             data=f.read(n)
         check(len(data)==n,name)
-        raw=inflate(data,kind.encode(),size)
+        if kind in ("txt","xml"):
+            check(size==n,"text size")
+            raw=data
+        else:
+            raw=inflate(data,kind.encode(),size)
         self.sources[i,j]=dict(archive=name,index=j,offset=off,bytes=n,size=size,path=self.labels.get((i,j),f"{path:08x}-{fmt:08x}.{typ}"),
                                csh=f"{path:08x}:{fmt:08x}",sha256=hashlib.sha256(data).hexdigest())
         return raw
 
-    def label_descriptors(self,i):
-        if i in (1,2,5,6,7,8,9,10,54):
-            # An MDL has an SSKK descriptor with its original DAE path. Some
-            # DLC reuse paths, so keep the archive and CSH member as identity.
-            rows=self.table(i)[1]
-            for j,(_,_,kind,_,key,_) in enumerate(rows):
-                if kind!="mdl" or j<2 or rows[j-2][2]!="bin" or rows[j-1][2]!="mdc":continue
-                if rows[j-2][4]!=key or rows[j-1][4]!=key:continue
-                b=self.read(i,j-2,"")
-                match=re.search(rb"(MODEL/(?:ATTACH|CHARA)/(?:[A-Za-z0-9_]+/)+[A-Za-z0-9_]+)\.mdl\.dae",b)
-                if match:
-                    stem=match[1].decode("ascii")
-                    for delta,suffix in enumerate((".mdl",".mdc",".sskk")):
-                        self.labels[i,j-delta]=stem+suffix
+    def find(self,i,kind,address):
+        if i not in self.archives:
+            return
+        if i not in self.lookup:
+            table={}
+            for j,row in enumerate(self.table(i)[1]):
+                identity=row[2],row[4]
+                table[identity]=None if identity in table else j
+            self.lookup[i]=table
+        return self.lookup[i].get((kind,address))
+
     def register(self,i):
-        if i in self.registered:return
-        self.registered.add(i)
-        if i==55:
-            from virtual_world import stages
-            for name,(_,_,j,_) in stages(self).items():self.labels[i,j]=name.split("#")[0]
-        if i not in (7,9,54):return
-        paths={}
-        for p in characters(self):
-            for form in p["forms"].values():
-                if form["archive"]!=i:continue
-                for path in attachment(i,form["modelId"]) or ():
-                    paths[attachment_hash(i,path)]=path
-                for path in (form["mesh"],form["face"]):
-                    paths[charhash(i,path)]=path
-                for key in ("hair","body","face","face_parts","weapon","wing","body1","body2","hair_01","hair_02","eye","eye_HL"):
-                    path=f'MODEL/CHARA/{form["itemId"]}/TEXTURE/001/{key}_c.dds'
-                    paths[charhash(i,path)]=path
-        for j,(_,_,kind,_,key,_) in enumerate(self.table(i)[1]):
-            if key in paths and kind in ('bin','mdc','mdl','tex'):
-                path=paths[key]
-                if kind in ("mdc","bin"):path=path[:-3]+("sskk" if kind=="bin" else "mdc")
-                self.labels[i,j]=path
+        if i not in self.registered:
+            from virtual_stars_index import register
+            register(self,i)
+            self.registered.add(i)
+
+    def label_descriptors(self,i):
+        self.register(i)
+
+    def label(self,i,j):
+        _,items=self.table(i)
+        check(0<=j<len(items),"member index")
+        _,_,kind,_,address,form=items[j]
+        return self.labels.get((i,j),f"{address:08x}-{form:08x}.{kind}")
+
+    def name(self,i,j):
+        return f"{i:03}/{self.label(i,j)}#{j}"
+
+    def resolve(self,archive,name,index,kinds):
+        match=re.fullmatch(r"([0-9]{3})/[^#]+#(0|[1-9]\d*)",name)
+        check(match,"resource path")
+        i,j=map(int,match.groups())
+        check(self.archives.get(i)==archive and self.starts[i]+j==index,"archive ID")
+        _,rows=self.table(i)
+        check(0<=j<len(rows) and rows[j][2] in kinds,"resource type")
+        self.register(i)
+        check(self.name(i,j)==name,"resource ID")
+        return i,j,None
 
     def index(self):
         for i in (1,53,54):self.path(MASTER+f"GxArchivedFile{i:03}.dat")
@@ -226,12 +251,16 @@ class VirtualStars:
         for p in sorted((self.root/MASTER).glob("GxArchivedFile???.dat")):
             i=int(p.stem[-3:])
             name,rows=self.table(i)
-            self.label_descriptors(i)
             self.register(i)
             for j,(pos,n,kind,size,key,fmt) in enumerate(rows):
                 path=self.labels.get((i,j),f"{key:08x}-{fmt:08x}.{kind}")
                 yield row,f"{i:03}/{path}#{j}",name,n,str(pos),0
                 row+=1
+        check(row==self.count,"archive count changed")
+        for row,name in enumerate(self.loose(),row):
+            yield row,name,name,self.path(name).stat().st_size,"0",0
+
+    def loose(self):
         checked=set()
         for p in sorted(self.root.rglob("*")):
             if p.suffix.lower() not in (".usm",".xwb",".xsb",".xgs",".txt"):continue
@@ -241,26 +270,12 @@ class VirtualStars:
                 check(p.parent.resolve(strict=True).is_relative_to(self.root),name)
                 checked.add(p.parent)
             check(not p.is_symlink() and p.is_file(),name)
-            yield row,name,name,p.stat().st_size,"0",0
-            row+=1
+            yield name
 
     def profile(self,portraits=True):
-        db=self.read(*DB,"gbin")
-        check(db[-64:-60]==b"GBNL" and struct.unpack_from("<II",db,len(db)-40)==(10,360),"GBNL")
-        off=4*360
-        link=struct.unpack_from("<5H",db,off+4)
-        start=struct.unpack_from("<I",db,len(db)-20)[0]
-        check(link==(11,510,1,510,550) and db[start+struct.unpack_from("<I",db,off+336)[0]:].startswith(b"Neptune\0"),"Neptune #11")
-        faces={}
-        forms={}
-        for slot,code in zip(("normal","hdd"),link[-2:]):
-            body,face,tex,icon=SETS[code]
-            forms[slot]=dict(modelId=code,itemId=f"C{code:03}",mesh=path_for(code),face=path_for(code,True),
-                             portrait=self.labels[53,icon],linkOffset=off,scale=1,entries=[])
-            if portraits:
-                card=texture(self.read(53,icon,"tex",icon),True)
-                faces[slot]=card.crop((62,38,282,258))
-        return dict(format=1,app=self.app,game=self.game,database=self.labels[DB],heroId=11,forms=forms),faces
+        profile,faces = person_profile(self,11,portraits)
+        profile["heroId"] = profile["playerId"]
+        return profile,faces
 
 if __name__=="__main__":
     for row in VirtualStars(*sys.argv[1:]).index():print(*row,sep="\t")

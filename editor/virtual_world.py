@@ -1,39 +1,27 @@
-"""Virtual Stars · GDAT 055 static stage geometry and CSH materials."""
+"""Virtual Stars map sections with CSD scene objects and separate CMS collision channels."""
+from functools import lru_cache
 import re
 import struct
-from classic_world import cell,check,np,png,Image
+from classic_world import cell,check,np,png
+from viir_names import key
 
 
-def key(path):
-    value=37
-    for ch in path:value=(37*value+ord(ch))&0xffffffff
-    return value
-
-
-def stages(s):
-    rows=s.table(55)[1]
-    result={}
-    start=None
-    for j,row in enumerate(rows):
-        if row[2]=="cms":start=j
-        if start is None or row[2]!="csd":continue
-        ref=set(re.findall(rb"MODEL/MAP/(\d{4})/(\d{3})/",s.read(55,j,"csd")))
-        if len(ref)==1:
-            code,area=(v.decode() for v in ref.pop())
-            name=f"MODEL/MAP/{code}/{area}/collision"
-            if key(name)==rows[start][4]:
-                result[name+".cms#"+str(start)]=(code,area,start,j)
-        start=None
-    return result
-
-
-def colour(raw):
-    x,y,fmt,z=struct.unpack_from("<HHII",raw)
-    mode={0x1d004112:1,0x1d204112:3,0xcd004c12:1,0xcd204c12:3}.get(fmt)
-    check(mode and not z and 0<x<=4096 and 0<y<=4096 and not (x%4 or y%4),"stage TEX "+hex(fmt))
-    end=12+x*y//(2 if mode==1 else 1)
-    check(end<=len(raw),"stage colour")
-    return png(Image.frombytes("RGBA",(x,y),raw[12:end],"bcn",mode))
+def stages(source,i,code):
+    source.register(i)
+    maps,models = {},{}
+    pattern = re.compile(r"MODEL/MAP/"+code+r"/(\d{3})/(collision\.cms|model\d+\.mdl)")
+    for j,row in enumerate(source.table(i)[1]):
+        if row[2] not in ("cms","mdl"):
+            continue
+        m = pattern.fullmatch(source.label(i,j))
+        if not m:
+            continue
+        if row[2]=="cms":
+            check(m[1] not in maps,"duplicate CMS")
+            maps[m[1]] = j
+        else:
+            models.setdefault(m[1],[]).append(j)
+    return maps,models
 
 
 def geometry(raw,attachment=False,*,preview=False):
@@ -82,31 +70,64 @@ def geometry(raw,attachment=False,*,preview=False):
     return dict(vertices=v[:,:3],normals=v[:,3:6],uv=v[:,6:],parts={k:np.concatenate(f) for k,f in parts.items()})
 
 
-def section(s,name,start,end):
-    objects,images,meta=cell(s,name)
-    rows=s.table(55)[1]
-    index={r[4]:j for j,r in enumerate(rows) if r[2]=="tex"}
-    for j in range(start,end):
-        if rows[j][2]!="mdl":continue
-        check(rows[j-1][2]=="mdc" and rows[j-1][4]==rows[j][4],"MDC")
-        binding=s.read(55,j-1,"mdc")
-        maps=[x.decode() for x in re.findall(rb"MODEL/MAP/[\w/.-]+",binding) if x.endswith(b"_c")]
-        check(len(maps)==struct.unpack_from("<I",binding,4)[0],"MDC colour list")
-        obj=geometry(s.read(55,j,"mdl"))
-        textures={}
-        for slot in obj["parts"]:
-            ref=maps[slot]
-            if ref not in images:
-                try:images[ref]=colour(s.read(55,index[key(ref)],"tex"))
-                except (KeyError,ValueError):
-                    meta["missing"].append(ref)
-                    images[ref]=None
-            textures[slot]=ref
-        objects.append((name+f"/mdl#{j}",obj,textures))
+def section(source,i,j,owner,origin,models,picture):
+    from virtual_preview import surface
+    from virtual_stars_material import colour
+    from virtual_stars_layout import instances,layers
+    objects,images,meta = cell(source,source.name(i,j))
+    rows = source.table(owner)[1]
+    end = next((k for k in range(origin+1,len(rows)) if rows[k][2] in ("csd","cms")),None)
+    check(end and rows[end][2]=="csd" and 0<len(models)<=128 and origin<min(models)<=max(models)<end,
+          "CSD section")
+    scene = source.read(owner,end,"csd")
+    stem = source.label(owner,origin).removesuffix("collision.cms")
+    check(stem.encode("ascii") in scene,"CSD scene reference")
+    placed = instances(source,owner,scene)
+    for archive,k in [*((owner,k) for k in models),*placed]:
+        view,labels = surface(source,archive,k)
+        if (archive,k) in placed:
+            view["instances"] = placed[archive,k]
+        slots = {}
+        for label,refs in labels.values():
+            check(refs,"material")
+            ref = refs[0]
+            path = ref["path"]
+            slots[label] = path
+            if path not in images:
+                if ref["role"]=="colour":
+                    src = int(path.split("/",1)[0])
+                    images[path] = picture(src,ref["index"]-source.starts[src])
+                else:
+                    images[path] = png(colour(source,refs))
+        view["parts"] = {labels[slot][0]:tri for slot,tri in view["parts"].items()}
+        objects.append((source.name(archive,k),view,slots))
+    pairs = source.table(i)[1]
+    check(j>0 and pairs[j-1][2]=="bin" and pairs[j-1][4]==pairs[j][4],"collision preset")
+    meta["_colliders"] = layers(source.read(i,j,"cms"),source.read(i,j-1,""))
     return objects,images,meta
 
 
-def cells(s,asset):
-    groups=stages(s)
-    code,selected,_,_=groups[asset.removeprefix("055/")]
-    return code,selected,((area,section(s,name,a,b)) for name,(k,area,a,b) in groups.items() if k==code)
+def cells(source,asset):
+    from viir_image import texture
+    m = re.fullmatch(r"(001|008|009|055|056)/MODEL/MAP/(\d{4})/(\d{3})/"
+                     r"(?:collision\.cms|model\d+\.mdl)#(\d+)",asset)
+    check(m,"Virtual Stars location")
+    archive,code,chosen,j = m.groups()
+    i = int(archive)
+    maps,models = stages(source,i,code)
+    check(source.name(i,int(j))==asset and chosen in maps and len(maps)<=128,"location identity")
+    if i==1:
+        # The 101 patch only changes the collision for 1000/050.
+        owner = 55
+        origins,models = stages(source,owner,code)
+        check(maps.keys()<=origins.keys(),"CMS patch source")
+    else:
+        owner,origins = i,maps
+    check(origins.keys()==models.keys(),"CMS model links")
+
+    @lru_cache(maxsize=64)
+    def picture(owner,entry):
+        return png(texture(source.read(owner,entry,"tex")))
+
+    return code,chosen,((area,section(source,i,k,owner,origins[area],models[area],picture))
+                         for area,k in maps.items())

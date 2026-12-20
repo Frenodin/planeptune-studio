@@ -46,7 +46,7 @@ def decode(b,face,slots=None,*,preview=False,world=False):
     records=first+384*shapes
     start=records+56*draws
     check(1<=n<=512 and text<=16384 and pal%2==0 and 1<=draws<=64 and draws<=shapes<=(128 if preview else 64) and
-          ib%6==0 and (64 if preview else 72)*draws<=layouts<=80*draws and
+          ib%6==0 and 64*draws<=layouts<=80*draws and
           start+vb+ib+layouts+morph==len(b),"MDL sections")
     names=b[52:52+text].rstrip(b"\0").decode("ascii").split("\0")
     parents,bind=skeleton(b,nodes,n,names,preview,world)
@@ -57,10 +57,9 @@ def decode(b,face,slots=None,*,preview=False,world=False):
     chunks=[]
     table=b[start+vb+ib:start+vb+ib+layouts]
     for _,_,p,size,stride,_,_,_,offset,*_ in records_data:
-        check(stride in ((64,68,72) if preview else (68,72)) and size and size%stride==0 and p+size<=vb,"stride")
+        check(stride in (64,68,72) and size and size%stride==0 and p+size<=vb,"stride")
         raw=np.frombuffer(b,dtype="u1",count=size,offset=start+p).reshape(-1,stride)
-        if preview:chunks.append(preview_vertices(raw,stride,table[8*offset:]))
-        else:chunks.append(raw if stride==68 else np.hstack((raw[:,:52],raw[:,56:])))
+        chunks.append(preview_vertices(raw,stride,table[8*offset:]))
     data=np.concatenate(chunks).view(fmt).reshape(-1)
     mesh={name:data[name].astype(float) for name in ("vertices","normals","uv","weights")}
     mesh["weights"]/=255
@@ -73,15 +72,15 @@ def decode(b,face,slots=None,*,preview=False,world=False):
     materials=("face","face_parts","face_parts","face_parts","face_parts") if face else ("hair","body","body","weapon")
     if slots:materials=slots
     for j in range(draws):
-        shape,amount,p,size,stride,q,length,_,_,base,num,mat,_,_=struct.unpack_from("<14I",b,records+56*j)
-        check(length%6==0 and p==vo and q==io and p+size<=vb and
+        shape,amount,p,size,stride,q,length,width,_,base,num,mat,_,_=struct.unpack_from("<14I",b,records+56*j)
+        check(width in (1,2) and length%(width*6)==0 and p==vo and q==io and p+size<=vb and
               q+length<=ib and 0<num<=32 and base+num<=len(palette) and mat<len(materials) and
               amount>0 and shape+amount<=shapes,"draw")
         local=data["joints"][vertex:vertex+size//stride]
         bones=palette[base:base+num]
         check(local.size and local.max()<num and bones.max()<n,"palette")
         ids[vertex:vertex+size//stride]=bones[local]
-        f=np.frombuffer(b,dtype="<u2",count=length//2,offset=start+vb+q).reshape(-1,3)
+        f=np.frombuffer(b,dtype="<u2" if width==1 else "<u4",count=length//(2*width),offset=start+vb+q).reshape(-1,3)
         check(f.size and f.max()<size//stride,"index buffer")
         parts.setdefault(materials[mat],[]).append(f.astype(np.int32)+vertex)
         vertex+=size//stride
@@ -93,11 +92,26 @@ def decode(b,face,slots=None,*,preview=False,world=False):
     from pssg_motion import rotation
     local=np.frombuffer(b,dtype="<f4",count=n*16,offset=nodes).reshape(n,16)
     rest=np.repeat(np.eye(4)[None],n,axis=0)
-    rest[:,:3,:3]=rotation(local[:,4:8].astype(float))*local[:,None,11:14]
+    pre=np.frombuffer(b,dtype="<f4",count=n*16,offset=nodes+64*n).reshape(n,4,4)
+    orient=pre[:,:3,:3].transpose(0,2,1)
+    rest[:,:3,:3]=(orient@rotation(local[:,4:8].astype(float)))*local[:,None,11:14]
     rest[:,:3,3]=local[:,8:11]
     for k,parent in enumerate(parents):
         if parent>=0:rest[k]=rest[parent]@rest[k]
     check(np.isfinite(rest).all(),"MDL rest")
+    if not preview:
+        used=np.unique(ids[mesh["weights"]>0])
+        inverse=np.frombuffer(b,"<f4",count=n*16,offset=nodes+128*n).reshape(n,4,4)
+        delta=inverse[used].transpose(0,2,1)[:,:3]@rest[used]-np.eye(4)[:3]
+        for k in used[np.max(abs(delta),axis=(1,2))>.00025]:
+            # C533 exports the two secondary coat pivots with an additional
+            # cloth rotation. Keep the actual weighted bind, including roll.
+            check(names[k] in ("DPB_Left_Front_coat_002_642_G5","DPB_Right_Front_coat_002_682_G5"),
+                  "inverse bind pose")
+            transform=np.eye(4)
+            transform[:3]=inverse[k].T[:3]
+            check(np.allclose(transform[:3,:3].T@transform[:3,:3],np.eye(3),atol=.00025),"cloth pose")
+            rest[k]=np.linalg.inv(transform)
     mesh.update(joints=ids,parents=parents,bones=names,bind=bind,rest=rest,
                 parts={name:np.concatenate(f) for name,f in parts.items()})
     return mesh
@@ -157,55 +171,58 @@ def character_preview(source, archive, member, path, raw):
 
 
 def geometry(source,form):
-    code=form["modelId"]
-    i=form.get("archive",54)
-    if "archive" in form:
+    from virtual_stars_material import materials,colour
+    from virtual_stars_index import namespace,key
+    batches,entries,pieces = [],[],[]
+    images,parts,maps = {},{},{}
+    shift = 0
+    body = form.get("archive",54)
+    for i,name in ((body,form["mesh"]),(form.get("faceArchive",body),form["face"])):
         source.register(i)
-        lookup={v:j for (k,j),v in source.labels.items() if k==i}
-        body,face=lookup[form["mesh"]],lookup[form["face"]]
-        tex={}
-    else:
-        body,face,tex,_=SETS[code]
-    batches=[]
-    partmap={}
-    entries=[]
-    def read(j,kind,anchor):
-        data=source.read(i,j,kind,None if "archive" in form else anchor)
+        j = source.find(i,"mdl",key(namespace(i)+name.removesuffix(".mdl")))
+        check(j is not None and source.label(i,j)==name,"actor model")
+        raw = source.read(i,j,"mdl")
+        labels = materials(source,i,j,raw)
+        view = decode(raw,False,range(len(labels)))
+        if batches:
+            actor = batches[0]
+            remap = np.zeros(len(view["bones"]),dtype="u2")
+            used = np.unique(view["joints"][view["weights"]>0])
+            for k in used:
+                check(view["bones"][k] in actor["bones"],"face joint")
+                remap[k] = actor["bones"].index(view["bones"][k])
+            check(np.allclose(view["rest"][used],actor["rest"][remap[used]],atol=.0002),"face bind")
+            view["joints"] = remap[view["joints"]]
+        for slot,tri in view["parts"].items():
+            label,refs = labels[slot]
+            check(refs,"material")
+            stem = refs[0].get("original",label).rsplit("/",1)[-1].removesuffix("_c.dds")
+            part = re.sub(r"[^\w-]","_",stem)
+            if part in maps and maps[part] and refs[0]["path"]!=maps[part][0]["path"]:
+                part += "_"+str(slot)
+            if part not in parts:
+                images[part+"_c"] = colour(source,refs)
+                maps[part] = []
+            for ref in refs:
+                if ref["role"]!="constant" and ref not in maps[part]:
+                    maps[part].append(ref)
+            parts.setdefault(part,[]).append(tri+shift)
+        shift += len(view["vertices"])
+        batches.append(view)
         entries.append(j)
-        return data
-    materials=b""
-    for j in (body,face):
-        s=read(j-2,"",j)
-        mdc=read(j-1,"mdc",j)
-        check(b"SSKKArchive" in s and (path_for(code,j==face)+".dae").encode() in s
-              and (b"M_face" if j==face else b"M_hair") in mdc,j)
-        materials+=s
-        slots=None
-        if "archive" in form:
-            for path in re.findall(rb"MODEL/CHARA/[\w/]+_c\.dds",s):
-                label=path.decode("ascii")
-                tex[label.rsplit("/",1)[-1][:-6]]=lookup[label]
-            links={}
-            for material,path in re.findall(rb"M_(\w+)(?:(?!M_\w+).)*?/([\w]+)_c\.dds",s,re.S):
-                links.setdefault(material,path.decode("ascii"))
-            slots=[links[label] for label in re.findall(rb"M_(\w+)",mdc.split(b"GxShader")[0])]
-        mesh=decode(read(j,"mdl",j),j==face,slots)
-        for key,f in mesh["parts"].items():
-            partmap[key]=f+sum(len(v["vertices"]) for v in batches)
-        batches.append(mesh)
-    mesh,head=batches
-    check(set(mesh["bones"])==set(head["bones"]),"FA001")
-    head["joints"]=np.asarray([mesh["bones"].index(k) for k in head["bones"]],dtype="u2")[head["joints"]]
-    for name in ("vertices","normals","uv","joints","weights"):
-        mesh[name]=np.concatenate([mesh[name],head[name]])
-    mesh["parts"]=partmap
-    check(set(partmap)==set(tex),"material slots")
-    images={}
-    for key,j in tex.items():
-        check(source.labels[i,j].encode() in materials,key)
-        images[key+"_c"]=texture(read(j,"tex",j))
-    form.update(entries=entries,vertices=len(mesh["vertices"]),triangles=sum(len(f) for f in partmap.values()),
-                sourceBones=mesh["bones"],materials=list(partmap),textures={k:list(v.size) for k,v in images.items()})
+        pieces.append(source.name(i,j))
+    mesh = batches[0]
+    for attr in ("vertices","normals","uv","joints","weights"):
+        mesh[attr] = np.concatenate([v[attr] for v in batches])
+    mesh.update(parts={k:np.concatenate(f) for k,f in parts.items()},sourceMaps=maps)
+    if form.get("equipmentParts"):
+        from virtual_stars_gear import attach
+        for item in form["equipmentParts"]:
+            attach(source,mesh,images,item)
+    form.update(entries=entries,sourcePieces=pieces,vertices=len(mesh["vertices"]),
+                triangles=sum(len(f) for f in mesh["parts"].values()),
+                sourceBones=mesh["bones"],materials=list(mesh["parts"]),
+                textures={k:list(v.size) for k,v in images.items()})
     return mesh,images
 
 
@@ -265,12 +282,17 @@ def bind(view,target,form):
         check(.35<abs(hand[0])<.7 and hand[1]>1,"wrist")
         arm=[k for k,name in enumerate(names) if name.startswith(side) and name[2:].split("_")[0] not in ("leg","foot","toe")]
         influence=(np.isin(ids,arm)*view["weights"]).sum(1)*np.clip((abs(xyz[:,0])-.12)/(abs(hand[0])-.12),0,1)
-        xyz+=influence[:,None]*(rest[joint][:3,3]-hand)
+        change=rest[joint][:3,3]-hand
+        for start,end,bone in view.get("rigidAttachments",()):
+            influence[start:end]=float(remap[bone] in arm)
+        xyz+=influence[:,None]*change
     # This marker suppresses the extra SvS hair accessories and processor attachments only.
     names.append("VirtualStars")
     parents.append(0)
     rest.append(rest[0])
     rig=dict(view,vertices=xyz,joints=ids,bones=names,parents=parents,rest=np.stack(rest),armOnly=True)
+    if "rigidAttachments" in view:
+        rig["rigidAttachments"]=[(a,b,remap[k]) for a,b,k in view["rigidAttachments"]]
     spec,data,info=convert(rig,target)
     info.update(sourceToTarget={k:MAP[v] for k,v in aliases.items()})
     return spec,data,info

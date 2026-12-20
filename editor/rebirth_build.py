@@ -67,6 +67,9 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
     if source.game in (6,7):
         import game_maker_gear
         game_maker_gear.select(source,profile,options)
+    if source.game==12:
+        import virtual_stars_gear
+        virtual_stars_gear.select(source,profile,options)
     if source.game==21 and options:
         import viir_people
         viir_people.select(source,profile,options)
@@ -83,7 +86,7 @@ def prepare(source,assets,folder,person=None,options=None,bin_dir=None,*,inspect
         if slot not in profile["forms"] or not any(
             x["player"]==str(person) and x["slot"]==slot and x["path"]==options["targetPath"]
             and x["kind"] in ("body","costume") and (x["id"] if x["kind"]=="costume" and
-                (source.game<=7 or source.game==21) else 0)==options.get("costume",0)
+                (source.game<=7 or source.game in (12,21)) else 0)==options.get("costume",0)
             for x in catalogue(source)):
             raise ValueError("Outfit target")
     for kind,form in profile["forms"].items():

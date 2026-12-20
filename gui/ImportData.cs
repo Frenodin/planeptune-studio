@@ -50,13 +50,14 @@ namespace Svs.ModManager {
                 (game==9 && path=="bootstrap/text.cat/9");
             if(game==10)return path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
             if(game==11)return path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
+            if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
             if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|nodes|anm|lip|envelope)$");
-            if(!(game<=5 || game==12 || game>=14 && game<=17))return false;
+            if(!(game<=5 || game>=14 && game<=17))return false;
             return path.EndsWith(".gbin") || path.EndsWith(".gstr") || path.EndsWith(".cl3") ||
-                game!=12 && (path.EndsWith("/main.dat") || path=="main.dat" || path.EndsWith(".stcm2"));
+                (path.EndsWith("/main.dat") || path=="main.dat" || path.EndsWith(".stcm2"));
         }
 
         void ShowData(){

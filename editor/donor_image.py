@@ -30,6 +30,10 @@ def indexed_image(source, game, archive, name, index, level, info, layer=0):
             return decode(ism_source(source,archive,name,index)[0],game,path,level=level,info=info)
         if not path.endswith(".tid"):raise ValueError("CPK texture")
         return texture(ism_source(source,archive,name,index)[0],game,level=level,info=info,layer=layer)
+    if game==12:
+        from viir_image import texture
+        i,j,_=source.resolve(archive,name,index,("tex",))
+        return texture(source.read(i,j,"tex"),level=level,info=info,face=layer)
     if game==20:
         from super_rpg import image
         if layer:raise ValueError("Sprite layer")

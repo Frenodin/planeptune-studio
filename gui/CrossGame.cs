@@ -268,7 +268,7 @@ namespace Svs.ModManager {
             public void Classify(int game,HashSet<string> faces) {
                 string path=Name.Split('#')[0].Replace('\\','/').ToLowerInvariant();
                 string ext=Path.GetExtension(path);
-                bool image=game==20 && ext==".tex" || ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
+                bool image=(game==11 || game==20) && ext==".tex" || ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
                 bool model=game==19 && IsSpine(this) || game==20 && ext==".mdlx" || ext==".ism2" || ext==".tmd2" || ext==".tmd0" || ext==".mdl" ||
                     (ext==".pssg" && Path.GetFileName(path).StartsWith("model")) ||
                     (ext==".prefab" && path.Contains("/model/")) ||
@@ -281,7 +281,7 @@ namespace Svs.ModManager {
                 // Some processor slots are zero bytes. Some accessories have only an ISM2
                 // header, name table and empty node list (100 bytes), without a mesh section.
                 EmptyModel=model && (Bytes=="0" || ext==".ism2" && Bytes=="100");
-                Picture=(game<5 || game>=19 || game>=13 && game<=16) && image;
+                Picture=(game<5 || game==11 || game>=19 || game>=13 && game<=16) && image;
                 if(image || ext==".gxt" || ext==".tex" || path.Contains("/texture") || path.Contains("/tex/")){
                     Kind=Group.Textures;Icon="\uEB9F";
                     Role=path.Contains("icon")?L("Значок","Icon"):path.Contains("picture/chara") || path.Contains("portrait") || path.Contains("status_")?L("Портрет","Portrait"):L("Текстура","Texture");
@@ -1032,7 +1032,7 @@ namespace Svs.ModManager {
                 info.Text=L("Сборка комплекта для мастера…","Building outfit for the wizard…");
                 try{
                     var options=new {slot=link.slot,targetPath=link.path,
-                        costume=(game<=7 || game==21) && link.kind=="costume"?link.id:0,fitting=fittingParts.Values.ToArray()};
+                        costume=(game<=7 || game==12 || game==21) && link.kind=="costume"?link.id:0,fitting=fittingParts.Values.ToArray()};
                     await import(w,SourcePath(game),game,link.player,options);
                     Filter();
                 }catch(Exception ex){info.Text=ex.GetBaseException().Message;}
@@ -1146,7 +1146,7 @@ namespace Svs.ModManager {
                         selectedGame==6 || selectedGame==7?@"/HIGH/Model/Map/\d{4}/\d{3}/Division/FinalizeScene\.unity$":
                         selectedGame==8 || selectedGame==9?@"^bg/bg\d+_\d+\.cat/data#\d+$":
                         selectedGame==13?@"^bg/Maps/map\d{2}_\d{2}\.umap#\d+$":
-                        selectedGame==12?@"^055/MODEL/MAP/\d{4}/\d{3}/collision\.cms#\d+$":
+                        selectedGame==12?@"^(?:001|008|009|055|056)/MODEL/MAP/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl)#\d+$":
                         selectedGame==10?@"^mdl/tmd/bg\d+_\d+\.tmd2$":
                         selectedGame==11?@"^Model/Map/Battle/btmap\d+\.pck/[^/]+\.mdl#0$":
                         selectedGame==14?@"^3D/Dungeon/\d{4}/\d{4}/(?:Model\d+|Collision)\.PSSG(?:#\d+)?$":
@@ -1378,8 +1378,8 @@ namespace Svs.ModManager {
                 "Base, HDD and NEXT. Select a character, form and motion from the roster."):game==19?L("Двумерные персонажи Spine. Выберите форму и движение перед созданием проекта.",
                 "2D Spine characters. Choose a form and motion before creating the project."):game>=13?L("Обе формы Нептун и портреты из выбранной игры. Голос, анимации и навыки из SvS. Сборщик встроен.",
                 "Both Neptune forms and portraits from the selected game. Voice, animations and skills from SvS. Built-in packager."):game==12?L("Нептун и Пурпурное Сердце из 4GO. Голос, анимации и навыки из SvS. Сборщик встроен.",
-                "Neptune and Purple Heart from 4GO. Voice, animations and skills from SvS. Built-in packager."):game==11?L("Нептун и Пурпурное Сердце из Virtual Stars. Анимации, голос и навыки из SvS. Сборщик встроен.",
-                "Neptune and Purple Heart from Virtual Stars. SvS animations, voice and skills. Built-in packager."):game==10?L("Нептун и Пурпурное Сердце с комплектом Lost Purple. Сборщик встроен.",
+                "Neptune and Purple Heart from 4GO. Voice, animations and skills from SvS. Built-in packager."):game==11?L("Выберите форму, костюм и движение из Virtual Stars. Голос и навыки можно назначить в мастере.",
+                "Pick a form, outfit and motion from Virtual Stars. Set voice and skills in the wizard."):game==10?L("Нептун и Пурпурное Сердце с комплектом Lost Purple. Сборщик встроен.",
                 "Neptune and Purple Heart with Lost Purple equipment. Built-in packager."):game==9?L("Модель HDD и оба портрета из Ninja Wars. Обычная модель из SvS. Сборщик встроен.",
                 "Ninja Wars HDD and both portraits. Base model from SvS. Built-in packager."):game==6?L("Только обычная форма из Riders. Для HDD используется SvS. Сборщик встроен.",
                 "Riders normal form only. HDD uses SvS. Built-in packager."):
