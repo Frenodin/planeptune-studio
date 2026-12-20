@@ -103,7 +103,7 @@ namespace Svs.ModManager {
         }
 
         void Render() {
-            window.Title="Planeptune Studio 0.1 Beta.1 · "+L("Первый мод","First mod");
+            window.Title="Planeptune Studio 0.1 Beta.2 · "+L("Первый мод","First mod");
             Text("Progress").Text=L("Первый мод  ·  Шаг ","First mod  ·  Step ")+(step+1)+L(" из 3"," of 3");
             UI<Border>("Second").SetResourceReference(Border.BackgroundProperty,step>=1?"Accent":"Line");
             UI<Border>("Third").SetResourceReference(Border.BackgroundProperty,step>=2?"Accent":"Line");

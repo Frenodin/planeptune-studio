@@ -70,10 +70,10 @@ namespace Studio.Setup {
             }
         }
         void Labels(){
-            win.Title=L("Установка Planeptune Studio 0.1 Beta.1","Planeptune Studio 0.1 Beta.1 Setup");
+            win.Title=L("Установка Planeptune Studio 0.1 Beta.2","Planeptune Studio 0.1 Beta.2 Setup");
             B("Language").Content=L("English","Русский");
             Text("Title").Text=L("Установка редактора и менеджера модов","Install the editor and mod manager");
-            Text("Edition").Text=L("Бета-версия 0.1.1   ·   Windows x64   ·   Локальная сборка","0.1 Beta.1   ·   Windows x64   ·   Local build");
+            Text("Edition").Text=L("0.1 Beta.2   ·   Windows x64","0.1 Beta.2   ·   Windows x64");
             B("InstallFix").Content=L("Открыть SVS Fix от Frenodin на GitHub ↗","Open Frenodin’s SVS Fix on GitHub ↗");
             B("InstallFix").ToolTip=FixRequirement.Release;
             Text("Intro").Text=FixRequirement.Guide(en);
@@ -135,7 +135,7 @@ namespace Studio.Setup {
             meter.Value=0;meter.Visibility=Visibility.Visible;
             Text("Result").Foreground=Brushes.DimGray;
             Text("Result").Text=L("Проверяем файлы…","Verifying files…");
-            IProgress<int> progress=new Progress<int>(p=>{meter.Value=p;if(p>=8 && !rollback && busy)Text("Result").Text=L("Подготовка бета-версии 0.1.1","Preparing 0.1 Beta.1")+"   "+p+"%";});
+            IProgress<int> progress=new Progress<int>(p=>{meter.Value=p;if(p>=8 && !rollback && busy)Text("Result").Text=L("Подготовка 0.1 Beta.2","Preparing 0.1 Beta.2")+"   "+p+"%";});
             try{
                 run=await Task.Run(()=>Install.Run(destination,folder,en,rollback,progress.Report,()=>cancelled));
                 Text("Title").Text=rollback?L("Предыдущая версия восстановлена","Previous version restored"):L("Всё готово","Ready to use");

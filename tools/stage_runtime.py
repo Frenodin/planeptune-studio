@@ -1,11 +1,13 @@
-"""Stage local-only dependencies from the audited Nexus 0.1 Beta file list."""
+"""Stage verified Studio dependencies, current editor sources and the Heroes adapter."""
+import argparse
 import hashlib
 from pathlib import Path
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SUMS = "b45466a5d370ca8257b99eace795e48682dd4f96ee91769989c1476bd4f5c490"
 HOTFIX_SUMS = "c238f0ad37555872598793b559f5713aba77c5fde91b5d68cfed2a950d814434"
+HEROES = "Editor/StudioHeroes.dll"
+HEROES_SHA256 = "d3182f7681c7f967f0abaf5a6d620de1ebea3444c0a7737860125425eb700063"
 COMPILED = {"Planeptune Studio.exe", "Planeptune Studio.exe.config", "svs-mod-manager.exe",
             "svs-lua.exe", "SceneGpu.dll"}
 # New source modules are not listed in the signed-off 0.1 dependency inventory.
@@ -64,38 +66,74 @@ def source_path(name):
     return None
 
 
-def stage(base, dest):
-    if dest != (ROOT / "build/Studio").resolve() or dest == base or base in dest.parents or dest in base.parents:
+def check_inputs(base, dest, heroes, *, installer=False):
+    if dest != ROOT / "build/Studio" or dest == base or base in dest.parents or dest in base.parents:
         raise ValueError("Use separate source, runtime and build directories.")
     sums = (base / "SHA256SUMS.txt").read_bytes()
     manifest = hashlib.sha256(sums).hexdigest()
     if manifest not in (SUMS, HOTFIX_SUMS):
         raise ValueError("Expected the version folder of Planeptune Studio 0.1 Beta or 0.1 Beta.1.")
-    paths = []
+    if installer and manifest != HOTFIX_SUMS:
+        raise ValueError("The installer requires the original 0.1 Beta.1 dependencies.")
+    if not heroes.is_file() or dest in heroes.resolve().parents:
+        raise ValueError("Build StudioHeroes.dll 1.17.1 with tools/Build-Heroes.ps1 or supply -HeroesDll outside build/Studio.")
+    adapter = heroes.read_bytes()
+    if hashlib.sha256(adapter).hexdigest() != HEROES_SHA256:
+        raise ValueError("Expected the verified StudioHeroes.dll 1.17.1. Do not copy the old runtime adapter.")
     entries = sums.decode("utf8").splitlines()
     if manifest == SUMS:
         # This source module did not ship with the original runtime.
         entries.append("  Tools/ModManager/editor/steam_11797782.py")
     entries.extend(f"  Tools/ModManager/editor/{name}.py" for name in IMPORT_MODULES)
+    return entries, adapter
+
+
+def stage(base, dest, heroes, *, installer=False):
+    entries, adapter = check_inputs(base, dest, heroes, installer=installer)
+    files = {}
     for line in entries:
         digest, name = line.split("  ", 1)
-        if name in COMPILED:
+        if name in COMPILED and not (installer and name == "svs-lua.exe"):
             continue
         target = dest / name
-        if not target.resolve().is_relative_to(dest) or target.is_symlink():
+        if target.is_symlink() or target.resolve() != target or not target.is_relative_to(dest) or name in files:
             raise ValueError(f"Unsafe output path: {name}")
+        if target.exists() and target.stat().st_nlink != 1:
+            raise ValueError(f"Linked output file: {target.name}")
+        if name == HEROES:
+            files[name] = adapter
+            continue
         src = source_path(name)
+        if src is not None and src.resolve(strict=True) != src:
+            raise ValueError(f"Linked source file: {name}")
         data = (src or base / name).read_bytes()
         if src is None and hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"Unexpected runtime file: {name}")
-        paths.append((target, data))
-    for target, data in paths:
+        files[name] = data
+    if HEROES not in files:
+        raise ValueError("Missing StudioHeroes.dll in the dependency inventory.")
+    for name, data in files.items():
+        target = dest / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        if target.exists() and target.stat().st_nlink != 1:
-            raise ValueError(f"Linked output file: {target.name}")
         target.write_bytes(data)
-    print(f"Staged {len(paths)} files from source and verified local dependencies.")
+    print(f"Staged {len(files)} files from source and verified local dependencies.")
+    return files
+
+
+def arguments(*, installer=False):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("base", type=Path)
+    parser.add_argument("dest", type=Path)
+    parser.add_argument("--heroes", type=Path, required=True)
+    parser.add_argument("--check", action="store_true")
+    if installer:
+        parser.add_argument("--shell", type=Path, required=True)
+    args = parser.parse_args()
+    args.base = args.base.resolve(strict=True)
+    args.dest = args.dest.resolve()
+    return args
 
 
 if __name__ == "__main__":
-    stage(Path(sys.argv[1]).resolve(strict=True), Path(sys.argv[2]).resolve(strict=True))
+    args = arguments()
+    (check_inputs if args.check else stage)(args.base, args.dest, args.heroes)

@@ -1,5 +1,5 @@
 #requires -Version 7.4
-param([string]$Output = (Join-Path $PSScriptRoot 'bin'), [string]$CliPath, [string]$PythonPath, [string]$Cxx="clang++.exe", [switch]$TestAssembly)
+param([string]$Output = (Join-Path $PSScriptRoot 'bin'), [string]$CliPath, [string]$PythonPath, [string]$Cxx="clang++.exe", [switch]$TestAssembly, [switch]$Deterministic)
 
 $ErrorActionPreference = 'Stop'
 # EditorText indexes Russian strings on startup. Catch duplicate entries before publishing a broken executable.
@@ -262,7 +262,11 @@ try {
     $sources += Join-Path $PSScriptRoot 'StoryVariables.cs'
     $sources += Join-Path $PSScriptRoot 'WorldLibrary.cs'
     $sources += Join-Path $PSScriptRoot 'SceneLabels.cs'
-    & $compiler @argsCsc @sources
+    if ($Deterministic) {
+        & "$PSScriptRoot/../tools/Compile-Desktop.ps1" -ArgumentsCsc $argsCsc -Sources $sources
+    } else {
+        & $compiler @argsCsc @sources
+    }
     if ($LASTEXITCODE) {throw "Компиляция WPF завершилась с кодом $LASTEXITCODE."}
     if ($TestAssembly) {
         $testExe = Join-Path $outDir 'Studio.Tests.exe'

@@ -41,7 +41,7 @@
                 <DockPanel VerticalAlignment="Center">
                     <Image x:Name="AppMark" Width="36" Height="36" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
                     <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                        <TextBlock Text="Planeptune Studio 0.1 Beta.1" Foreground="{DynamicResource Ink}" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="Planeptune Studio 0.1 Beta.2" Foreground="{DynamicResource Ink}" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                         <TextBlock Text="Neptunia: Sisters VS Sisters" Foreground="{DynamicResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
                 </DockPanel>

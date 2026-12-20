@@ -40,7 +40,7 @@ namespace Svs.ModManager {
                 new[]{"Поиск","Поиск по играм","Открыть проект","Сохранить","Оставить вкладку","Закрыть вкладку","Следующая вкладка","Сравнение","Ресурсы","Коллекции"};
             topics.Add(en?"Your shortcuts":"Ваши клавиши",String.Join("\n",Hotkeys.Defaults.Keys.Select((k,i)=>Hotkeys.Name(k)+"    "+keys[i])));
             var root=new DockPanel{Margin=new Thickness(14)};
-            var w=new Window{Owner=owner,Title=en?"Planeptune Studio 0.1 Beta.1 · Help":"Planeptune Studio 0.1 Beta.1 · Справка",Content=root,WindowStartupLocation=WindowStartupLocation.CenterOwner,
+            var w=new Window{Owner=owner,Title=en?"Planeptune Studio 0.1 Beta.2 · Help":"Planeptune Studio 0.1 Beta.2 · Справка",Content=root,WindowStartupLocation=WindowStartupLocation.CenterOwner,
                 Width=800,Height=480,MinWidth=520,MinHeight=340};
             var buttons=new WrapPanel{Margin=new Thickness(0,10,0,0)};
             DockPanel.SetDock(buttons,Dock.Bottom);root.Children.Add(buttons);

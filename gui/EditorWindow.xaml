@@ -106,7 +106,7 @@
                         <Image x:Name="AppMark" RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Foreground="{DynamicResource Ink}" Text="Planeptune Studio 0.1 Beta.1" FontFamily="{StaticResource MenuDisplayFont}" FontWeight="SemiBold" FontSize="20"/>
+                        <TextBlock Foreground="{DynamicResource Ink}" Text="Planeptune Studio 0.1 Beta.2" FontFamily="{StaticResource MenuDisplayFont}" FontWeight="SemiBold" FontSize="20"/>
                         <TextBlock x:Name="GameTitle" Foreground="{DynamicResource Muted}" Text="Neptunia: Sisters VS Sisters" FontSize="12"/>
                     </StackPanel>
                 </StackPanel>

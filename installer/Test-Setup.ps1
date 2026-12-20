@@ -32,11 +32,11 @@ try{
     [IO.File]::WriteAllText("$bad/neptunia-sisters-vs-sisters.exe",'')
     Fill 'Game' $bad
     if((Control 'Go').Current.IsEnabled){throw 'Accepted missing Fix'}
-    if((Control 'InstallFix').Current.Name -ne 'Установить SvS Fix с GitHub…'){throw 'Missing Russian Fix download'}
+    if((Control 'InstallFix').Current.Name -ne 'Открыть SVS Fix от Frenodin на GitHub ↗'){throw 'Missing Russian Fix link'}
     Shot 'NoFix'
     Invoke-Control 'Language'
     Start-Sleep -Milliseconds 200
-    if((Control 'InstallFix').Current.Name -ne 'Install SvS Fix from GitHub…'){throw 'Missing English Fix download'}
+    if((Control 'InstallFix').Current.Name -ne "Open Frenodin’s SVS Fix on GitHub ↗"){throw 'Missing English Fix link'}
     Invoke-Control 'Language'
     Start-Sleep -Milliseconds 200
     "missing SvS Fix rejected"

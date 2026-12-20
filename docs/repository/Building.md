@@ -32,7 +32,9 @@ The desktop app needs a Python runtime, Unity animation player, game integration
 3. Build and launch the development copy.
 
 ```powershell
-$runtime = 'D:\Apps\Planeptune Studio\v-85f9a70b1f5cf0b5'
+$runtime = 'D:\Apps\Planeptune Studio\v-69598817d761fb15'
+$client = Read-Host 'Prepared client directory'
+./tools/Build-Heroes.ps1 -RuntimeFrom $runtime -Client $client
 ./Build.ps1 -RuntimeFrom $runtime
 & './build/Studio/Planeptune Studio.exe'
 ```
@@ -40,6 +42,27 @@ $runtime = 'D:\Apps\Planeptune Studio\v-85f9a70b1f5cf0b5'
 The staging script checks the beta manifest and hashes the runtime files it copies. It uses the repository's Python editor scripts and the new desktop binaries. It leaves the installed version and user profiles in place. Keep your work outside `build/`.
 
 To compile the in-game C# plugins separately, see [runtime-sdk](../../runtime-sdk/README.md). These require a prepared local game client. The Unity helpers target Unity 2021.2.5f1. Publisher packaging, signing and some integration tests depend on separate development resources. No release signing keys are included.
+
+## Build the 0.1 Beta.2 installer
+
+Open PowerShell at the root of a clean 0.1 Beta.2 source tree on Windows x64. Install .NET Framework 4.8 and put PowerShell, Python, Rust with Cargo and LLVM-MinGW on PATH. The verification build used PowerShell 7.7.0 with Roslyn 5.9.0.0, Python 3.12.16 with zlib 1.4, Rust 1.100.0 targeting `x86_64-pc-windows-gnu` and LLVM-MinGW 20261117. Keep the line endings specified by `.gitattributes`. Cargo needs the dependencies in both Cargo.lock files.
+
+Use the original 0.1 Beta.1 version directory containing `SHA256SUMS.txt`, typically `v-69598817d761fb15`. To compile the adapter, use your own prepared build 11797782 client with `dotnet`, `BepInEx/core` and `BepInEx/interop`. The compiler reads assembly metadata. Keep the game closed.
+
+```powershell
+$runtime = Read-Host 'Studio 0.1 Beta.1 version directory'
+$client = Read-Host 'Prepared client directory'
+./tools/Build-Heroes.ps1 -RuntimeFrom $runtime -Client $client
+python -I -S -B tools/test_package_installer.py
+./Build.ps1 -Installer -RuntimeFrom $runtime
+Get-FileHash -LiteralPath 'build/Installer/Planeptune-Studio-0.1-Beta.2-Editor.zip' -Algorithm SHA256
+```
+
+If you already have the verified `StudioHeroes.dll` 1.17.1, skip the client prompt and adapter build. Pass its path to `./Build.ps1` with `-HeroesDll`. Its required SHA-256 is `d3182f7681c7f967f0abaf5a6d620de1ebea3444c0a7737860125425eb700063`. This check also applies to ordinary `-RuntimeFrom` builds.
+
+The `-Installer` switch enables release optimizations and uses the verified Beta.1 Lua worker paired with the original SDK package. Compare the ZIP hash with a second build in a clean tree using the same tools. Distribute only the final ZIP containing the unsigned installer, instructions and checksums. Keep working directories, reference assemblies and game files private.
+
+To test outfit editing, set `SVS_TEST_RUNTIME` to the staged Studio directory and `SVS_LOOK_GAME` to the source game directory.
 
 ## Checks
 

@@ -30,12 +30,35 @@
 3. Соберите и запустите локальную копию.
 
 ```powershell
-$runtime = 'D:\Apps\Planeptune Studio\v-85f9a70b1f5cf0b5'
+$runtime = 'D:\Apps\Planeptune Studio\v-69598817d761fb15'
+$client = Read-Host 'Папка подготовленного клиента'
+./tools/Build-Heroes.ps1 -RuntimeFrom $runtime -Client $client
 ./Build.ps1 -RuntimeFrom $runtime
 & './build/Studio/Planeptune Studio.exe'
 ```
 
 Локальная сборка получает из установленной версии среду Python, проигрыватель Unity, плагины и пакеты SDK. Сценарий сверяет контрольные суммы и помещает результат в `build/Studio`. Для [отдельной сборки игровых плагинов](../../runtime-sdk/README.md) нужен подготовленный клиент игры. Инструменты выпуска и часть интеграционных тестов зависят от дополнительных локальных ресурсов.
+
+## Сборка установщика 0.1 Beta.2
+
+Откройте PowerShell в корне чистой копии исходников 0.1 Beta.2. Нужны Windows x64, .NET Framework 4.8, PowerShell, Python, Rust с Cargo и LLVM-MinGW. Для сверки использовались PowerShell 7.7.0 с Roslyn 5.9.0.0, Python 3.12.16 с zlib 1.4, Rust 1.100.0 с целью `x86_64-pc-windows-gnu` и LLVM-MinGW 20261117. Оставьте окончания строк из `.gitattributes`. Добавьте программы в PATH. Cargo нужны зависимости из обоих файлов Cargo.lock.
+
+Укажите папку версии из исходной установки 0.1 Beta.1 с файлом `SHA256SUMS.txt`, обычно `v-69598817d761fb15`. Для сборки адаптера нужен ваш подготовленный клиент 11797782 с `dotnet`, `BepInEx/core` и `BepInEx/interop`. Компилятор читает метаданные сборок. Игра остаётся закрытой.
+
+```powershell
+$runtime = Read-Host 'Папка версии Studio 0.1 Beta.1'
+$client = Read-Host 'Папка подготовленного клиента'
+./tools/Build-Heroes.ps1 -RuntimeFrom $runtime -Client $client
+python -I -S -B tools/test_package_installer.py
+./Build.ps1 -Installer -RuntimeFrom $runtime
+Get-FileHash -LiteralPath 'build/Installer/Planeptune-Studio-0.1-Beta.2-Editor.zip' -Algorithm SHA256
+```
+
+Если у вас уже есть проверенный `StudioHeroes.dll` версии 1.17.1, пропустите ввод пути клиента и сборку адаптера. Передайте путь к DLL через `-HeroesDll` в команде `./Build.ps1`. Требуемый SHA-256 равен `d3182f7681c7f967f0abaf5a6d620de1ebea3444c0a7737860125425eb700063`. Проверка действует и для обычной сборки с `-RuntimeFrom`.
+
+Режим `-Installer` включает оптимизацию. Для совместимости с исходным пакетом SDK он берёт проверенную программу Lua из Beta.1. Сравните SHA-256 архива со второй сборкой в чистой копии с теми же инструментами. Для распространения предназначен только итоговый ZIP с установщиком без цифровой подписи, инструкцией и списком контрольных сумм. Не включайте рабочие папки, справочные сборки или файлы игры.
+
+Для тестов редактора обликов укажите собранную папку Studio в `SVS_TEST_RUNTIME`, а папку исходной игры в `SVS_LOOK_GAME`.
 
 ## Проверки
 
