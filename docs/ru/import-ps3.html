@@ -64,7 +64,7 @@
 <h3>Найти 28 комнат, вариант комнаты и реплику</h3>
 <ol>
 <li>В архиве <code>object.cpk</code> откройте <code>3D/Dungeon/0100/0001/Model01.PSSG#209</code> и выберите <a href="import-maps.html">Вся локация</a>. В проверенной копии 28 комнат с номерами от <code>0001</code> до <code>0025</code>, а также <code>0101</code>, <code>0102</code> и <code>0200</code>.</li>
-<li>В комнате <code>0001</code> выберите <strong>Объекты локации</strong> и нажмите <strong>Открыть участок в 3D</strong>. Сравните с <strong>Коллизиями мира</strong>. Границы берутся из <code>3D/Dungeon/0100/0001/Collision.PSSG#208</code>.</li>
+<li>В комнате <code>0001</code> выберите <strong>Объекты локации</strong> и нажмите <strong>Открыть участок в 3D</strong>. Для сравнения выберите слой <strong>Коллизии мира</strong>. Границы берутся из <code>3D/Dungeon/0100/0001/Collision.PSSG#208</code>.</li>
 <li>Сравните <code>0005</code> и дополнительный участок <code>10005</code>. Это два варианта одной комнаты, поэтому в списке 29 строк. Во втором доступна геометрия из <code>newModel01.PSSG#228</code>. У <code>newModel02.PSSG#229</code> и <code>newModel03.PSSG#230</code> есть индексы без координат вершин. Они доступны через <strong>Открыть данные</strong>.</li>
 </ol>
 <p>В разделе <a href="import-media.html">Звук и видео</a> найдите <code>radio/20010101.ahx</code>. Прослушайте запись и проверьте расширение при импорте. AHX сохраняется в исходном формате. Для примера видеоконтейнера найдите <code>logo_if.sfd</code>.</p>
@@ -79,7 +79,7 @@
 <h3>Найти исходную текстуру аксессуара</h3>
 <ol>
 <li>В <code>obj_chara.cpk</code> выберите <code>3D/Attachment/1003_31/Hip/Model01.dae#1228</code> и нажмите <strong>Открыть в 3D</strong>. Аксессуар читается прямо из DAE. На двух поверхностях 108 и 692 треугольника.</li>
-<li>Вернитесь к файлу и нажмите <strong>Открыть данные</strong>. В строке <code>DAE_IMAGE</code> с именем <code>hip_sh_c</code> проверьте поля <code>file</code> и <code>texture</code>. По стрелке перейдите к <code>3D/Attachment/1003_31/Hip/Tex001.PSSG#1234</code> и нажмите <strong>Изображение</strong>.</li>
+<li>Вернитесь к файлу и нажмите <strong>Открыть данные</strong>. В строке <code>DAE_IMAGE</code> с именем <code>hip_sh_c</code> проверьте поля <code>file</code> и <code>texture</code>. По стрелке перейдите к <code>3D/Attachment/1003_31/Hip/Tex001.PSSG#1234</code> и нажмите <strong>Изображение</strong>. Из трёх изображений выберите <strong>Кадр 2</strong>. Это <code>hip_sh_c</code> размером 256 × 256. Выберите <strong>Кадр 3</strong>, чтобы увидеть <code>hip_c</code> размером 512 × 512.</li>
 <li>Проверьте ещё два имени в <code>obj_chara.cpk</code>. В <code>3D/Unit/0024/model#1685</code> без расширения есть восемь клипов. В <code>3D/Unit/0410/model.PSSG.gz#2035</code> доступны <code>00</code> и <code>48</code>. Для обоих файлов доступна кнопка <strong>Дорожки движения</strong>.</li>
 </ol>
 <h3>Открыть вложенную модель, рисунок или схему</h3>
@@ -93,7 +93,7 @@
 </thead>
 <tbody><tr>
 <td><code>object.cpk</code> · <code>3D/Battle/0200/Object/main.DAT#43</code></td>
-<td>Нажмите <strong>Открыть данные</strong>, выберите тип <strong>Модель PSSG</strong>, найдите <code>#96</code> и нажмите <strong>Открыть 3D</strong>. Это <code>MAP_OBJECT_A</code>. Для её рисунка найдите <strong>Текстура PSSG</strong> с ID <code>#96.0</code> и нажмите <strong>Открыть изображение</strong>.</td>
+<td>Нажмите <strong>Открыть данные</strong>, выберите тип <strong>Модель PSSG</strong>, найдите <code>#96</code> и нажмите <strong>Открыть 3D</strong>. Это <code>MAP_OBJECT_A</code>. Для её рисунка найдите <strong>Текстура PSSG</strong> с ID <code>#96.0</code> и нажмите <strong>Открыть изображение</strong>. У этого вложения исходный размер 16 × 16.</td>
 </tr>
 <tr>
 <td><code>dungeon.cpk</code> · <code>Script/Battle/001/main.CL3#0</code></td>

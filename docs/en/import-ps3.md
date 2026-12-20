@@ -42,7 +42,7 @@ In these tables, 564 markers link to clips. Another 119 rows of type **Unmatched
 ### Find the original texture for an accessory
 
 1. In `obj_chara.cpk`, select `3D/Attachment/1003_31/Hip/Model01.dae#1228` and click **View in 3D**. Studio reads the accessory directly from the DAE. Its two surfaces have 108 and 692 triangles.
-2. Return to the file and click **View data**. In the `DAE_IMAGE` row named `hip_sh_c`, check the `file` and `texture` fields. Follow the arrow to `3D/Attachment/1003_31/Hip/Tex001.PSSG#1234` and click **Image**.
+2. Return to the file and click **View data**. In the `DAE_IMAGE` row named `hip_sh_c`, check the `file` and `texture` fields. Follow the arrow to `3D/Attachment/1003_31/Hip/Tex001.PSSG#1234` and click **Image**. Of the three images, select **Image 2** for the 256 × 256 `hip_sh_c` texture. **Image 3** shows the 512 × 512 `hip_c` texture.
 3. Try two more names in `obj_chara.cpk`. The extensionless file `3D/Unit/0024/model#1685` has eight clips. The file `3D/Unit/0410/model.PSSG.gz#2035` offers `00` and `48`. Click **Motion tracks** for either file.
 
 ### Open an embedded model, image or dungeon guide
@@ -51,7 +51,7 @@ When switching archives, select the new archive under **Sources** first. For emb
 
 | Archive and path | What to select |
 |---|---|
-| `object.cpk` · `3D/Battle/0200/Object/main.DAT#43` | Click **View data**, select **PSSG model**, find `#96` and click **Open 3D**. This is `MAP_OBJECT_A`. To inspect its texture, find **PSSG texture** with ID `#96.0` and click **Open image**. |
+| `object.cpk` · `3D/Battle/0200/Object/main.DAT#43` | Click **View data**, select **PSSG model**, find `#96` and click **Open 3D**. This is `MAP_OBJECT_A`. To inspect its texture, find **PSSG texture** with ID `#96.0` and click **Open image**. The original embedded image measures 16 × 16. |
 | `dungeon.cpk` · `Script/Battle/001/main.CL3#0` | In the data viewer, select **PSSG texture**, find `#1.0` and open the `Slash2D.PP2D` image. Script commands are read-only. |
 | `event.cpk` · `mp/000100/face.mpb#243` | Click **Image**. **Image 1** shows the 700 × 700 portrait. **Image 2** shows the 1,024 × 1,024 sheet of parts. Subsequent images show individual pieces. |
 | `object.cpk` · `3D/World/0002/.mayaSwatches/model_ty.mb.swatches#1842` | In the **Image** window, switch between four 128 × 128 material samples. |

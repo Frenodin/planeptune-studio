@@ -921,6 +921,12 @@
       "after": 2,
       "ru": "Vice из Virtual Stars. Проверяйте полный силуэт с учётом длины оружия.",
       "en": "Vice from Virtual Stars. Include the full length of the weapon when checking the silhouette."
+    },
+    {
+      "src": "virtual-stars-facial-curve",
+      "after": 4,
+      "ru": "Клип 074, кадр 57 из 81. Вес движения брови равен 0,9657. Линия пошла вниз после максимума.",
+      "en": "Clip 074, frame 57 of 81. The brow weight is 0.9657 and has begun to fall after the peak."
     }
   ],
   "import-4go": [

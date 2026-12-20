@@ -47,7 +47,7 @@ Fifteen portraits have 38 motions between them. The viewer reproduces vertex mov
 | `ui/adveff_ui.cat/6#2` · 8801 | Choose **Motion tracks → On model**. Watch both motion and opacity change over the 121 frames of `K_EFF_02_ON`. |
 | `sfx/effect_act.cat/9#145` · 7944 | Click **View in 3D**. The `emd_change04` effect has 12 layers. Open **Motion tracks** for `sfx/effect_act.cat/9#0` in the same archive. The horizontal axis runs from 0 to 100% of the effect’s duration. |
 | `font/main_font.cat/9#2` · 2466 | Click **View data**, enter `#1200` in the table search and choose **Glyph → Open glyph**. The cell measures 128 × 128. Use the same steps in `font/main_font.cat/9#3` to inspect 29 button icons. |
-| `sound/en/n03en.wsb` · 8441 | Click **View data** to check sound names. Click **Show in media library** to listen to a track in the paired WWB bank. `sound/se_common.wsb` has no separate WWB. |
+| `sound/en/n03en.wsb` · 8441 | Click **View data** to check sound names. Click **Show in media library** to listen to a track in the paired WWB bank. All 28 sounds in `sound/se_common.wsb` are stored inside the WSB itself. |
 
 To inspect the arena, choose `bg/bg00_00.cat/9#0` (148). Click **View data** for grid properties, then **Whole map** to see placements on the map. Different mission actions can share the same coordinates.
 

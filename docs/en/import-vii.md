@@ -65,7 +65,7 @@ Version 0.1 Beta.2 lets you inspect another CL3 inside the selected archive. Ret
 1. Find `460120/CONTENTS/GAME00002.pac#6`, the file `model/chara/303/effect/001.cl3`. Click **View data** and enter `#0.6`. The first number selects `E01.cl3` and the second selects entry 6 inside it. Several other embedded archives also contain a file named `BloomEnergy_soft.mgp2`.
 2. Click **Open 3D**. Close the model and click **Vertices and materials**. The file has nine source points and eight triangles. Select **Surface** and click **Open image**. This opens image `#0.7` from that same `E01.cl3`.
 3. Return to the original list and enter `#0.0`. Click **Open data** for `E01.CWD`. Choose **Effect key** and find `#7`. The command at frame 0 leads to the same model. This lets you check which of the identically named parts the effect uses.
-4. Now click **View data** for `460120/CONTENTS/GAME00004.pac#51`, the file `skill/05509/main.cl3`. Choose **ISM2 model** and find `#108`. Click **Open 3D** to inspect a model with two materials. Change the type to **ISM2 motion**, enter `#112` and click **Open tracks**. The graphs show the original clip with 95 frames and 137 channels.
+4. Now click **View data** for `460120/CONTENTS/GAME00004.pac#51`, the file `skill/05509/main.cl3`. Choose **ISM2 model** and find `#108`. Click **Open 3D** to inspect a model with two materials. Click **Vertices and materials**, choose **Material map** and open the image. Return to the CL3 file list. Change the type to **ISM2 motion**, enter `#112` and click **Open tracks**. The graphs show the original clip with 95 frames and 137 channels.
 
 ## Open a sprite and check its ID
 
@@ -76,9 +76,14 @@ At `460120/CONTENTS/GAME00004.pac#115` click **View data** for `skill/06302/main
 
 ## Understand model warnings
 
+In 0.1 Beta.2 select a model and click **View data**. The **Model structure** row shows vertex and triangle counts in the file on the left and in the 3D preview on the right. Each **Material** row lists the map names and the UV range. UV coordinates tell you where each vertex falls on the image.
+
+- At `460120/CONTENTS/GAME00002.pac#2199` and `460120/CONTENTS/GAME00002.pac#2247` choose **Material map** and enter `m03_screen`. Channel 3 uses `specular_non.dds` as its base map. Click **Open image** to see the file `specular_non.tid`. Channel 1 requests an additional map, `screen.dds`, which is missing. Its row has no image button. You can still inspect the geometry in 3D.
 - Use **View in 3D** for `460120/CONTENTS/GAME00003.pac#266`, the file `model/map/0900/003/model03.ism2`. The rear surface of the screen is missing `screen.dds`. Two panels from `model05.ism2` at entry 268 sit in front of it. Under **Inspect materials** select **Overlay on adjacent model** to see `m09_display_03_c.tid`. You can hide the panels in the individual preview. **Whole map** assembles seven objects and includes the panels once.
-- At `460120/CONTENTS/GAME00001.pac#5649` all four materials are present in `model/chara/021/002.ism2`. The **Damaged triangles skipped** message refers to seven faces. All 21 of their vertices lack numeric coordinates in the source. Nearby models contain no exact copy of this area. Studio shows the remaining 14,931 triangles.
+- At `460120/CONTENTS/GAME00001.pac#5649` all four materials are present in `model/chara/021/002.ism2`. The **Damaged triangles skipped** message refers to seven faces. Click **View data** and choose **Skipped face**. In row `#638` for the `body` material the UV coordinates are intact, but XYZ values read `NaN`. This means the numeric coordinates are missing. All 21 affected vertices have this problem. To compare nearby faces, choose **Face range**, enter `#1.512` and click **Open faces**. This range contains five skipped faces. The other two are in range `#1.768`. Nearby models contain no exact copy of this area. Studio shows the remaining 14,931 triangles.
 - Entry `460120/CONTENTS/GAME00001.pac#860` is an empty temporary file. Click **View data**, then follow the arrow to `model/attach/a2104/model.ism2` to select the model with geometry.
+
+If you also have [VIIR](import-viir.md) connected, look up `057/MODEL/MAP/0900/TEXTURE/screen.tex#2269` in its catalog for comparison. The four triangles on the back of the screen have nearly identical positions and the same UVs as entry 266 in VII. VIIR uses a solid black 32 × 32 image here. Studio never applies that image to VII. You can inspect VII models without installing VIIR.
 
 ## Listen to variations of one sound
 
