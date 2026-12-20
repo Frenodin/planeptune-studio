@@ -13,6 +13,7 @@ namespace Svs.ModManager {
             public string key {get;set;}
             public string kind {get;set;}
             public int offset {get;set;}
+            public int? page {get;set;}
             public string text {get;set;}
             public string fields {get;set;}
             public string link {get;set;}
@@ -40,7 +41,7 @@ namespace Svs.ModManager {
         bool CanReadData(Row row){
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
-            if(row.NodesOnly)return true;
+            if(row.NodesOnly || row.Picture && KeyPath(row).EndsWith(".ffu"))return true;
             string path=KeyPath(row);
             if(game==6 || game==7)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|csv|bytes|json|playable|controller|overridecontroller|spriteatlas)$");
             if(game==8 || game==9)return row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
@@ -94,12 +95,13 @@ namespace Svs.ModManager {
             DataLine[] records=null;
             Row target=null;
             int game=title.SelectedIndex+1;
-            Func<DataLine,bool> isTexture=r=>r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
+            Func<DataLine,bool> isGlyph=r=>r!=null && r.kind=="FFU" && r.page.HasValue && KeyPath(row).EndsWith(".ffu");
+            Func<DataLine,bool> isTexture=r=>isGlyph(r) || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
                 KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
             Action<DataLine> showTexture=r=>{
                 if(!isTexture(r))return;
-                var map=new TexturePreview.Map{path=row.Name+"@image/"+r.key,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
+                var map=new TexturePreview.Map{path=isGlyph(r)?row.Name:row.Name+"@image/"+r.key,initialPage=isGlyph(r)?r.page.Value:0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
                 try{
                     TexturePreview.Show(dialog,r.text+" · "+row.Name,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"donor_image.py"),
                         SourcePath(game),cli,new[]{map});
@@ -116,7 +118,7 @@ namespace Svs.ModManager {
                         target=matches[0];
                 }
                 link.Visibility=target!=null || isTexture(item)?Visibility.Visible:Visibility.Collapsed;
-                link.Content=isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
+                link.Content=isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
                     (target==null && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;

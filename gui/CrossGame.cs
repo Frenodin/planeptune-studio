@@ -325,6 +325,10 @@ namespace Svs.ModManager {
                     Role=L("Анимация на модели","Animated model")+" · ANM";
                 }
                 if(model && (Kind==Group.Other || game>=19) && !EmptyModel)Kind=Group.Models;
+                if(ext==".ffu" && (game<5 || game==11 || game>=14 && game<=16 || game==20)){
+                    Kind=Group.Textures;Picture=true;Include(Group.Tables);
+                    Icon="\uE8D2";Role=L("Шрифт · FFU","Font · FFU");
+                }
                 if(game==19 && (path.StartsWith("levels/") || path.StartsWith("data/scenes/"))){
                     Kind=Group.Models;
                     Include(Group.Tables);

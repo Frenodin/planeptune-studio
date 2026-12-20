@@ -72,9 +72,13 @@ def indexed_data(source, archive, name, index):
 
 def read(root, cli, game, archive, name, index):
     from rebirth_build import open_donor
+    from donor_ffu import supported as is_font
     require(1 <= game <= 21, "Source")
     source = open_donor(dict(game=game, folder=root), Path(cli).parent)
-    if game in (20,21):
+    if is_font(game,name):
+        from donor_ffu import font
+        lines=font(source,archive,name,index).rows()
+    elif game in (20,21):
         if game == 20:from super_rpg import data_rows
         else:from viir_data import data_rows
         lines = data_rows(source, archive, name, index)

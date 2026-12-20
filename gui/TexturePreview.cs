@@ -35,6 +35,7 @@ namespace Svs.ModManager {
             public int index {get;set;}
             public int game {get;set;}
             internal string slot,embedded;
+            internal int initialPage;
             public override string ToString(){
                 bool en=EditorText.English;
                 string use=role=="colour"?(en?"Base colour":"Основной цвет"):
@@ -145,7 +146,7 @@ namespace Svs.ModManager {
                                 var data=json.Deserialize<Level>(header);
                                 if(data==null || data.width<1 || data.height<1 || (long)data.width*data.height>67108864 ||
                                    data.levels<1 || data.levels>16 || data.layers<0 || data.layers>4096 ||
-                                   (data.faces!=0 && data.faces!=6))throw new InvalidDataException("RGBA");
+                                   (data.faces!=0 && data.faces!=1 && data.faces!=6))throw new InvalidDataException("RGBA");
                                 data.bgra=new byte[data.width*data.height*4];
                                 for(int pos=0;pos<data.bgra.Length;){
                                     cancel.ThrowIfCancellationRequested();
@@ -261,7 +262,7 @@ namespace Svs.ModManager {
                 var request=loading=new CancellationTokenSource();
                 var chosen=(Map)map.SelectedItem;
                 int index=first?0:level.SelectedIndex;
-                int sub=first && !changingLayer?0:Math.Max(0,layer.SelectedIndex);
+                int sub=first && !changingLayer?chosen.initialPage:Math.Max(0,layer.SelectedIndex);
                 if(first && !changingLayer){layer.Visibility=Visibility.Collapsed;layer.Items.Clear();}
                 if(first){updating=true;level.Items.Clear();updating=false;auto=true;}
                 data=null;bitmap=null;image.Source=null;
@@ -287,8 +288,12 @@ namespace Svs.ModManager {
                             if(!changingLayer && (data.layers>1 || data.faces==6)){
                                 if(data.faces==6){
                                     foreach(var axis in new[]{"+X","−X","+Y","−Y","+Z","−Z"})layer.Items.Add(axis);
-                                }else for(int i=1;i<=data.layers;i++)layer.Items.Add((en?"Image ":"Кадр ")+i);
-                                layer.SelectedIndex=0;
+                                }else{
+                                    bool font=(data.codec??"").StartsWith("FFU ",StringComparison.Ordinal);
+                                    string label=font?(en?"Page ":"Страница "):(en?"Image ":"Кадр ");
+                                    for(int i=1;i<=data.layers;i++)layer.Items.Add(label+i);
+                                }
+                                layer.SelectedIndex=sub;
                                 layer.Visibility=Visibility.Visible;
                             }
                             for(int i=0;i<data.levels;i++)level.Items.Add("Mip "+i+"  ·  "+Math.Max(1,data.width>>i)+" × "+Math.Max(1,data.height>>i));
