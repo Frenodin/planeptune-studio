@@ -148,6 +148,20 @@ class Catalog(unittest.TestCase):
             (root/"data.unity3d").write_bytes(b"fixture")
             self.assertEqual(list(src.index())[:-1],initial)
             self.assertEqual(list(src.index())[-1][:3],(2,"data.unity3d","data.unity3d"))
+            (root/"Resources").mkdir()
+            (root/"Resources"/"unity_builtin_extra").write_bytes(b"fixture")
+            self.assertEqual(list(src.index())[-1][:3],(4,view._BUILTIN[1],view._BUILTIN[1]))
+            (root/"Resources"/"unity default resources").write_bytes(b"default")
+            self.assertEqual([r[0] for r in src.index()],[0,1,2,3,4])
+            src.game=7
+            self.assertEqual(view._identity(src,view._BUILTIN[0],3),(view._BUILTIN[0],)*2)
+            with self.assertRaises(ValueError):
+                view._identity(src,view._BUILTIN[0],4)
+
+    def test_prefab_addresses_exclude_loaded_dependencies(self):
+        main=NS(is_dependency=False,container={"source":21})
+        dependency=NS(is_dependency=True,container={"dependency":2})
+        self.assertEqual(list(view.local_addresses(NS(files=[main,dependency]))),[("source",21)])
 
 
 if __name__=="__main__":

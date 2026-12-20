@@ -107,6 +107,65 @@ def _root(catalog,bone):
     raise ValueError("Missing Unity skeleton root")
 
 
+def _local(position,rotation,scale):
+    x,y,z = _vec(position)
+    q = rotation
+    # Reflection X. Quaternions are axial vectors, so their Y and Z flip.
+    return -x,y,z,q.x,-q.y,-q.z,q.w,*_vec(scale)
+
+
+def _rest(pose):
+    rest = np.asarray(pose,dtype=float)
+    require(np.isfinite(rest).all() and np.allclose(np.linalg.norm(rest[:,3:7],axis=1),1,atol=.005),
+            "Unity bone pose")
+    return rest
+
+
+def _avatar_tree(root_name,root,avatar,hashes):
+    """Optimized GameObjects retain the original hierarchy and pose in the Avatar."""
+    data = avatar.read()
+    skel = data.m_Avatar.m_AvatarSkeleton.data
+    pose = data.m_Avatar.m_DefaultPose.data.m_X
+    ids = skel.m_ID
+    require(0<len(ids)==len(skel.m_Node)==len(pose)<=65535 and ids[0]==0, "Unity avatar hierarchy")
+    by_id = dict(data.m_TOS)
+    nodes = {key:i for i,key in enumerate(ids)}
+    require(len(nodes)==len(ids) and all(key in nodes for key in hashes), "Unity avatar bone IDs")
+    paths,names,parents,local = [],[],[],[]
+    for i,(ident,node,transform) in enumerate(zip(ids,skel.m_Node,pose)):
+        parent = node.m_ParentId
+        require((0<=parent<i if i else parent==-1), "Unity avatar parent")
+        path = by_id.get(ident,"")
+        prefix,_,name = path.rpartition("/")
+        require(_id(path)==ident and (not i or (name and paths[parent]==prefix)), "Unity avatar path")
+        paths.append(path)
+        names.append(name if i else root_name)
+        parents.append(parent)
+        local.append(_local(transform.t,transform.q,transform.s))
+    transform = root.read()
+    local[0] = _local(transform.m_LocalPosition,transform.m_LocalRotation,transform.m_LocalScale)
+    return Armature(names,paths,parents,_rest(local),[nodes[key] for key in hashes],avatar,root)
+
+
+def _optimized(catalog,renderer,skin,mesh):
+    if not mesh.m_BoneNameHashes:
+        return None
+    require(len(mesh.m_BoneNameHashes)==len(mesh.m_BindPose), "Unity bone name hashes")
+    owner = catalog.resolve(renderer,skin.m_GameObject)
+    require(owner is not None, "Unity renderer owner")
+    for pair in owner.read().m_Component:
+        transform = catalog.resolve(owner,pair.component)
+        if transform is None or transform.type.name!="Transform":
+            continue
+        root,avatar = _root(catalog,transform)
+        if avatar is None:
+            return None
+        obj = catalog.resolve(root,root.read().m_GameObject)
+        require(obj is not None, "Unity avatar owner")
+        return _avatar_tree(obj.peek_name(),root,avatar,mesh.m_BoneNameHashes)
+    return None
+
+
 def hierarchy(catalog,obj,mesh):
     """Match the renderer by (CAB, PathID), then walk its complete transform tree."""
     if not mesh.m_BindPose:
@@ -116,7 +175,9 @@ def hierarchy(catalog,obj,mesh):
         return None
     skin = renderer.read()
     refs = [_tag(renderer,p) for p in skin.m_Bones]
-    if not refs or not all(refs):
+    if not refs:
+        return _optimized(catalog,renderer,skin,mesh)
+    if not all(refs):
         return None
     require(len(refs)==len(mesh.m_BindPose), "Unity skin bone count")
     first = catalog.resolve(renderer,skin.m_Bones[0])
@@ -132,15 +193,12 @@ def hierarchy(catalog,obj,mesh):
         name = owner.peek_name()
         require(isinstance(name,str) and len(name)<=1024, "Unity bone name")
         path = ((paths[parent]+"/" if paths[parent] else "")+name) if parent>=0 else ""
-        x,y,z = _vec(tr.m_LocalPosition)
-        q = tr.m_LocalRotation
         index = len(names)
         lookup[key] = index
         names.append(name)
         parents.append(parent)
         paths.append(path)
-        # Reflection X. Quaternions are axial vectors, so their Y and Z flip.
-        pose.append((-x,y,z,q.x,-q.y,-q.z,q.w,*_vec(tr.m_LocalScale)))
+        pose.append(_local(tr.m_LocalPosition,tr.m_LocalRotation,tr.m_LocalScale))
         for child in tr.m_Children:
             target = catalog.resolve(item,child)
             require(target is not None and target.type.name in ("Transform","RectTransform"), "Unity child bone")
@@ -148,17 +206,17 @@ def hierarchy(catalog,obj,mesh):
     walk(root,-1,0)
     require(all(key in lookup for key in refs), "Unity skin hierarchy")
     mapping = [lookup[key] for key in refs]
-    rest = np.asarray(pose,dtype=float)
-    require(np.isfinite(rest).all() and np.allclose(np.linalg.norm(rest[:,3:7],axis=1),1,atol=.005),
-            "Unity bone pose")
-    return Armature(names,paths,parents,rest,mapping,avatar,root)
+    return Armature(names,paths,parents,_rest(pose),mapping,avatar,root)
 
 
 def sampled(armature,poses,dt,method):
     """Time-major local TRS, preserving the original zero-based node order."""
     require(poses.ndim==3 and poses.shape[1:]==armature.local.shape and len(poses)>0 and np.isfinite(poses).all()
             and dt>0, "Unity pose samples")
-    changed = np.flatnonzero(np.max(np.abs(poses-armature.local),axis=(0,2))>1.e-7)
+    moving = np.zeros(len(armature.names),bool)
+    for start in range(0,len(poses),64):
+        moving |= np.max(np.abs(poses[start:start+64]-armature.local),axis=(0,2))>1.e-7
+    changed = np.flatnonzero(moving)
     values = poses[:,changed,:]
     return dict(frames=len(poses),step=dt,seconds=(len(poses)-1)*dt,boneCount=len(armature.names),
                 changed=changed.tolist(),positions=_binary(values[:,:,:3]),rotations=_binary(values[:,:,3:7]),

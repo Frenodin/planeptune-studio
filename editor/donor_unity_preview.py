@@ -26,11 +26,15 @@ def _leaf(text):
     return re.sub(r'[\x00-\x1f#\\/:*?"<>|]+', "_", text or "").strip(" .")[:144] or "_"
 
 
+_BUILTIN = ("Resources/unity default resources","Resources/unity_builtin_extra")
+
+
 def _identity(source, archive, index):
     _check(type(index) is int and index >= 0, "row")
     if source.game in (6,7):
         from game_maker import PREFIX
-        if index == len(source.names)+len(source.extra) and archive=="data.unity3d":
+        tail = index-len(source.names)-len(source.extra)
+        if 0<=tail<=len(_BUILTIN) and archive==("data.unity3d",*_BUILTIN)[tail]:
             source.path(source.data/archive)
             return archive,archive
         _check(index < len(source.names), "address")
@@ -52,6 +56,14 @@ def _identity(source, archive, index):
 
 def _load(source, pack):
     if source.game in (6,7):
+        if pack in _BUILTIN:
+            import UnityPy
+            path = source.path(source.data/pack)
+            _check(0<path.stat().st_size<=64<<20,"Unity built-in resources size")
+            env = UnityPy.load(path.read_bytes())
+            _check(len(env.assets)==1,"Unity built-in resources")
+            env.assets[0].name = path.name
+            return env
         if pack=="data.unity3d":
             from donor_unity_data import _load as bundle
             path = source.path(source.data/pack)
@@ -138,6 +150,14 @@ def _children(obj):
     return {"Sprite":".sprite.png","Material":".mat","Mesh":".mesh","AnimationClip":".anim"}.get(kind,".asset")
 
 
+def local_addresses(catalog):
+    # Resolving PPtrs can register CAB dependencies. Enumerate the snapshot
+    # of this bundle's original files, never a mutating environment index.
+    for block in catalog.files:
+        if not block.is_dependency:
+            yield from block.container.items()
+
+
 class Catalog:
     def __init__(self, source, pack):
         self.source = source
@@ -172,7 +192,7 @@ class Catalog:
     def direct(self, name):
         _check(self.source.game in (6,7) and name in self.source.ids,"address")
         address = self.source.container_key(name)
-        refs = [ptr.deref() for key,ptr in self.env.container.items() if key==address and not ptr.file_id]
+        refs = [ptr.deref() for key,ptr in local_addresses(self) if key==address and not ptr.file_id]
         _check(refs,"catalog address")
         return refs
 
@@ -196,6 +216,14 @@ class Catalog:
 
     def _find(self, name):
         if name in self.assets:
+            return self.assets[name]
+        if self.source.game in (6,7) and "Resources/"+name in _BUILTIN:
+            file = "Resources/"+name
+            if not (self.source.data/file).is_file():
+                return None
+            if file not in self.external:
+                self.external[file] = _load(self.source,file)
+            self.assets[name] = self.external[file].assets[0]
             return self.assets[name]
         if name not in self.external and name.startswith("CAB-"):
             for key in self.dependencies():
@@ -273,6 +301,8 @@ def entries(source, archive, name, index):
     original,_ = _identity(source,archive,index)
     _check(name == original,"catalog row")
     catalog = _catalog(source,archive,name,index)
+    from donor_unity_prefab_catalog import choices
+    yield from choices(catalog,index,archive)
     for f in catalog.files:
         for obj in f.objects.values():
             yield index,catalog.path(index,obj),archive,obj.byte_size,0,0
@@ -438,6 +468,9 @@ def _loose(source, archive, name, index, info):
 
 
 def image(source,archive,name,index,level=0,info=None):
+    if name.startswith(f"unity/{index}/patch/"):
+        from donor_unity_prefab_catalog import patch_texture
+        return patch_texture(source,archive,name,index,level,info)
     if source.game==18 and not name.startswith("unity/") and name.partition("#")[0].lower().endswith(".png"):
         _check(level==0,"PNG level")
         return _loose(source,archive,name,index,info)
@@ -592,6 +625,9 @@ def _role(prop, primary):
 
 
 def slots(source,archive,name,index):
+    if name.startswith(f"unity/{index}/prefab/"):
+        from donor_unity_prefab import slots as prefab_slots
+        return prefab_slots(source,archive,name,index)
     catalog,obj = _select(source,archive,name,index)
     if obj.type.name=="Material":
         return [dict(name=obj.peek_name(),triangles=0,images=[catalog.linked(index,tex) or tex.peek_name()
@@ -603,6 +639,9 @@ def slots(source,archive,name,index):
 
 
 def embedded_model(source,archive,name,index,*,include_rig=False):
+    if name.startswith(f"unity/{index}/prefab/"):
+        from donor_unity_prefab import model
+        return model(source,archive,name,index,include_rig=include_rig)
     from classic_world import png
     from donor_model import pack
     catalog,obj = _select(source,archive,name,index)
@@ -790,6 +829,10 @@ def _details(catalog, obj, index, name):
 
 
 def data_rows(source,archive,name,index):
+    if name.startswith(f"unity/{index}/prefab/"):
+        from donor_unity_prefab import data_rows as prefab_rows
+        yield from prefab_rows(source,archive,name,index)
+        return
     catalog,obj = _select(source,archive,name,index)
     size = 0
     for i,line in enumerate(_details(catalog,obj,index,name)):
@@ -824,6 +867,10 @@ def serve(source,archive,name,index,commands,output):
     _check(original==name,"catalog row")
     catalog = _catalog(source,archive,name,index)
     totals = Counter(obj.type.name for f in catalog.files for obj in f.objects.values())
+    from donor_unity_prefab_catalog import choices
+    variants = list(choices(catalog,index,archive))
+    if variants:
+        totals["PrefabVariant"] = len(variants)
     for kind,n in sorted(totals.items()):
         print("#TYPE",kind,n,sep="\t",file=output)
     print("#END",file=output,flush=True)
@@ -836,6 +883,9 @@ def serve(source,archive,name,index,commands,output):
             if query.startswith("#"):
                 value = _detail(source,archive,index,query)
                 print(json.dumps(value,ensure_ascii=False,separators=(",",":"),allow_nan=False),file=output)
+            elif query=="PrefabVariant" and variants:
+                for row in variants:
+                    print(*row,sep="\t",file=output)
             else:
                 _check(query in totals,"object type")
                 for f in catalog.files:

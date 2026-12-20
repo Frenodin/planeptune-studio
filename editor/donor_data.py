@@ -61,6 +61,9 @@ def read(root, cli, game, archive, name, index):
     elif game == 12:
         from virtual_stars_data import data_rows
         lines = data_rows(source, archive, name, index)
+    elif game in (6,7) and name.lower().endswith(".prefab"):
+        from donor_unity_prefab import data_rows
+        lines=data_rows(source,archive,name,index)
     elif game in (6,7,18,19) and name.startswith("unity/"):
         from donor_unity_preview import data_rows
         lines=data_rows(source,archive,name,index)

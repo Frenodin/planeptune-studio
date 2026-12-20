@@ -24,7 +24,8 @@ namespace Svs.ModManager {
             string path=KeyPath(row);
             int game=title.SelectedIndex+1;
             if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap");
-            if(game==6 || game==7)return row.Archive.EndsWith(".bundle",StringComparison.OrdinalIgnoreCase) || path=="data.unity3d";
+            if(game==6 || game==7)return row.Archive.EndsWith(".bundle",StringComparison.OrdinalIgnoreCase) || path=="data.unity3d" ||
+                path=="resources/unity default resources" || path=="resources/unity_builtin_extra";
             return (game==18 || game==19) && (path.EndsWith(".bundle") ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"^data/(?:globalgamemanagers|resources|sharedassets\d+)\.assets$"));
         }
@@ -206,6 +207,7 @@ namespace Svs.ModManager {
             }
             static int Rank(Kind type){
                 switch(type.Key){
+                    case "PrefabVariant":return 0;
                     case "Mesh":case "StaticMesh":case "SkeletalMesh":return 1;
                     case "World":return 2;
                     case "Texture2D":case "TextureCube":case "Sprite":return 3;

@@ -152,10 +152,11 @@ class GameMaker:
             yield (i,title,p.relative_to(self.root).as_posix(),p.stat().st_size,0,int(dlc))
         # Keep all Addressables and DLC ordinals stable. The startup bundle
         # also contains textures and sprites absent from catalog.json.
-        main = self.data/"data.unity3d"
-        if main.is_file():
-            path = self.path(main)
-            yield (len(self.names)+len(self.extra),path.name,path.name,path.stat().st_size,0,0)
+        for i,name in enumerate(("data.unity3d","Resources/unity default resources","Resources/unity_builtin_extra")):
+            path = self.data/name
+            if path.is_file():
+                path = self.path(path)
+                yield (len(self.names)+len(self.extra)+i,name,name,path.stat().st_size,0,0)
 
     def summary(self):
         return dict(app=self.app,version=self.version,catalogSha256=self.digest,locations=self.locations,

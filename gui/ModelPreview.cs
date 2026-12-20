@@ -35,6 +35,8 @@ namespace Svs.ModManager
             public AnimationSource animation { get; set; }
             public string[] equipment {get;set;}
             public string[] missingParts {get;set;}
+            public bool inactivePreview {get;set;}
+            public bool particleMeshes {get;set;}
             public int missingDiffuse { get; set; }
             public int skippedTriangles { get; set; }
             public TextureIssue[] textureIssues {get;set;}
@@ -293,6 +295,10 @@ namespace Svs.ModManager
                 status.Text = EditorText.T("Модель загружена · ") + (asset=="@world.glb"?record.Name:Path.GetFileName(asset.Split('?')[0]));
                 if(preview.Scene.equipment!=null && preview.Scene.equipment.Length>0)
                     status.Text=(sourceReader==null?"":status.Text+"   ·   ")+(EditorText.English?"Outfit · ":"Комплект · ")+String.Join(" · ",preview.Scene.equipment);
+                if(preview.Scene.inactivePreview)
+                    status.Text+=EditorText.English?" · Includes inactive objects":" · Показаны выключенные объекты";
+                if(preview.Scene.particleMeshes)
+                    status.Text+=EditorText.English?" · Emitter meshes without simulation":" · Геометрия эмиттеров без симуляции частиц";
                 if(preview.Scene.skippedTriangles>0)
                     status.Text+=(EditorText.English?" · Damaged triangles skipped · ":" · Пропущено повреждённых треугольников · ")+preview.Scene.skippedTriangles;
                 if(preview.Scene.missingDiffuse>0)

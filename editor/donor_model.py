@@ -123,74 +123,6 @@ def preview_file(root, reader, asset):
     return other(source,archive,name,index)
 
 
-def unity(source,path,index):
-    from model_preview import MeshHandler,local_matrix
-    from game_maker_mesh import preview
-    from unity_world import surface
-    if source.game==18:
-        check(0<=index<len(source.files) and list(source.files)[index]==path,"RomFS ID")
-    else:
-        check(source.ids.get(path)==index,"Unity catalog ID")
-    if source.game in (18,19) and "/attach_" in path:
-        from switch_gear import prefab as load_part
-        stem=path.rsplit("/",1)[1].split("_")[1].upper()
-        prefab=load_part(source,dict(mesh=path,prefab=stem+"_001"))
-    else:
-        env=source.open(path)
-        key=source.container_key(path)
-        # Preload tables can register a dependency in env.cabs. Resolve them
-        # over a snapshot before UnityPy builds the lazy container index.
-        if source.game in (6,7):
-            for block in tuple(getattr(env,"cabs",{}).values()):
-                preload=getattr(getattr(block,"container",None),"parse_preload_table",None)
-                if preload is not None:preload()
-        prefab,=(r for name,r in env.container.items() if name==key and r.type.name=="GameObject")
-    objects,images,seen=[],{},set()
-    def walk(obj,parent,depth):
-        check(depth<128 and len(seen)<20000 and obj.path_id not in seen,"prefab hierarchy")
-        seen.add(obj.path_id)
-        go=obj.read()
-        if depth and not go.m_IsActive:return
-        components={c.component.type.name:c.component for c in go.m_Component if c.component.path_id}
-        if "Transform" not in components:return
-        transform=components["Transform"].read()
-        matrix=parent@local_matrix(transform)
-        for renderer in ("SkinnedMeshRenderer","MeshRenderer"):
-            if renderer not in components:continue
-            r=components[renderer].read()
-            if not r.m_Enabled:continue
-            ref=r.m_Mesh if renderer=="SkinnedMeshRenderer" else components["MeshFilter"].read().m_Mesh
-            if not ref.path_id:continue
-            h=MeshHandler(ref.read())
-            h.process()
-            p=np.asarray(h.m_Vertices,dtype=float)[:,:3]
-            check(len(p)<=1000000,"Unity mesh size")
-            uv=np.asarray(h.m_UV0,dtype=float)[:,:2] if h.m_UV0 else np.zeros((len(p),2))
-            parts,bindings={},{}
-            for i,tri in enumerate(h.get_triangles()):
-                if not len(tri):continue
-                parts[i]=np.asarray(tri,dtype="<i4").reshape(-1,3)
-                bindings[i]="missing"
-                if i>=len(r.m_Materials) or not r.m_Materials[i].path_id:continue
-                try:
-                    label,(sx,sy,dx,dy)=surface(r.m_Materials[i],images,[])
-                    bindings[i]=label
-                    if (sx,sy,dx,dy)!=(1,1,0,0):
-                        ids=np.unique(parts[i])
-                        uv[ids]=uv[ids]*(sx,sy)+(dx,dy)
-                except (KeyError,ValueError,AttributeError,OSError):
-                    continue
-            if not parts:continue
-            p=p@matrix[:3,:3].T+matrix[:3,3]
-            n=normals(p,np.concatenate(list(parts.values())))
-            view=preview(dict(vertices=p,normals=n,uv=uv,parts=parts))
-            objects.append((go.m_Name,view,bindings))
-        for child in transform.m_Children:
-            walk(child.read().m_GameObject,matrix,depth+1)
-    walk(prefab,np.eye(4),0)
-    return pack(objects,images)
-
-
 def single(view,images):
     return pack([("",view,{k:k for k in view["parts"]})],images)
 
@@ -212,9 +144,9 @@ def other(source,archive,name,index):
     if game==21:
         from viir_mesh import preview
         return preview(source,archive,name,index)
-    path,sep,number=name.rpartition("#")
-    if not sep:path=name
-    if game in (6,7,18,19):return unity(source,path,index)
+    if game in (6,7,18,19):
+        from donor_unity_prefab import model
+        return model(source,archive,name,index)
     if game==12:
         from virtual_preview import preview
         return preview(source,archive,name,index)

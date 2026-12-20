@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 
 namespace Svs.ModManager {
@@ -72,6 +73,25 @@ namespace Svs.ModManager {
             var banks=links.Where(x=>x.kind=="imageBank").ToLookup(x=>x.path,StringComparer.Ordinal);
             var paths=links.Where(x=>x.path!=null && !nodes.Contains(x.path) && x.kind!="imageBank").ToLookup(x=>x.path,StringComparer.OrdinalIgnoreCase);
             foreach(var r in entries){
+                if(game==5 || game==6){
+                    string prefab=KeyPath(r);
+                    if(Regex.IsMatch(prefab,@"/model/map/system/00[1-3]/systemlight\.prefab$") ||
+                       game==6 && Regex.IsMatch(prefab,@"/model/vehicle/(?:v9000/prefab/v9000_(?:tf|m|b)|v9001/prefab/v9001_(?:t|tf|m|tr))_001\.prefab$")){
+                        r.NodesOnly=true;
+                        r.Kind=Group.Tables;r.Icon="\uE8A5";
+                        r.Role=prefab.Contains("systemlight")?L("Освещение","Lighting"):L("Узлы транспорта","Vehicle nodes");
+                        r.SubjectGroup=r.Kind;
+                        continue;
+                    }
+                }
+                if(game==17 || game==18){
+                    string bundleName=KeyPath(r);
+                    if(Regex.IsMatch(bundleName,@"/(?:chara_(?:quality_low_)?c\d{4}|attach_[aw]\d{4})(?:__qual_(?:low|high))?_assets_all\.bundle$") &&
+                        !(game==17 && bundleName.EndsWith("/chara_quality_low_c9000_assets_all.bundle"))){
+                        r.Kind=Group.Models;r.Icon="\uE809";
+                        r.Role=L("Сборка модели","Prefab");
+                    }
+                }
                 if(game==12 && exports.Contains(r.Index)){
                     var classes=exports[r.Index].ToArray();
                     string model=classes.FirstOrDefault(c=>c=="World" || c=="StaticMesh" || c=="SkeletalMesh");
