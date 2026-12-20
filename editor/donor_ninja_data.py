@@ -160,9 +160,11 @@ def catalog(raw, source):
 
 
 def ninja_rows(raw, base, name, source):
-    from donor_ninja_fx import supported,bank
+    from donor_ninja_fx import supported,bank,external
     if supported(name):return bank(source,name.partition("/0#")[0]).rows(int(name[-1]))
     key = name.lower()
+    if key.startswith("fxed/") and (key.endswith(".fbin") or ".cat/0#" in key):
+        return external(source,name.rsplit(".",1)[0]).data_rows(raw,base,name)
     if key.endswith(".ttb"):
         return TextTable(raw).records()
     if key.endswith(".tsc"):
@@ -175,4 +177,8 @@ def ninja_rows(raw, base, name, source):
     if ".cat/5#" in key:
         from donor_ninja_ui import cat_rows
         return cat_rows(raw,base,name)
-    raise ValueError("Ninja Wars data")
+    if key.startswith("binary/") and ".cat/0#" in key and not key.startswith("binary/texture.cat/"):
+        from donor_ninja_binary import data_rows
+        return data_rows(raw, base, name, source)
+    from donor_ninja_assets import data_rows
+    return data_rows(raw, base, name, source)

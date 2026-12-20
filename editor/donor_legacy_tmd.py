@@ -101,6 +101,11 @@ def _load(source,archive,name):
         check(raw[:4]==b"tmd0" and len(raw)>=160,"TMD CAT entry")
         w=words(raw,0,40)
         if ninja:
+            if kind==0 and archive in ("FxED/act_sample.cat","FxED/common.cat"):
+                from donor_ninja_fx import external
+                try:effect=external(source,archive[:-4])
+                except FileNotFoundError:pass
+                else:return raw,effect.images
             if not w[36]:return raw,None
             if kind==0:
                 key=archive[:-4]+".lds"
@@ -225,6 +230,13 @@ def scene(source,archive,name,index,render,*,world=False):
     check(raw.startswith(b"tmd0"),"TMD signature")
     w=words(raw,0,40)
     n,faces,parts,materials=_draws(raw,w,ninja)
+    if ninja and atlas and archive in ("FxED/act_sample.cat","FxED/common.cat"):
+        # FBIN selects the LDS layer at draw time. Retain any static fallback too.
+        effect=getattr(source,"_legacy_fx_external",None)
+        if effect is not None and effect.archive==archive:
+            slots=effect.slots(int(name.rsplit("#",1)[1]))
+            materials={i:(tag,tuple(dict.fromkeys((*slots,*local))))
+                       for i,(tag,local) in materials.items()}
     portrait=ninja and name.startswith("adv/mdl/tmd/M2_cha")
     native=ninja and archive.lower().endswith(".tmd2") and w[10]==208
     layers=[]

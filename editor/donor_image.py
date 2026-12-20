@@ -53,6 +53,9 @@ def indexed_image(source, game, archive, name, index, level, info, layer=0):
     if game in (12,21) and name.partition("#")[0].lower().endswith("-6c786150.raw"):
         from gx_sskk_image import image
         return image(source,archive,name,index,level,info,layer)
+    if game==10 and (name=="argb.ttex" or name.startswith("binary/texture.cat/0#")):
+        from donor_ninja_assets import image
+        return image(source,archive,name,index,level,info,layer)
     if game in (8,9,10,11,14) and "@texture/" in name:
         from donor_legacy_model import image
         if layer:raise ValueError("Material layer")

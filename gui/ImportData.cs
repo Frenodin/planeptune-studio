@@ -34,6 +34,7 @@ namespace Svs.ModManager {
                 kind=="CMS_XYZ"?L("Вершины","Vertices"):
                 kind=="ISM2_MODEL"?L("Модель ISM2","ISM2 model"):
                 kind=="ISM2_MOTION"?L("Движение ISM2","ISM2 motion"):
+                kind=="NINJA_TMO"?L("Клип TMO2","TMO2 clip"):
                 kind=="CAT_MODEL"?L("Модель TMD2","TMD2 model"):
                 kind=="PS3_MODEL"?L("Модель PSSG","PSSG model"):kind=="PS3_IMAGE"?L("Текстура PSSG","PSSG texture"):
                 kind=="PS3_MOTION"?L("Движение PSSG","PSSG motion"):kind=="empty"?L("Пустая сцена","Empty scene"):
@@ -94,6 +95,7 @@ namespace Svs.ModManager {
             if(game==6 || game==7)return row.Archive=="Unity" || row.Archive.EndsWith("/main.json",StringComparison.OrdinalIgnoreCase) ||
                 path=="data.unity3d" || path=="resources/unity default resources" || path=="resources/unity_builtin_extra" ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas|fbx|tif|bmp|mat|shader|shadergraph|compute)$");
+            if(game==8 && path.EndsWith(".gxt") && row.Bytes=="16")return true;
             if(game==8 || game==9)return CanLocateMedia(game,row) ||
                 path.StartsWith("adv/") && System.Text.RegularExpressions.Regex.IsMatch(path,@"^adv/[^/]+/[^/]+\.cat/9$") || path.EndsWith(".xai") || row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"(?:\.cat/(?:2|3|5|6|11)|^(?:lipsync/lipsync_mp(?:en)?|adv/lipsync_mp(?:_l)?)\.cat/9)$") ||
@@ -102,7 +104,8 @@ namespace Svs.ModManager {
                     path=="text/text.cat/9" || path.StartsWith("dlc/") && path.EndsWith("_cos_name.cat/9"))) ||
                 (game==9 && path=="bootstrap/text.cat/9");
             if(game==10)return CanLocateMedia(game,row) ||
-                System.Text.RegularExpressions.Regex.IsMatch(path,@"^fxed/(?:ch\d\d|com)\.cat/0$") || path.EndsWith(".acf") || path.EndsWith(".tch") || row.IsLegacyMap && path.EndsWith(".cat/0") || path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
+                System.Text.RegularExpressions.Regex.IsMatch(path,
+                    @"\.(?:cat(?:/[01356])?|acf|tch|adf|ttb|tsc|bin|tadjpkg|tcmbpkg|tadjdbpkg|tmo2|tcm|btmv|tactpkg|tdemopkg|fbin|tshd|ttex)$");
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if((game==12 || game==21) && (path.EndsWith(".xwb") || path.EndsWith(".xsb") ||
                 path.EndsWith(".xgs") || path.EndsWith(".usm")))return true;
@@ -190,15 +193,17 @@ namespace Svs.ModManager {
                 target=null;
                 if(item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item) && !innerModel(item)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
-                    bool numbered=(game==8 || game==9 || game==12 || game==21) && item.link.IndexOf('#')>=0;
+                    bool numbered=(game==8 || game==9 || game==10 || game==12 || game==21) && item.link.IndexOf('#')>=0;
                     var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
                         KeyPath(r)==targetKey && (r.Archive==row.Archive || !r.Dlc))
                         .OrderByDescending(r=>r.Archive==row.Archive).Take(2).ToArray();
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];
                 }
-                link.Visibility=target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
-                link.Content=item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
+                bool motion=item!=null && game==10 && item.kind=="NINJA_TMO";
+                link.Visibility=motion || target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
+                link.Content=motion?L("Открыть дорожки","Open tracks"):
+                    item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
                     isRegistry(item)?L("Открыть в реестре","Open in registry"):
                     innerModel(item)?(item.kind=="PS3_MOTION" || item.kind=="ISM2_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
                     isMip(item)?L("Открыть уровень ","Open mip ")+item.key:
@@ -218,6 +223,9 @@ namespace Svs.ModManager {
                 if(item!=null && item.track.HasValue){
                     selectedTrack=item.track.Value;
                     dialog.DialogResult=true;
+                }else if(game==10 && item!=null && item.kind=="NINJA_TMO"){
+                    try{using(var curves=new CurveInspector(this,row,game,dialog,item.key))curves.Show();}
+                    catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(isRegistry(item)){
                     try{using(var view=new PackageInspector(this,row,game)){view.Show(dialog,item.link);}}
                     catch(Exception ex){status.Text=ex.GetBaseException().Message;}

@@ -35,6 +35,7 @@ IMPORT_MODULES = (
     "donor_icu_names", "donor_icu_resources", "donor_icu_tables", "donor_icu_trie",
     "donor_ue_preview", "donor_ue_texture", "donor_ue_world", "donor_slate",
     "donor_ue_collision", "donor_ue_locations", "donor_ue_terrain", "donor_ue_terrain_paint",
+    "donor_ninja_assets", "donor_ninja_binary", "donor_ninja_physics", "donor_ninja_motion_data", "donor_ninja_shader",
     "donor_ninja_data", "donor_ninja_fx", "donor_ninja_tables", "donor_ninja_ui", "donor_ninja_aux",
     "donor_noire_data", "donor_noire_db", "donor_noire_script",
     "console_tid", "donor_ism_materials", "donor_ism_blend", "donor_cl3_image",

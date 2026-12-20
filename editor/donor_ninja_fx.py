@@ -63,15 +63,17 @@ def _graphics(rows,models,textures):
 
 
 class Bank:
+    standalone=False
+
     def __init__(self,source,archive):
         path=source.path(archive)
         self.archive=archive
         with path.open("rb") as f:
             entries={(k,i):(at,n)for k,i,at,n in directory(f,path.stat().st_size,ninja=True)}
-            self.positions=[entries[0,k][0] for k in range(4)]
+            self.positions=[entries[0,k][0] for k in range(len(entries))]
             raw=_slice(f,*entries[0,0])
             names=_slice(f,*entries[0,1]).decode("cp932")
-            self.container=_slice(f,*entries[0,3])
+            self.container=_slice(f,*entries[0,3]) if (0,3) in entries else None
         self.images=_Atlas(path,*entries[0,2],archive+"/0#2")
         self.labels={}
         self.models=[]
@@ -85,10 +87,13 @@ class Bank:
             elif match:=re.fullmatch(r"(\d+)\t(.+)",text):self.labels[int(match[1])]=match[2]
             if text:self.lines.append((n,text))
             n+=len(line.encode("cp932"))
-        self.files=list(directory(io.BytesIO(self.container),len(self.container),ninja=True))
+        self.files=list(directory(io.BytesIO(self.container),len(self.container),ninja=True)) if self.container else []
         check(len(self.models)==len(self.files)<=1024 and len(self.textures)==len(self.images.slots),"FxED names")
         check(all(k==0 and i==j and n>=160 and self.container[p:p+4]==b"tmd0"
                   for j,(k,i,p,n) in enumerate(self.files)),"FxED model bank")
+        self._sections(raw)
+
+    def _sections(self,raw):
         h=words(raw,0,24)
         check(raw[:4]==b"fx00" and h[1]==257,"FxED header")
         self.sections=[]
@@ -183,8 +188,8 @@ class Bank:
                         info=dict(id=ident,**refs,maps=[self.textures[t]for t in refs["textures"]])
                         if refs["model"] is not None:
                             info.update(file=self.models[refs["model"]])
-                            target=path+"3"
-                        else:target=path+"2"
+                            target=self.models[refs["model"]] if self.standalone else path+"3"
+                        else:target=self.images.label if self.standalone else path+"2"
                     elif k==0:
                         pose=values_.view("<f4")
                         check(np.isfinite(pose[1:10]).all() and np.isfinite(pose[16:]).all(),"FxED transform")
@@ -200,4 +205,54 @@ def bank(source,archive):
     current=getattr(source,"_legacy_fx_bank",None)
     if current is None or current.archive!=archive:
         current=source._legacy_fx_bank=Bank(source,archive)
+    return current
+
+
+class External(Bank):
+    """Direct TMD members use the adjacent FBIN and LDS instead of an inner CAT."""
+    standalone=True
+
+    def __init__(self,source,stem):
+        check(stem in ("FxED/act_sample","FxED/common"),"FxED group")
+        self.archive=stem+".cat"
+        self.positions=(0,)
+        self.labels={}
+        path=source.path(self.archive)
+        with path.open("rb") as stream:
+            self.files=list(directory(stream,path.stat().st_size,ninja=True))
+        check(all((kind,i)==(0,j) for j,(kind,i,_,_) in enumerate(self.files)),"FxED models")
+        self.models=[self.archive+"/0#"+str(i) for i in range(len(self.files))]
+        self.program=stem+".fbin"
+        image=stem+".lds"
+        path=source.path(image)
+        self.images=_Atlas(path,0,path.stat().st_size,image)
+        self.textures=[image+"/"+str(i) for i in range(len(self.images.slots))]
+        path=source.path(self.program)
+        with path.open("rb") as stream:
+            raw=_slice(stream,0,path.stat().st_size)
+        self._sections(raw)
+
+    def slots(self,model):
+        return tuple(dict.fromkeys(i for _,slots in self.usage.get(model,()) for i in slots))
+
+    def data_rows(self,raw,base,name):
+        if name==self.program:
+            yield from self.rows(0)
+            return
+        j=self.models.index(name)
+        h=words(raw,0,40)
+        nv,faces,parts,materials=_draws(raw,h,True,effect=True)
+        desc=dict(vertices=nv,triangles=len(faces),graphics=self.usage.get(j,()),
+                  textureSlots=self.slots(j),textureFile=self.images.label)
+        yield record(j,"TMD2",base,f"{nv} V   ·   {len(faces)} △",fields(desc),self.program)
+        for i,batch in parts.items():
+            shader,slots=materials[i]
+            desc=dict(id=i,shader=shader,triangles=len(batch),staticSlots=slots,dynamicSlots=self.slots(j))
+            yield record(i,"TMD_MAT",base+h[14]+20*i,f"#{i}   ·   {shader}",fields(desc),self.images.label)
+
+
+def external(source,stem):
+    current=getattr(source,"_legacy_fx_external",None)
+    if current is None or current.archive!=stem+".cat":
+        current=source._legacy_fx_external=External(source,stem)
     return current

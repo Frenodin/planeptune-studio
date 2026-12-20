@@ -119,7 +119,7 @@ namespace Svs.ModManager {
             T Find<T>(string name){return (T)dialog.FindName(name);}
             TextBlock Text(string name){return Find<TextBlock>(name);}
 
-            public CurveInspector(CrossGame parent,Row row,int number,Window host=null){
+            public CurveInspector(CrossGame parent,Row row,int number,Window host=null,string initialMember=null){
                 owner=parent;source=row;game=number;
                 using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("ImportCurves.xaml"))
                     dialog=(Window)XamlReader.Load(stream);
@@ -173,7 +173,7 @@ namespace Svs.ModManager {
                     var selectedName=members.SelectedItem as string;
                     if(!updating && selectedName!=null)await Load(selectedName);
                 };
-                dialog.Loaded+=async delegate{await Load(null);};
+                dialog.Loaded+=async delegate{await Load(initialMember);};
                 dialog.Closed+=delegate{Stop();cancel.Cancel();};
             }
 
@@ -214,7 +214,7 @@ namespace Svs.ModManager {
                         pin.Visibility=Visibility.Visible;
                         if(chosen!=null)show.Visibility=Visibility.Visible;
                     }
-                    if(name==null)members.ItemsSource=data.members;
+                    if(members.ItemsSource==null)members.ItemsSource=data.members;
                     members.SelectedItem=data.member;
                     frame.Maximum=Math.Max(data.frames-1,0);frame.Value=0;
                     Text("Summary").Text=L("Дорожки ","Tracks ")+data.tracks+"   ·   "+L("Каналы ","Channels ")+data.channels.Length+

@@ -384,6 +384,15 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;HasCurves=true;Include(Group.Tables);Include(Group.Characters);
                     Icon="\uE768";Role=L("Движение портрета","Portrait motion");
                 }
+                if(game==9 && (path=="argb.ttex" ||
+                        System.Text.RegularExpressions.Regex.IsMatch(Name,@"^binary/texture\.cat/0#(?:[1-9]|1\d|20)$"))){
+                    Kind=Group.Textures;Picture=true;Include(Group.Tables);
+                    Icon="\uEB9F";Role=L("Текстура и параметры","Texture and parameters");
+                }
+                if(game==7 && ext==".gxt" && Bytes=="16"){
+                    Picture=false;Include(Group.Tables);
+                    Role=L("Пустой банк текстур GXT","Empty GXT texture bank");
+                }
                 if(IsGxCollision(game+1,path)){
                     Kind=Group.Models;Include(Group.Maps);Include(Group.Tables);
                     Icon="\uE707";Role=ext==".cms"?L("Коллизии карты · CMS","Map collisions · CMS"):

@@ -262,6 +262,11 @@ def _parameters(raw, base, kind, slot, source):
 
 
 def action_rows(raw, base, name, source):
+    if name.lower().endswith(".gxt"):
+        require(len(raw)==16 and words(raw,0,4)==(16,1,16,0), "GXT empty bank")
+        yield record(0, "GXT", base, "GXT   ·   0 B",
+                     fields(dict(header=16, slot=0, offset=base+16, payload=0)))
+        return
     if name.lower().endswith(".fnm"):
         yield from filenames(raw, source)
         return
