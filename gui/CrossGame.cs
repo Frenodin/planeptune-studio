@@ -346,6 +346,12 @@ namespace Svs.ModManager {
                         Icon="\uE8D2";Role=L("Шрифт · TTF","Font · TTF");
                     }
                 }
+                if((game==5 || game==6 || game==17 || game==18) && ext==".cpk"){
+                    Kind=Group.Tables;
+                    if(leaf.StartsWith("movie"))Include(Group.Video);
+                    else Include(Group.Audio);
+                    Role=L("Медиаархив CPK","CPK media archive");
+                }
                 if(game==13 && ext==".co3"){
                     Kind=Group.Textures;Picture=true;Include(Group.Tables);Include(Group.Animations);
                     Icon="\uEB9F";Role=L("Атлас и кадры CO3","CO3 atlas and frames");
@@ -766,7 +772,8 @@ namespace Svs.ModManager {
             B("ToMedia").Click+=delegate{OpenMediaForSelection();};
             B("Banks").Click+=async delegate{
                 var origin=mediaOrigin;
-                mediaOrigin=null;
+                int? track=mediaTrack;
+                mediaOrigin=null;mediaTrack=null;
                 StopStream();
                 if(converting || rows==null)return;
                 try{
@@ -804,7 +811,7 @@ namespace Svs.ModManager {
                                 if(hint=="voice")clip.Role=L("Озвучка · по признакам","Voice · inferred");
                             }
                         }
-                        if(origin!=null)FocusMedia(g,sounds,origin);
+                        if(origin!=null)FocusMedia(g,sounds,origin,track);
                         sourceRows=rows;rows=sounds;
                         B("Banks").Content=L("Все файлы","All files");
                     }else{

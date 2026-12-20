@@ -12,7 +12,8 @@ namespace Svs.ModManager {
         sealed class DataLine {
             public string key {get;set;}
             public string kind {get;set;}
-            public int offset {get;set;}
+            public long offset {get;set;}
+            public int? track {get;set;}
             public int? page {get;set;}
             public string text {get;set;}
             public string fields {get;set;}
@@ -66,6 +67,7 @@ namespace Svs.ModManager {
             if(row==null || sourceRows!=null)return false;
             if(row.NodesOnly || row.Picture && KeyPath(row).EndsWith(".ffu"))return true;
             string path=KeyPath(row);
+            if(UnityGame(game) && path.EndsWith(".cpk"))return true;
             if((game<=5 || game>=14 && game<=17 || game==11) &&
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:mpb|ma|ssa|amb)$"))return true;
             if((game==4 || game==11 || game==14) && path.EndsWith(".env"))return true;
@@ -125,6 +127,7 @@ namespace Svs.ModManager {
             System.Windows.Automation.AutomationProperties.SetName(kind,L("Тип записи","Record type"));
             DataLine[] records=null;
             Row target=null;
+            int? selectedTrack=null;
             int game=title.SelectedIndex+1;
             Func<DataLine,bool> isGlyph=r=>r!=null && r.page.HasValue && (r.kind=="FFU" && KeyPath(row).EndsWith(".ffu") ||
                 game==13 && r.kind=="TTF" && KeyPath(row).EndsWith(".ttf") ||
@@ -151,8 +154,9 @@ namespace Svs.ModManager {
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];
                 }
-                link.Visibility=target!=null || isTexture(item) || innerModel(item)?Visibility.Visible:Visibility.Collapsed;
-                link.Content=innerModel(item)?(item.kind=="PS3_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
+                link.Visibility=target!=null || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
+                link.Content=item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
+                    innerModel(item)?(item.kind=="PS3_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
                     isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
@@ -166,7 +170,10 @@ namespace Svs.ModManager {
             };
             link.Click+=delegate{
                 var item=entries.SelectedItem as DataLine;
-                if(innerModel(item)){
+                if(item!=null && item.track.HasValue){
+                    selectedTrack=item.track.Value;
+                    dialog.DialogResult=true;
+                }else if(innerModel(item)){
                     var child=new Row{Name=row.Name+"@model/"+item.key+".pssg",Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
                     try{
                         if(item.kind=="PS3_MODEL")OpenIndexedModel(dialog,game,child);
@@ -221,7 +228,9 @@ namespace Svs.ModManager {
                         if(!token.IsCancellationRequested)status.Text=L("Нет подходящей схемы или файл повреждён. ","Unsupported layout or damaged data. ")+e.GetBaseException().Message;
                     }
                 };
-                if(dialog.ShowDialog()!=true || target==null)return;
+                if(dialog.ShowDialog()!=true)return;
+                if(selectedTrack.HasValue){OpenMediaForSelection(selectedTrack);return;}
+                if(target==null)return;
             }
             Remember(true);
             Restore(new ViewState{Game=title.SelectedIndex,Scope=scopeAvailable?(target.Dlc?2:1):0,Archive=target.Archive,

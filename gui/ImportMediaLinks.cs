@@ -8,6 +8,7 @@ using System.Windows.Controls;
 namespace Svs.ModManager {
     internal sealed partial class CrossGame {
         Row mediaOrigin;
+        int? mediaTrack;
 
         static readonly Regex sourceMediaPattern = new Regex(@"\.(?:acb|awb|hca|snd|ahx|adx|sfd|usm|movie|mp4|wmv|wsb|wwb|xwb)$",
             RegexOptions.CultureInvariant);
@@ -54,15 +55,19 @@ namespace Svs.ModManager {
             return matches.Length==1?matches[0]:null;
         }
 
-        void OpenMediaForSelection(){
+        void OpenMediaForSelection(int? track=null){
             var row=list.SelectedItem as Row;
             if(converting || sourceRows!=null || !CanLocateMedia(title.SelectedIndex+1,row))return;
             mediaOrigin=row;
+            mediaTrack=track;
             B("Banks").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         }
 
-        void FocusMedia(int game,Row[] sounds,Row origin){
-            var found=ResolveMedia(game,origin,sounds.ToLookup(x=>x.Archive,StringComparer.OrdinalIgnoreCase));
+        void FocusMedia(int game,Row[] sounds,Row origin,int? track){
+            var labels=sounds.ToLookup(x=>x.Archive,StringComparer.OrdinalIgnoreCase);
+            var found=ResolveMedia(game,origin,labels);
+            if(found!=null && track.HasValue)
+                found=labels[found.Archive].SingleOrDefault(x=>x.Index==track.Value.ToString());
             if(found==null)throw new InvalidDataException(L("Нет однозначной связи с медиатекой. Проверьте комплект игры.",
                 "No unique media match. Check the source installation."));
             Remember(true);

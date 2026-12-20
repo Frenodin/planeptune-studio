@@ -76,7 +76,7 @@ def awb(f,size):
         yield code,start,end-start
 
 
-def cpk(read,size):
+def cpk_directory(read,size):
     from sound_banks import utf
     def chunk(pos,magic):
         check(0<=pos<=size-16,"CPK offset")
@@ -90,8 +90,31 @@ def cpk(read,size):
         name="/".join(k for k in (r.get("DirName"),r["FileName"]) if k)
         start,n=base+r["FileOffset"],r["FileSize"]
         check(0<=start<=start+n<=size,"CPK entry")
-        if n and n==r["ExtractSize"] and Path(name).suffix.lower() in AUDIO|MOVIES.keys():
+        yield i,name,start,n,r["ExtractSize"]
+
+
+def cpk(read,size):
+    for i,name,start,n,decoded in cpk_directory(read,size):
+        if n and n==decoded and Path(name).suffix.lower() in AUDIO|MOVIES.keys():
             yield i,name,start,n
+
+
+def switch_cpk(s,lo,size,reader=cpk):
+    """Read each physical block once from a forward-only stream."""
+    with s.stream() as f:
+        begin=-1
+        cache=b""
+        def part(off,n):
+            nonlocal begin,cache
+            pos=lo+off
+            if not (begin<=pos and pos+n<=begin+len(cache)):
+                check(pos>=begin,"CPK offset order")
+                tail=cache[pos-begin:] if begin>=0 and pos<begin+len(cache) else b""
+                begin=pos
+                end=switch_end(s,pos+n)
+                cache=tail+s.read(f,pos+len(tail),end-pos-len(tail))
+            return cache[pos-begin:pos-begin+n]
+        return list(reader(part,size))
 
 
 def from_disc(s,k):
@@ -120,24 +143,7 @@ def entries(s,root,g,only=None):
     if g==18 and not s.loose:
         for k,(lo,size) in sorted(s.files.items(),key=lambda x:x[1][0]):
             if not k.lower().endswith(".cpk") or (only is not None and only!=k):continue
-            with s.stream() as f:
-                # Read each physical block only once. The stream can only seek forward.
-                begin=-1
-                cache=b""
-                def part(off,n):
-                    nonlocal begin,cache
-                    pos=lo+off
-                    if not (begin<=pos and pos+n<=begin+len(cache)):
-                        if begin>=0 and pos<begin+len(cache):
-                            tail=cache[pos-begin:]
-                            begin=pos
-                        else:
-                            tail=b""
-                            begin=pos
-                        end=switch_end(s,pos+n)
-                        cache=tail+s.read(f,pos+len(tail),end-pos-len(tail))
-                    return cache[pos-begin:pos-begin+n]
-                rows=list(cpk(part,size))
+            rows=switch_cpk(s,lo,size)
             for i,name,offset,n in rows:yield Entry(k,name,i,n,None,lo+offset,"switch")
         if only is None:
             from donor_switch_media import entries as bundle_entries

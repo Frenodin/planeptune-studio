@@ -86,6 +86,9 @@ def read(root, cli, game, archive, name, index):
     if is_font(game,name):
         from donor_ffu import font
         lines=font(source,archive,name,index).rows()
+    elif game in (6,7,18,19) and name.partition("#")[0].lower().endswith(".cpk"):
+        from donor_bank_index import rows
+        lines=rows(source,archive,name,index)
     elif game==11 and name.lower().partition("#")[0].endswith((".env",".mpb",".amb",".ma",".ssa")):
         from donor_legacy_data import indexed
         from donor_legacy_tables import tables
