@@ -68,7 +68,8 @@ def ism_source(source, archive, name, index):
     path,ordinal=name.rsplit("#",1)
     table=source.table(key)
     row,ident,offset,stored,size=table[path]
-    check((row,ident)==(int(ordinal),index) and 0<size<=96<<20,"CPK ID / size")
+    limit=144 if source.game==17 and path.lower().endswith(".tid") else 96
+    check((row,ident)==(int(ordinal),index) and 0<size<=limit<<20,"CPK ID / size")
     paths={p.lower():p for p in table}
     def read(item):
         actual=paths[item]

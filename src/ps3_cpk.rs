@@ -6,6 +6,22 @@ use std::{
 };
 type R<T> = Result<T, String>;
 pub const USAGE: &str = "svs-mod-manager ps3-cpk ARCHIVE [ROW[,ROW...]]";
+// A 4096-square ReVerse portrait atlas needs 64 MiB plus its TID header.
+// Apply the same ceiling to compressed input and total expanded output.
+const SELECTION_LIMIT: u64 = 96 << 20;
+const LARGE_ATLAS_LIMIT: u64 = 144 << 20;
+
+fn selection_limit(count: usize, filename: &[u8]) -> u64 {
+    if count == 1
+        && filename.len() > 4
+        && filename[filename.len() - 4..].eq_ignore_ascii_case(b".tid")
+    {
+        LARGE_ATLAS_LIMIT
+    } else {
+        SELECTION_LIMIT
+    }
+}
+
 fn valid(v: bool, msg: &str) -> R<()> {
     if v { Ok(()) } else { Err(format!("CPK {msg}")) }
 }
@@ -234,7 +250,7 @@ pub(crate) fn expand(data: &[u8], size: usize) -> R<Vec<u8>> {
         return Ok(data.to_vec());
     }
     valid(
-        data.len() >= 272 && &data[..8] == b"CRILAYLA" && size <= 64 << 20,
+        data.len() >= 272 && &data[..8] == b"CRILAYLA" && size <= LARGE_ATLAS_LIMIT as usize,
         "compression",
     )?;
     let le = |i| u32::from_le_bytes(data[i..i + 4].try_into().unwrap()) as usize;
@@ -308,7 +324,7 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> R<()> {
         "TOC",
     )?;
     let mut stdout = std::io::BufWriter::new(std::io::stdout().lock());
-    let mut remaining = 64u64 << 20;
+    let mut emitted = 0u64;
     for n in 0..selection.as_ref().map_or(toc.rows, Vec::len) {
         let i = selection.as_ref().map_or(n, |rows| rows[n]);
         valid(i < toc.rows, "index")?;
@@ -323,12 +339,13 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> R<()> {
                 && ((stored > 0 && size > 0) || (base > content && stored == 0 && size == 0)),
             "range",
         )?;
-        if selection.is_some() {
+        if let Some(rows) = selection.as_ref() {
+            let max = selection_limit(rows.len(), toc.string(v("FileName")?)?);
             valid(
-                size > 0 && size <= remaining && stored <= 64 << 20,
+                size > 0 && size <= max - emitted && stored <= max,
                 "selection limit",
             )?;
-            remaining -= size;
+            emitted += size;
             let b = read(&mut f, pos, stored as usize)?;
             stdout
                 .write_all(&expand(&b, size as usize)?)
@@ -446,6 +463,13 @@ mod tests {
                 assert!(directory_in(&invalid).is_err());
             }
         }
+    }
+    #[test]
+    fn large_atlases_are_isolated_from_batches() {
+        assert!(selection_limit(1, b"tex_01.TID") >= 134_279_936);
+        assert!(selection_limit(2, b"tex_all.tid") < 2 * 67_108_992);
+        assert!(selection_limit(1, b"tex_01.tid.bak") < 134_279_936);
+        assert!(selection_limit(1, b"") < 134_279_936);
     }
     #[test]
     fn selections_are_ordered_and_bounded() {

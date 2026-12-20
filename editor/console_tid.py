@@ -42,7 +42,13 @@ def descriptor(data, game, size=None, *, embedded=False):
     _check(header in (64,96,112) and pos==start and (start in (128,256) or
            embedded and header==112 and start==144) and
            count==planes==1 and pos+length==size, "file extent")
-    _check(0<w<=8192 and 0<h<=8192 and (w*h<=16777216 or game==17 and bits==0) and
+    # ReVerse stores large motion-portrait and event atlases as single, linear
+    # RGBA surfaces (including a 10000 x 2804 strip). Tiled formats keep the
+    # stricter bound since they require additional addressing buffers.
+    atlas = game==17 and tag in (0x10,0x92) and bits==32 and levels==1 and length==w*h*4
+    side = 16384 if atlas else 8192
+    pixels = (36 if atlas else 16)<<20
+    _check(0<w<=side and 0<h<=side and (w*h<=pixels or game==17 and bits==0) and
            0<levels<=max(w,h).bit_length(), "mip bounds")
     four = bytes(data[base+36:base+40])
     if order==">":

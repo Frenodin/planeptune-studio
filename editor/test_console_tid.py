@@ -25,6 +25,22 @@ def block(color):
 
 
 class ConsoleTextures(unittest.TestCase):
+    def test_reverse_large_linear_atlases(self):
+        def header(w,h,tag=0x10):
+            data=bytearray(file(tag,w,h,b""))
+            struct.pack_into("<I",data,4,128+w*h*4)
+            struct.pack_into("<I",data,(64 if tag&128 else 48)+24,w*h*4)
+            return data
+        for w,h in [(4096,5120),(7696,4362),(10000,2804)]:
+            data=header(w,h)
+            size=128+w*h*4
+            self.assertEqual(console_tid.descriptor(data,17,size)[1:3],(w,h))
+            with self.assertRaises(ValueError):console_tid.descriptor(data,16,size)
+            with self.assertRaises(ValueError):console_tid.descriptor(data,17,size-4)
+        self.assertEqual(console_tid.descriptor(header(6000,4000,0x92),17,96000128)[6],"ARGB")
+        with self.assertRaises(ValueError):
+            console_tid.descriptor(header(10000,4096),17,128+10000*4096*4)
+
     def test_indexed_cl3_big_endian_and_exact_palette(self):
         from donor_cl3_image import effect
         data = bytearray(file(0x93,2,2,bytes([0,1,1,0]),start=1152))

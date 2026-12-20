@@ -137,8 +137,8 @@ class Disc:
         for path in paths:
             check(path in table,path)
             size=table[path][-1]
-            check(0<size<=64<<20,path)
-            if batch and (len(batch)==2048 or total+size>64<<20):
+            check(0<size<=(144 if self.game==17 and path.lower().endswith(".tid") else 96)<<20,path)
+            if batch and (len(batch)==2048 or total+size>96<<20):
                 yield from self._read_batch(archive,batch,total)
                 batch=[]
                 total=0
