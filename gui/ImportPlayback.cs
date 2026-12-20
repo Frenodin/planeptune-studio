@@ -64,7 +64,8 @@ namespace Svs.ModManager {
             bool en=EditorText.English;
             importedClip=clip;
             playRate=rates[UI<ComboBox>("MotionSpeed").SelectedIndex];
-            UI<Button>("MotionDetails").Content=(en?"Tracks":"Дорожки")+" · "+(clip.bones-1);
+            int bones=Math.Max(0,clip.bones-1);
+            UI<Button>("MotionDetails").Content=(en?"Tracks":"Дорожки")+" · "+(bones+clip.materialTracks);
             var fx=UI<Button>("MotionEffect");
             fx.Visibility=clip.effect==null?Visibility.Collapsed:Visibility.Visible;
             fx.Content=clip.effect+" · "+clip.fxTime+"%";
@@ -90,8 +91,10 @@ namespace Svs.ModManager {
             DockPanel.SetDock(back,Dock.Top);panel.Children.Add(back);
             var report=new System.Text.StringBuilder(record.Name);
             report.AppendLine().AppendLine();
-            report.AppendLine((en?"Mapped tracks · ":"Дорожек на скелете · ")+(importedClip.bones-1)+"    ·    "+
+            report.AppendLine((en?"Mapped tracks · ":"Дорожек на скелете · ")+Math.Max(0,importedClip.bones-1)+"    ·    "+
                 (1.0/importedClip.step).ToString("0.##")+" fps    ·    "+importedClip.frames+(en?" frames":" кадров"));
+            if(importedClip.materialTracks>0)
+                report.AppendLine((en?"Material tracks · ":"Дорожек материалов · ")+importedClip.materialTracks);
             report.AppendLine((en?"Facial poses · ":"Позы лица · ")+(importedClip.expressions??new string[0]).Length);
             if(importedClip.missingChannels!=null && importedClip.missingChannels.Length>0)
                 report.AppendLine((en?"Missing or identical · ":"Отсутствуют или совпадают · ")+

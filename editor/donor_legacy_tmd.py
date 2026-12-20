@@ -41,10 +41,10 @@ def _groups(f,members):
     """The CAT name section indexes all preceding sections in directory order."""
     if (11,0) not in members:return {}
     start,size=members[11,0]
-    if size!=16+32*(len(members)-1):return {}
+    if size not in (16+32*(len(members)-1),16+96*(len(members)-1)):return {}
     data=_slice(f,start,size)
-    n,_,width,_=words(data,0,4)
-    if n!=len(members)-1 or width!=32:return {}
+    n,_,width,extra=words(data,0,4)
+    if n!=len(members)-1 or width!=32 or 16+(width+extra)*n!=size:return {}
     return {key:data[16+i*32:48+i*32].split(b"\0",1)[0].decode("cp932","replace")
             for i,key in enumerate(members) if i<n}
 
@@ -270,7 +270,14 @@ def scene(source,archive,name,index,render,*,world=False):
                 images[texture]=png(Image.new("RGB",(2,2),(210,210,210)))
         mappings[part]=texture
         references.append((label,refs))
-    if not render:return rows
+    if not render:
+        if not ninja:
+            for slot in sorted(set(materials)-set(parts)):
+                tag,entries=materials[slot]
+                images=[link(source.game,archive,name,index,i,"reference")["path"]
+                        for i in entries if atlas and i<len(atlas.slots)]
+                rows.append(dict(name=f"{tag} [{slot}]",triangles=0,images=images))
+        return rows
     view["parts"]=parts
     if world:
         labels={i:(atlas.label if atlas else name)+f"/{i}.png" for i in images}

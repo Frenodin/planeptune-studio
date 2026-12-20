@@ -307,6 +307,7 @@ namespace Svs.ModManager
                     animated.Children.Add(surfacePart);
                 }
             }
+            if(sampler.MaterialTracks>0)sampler.BindMaterials(surfaces.Single());
         }
 
         private void SelectClip()
@@ -367,14 +368,17 @@ namespace Svs.ModManager
                     requested=false;
                     int index=clips.SelectedIndex-1, version=poseVersion;
                     double seconds=seek.Value;
-                    var pose=await Task.Run(()=>client.Sample(index,seconds));
-                    if (client!=sampler || version!=poseVersion) continue;
-                    for(int i=surfaces.Length;i<pose.Length;i++)lookBonePoses[LookBones[i-surfaces.Length]]=pose[i].Transform.Value;
-                    for (int i=0;i<surfaces.Length;i++) foreach (var part in surfaces[i]) {
-                        if (pose[i].Points!=null) ((MeshGeometry3D)part.Geometry).Positions=pose[i].Points;
-                        else part.Transform=pose[i].Transform;
-                        if (pose[i].Coordinates!=null) ((MeshGeometry3D)part.Geometry).TextureCoordinates=pose[i].Coordinates;
+                    if (!client.MaterialOnly) {
+                        var pose=await Task.Run(()=>client.Sample(index,seconds));
+                        if (client!=sampler || version!=poseVersion) continue;
+                        for(int i=surfaces.Length;i<pose.Length;i++)lookBonePoses[LookBones[i-surfaces.Length]]=pose[i].Transform.Value;
+                        for (int i=0;i<surfaces.Length;i++) foreach (var part in surfaces[i]) {
+                            if (pose[i].Points!=null) ((MeshGeometry3D)part.Geometry).Positions=pose[i].Points;
+                            else part.Transform=pose[i].Transform;
+                            if (pose[i].Coordinates!=null) ((MeshGeometry3D)part.Geometry).TextureCoordinates=pose[i].Coordinates;
+                        }
                     }
+                    client.ApplyMaterials(seconds);
                     SetExpression(seconds);
                     if (model.Content!=animated && lookPose!=animated) {
                         model.Content=animated;

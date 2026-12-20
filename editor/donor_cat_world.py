@@ -268,7 +268,8 @@ def data_rows(source,table,asset):
     if tag=="11#0":
         for j,((k,i),label) in enumerate(labels.items()):
             segment={0:"data",1:"texture"}.get(k,str(k))
-            yield row(j,"CAT",label,f"{archive}/{segment}#{i}",16+32*j)
+            path=f"{archive}/{segment}#{i}"
+            yield dict(row(j,"CAT",label,path,16+32*j),link=path)
         return
     check(tag.startswith("9#"),"CAT data entry")
     name=labels[9,int(tag[2:])]

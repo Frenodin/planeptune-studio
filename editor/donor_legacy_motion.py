@@ -13,7 +13,7 @@ MAGIC=re.compile(rb"tmo1\x10\0\0\0[\0\x01]\0\0\0")
 
 def _candidate(game,name):
     base=name.lower().split("#",1)[0].split("@motion/",1)[0]
-    if game in (8,9):return base.endswith((".cat/2",".cat/3"))
+    if game in (8,9):return base.endswith((".cat/2",".cat/3",".cat/6"))
     return base.endswith((".tmo2",".tcm",".btmv","_mot.cat/3","mot/action.cat/0",*PACKAGES))
 
 
@@ -27,11 +27,14 @@ def _keys(header):
 def motion_files(source):
     """Reuse the shared index. Skip CAT name sections and clips with no keys."""
     check(source.game in (8,9,10),"motion game")
+    from donor_cat_channels import lip,material
     groups={}
-    for i,(arc,key,size,offset) in _records(source).items():
-        if size>=16 and _candidate(source.game,key):
-            groups.setdefault(arc,[]).append((i,size,offset))
     hits=set()
+    for i,(arc,key,size,offset) in _records(source).items():
+        if source.game in (8,9) and (lip(key) or material(key)):
+            if size>=40:hits.add((arc,i))
+        elif size>=16 and _candidate(source.game,key):
+            groups.setdefault(arc,[]).append((i,size,offset))
     for arc,items in groups.items():
         package=arc.lower().endswith(PACKAGES)
         with source.path(arc).open("rb") as f:
@@ -305,6 +308,9 @@ def _sibling(source,name,extension):
 def describe(source,archive,name,index,member=None):
     """Return one graph with linear keys and the matching indexed preview."""
     if source.game==11:return _anm(source,archive,name,index,member)
+    if source.game in (8,9):
+        import donor_cat_channels as cat
+        if cat.lip(name) or cat.material(name):return cat.describe(source,archive,name,index,member)
     from donor_legacy_rig import plan
     clip,members,title,ordinal=_select(source,archive,name,index,member)
     target=name if ordinal is None else f"{name}@motion/{ordinal}.tmo"
@@ -327,6 +333,9 @@ def model(source,archive,name,index):
     if source.game==11:
         from donor_legacy_model import model as preview
         return preview(source,archive,name,index)
+    if source.game in (8,9):
+        import donor_cat_channels as cat
+        if cat.material(name):return cat.preview(source,archive,name,index)
     from donor_legacy_rig import plan,render
     member=None
     if "@motion/" in name:
@@ -351,4 +360,6 @@ def model(source,archive,name,index):
             parts=plan(source,archive,name,clip,title)
             if parts:break
     check(parts,"TMO skeleton")
-    return render(source,archive,name,index,clip,title,members,parts,visibility=visibility)
+    result=render(source,archive,name,index,clip,title,members,parts,visibility=visibility)
+    if source.game in (8,9):return cat.attach_to_motion(source,archive,name,result)
+    return result

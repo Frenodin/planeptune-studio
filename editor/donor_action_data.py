@@ -57,8 +57,25 @@ def _names(raw):
     n, version, width, extra = words(raw,0,4)
     require(version == 0 and width == 32 and extra in (0,64)
             and 0 < n <= 65536 and 16+n*(width+extra) == len(raw), "CAT names")
-    for p in range(16,len(raw),width+extra):
-        yield p,label(raw[p:p+32]),label(raw[p+32:p+32+extra])
+    for i in range(n):
+        p=16+i*width
+        q=16+n*width+i*extra
+        yield p,label(raw[p:p+width]),label(raw[q:q+extra])
+
+
+def _directory_rows(raw, base, archive, source):
+    """Names are parallel to the catalogue, followed by optional effect notes."""
+    members=source._structured_paths[archive.lower()]
+    names=list(_names(raw))
+    require(len(members)==len(names)+1 and members[-1].endswith("/11#0"),"CAT name count")
+    for i,(p,key,extra) in enumerate(names):
+        link=members[i]
+        section,index=link.rsplit("/",1)[1].split("#")
+        kind={"data":"Model" if key.endswith("_MDL") else "Data","texture":"Texture",
+              "2":"TMO0","3":"Camera","5":"Script","6":"Material","9":"Data"}.get(section,"TMD0")
+        info=dict(index=i,key=key,section=section,slot=int(index),path=link,extra=extra)
+        if extra:info["extraOffset"]=base+16+32*len(names)+64*i
+        yield record(i,kind,base+p,key or extra or f"CAT #{i}",fields(info),link)
 
 
 def _cat(source, key):
@@ -72,9 +89,19 @@ def _cat(source, key):
 
 
 def _roles(source, key):
-    files = _cat(source,key)
-    names = [name for _,name,_ in _names(files[11,0])]
-    return names[len(names)-sum(k == 9 for k,i in files):]
+    cache=getattr(source,"_cat_roles",None)
+    if cache is None:cache=source._cat_roles={}
+    if key not in cache:
+        path=source.path(key)
+        with path.open("rb") as f:
+            members={(k,i):(p,n) for k,i,p,n in directory(f,path.stat().st_size)}
+            start,size=members[11,0]
+            require(size<=8<<20,"CAT name size")
+            f.seek(start)
+            names=list(_names(f.read(size)))
+        require(len(names)+1==len(members),"CAT name count")
+        cache[key]={j:title for (k,j),(_,title,_) in zip(members,names) if k==9}
+    return cache[key]
 
 
 def _pool(raw):
@@ -93,7 +120,7 @@ def _labels(source):
         path = "text/text.cat" if source.game == 8 else "bootstrap/text.cat"
         entries = _cat(source,path)
         lookup = {}
-        for i,group in enumerate(_roles(source,path)):
+        for i,group in _roles(source,path).items():
             for p,key,name in _pool(entries[9,i]):
                 if name:
                     lookup.setdefault(key,{}).setdefault(group, set()).add(name)
@@ -244,9 +271,11 @@ def action_rows(raw, base, name, source):
     path, slot = name.rsplit("#",1)
     group, kind = path.rsplit("/",1)
     slot = int(slot)
-    if kind == "11":
-        for i,(p,key,extra) in enumerate(_names(raw)):
-            yield record(i, "CAT", base+p, key or extra or f"CAT #{i}", fields(dict(index=i,key=key,extra=extra)))
+    from donor_cat_channels import lip, data_rows
+    if kind in ("2","3","6") or lip(name):
+        yield from data_rows(raw,base,name,source)
+    elif kind == "11":
+        yield from _directory_rows(raw,base,group,source)
     elif kind == "5":
         table = "script/scenario/script_csv_table.cat"
         if group == table:

@@ -83,7 +83,8 @@ namespace Svs.ModManager {
                 path=="data.unity3d" || path=="resources/unity default resources" || path=="resources/unity_builtin_extra" ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas|fbx|tif|bmp|mat|shader|shadergraph|compute)$");
             if(game==8 || game==9)return CanLocateMedia(game,row) || path.EndsWith(".xai") || row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
-                path.EndsWith(".cat/5") || path.EndsWith(".cat/11") || path=="bootstrap/bootstrap.cat/9" ||
+                System.Text.RegularExpressions.Regex.IsMatch(path,@"(?:\.cat/(?:2|3|5|6|11)|^(?:lipsync/lipsync_mp(?:en)?|adv/lipsync_mp(?:_l)?)\.cat/9)$") ||
+                path=="bootstrap/bootstrap.cat/9" ||
                 (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
                     path=="text/text.cat/9" || path.StartsWith("dlc/") && path.EndsWith("_cos_name.cat/9"))) ||
                 (game==9 && path=="bootstrap/text.cat/9");
@@ -162,7 +163,7 @@ namespace Svs.ModManager {
                 target=null;
                 if(item!=null && !String.IsNullOrEmpty(item.link)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
-                    bool numbered=(game==12 || game==21) && item.link.IndexOf('#')>=0;
+                    bool numbered=(game==8 || game==9 || game==12 || game==21) && item.link.IndexOf('#')>=0;
                     var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
                         KeyPath(r)==targetKey && (r.Archive==row.Archive || !r.Dlc))
                         .OrderByDescending(r=>r.Archive==row.Archive).Take(2).ToArray();

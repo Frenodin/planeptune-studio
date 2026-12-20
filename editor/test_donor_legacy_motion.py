@@ -118,6 +118,30 @@ class TrackTests(unittest.TestCase):
 
 
 class SkinTests(unittest.TestCase):
+    def test_weapon_parent_chain_must_match_body(self):
+        body=motion.Clip(tmo({(1,2):[(0,10),(2,20)]},ids=(11,22,33)))
+        prop=motion.Clip(tmo({(1,2):[(0,10),(2,20)],(2,5):[(0,50)]},ids=(11,22,44)))
+        actor=rig.Rig("actor","body",1,body.ids)
+        weapon=rig.Rig("gear","weapon",2,(44,))
+        self.assertEqual(rig._weapon_socket(body,prop,actor,weapon),22)
+        roles=list(rig._indices([rig.Part(actor),rig.Part(weapon,socket=22)],
+                                prop,{"":body,"_wp00":prop}))
+        self.assertEqual(roles[0][1],{0:0,1:1,2:2})
+        self.assertEqual(roles[1][1],{0:2})
+        other=motion.Clip(tmo({(1,2):[(0,10),(2,30)]},ids=(11,22,44)))
+        self.assertIsNone(rig._weapon_socket(body,other,actor,weapon))
+
+    def test_costume_selection_keeps_source_character(self):
+        from unittest.mock import patch
+        src=SimpleNamespace(game=9,_legacy_cat_forms={"n20":dict(mesh="n20Cos02_00.cat",head="head")})
+        base=rig.Rig("n20Cos02_00.cat","base",1,(1,2))
+        full=rig.Rig("n20Cos00_00.cat","alt",2,(1,2,3))
+        table={base.archive:[base],full.archive:[full],"head":[]}
+        with patch.object(rig,"_rigs",side_effect=lambda s,a:table[a]):
+            self.assertEqual(rig._actor(src,"n20",full)[0].rig,full)
+            self.assertEqual(rig._actor(src,"n20",base)[0].rig,base)
+            self.assertEqual(rig._actor(src,"n20")[0].rig,base)
+
     def test_parent_rotation_inherited_with_bind_pivot(self):
         clip=motion.Clip(tmo({(0,5):[(0,0),(2,np.pi/2)]},wide=True))
         bind=np.tile(np.eye(4),(2,1,1))

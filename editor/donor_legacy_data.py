@@ -11,6 +11,9 @@ def _catalog(source):
         for i, name, archive, *_ in source._structured_catalog:
             by_path.setdefault(archive.lower(), []).append(name)
         source._structured_paths = by_path
+        if not hasattr(source,"_legacy_records") and source.game in (8,9,10):
+            source._legacy_records={i:(a,k,n,p) for i,k,a,n,p,_ in source._structured_catalog}
+            require(len(source._legacy_records)==len(source._structured_catalog),"Duplicate record")
     return source._structured_catalog
 
 

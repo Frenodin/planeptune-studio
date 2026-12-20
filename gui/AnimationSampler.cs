@@ -46,6 +46,9 @@ namespace Svs.ModManager
         public string uvPoints {get;set;}
         public string uvIndices {get;set;}
         public string uvOffsets {get;set;}
+        public int materialTracks {get;set;}
+        public string materialValues {get;set;}
+        public bool materialLoop {get;set;}
     }
 
     internal sealed class AnimationMount
@@ -100,6 +103,11 @@ namespace Svs.ModManager
         private readonly float[] uvPoints,uvOffsets;
         private readonly int[] uvIndices;
         private readonly ImportClip imported;
+        private readonly float[] materialValues;
+        private ImageBrush[] paints;
+        private TranslateTransform[] shifts;
+        public bool MaterialOnly {get{return imported!=null && imported.bones==0;}}
+        public int MaterialTracks {get{return imported==null ? 0 : imported.materialTracks;}}
 
         private static float[] ReadValues(string encoded,int size){
             var bytes=Convert.FromBase64String(encoded);
@@ -113,10 +121,21 @@ namespace Svs.ModManager
             int n=counts.Single();
             influences=imported.influences==0 ? 4 : imported.influences;
             if(n<1 || n>250000 || !(imported.step>=.008f && imported.step<=1) ||
-                imported.frames<2 || imported.frames>3600 || imported.bones<2 || imported.bones>1024 ||
+                imported.frames<2 || imported.frames>(MaterialOnly?7200:3600) ||
+                (MaterialOnly ? MaterialTracks==0 || imported.uvTracks!=0 : imported.bones<2 || imported.bones>1024) ||
+                MaterialTracks<0 || MaterialTracks>256 ||
                 (influences!=4 && influences!=8) ||
                 imported.frames*imported.bones>3600*129 || imported.uvTracks<0 || imported.uvTracks>257)
                 throw new InvalidDataException("Motion limits");
+            if(MaterialTracks>0){
+                materialValues=ReadValues(imported.materialValues,imported.frames*MaterialTracks*3);
+                for(int i=0;i<materialValues.Length;i++){
+                    if(!(Math.Abs(materialValues[i])<100000))throw new InvalidDataException("Material value");
+                }
+            }
+            Clips=new[]{new MotionClip{Name=source.controller,Seconds=imported.frames*imported.step,
+                Rate=1/imported.step,Loop=!MaterialOnly || imported.materialLoop}};
+            if(MaterialOnly)return;
             vertices=ReadValues(imported.points,n*3);
             weights=ReadValues(imported.weights,n*influences);
             offsets=ReadValues(imported.joints,n*influences).Select(v=>{
@@ -132,11 +151,44 @@ namespace Svs.ModManager
                     return (int)v*2;
                 }).ToArray();
             }
-            Clips=new[]{new MotionClip{Name=source.controller,Seconds=imported.frames*imported.step,Rate=1/imported.step,Loop=true}};
+        }
+        // The original material and bitmap can be shared by other scenes.
+        // Change just the tiled brush on this animated surface, once per frame.
+        public void BindMaterials(GeometryModel3D[] parts){
+            if(parts.Length!=MaterialTracks)throw new InvalidDataException("Material count");
+            paints=new ImageBrush[parts.Length];
+            shifts=new TranslateTransform[parts.Length];
+            for(int i=0;i<parts.Length;i++){
+                var part=parts[i];
+                var paint=(DiffuseMaterial)part.Material;
+                var source=(ImageBrush)paint.Brush;
+                var shift=shifts[i]=new TranslateTransform();
+                var brush=paints[i]=new ImageBrush(source.ImageSource) {
+                    TileMode=source.TileMode,ViewportUnits=source.ViewportUnits,Viewport=source.Viewport,
+                    Stretch=source.Stretch,Transform=shift };
+                var animated=new DiffuseMaterial(brush);
+                part.Material=animated;
+                if(part.BackMaterial==paint)part.BackMaterial=animated;
+            }
+        }
+        private int Frame(double seconds){
+            return Math.Max(0,Math.Min(imported.frames-1,(int)Math.Floor(seconds/imported.step+1e-6)));
+        }
+        public void ApplyMaterials(double seconds){
+            if(paints==null)return;
+            int j=Frame(seconds)*MaterialTracks*3;
+            for(int i=0;i<paints.Length;i++,j+=3){
+                var shift=shifts[i];
+                double x=-materialValues[j], y=-materialValues[j+1];
+                double opacity=Math.Max(0,Math.Min(1,materialValues[j+2]));
+                if(shift.X!=x)shift.X=x;
+                if(shift.Y!=y)shift.Y=y;
+                if(paints[i].Opacity!=opacity)paints[i].Opacity=opacity;
+            }
         }
         private MeshPose[] SampleImported(double seconds){
             var m=poseMatrices;
-            int frame=Math.Max(0,Math.Min(imported.frames-1,(int)Math.Floor(seconds/imported.step+1e-6)));
+            int frame=Frame(seconds);
             int start=frame*imported.bones*12;
             var pts=new Point3DCollection(vertices.Length/3);
             for(int i=0,v=0;i<vertices.Length;i+=3,v+=influences){
@@ -245,6 +297,7 @@ namespace Svs.ModManager
 
         public MeshPose[] Sample(int index,double seconds)
         {
+            if(MaterialOnly)return new MeshPose[0];
             if(imported!=null)return SampleImported(seconds);
             string key=motionKey+index+"/"+BitConverter.ToInt32(BitConverter.GetBytes((float)seconds),0);
             var hit=PreviewCache.Get<MeshPose[]>(key);

@@ -21,6 +21,7 @@ class Rig:
 class Part:
     rig:Rig
     attach:bool=False
+    socket:int|None=None
 
 
 def _catalog(source):
@@ -83,7 +84,7 @@ def _pick(rigs,ids,*,exact=False):
     return best
 
 
-def _actor(source,code):
+def _actor(source,code,body=None):
     if not hasattr(source,"_legacy_cat_forms"):
         from donor_people import cat_players
         source._legacy_cat_forms={spec["modelId"]:spec for row in cat_players(source)
@@ -92,15 +93,54 @@ def _actor(source,code):
     if not spec:return []
     sections=[Part(q) for q in _rigs(source,spec["mesh"])]
     if not sections:return []
+    if source.game==9 and body is not None and "Cos02_00" in spec["mesh"]:
+        # The catalogue portrait uses Cos02. Most body takes instead contain
+        # Cos00's longer skirt and accessory chains, in the same character set.
+        original=sections[0].rig
+        variants=_rigs(source,spec["mesh"].replace("Cos02_00","Cos00_00"))
+        match=_pick([original,*variants],body.ids)
+        if match and len(set(match.ids)&set(body.ids))>len(set(original.ids)&set(body.ids)):
+            sections[0]=Part(match)
     if not (source.game==8 and code in ("g08","g09")):
         sections.extend(Part(q,True) for q in _rigs(source,spec["head"]))
     if "processor" in spec:sections.extend(Part(q) for q in _rigs(source,spec["processor"]))
     return sections
 
 
+def _cat_take(source,arc,title):
+    if not hasattr(source,"_legacy_cat_motions"):
+        source._legacy_cat_motions={(a,k):i for i,(a,k,_,_) in _records(source).items() if ".cat/2#" in k}
+    for (kind,no),label in _cat_names(source,arc).items():
+        if kind!=2 or label!=title:continue
+        path=f"{arc}/2#{no}"
+        row=source._legacy_cat_motions.get((arc,path))
+        if row is not None:return _select(source,arc,path,row,None)[0]
+
+
+def _weapon_socket(body,weapon,actor,prop):
+    """A keyed body prefix is the authoritative socket for the trailing weapon."""
+    if not body or not weapon or not actor or not prop or body.last!=weapon.last:return
+    count=len(weapon.ids)-len(prop.ids)
+    if count<2 or weapon.ids[count:]!=prop.ids:return
+    for i,ident in enumerate(weapon.ids[:count]):
+        if ident not in actor.ids or ident not in body.ids:return
+        if not np.allclose(body.pose(body.ids.index(ident)),weapon.pose(i),atol=.0002):return
+    return weapon.ids[count-1]
+
+
 def _older(source,arc,clip,title):
     if match:=re.fullmatch(r"motion/([ng]\d\d)_mot\.cat",arc):
         code=match[1]
+        if source.game==9 and code=="g10":
+            # The same wrist chain occurs in 16 body and weapon takes.
+            stem=re.sub(r"_(?:hr|wp00)$","",title)
+            body=clip if title==stem else _cat_take(source,arc,stem)
+            prop=clip if title.endswith("_wp00") else _cat_take(source,arc,stem+"_wp00")
+            group=_actor(source,code,body)
+            if group and prop is not None and prop.last==clip.last:
+                for weapon in _rigs(source,"chara/10/g10Wep00_00.cat"):
+                    socket=_weapon_socket(body,prop,group[0].rig,weapon)
+                    if socket is not None:return [*group,Part(weapon,socket=socket)]
         if source.game==9 and "_wp" in title:
             # The two weapon CATs on character 13 are shared by both forms.
             folder="chara/"+code[1:]+"/"
@@ -112,7 +152,10 @@ def _older(source,arc,clip,title):
             # Both transformed reporters have a placeholder head triangle.
             # The hair track uses the same n08/n09 rig as their human form.
             code="n"+code[1:]
-        return _actor(source,code)
+        body=clip
+        if source.game==9 and code.startswith("n") and title.endswith("_hr"):
+            body=_cat_take(source,arc,title[:-3])
+        return _actor(source,code,body)
     if match:=re.fullmatch(r"(enemy\d+/en\d+)(_\d+)?_mot\.cat",arc):
         root=match[1]
         suffix=match[2] or "_00"
@@ -143,9 +186,9 @@ def _older(source,arc,clip,title):
     return [Part(target)] if target else []
 
 
-def _ninja_tuple(source,prefix):
+def _ninja_tuple(source,prefix,mini=False):
     get=lambda suffix:_rigs(source,"mdl/tmd/"+prefix+suffix+".tmd2")
-    body=get("_cos00_00")
+    body=(get("_cos01_00") if mini else []) or get("_cos00_00")
     if body:
         return [Part(body[0]),*[Part(q,True) for q in get("_face00_00")+get("_hair00_00")]]
     return [Part(q) for q in get("_00")]
@@ -179,7 +222,7 @@ def _ninja(source,arc,name,clip,title):
             prefix=f"pl{idx:03}" if idx<10 else f"en{idx-11:03}"
     weapon="_wp" in title or "_weapon" in title
     if prefix and not weapon:
-        parts=_ninja_tuple(source,prefix)
+        parts=_ninja_tuple(source,prefix,arc=="mot/minigame.tactpkg")
         if _pick([q.rig for q in parts],clip.ids):return parts
     if prefix and weapon:
         pool=[q for key in catalog if key.startswith("mdl/tmd/"+prefix+"_") and "weapon" in key
@@ -206,7 +249,7 @@ def _ninja(source,arc,name,clip,title):
     if not poses:return []
     for q in poses:
         if found:=re.search(r"/((?:pl|en)\d{3})_cos",q.archive):
-            return _ninja_tuple(source,found[1])
+            return _ninja_tuple(source,found[1],arc=="mot/minigame.tactpkg")
     return [Part(poses[0])]
 
 
@@ -328,11 +371,11 @@ def _bind(source,rig):
 
 def _related(source,archive,name,index,clip,title,members):
     """Select siblings from the same package and time range by their source labels."""
-    codes=("_hr","_hd")
+    codes=("_hr","_hd","_wp00") if source.game==9 else ("_hr","_hd")
     clean=lambda k:re.sub(r"^\d+\s+","",k)
     track=clean(title)
-    role=track[-3:] if track.endswith(codes) else ""
-    root=track[:-3] if role else track
+    role=next((code for code in codes if track.endswith(code)),"")
+    root=track[:-len(role)] if role else track
     siblings={role:clip}
     wanted={root+k:k for k in ("",*codes) if k!=role}
     if archive.lower().endswith(PACKAGES):
@@ -342,17 +385,9 @@ def _related(source,archive,name,index,clip,title,members):
             other=_select(source,archive,name,index,member)[0]
             if other.last==clip.last:siblings[wanted[key]]=other
     elif archive.lower().endswith("_mot.cat") and source.game!=10:
-        labels=_cat_names(source,archive)
-        if not hasattr(source,"_legacy_cat_motions"):
-            source._legacy_cat_motions={(a,k):i for i,(a,k,_,_) in _records(source).items()
-                                        if ".cat/2#" in k}
-        for (kind,no),key in labels.items():
-            if kind!=2 or key not in wanted:continue
-            path=f"{archive}/2#{no}"
-            row=source._legacy_cat_motions.get((archive,path))
-            if row is not None:
-                other=_select(source,archive,path,row,None)[0]
-                if other.last==clip.last:siblings[wanted[key]]=other
+        for key,suffix in wanted.items():
+            other=_cat_take(source,archive,key)
+            if other is not None and other.last==clip.last:siblings[suffix]=other
     return siblings
 
 
@@ -362,6 +397,7 @@ def _indices(parts,clip,siblings):
         target=part.rig.ids
         role="_hr" if part.attach and ("hair" in part.rig.name or
                                        part.rig.name.endswith("/data#1")) else "_hd" if part.attach else ""
+        if part.socket is not None:role="_wp00"
         key=siblings.get(role)
         if key is None and (len(parts)==1 or set(target)==set(clip.ids)):key=clip
         if key is None:
@@ -506,6 +542,7 @@ def render(source,archive,name,index,clip,title,members,parts,*,visibility=None)
     weights=[]
     batch=[]
     head=None
+    sockets={}
     seen=set()
     for part,(track,lookup) in zip(parts,_indices(parts,clip,siblings)):
         rig=part.rig
@@ -514,7 +551,16 @@ def render(source,archive,name,index,clip,title,members,parts,*,visibility=None)
         pose=_bind(source,rig)
         bind,inv,parents,refs,w,expand=pose
         mount=head if part.attach else None
+        if part.socket is not None:
+            check(part.socket in sockets,"TMO weapon socket")
+            mount=sockets[part.socket]
+            if track is clip:seen.update(range(len(clip.ids)-len(rig.ids)))
         skin=_skin(pose,track,lookup,identity,unit,mount)
+        if not batch:
+            for other in parts:
+                if other.socket is not None:
+                    j=rig.ids.index(other.socket)
+                    sockets[other.socket]=(bind[j,:3,3],skin[j])
         if not batch and 165002967 in rig.ids:
             j=rig.ids.index(165002967)
             head=(bind[j,:3,3],skin[j])
