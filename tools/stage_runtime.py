@@ -14,6 +14,7 @@ IMPORT_MODULES = (
     "donor_cl3", "donor_gbin", "donor_ps3_tables", "donor_stcm", "motion_channels",
     "donor_structured", "donor_unity_data", "donor_cri_data", "donor_ue_data",
     "donor_legacy_data", "donor_action_data",
+    "console_tid",
     "super_rpg", "super_rpg_atlas", "super_rpg_audio", "super_rpg_data", "super_rpg_json",
     "super_rpg_model", "super_rpg_playback", "super_rpg_pose", "super_rpg_render",
     "super_rpg_spine", "super_rpg_world",

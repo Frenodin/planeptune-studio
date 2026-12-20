@@ -281,7 +281,7 @@ namespace Svs.ModManager {
                 // Some processor slots are zero bytes. Some accessories have only an ISM2
                 // header, name table and empty node list (100 bytes), without a mesh section.
                 EmptyModel=model && (Bytes=="0" || ext==".ism2" && Bytes=="100");
-                Picture=(game<5 || game>=19) && image;
+                Picture=(game<5 || game>=19 || game>=13 && game<=16) && image;
                 if(image || ext==".gxt" || ext==".tex" || path.Contains("/texture") || path.Contains("/tex/")){
                     Kind=Group.Textures;Icon="\uEB9F";
                     Role=path.Contains("icon")?L("Значок","Icon"):path.Contains("picture/chara") || path.Contains("portrait") || path.Contains("status_")?L("Портрет","Portrait"):L("Текстура","Texture");

@@ -12,12 +12,17 @@ def classify(data, game, error):
     if len(data)<4:
         return "damaged"
     tag=data[3]
-    variants={0x80,0x82,0x84,0x8c,0x90,0x91,0x92,0x94,0x95,0x98,0x9a,0x9c}
+    variants={0x80,0x82,0x84,0x8c,0x90,0x91,0x92,0x93,0x94,0x95,0x98,0x9a,0x9c}
     if game in (4,5):
-        variants={0x80,0x81,0x82,0x88,0x89,0x90,0x92,0x98,0x99,0x9c}
-    if game==17:
-        variants={0x91,0x92,0x94,0x99,0x9c}
-    if game in (15,16) or tag not in variants:
+        variants={0x80,0x81,0x82,0x84,0x88,0x89,0x90,0x91,0x92,0x93,0x94,0x98,0x99,0x9c}
+    if game in (15,16,17):
+        from console_tid import descriptor
+        try:
+            descriptor(data,game)
+        except ValueError as exc:
+            return "unknown" if str(exc).endswith(("codec","layout")) else "damaged"
+        return "unknown"
+    if tag not in variants:
         return "unknown"
     if len(data)<128:
         return "damaged"
@@ -27,7 +32,7 @@ def classify(data, game, error):
     length,pos=struct.unpack_from(order+"II",data,88)
     if not w or not h or pos>len(data) or length>len(data)-pos or total>len(data):
         return "damaged"
-    if w>8192 or h>8192 or w*h>16777216:
+    if w>8192 or h>8192 or w*h>(25165824 if game==3 and tag==0x90 else 16777216):
         return "limit"
     if count!=1 or start!=128 or start!=pos or total not in (128,len(data)):
         return "unknown"

@@ -12,7 +12,7 @@ def check(ok,part):
 
 def tid(d, *, level=0, info=None):
     check(len(d)>=128 and d[:3]==b"TID","TID")
-    if d[3] in (0x81,0x89,0x99) and d[100:104] in (b"1TXD",b"5TXD"):
+    if d[3] in (0x81,0x89,0x91,0x99) and d[100:104] in (b"1TXD",b"5TXD"):
         total,start,count=struct.unpack_from(">3I",d,4)
         w,h=struct.unpack_from(">2I",d,68)
         length,pos=struct.unpack_from(">II",d,88)
@@ -35,27 +35,31 @@ def tid(d, *, level=0, info=None):
     total,start,count=struct.unpack_from("<3I",d,4)
     w,h,bpp,_,mips=struct.unpack_from("<3I2H",d,68)
     length,pos=struct.unpack_from("<II",d,88)
-    if d[3] in (0x94,0x9c):
+    if d[3] in (0x84,0x93,0x94,0x9c):
         # SHG also ships Morton-tiled textures used by Re;Birth.
         from rebirth_tid import texture
         return texture(d,level=level,info=info)
-    if total==128 and d[3] in (0x88,0x90,0x98):total=128+length
+    if total==128 and d[3] in (0x80,0x88,0x90,0x98):total=128+length
     check(total==len(d)==length+128 and start==pos==128 and count==1 and
-          0<w<=4096 and 0<h<=4096 and 1<=mips<=13,"TID bounds")
-    if bpp==32 and d[3] in (0x82,0x92,0x90):
+          0<w<=8192 and 0<h<=8192 and w*h<=16777216 and 1<=mips<=14,"TID bounds")
+    if bpp==32 and d[3] in (0x80,0x82,0x92,0x90,0x98):
         check(length==4*w*h and mips==1,"ARGB")
         check(level==0,"TID level")
-        layout="RGBA" if d[3]==0x90 else "ARGB"
+        layout="ARGB" if d[3]&2 else "RGBA"
         if info is not None:info.update(levels=1,codec=layout)
         return Image.frombytes("RGBA",(w,h),d[128:],"raw",layout)
     check(d[3] in (0x80,0x88,0x90,0x98) and d[100:104] in (b"DXT1",b"DXT3",b"DXT5"),"DXT")
     fmt={b"DXT1":1,b"DXT3":2,b"DXT5":3}[d[100:104]]
     levels=[(8 if fmt==1 else 16)*((max(1,w>>i)+3)//4)*((max(1,h>>i)+3)//4) for i in range(mips)]
     # Some attachment maps declare only the first four levels yet store the full chain.
-    if sum(levels)!=length and mips>=2 and w&(w-1)==0 and h&(h-1)==0:
+    if (w,h,fmt,mips,length)==(256,8,1,5,1472) and d[3]==0x98:
+        # This narrow map strip declares a fifth mip, but has exactly four full levels.
+        levels.pop()
+    if sum(levels)<length and w&(w-1)==0 and h&(h-1)==0:
         for i in range(mips,max(w,h).bit_length()):
             levels.append((8 if fmt==1 else 16)*((max(1,w>>i)+3)//4)*((max(1,h>>i)+3)//4))
             if sum(levels)>=length:break
+        check(mips>1 or len(levels)==max(w,h).bit_length(),"mip tail")
     check(sum(levels)==length,"mips")
     return tid_level(d,w,h,levels,fmt,level,info)
 

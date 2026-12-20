@@ -22,6 +22,14 @@ def preview(root, cli, game, archive, name, index):
 def indexed_image(source, game, archive, name, index, level, info, layer=0):
     if source.game!=game or not 0<=level<16 or not 0<=layer<4096:
         raise ValueError("Image identity")
+    if game in (14,15,16,17):
+        from donor_model import ism_source
+        from console_tid import texture
+        path=name.split("#")[0].lower()
+        if path.endswith((".png",".dds")) and not layer:
+            return decode(ism_source(source,archive,name,index)[0],game,path,level=level,info=info)
+        if not path.endswith(".tid"):raise ValueError("CPK texture")
+        return texture(ism_source(source,archive,name,index)[0],game,level=level,info=info,layer=layer)
     if game==20:
         from super_rpg import image
         if layer:raise ValueError("Sprite layer")
@@ -47,8 +55,8 @@ def render(source, game, archive, name, index, pixels):
     if game>5:
         return thumbnail(indexed_image(source,game,archive,name,index,0,{}),pixels)
     entry = source.choose(name, archive)
-    if source.game != game or entry.index != index or entry.size > 64*1024*1024:
-        raise ValueError("ID / 64 MB")
+    if source.game != game or entry.index != index or entry.size > (96 if game==3 else 64)*1024*1024:
+        raise ValueError("ID / 96 MB" if game==3 else "ID / 64 MB")
     data = source.read(entry)
     return decode(data, game, name, pixels)
 
@@ -109,12 +117,12 @@ def level_image(source,game,archive,name,index,level,layer=0):
         img=indexed_image(source,game,archive,name,index,level,meta,layer)
     else:
         entry=source.choose(name,archive)
-        if source.game!=game or entry.index!=index or entry.size>64*1024*1024 or layer:
-            raise ValueError("ID / 64 MB")
+        if source.game!=game or entry.index!=index or entry.size>(96 if game==3 else 64)*1024*1024 or layer:
+            raise ValueError("ID / 96 MB" if game==3 else "ID / 64 MB")
         data=source.read(entry)
         img=decode(data,game,name,level=level,info=meta)
-    if img.width*img.height>40000000:
-        raise ValueError("40 MP")
+    if img.width*img.height>67108864:
+        raise ValueError("64 MiPixels")
     if img.mode!="RGBA":img=img.convert("RGBA")
     low,high=img.getchannel("A").getextrema()
     return dict(meta,width=img.width,height=img.height,alphaMin=low,alphaMax=high),img

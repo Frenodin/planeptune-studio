@@ -103,7 +103,7 @@ namespace Svs.ModManager {
                         if(size<2 || size>65536)throw new InvalidDataException("TEX1 header");
                         var header=System.Text.Encoding.UTF8.GetString(reader.ReadBytes(size));
                         var data=new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Level>(header);
-                        if(data.width<1 || data.height<1 || (long)data.width*data.height>40000000 ||
+                        if(data.width<1 || data.height<1 || (long)data.width*data.height>67108864 ||
                            data.levels<1 || data.levels>16 || data.layers<0 || data.layers>4096 ||
                            (data.faces!=0 && data.faces!=6))throw new InvalidDataException("RGBA");
                         data.bgra=new byte[data.width*data.height*4];

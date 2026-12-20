@@ -9,7 +9,7 @@ import numpy as np
 
 
 def texture(data, *, level=0, info=None):
-    if len(data)<128 or data[:3]!=b"TID" or data[3] not in (0x80,0x82,0x84,0x8c,0x90,0x91,0x92,0x94,0x95,0x98,0x9a,0x9c):
+    if len(data)<128 or data[:3]!=b"TID" or data[3] not in (0x80,0x82,0x84,0x8c,0x90,0x91,0x92,0x93,0x94,0x95,0x98,0x9a,0x9c):
         raise ValueError(f"Unsupported TID {data[:4]!r}")
     order=">" if data[3]&1 else "<"
     total, start, count = struct.unpack_from(order+"3I",data,4)
@@ -20,14 +20,14 @@ def texture(data, *, level=0, info=None):
     # guard break 0x94 and DXT1 ramps). Still verify every byte below.
     header_size_only = total==128 and (bool(data[3]&4) or linear_bc)
     if not ((total==len(data) or header_size_only) and len(data)==pos+length and count==1 and pos==start==128 and
-            0<w<=8192 and 0<h<=8192 and w*h<=16777216):
+            0<w<=8192 and 0<h<=8192 and w*h<=(25165824 if data[3]==0x90 and bpp==32 else 16777216)):
         raise ValueError(f"Invalid TID dimensions, mip count or size {w}x{h} {total} {len(data)}")
     if not data[3]&4 and not linear_bc:
         if bpp!=32 or length!=w*h*4:
             raise ValueError("Unsupported TID pixels")
         # RB2 event/mp atlases and battle effects use straight ARGB.
         # The world cursors are RGBA. Limit both to one complete level.
-        argb = data[3] in (0x82,0x92,0x9a)
+        argb = data[3] in (0x82,0x92,0x93,0x9a)
         if (argb or data[3] in (0x80,0x91)) and struct.unpack_from(order+"H",data,82)[0]!=1:
             raise ValueError("Unsupported TID mip count")
         if level!=0:raise ValueError("TID level")
