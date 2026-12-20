@@ -24,6 +24,33 @@ The `bg/bg00_00.cat` container has several `data` entries. Choose `bg/bg00_00.ca
 
 In [Audio and video](import-media.md), look for `Opening.wmv`. For an English WWB sound, try ID `ActionU/sound/en/n03en.wwb#178`. This is a separate audio example. Listen to confirm its role.
 
+## Find an enemy motion by attack name
+
+1. Return to **All files** and find `enemy0/en00_mot.cat/9#1` (entry 1737 in the tested copy). Click **View data**. The table has its own search box. Enter `en00_atk_01` and select the **Motion** row.
+2. Click **Open tracks**. This takes you to `enemy0/en00_mot.cat/2#5` (1735). The clip has 111 frames and 14 channels. Click the graph to inspect the values at the moment of impact.
+3. Click **On model** to watch the enemy move. To check a character’s hair and body together, find `motion/n00_mot.cat/2#0` (6984) in the browser and click **Motion tracks**. Studio synchronizes body and hair tracks when their names and durations match.
+
+The [data viewer](import-data.md) also lists attack commands, speed, event times and sound names. A number inside a command may refer to a slot in a list. Follow the named motion row to reach the clip. Camera tracks let you inspect the camera position and target on the graph.
+
+## Compare a portrait and its motion
+
+1. Open `adv/g00/g00_00.cat/9#0` with **Image**. **Image 1** shows the assembled portrait and **Image 2** shows the full sheet of parts. Subsequent images show individual regions of that sheet, including transparent ones.
+2. Select `adv/g00/g00_00.cat/9#2`, click **Portrait motion**, then **Pause**. Move the slider to `1 / 34`, `18 / 34` and `34 / 34`. Select `9#3` in **Motions**. This clip has 45 frames.
+3. Return to the browser and open **Motion tracks** for the same entry. The graph includes channels that have no matching mesh in the portrait viewer.
+
+Fifteen portraits have 38 motions between them. The viewer reproduces vertex movement and layer opacity. Gaze, head rotation, mouth movement and lighting can differ from the game. Seven clips have some channels without a matching mesh.
+
+## Inspect effects, fonts and sounds
+
+| Find in the browser | What to do |
+|---|---|
+| `ui/adveff_ui.cat/6#2` · 8801 | Choose **Motion tracks → On model**. Watch both motion and opacity change over the 121 frames of `K_EFF_02_ON`. |
+| `sfx/effect_act.cat/9#145` · 7944 | Click **View in 3D**. The `emd_change04` effect has 12 layers. Open **Motion tracks** for `sfx/effect_act.cat/9#0` in the same archive. The horizontal axis runs from 0 to 100% of the effect’s duration. |
+| `font/main_font.cat/9#2` · 2466 | Click **View data**, enter `#1200` in the table search and choose **Glyph → Open glyph**. The cell measures 128 × 128. Use the same steps in `font/main_font.cat/9#3` to inspect 29 button icons. |
+| `sound/en/n03en.wsb` · 8441 | Click **View data** to check sound names. Click **Show in media library** to listen to a track in the paired WWB bank. `sound/se_common.wsb` has no separate WWB. |
+
+To inspect the arena, choose `bg/bg00_00.cat/9#0` (148). Click **View data** for grid properties, then **Whole map** to see placements on the map. Different mission actions can share the same coordinates.
+
 ## Heroes and forms
 
 Open [Select character…](import-heroes.md). The tested edition lists 10 profiles and 20 forms.
