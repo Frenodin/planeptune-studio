@@ -135,6 +135,56 @@ def _bridge(view,paths,read):
     return {}
 
 
+def _uv_triangles(view,slot):
+    """Canonical corner pairs, insensitive to vertex splitting and winding."""
+    uv=view["uv"][view["parts"][slot]]
+    # ISM2 stores two half floats, so float32 preserves both coordinates.
+    corners=np.ascontiguousarray(uv,dtype="<f4").view("<u8").reshape(-1,3)
+    corners.sort(axis=1)
+    return corners.view("V24").ravel()
+
+
+def _verified_aliases(game,path,view,paths,read):
+    """Require the alternate texture's own model and matching UV triangles."""
+    from donor_static import rigid
+    if game==15 and re.fullmatch(r"model/dungeon/map/0200/object/mobj0[12]\.ism2",path):
+        return _bridge(view,paths,read)
+    try:
+        if game==15 and path=="model/chara/503/motion/model.ism2":
+            # The extra mesh under MOTION names Tex.dds. The adjacent export
+            # splits vertices differently but covers exactly the same UV faces.
+            other="model/chara/503/001.ism2"
+            if (other not in paths or view.get("diffuseSamplers",{}).get("tex")!=["tex.dds"]
+                    or len(view["parts"].get("tex",()))!=14820):
+                return {}
+            sibling=rigid(read(other),ps3=True,bind_pose=True)
+            if (sibling.get("diffuseSamplers",{}).get("tex")==["tex_c.dds"] and
+                    np.array_equal(np.sort(_uv_triangles(view,"tex")),
+                                   np.sort(_uv_triangles(sibling,"tex")))):
+                return {"tex.tid":"tex_c.tid"}
+        if game==17 and path=="model/dungeon/map/2100/002/model01.ism2":
+            # One map-21 export retained a map-13 normal-map label. Confirm
+            # the local map-21 set via the adjacent trees. This only exposes
+            # the source link and never changes the rendered base colour.
+            other="model/dungeon/map/2100/001/model08.ism2"
+            slot="m21_smalltreeb"
+            refs=[slot+"_c.dds","m13_smalltreeb_n.dds","specular_non.dds"]
+            if (other not in paths or view.get("surfaces",{}).get(slot)!=refs
+                    or len(view["parts"].get(slot,()))!=57254):
+                return {}
+            sibling=rigid(read(other),bind_pose=True)
+            refs[1]=slot+"_n.dds"
+            if sibling.get("surfaces",{}).get(slot)!=refs:
+                return {}
+            own=np.unique(_uv_triangles(view,slot))
+            shared=np.unique(_uv_triangles(sibling,slot))
+            if len(own)==4416 and len(shared)==4409 and np.isin(shared,own).all():
+                return {"m13_smalltreeb_n.tid":"m21_smalltreeb_n.tid"}
+    except _ERRORS:
+        pass
+    return {}
+
+
 def _panels(view,slot,leaf):
     """Two rectangular panels facing each other along Z, in source draw order."""
     if view.get("diffuseSamplers",{}).get(slot)!=[leaf]:return
@@ -156,11 +206,11 @@ def _panels(view,slot,leaf):
 
 
 def _screen_overlay(source,archive,view,link):
-    """Offer the actual foreground texture without binding it to screen.dds.
+    """Keep the original foreground panels separate from the missing screen.dds.
 
     The front panels in the adjacent VII model have their own UVs. Check both
     planes, the direction of their offsets, the material and an opaque image
-    from the same PAC before showing this optional inspection link.
+    from the same PAC before offering the panels to the standalone viewer.
     """
     from donor_static import rigid
     mesh="model/map/0900/003/model05.ism2"
@@ -172,15 +222,26 @@ def _screen_overlay(source,archive,view,link):
         entries=[source.choose(k,archive) for k in (mesh,image)]
         if any(not 0<r.size<=4<<20 for r in entries):return
         raw,texture=(b for _,b in source.read_many(entries))
-        front=_panels(rigid(raw,bind_pose=True),"m09_display_03",leaf)
+        sibling=rigid(raw,bind_pose=True)
+        front=_panels(sibling,"m09_display_03",leaf)
         if front is None:return
         offset=front-rear
         depth=offset[:,:,2]*np.array([[1],[-1]])
         if (np.max(abs(offset[:,:,:2]))>.01 or np.min(depth)<=0 or
                 np.max(depth)>.1 or np.max(np.ptp(offset,axis=1))>1.e-4):return
-        if _decode(texture,4).convert("RGBA").getextrema()[3]!=(255,255):return
+        pixels=_decode(texture,4).convert("RGBA")
+        if pixels.getextrema()[3]!=(255,255):return
         target=link(image,"overlay","model05.ism2 · m09_display_03 · "+leaf)
         if target.get("archive")==archive and target.get("index")==entries[1].index:
+            if "uv" in sibling:
+                # Retain this draw only. The rest of model05 includes unrelated
+                # trees and lines. The map collector already owns the full mesh.
+                ids,local=np.unique(sibling["parts"]["m09_display_03"],return_inverse=True)
+                uv=sibling["uv"][ids]
+                if uv.shape==(len(ids),2) and np.isfinite(uv).all() and np.ptp(uv,axis=0).min()>0:
+                    overlay=dict(vertices=sibling["vertices"][ids],normals=sibling["normals"][ids],
+                                 uv=uv,parts={"model05.ism2 · m09_display_03":local.reshape(-1,3)})
+                    view["_adjacentDisplay"]=(overlay,png(pixels),target)
             return target
     except _ERRORS:
         return
@@ -310,7 +371,8 @@ def _provenance(source,archive,paths,allow_alternate):
 
 
 def _maps(link,key,refs,exists,aliases):
-    root=key.rsplit("#",1)[0]+"#" if "#" in key else key.rsplit("/",1)[0]+"/"
+    # A linked CL3 member has a leaf name with no directory prefix.
+    root=key[:key.rfind("#")+1] if "#" in key else key[:key.rfind("/")+1]
     result=[link(key,"colour")]
     seen={key}
     for ref in dict.fromkeys(refs):
@@ -330,6 +392,7 @@ def _maps(link,key,refs,exists,aliases):
 def resolve(source,archive,name,index,view,paths,read,path,folder,variant=None,override=None):
     """Return slot bindings, PNG byte strings, diagnostics and source image links."""
     game=source.game
+    view.pop("_adjacentDisplay",None)
     bindings,images,issues,links={},{},[],{}
     # Collision-only sections carry no diffuse. Use the same layer legend as
     # world_collision.visual and never put them into the visual map scene.
@@ -357,9 +420,7 @@ def resolve(source,archive,name,index,view,paths,read,path,folder,variant=None,o
             return original_read(key)
     roots,bundle=_directories(game,path,folder,paths,variant,view,read)
     link=_provenance(source,override or archive,paths,variant is None)
-    aliases={}
-    if game==15 and re.fullmatch(r"model/dungeon/map/0200/object/mobj0[12]\.ism2",path):
-        aliases=_bridge(view,paths,read)
+    aliases=_verified_aliases(game,path,view,paths,read)
     local={}
     if bundle:
         try:local={bundle+"#"+k:v for k,v in _members(read(bundle)).items()}

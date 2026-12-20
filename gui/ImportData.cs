@@ -32,6 +32,8 @@ namespace Svs.ModManager {
                 kind=="CMS_UNUSED"?L("Параметры без слоя","Unassigned presets"):
                 kind=="CMS_FACES"?L("Треугольники","Triangles"):
                 kind=="CMS_XYZ"?L("Вершины","Vertices"):
+                kind=="ISM2_MODEL"?L("Модель ISM2","ISM2 model"):
+                kind=="ISM2_MOTION"?L("Движение ISM2","ISM2 motion"):
                 kind=="CAT_MODEL"?L("Модель TMD2","TMD2 model"):
                 kind=="PS3_MODEL"?L("Модель PSSG","PSSG model"):kind=="PS3_IMAGE"?L("Текстура PSSG","PSSG texture"):
                 kind=="PS3_MOTION"?L("Движение PSSG","PSSG motion"):kind=="empty"?L("Пустая сцена","Empty scene"):
@@ -166,6 +168,7 @@ namespace Svs.ModManager {
             Func<DataLine,bool> isVariant=r=>r!=null && (game==6 || game==7 || game==18 || game==19) &&
                 r.kind=="PrefabVariant" && r.link!=null && r.link.StartsWith("unity/"+row.Index+"/prefab/",StringComparison.Ordinal);
             Func<DataLine,bool> innerModel=r=>r!=null && (game==14 && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION") ||
+                (game<=5 || game>=15 && game<=17) && (r.kind=="ISM2_MODEL" || r.kind=="ISM2_MOTION") ||
                 game==10 && r.kind=="CAT_MODEL" || (game==12 || game==21) && r.kind=="CMS_GROUP" || isVariant(r));
             Func<DataLine,bool> isMip=r=>r!=null && (game==12 || game==21) && r.kind=="SSKK_MIP";
             Func<DataLine,bool> isFxImage=r=>r!=null && (game==8 || game==9) && r.kind=="BR_IMAGE";
@@ -197,7 +200,7 @@ namespace Svs.ModManager {
                 link.Visibility=target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
                 link.Content=item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
                     isRegistry(item)?L("Открыть в реестре","Open in registry"):
-                    innerModel(item)?(item.kind=="PS3_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
+                    innerModel(item)?(item.kind=="PS3_MOTION" || item.kind=="ISM2_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
                     isMip(item)?L("Открыть уровень ","Open mip ")+item.key:
                     isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
@@ -220,9 +223,9 @@ namespace Svs.ModManager {
                     catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(innerModel(item)){
                     var child=new Row{Name=isVariant(item)?item.link:item.kind=="CMS_GROUP"?row.Name+"@layer/"+item.key:
-                        row.Name+"@model/"+item.key+(game==10?".tmd2":".pssg"),Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
+                        row.Name+"@model/"+item.key+(game==10?".tmd2":game==14?".pssg":".ism2"),Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
                     try{
-                        if(item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL" || item.kind=="CMS_GROUP" || isVariant(item))OpenIndexedModel(dialog,game,child);
+                        if(item.kind=="ISM2_MODEL" || item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL" || item.kind=="CMS_GROUP" || isVariant(item))OpenIndexedModel(dialog,game,child);
                         else using(var curves=new CurveInspector(this,child,game,dialog))curves.Show();
                     }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(isTexture(item))showTexture(item);

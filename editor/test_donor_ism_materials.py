@@ -1,4 +1,5 @@
 """Synthetic ISM2 surfaces, collision records and VII package references."""
+import base64
 import io
 import struct
 import unittest
@@ -30,7 +31,54 @@ def bundle(leaf="acce_c.dds.tid"):
 
 
 class IsmMaterialTests(unittest.TestCase):
+    def test_mk2_motion_model_alias_requires_the_same_uv_faces(self):
+        source="model/chara/503/motion/model.ism2"
+        other="model/chara/503/001.ism2"
+        uv=np.array([[0,0],[1,0],[1,1],[0,1]],float)
+        faces=np.tile([[0,1,2],[0,2,3]],(7410,1))
+        view=dict(parts={"tex":faces},uv=uv,diffuseSamplers={"tex":["tex.dds"]})
+        split=uv[faces[:,::-1]].reshape(-1,2).copy()
+        sibling=dict(parts={"tex":np.arange(len(split)).reshape(-1,3)},uv=split,
+                     diffuseSamplers={"tex":["tex_c.dds"]})
+        def verify():
+            return mats._verified_aliases(15,source,view,{other},lambda _:b"adjacent")
+        with patch("donor_static.rigid",return_value=sibling):
+            self.assertEqual(verify(),{"tex.tid":"tex_c.tid"})
+            split[0]=(0,1)
+            self.assertEqual(verify(),{})
+            split[0]=(1,1)
+            sibling["diffuseSamplers"]["tex"]=["unrelated.dds"]
+            self.assertEqual(verify(),{})
+
+    def test_reverse_tree_alias_preserves_the_authored_filename(self):
+        source="model/dungeon/map/2100/002/model01.ism2"
+        other="model/dungeon/map/2100/001/model08.ism2"
+        slot="m21_smalltreeb"
+        names=[slot+"_c.dds","m13_smalltreeb_n.dds","specular_non.dds"]
+        def mesh(n,total,refs):
+            uv=np.arange(n*6,dtype=float).reshape(-1,2)
+            ids=np.arange(total*3).reshape(-1,3)%(3*n)
+            return dict(parts={slot:ids},uv=uv,surfaces={slot:refs})
+        view=mesh(4416,57254,names)
+        sibling=mesh(4409,4409,[names[0],slot+"_n.dds",names[2]])
+        def verify():
+            return mats._verified_aliases(17,source,view,{other},lambda _:b"adjacent")
+        with patch("donor_static.rigid",return_value=sibling):
+            aliases=verify()
+            self.assertEqual(aliases,{"m13_smalltreeb_n.tid":"m21_smalltreeb_n.tid"})
+            sibling["uv"][1,0]=-1
+            self.assertEqual(verify(),{})
+        target=slot+"_n.tid"
+        maps=mats._maps(lambda key,role,original=None:dict(path=key,original=original),
+                        slot+"_c.tid",names,lambda p:p==target,aliases)
+        self.assertEqual(maps[1],dict(path=target,original=names[1]))
+        # A supplied file with the exact source name always takes precedence.
+        original=mats._maps(lambda key,role,original=None:dict(path=key),
+                            slot+"_c.tid",names,lambda p:True,aliases)
+        self.assertEqual(original[1]["path"],"m13_smalltreeb_n.tid")
+
     def test_adjacent_panels_never_replace_a_missing_colour(self):
+        from donor_ism_blend import display
         root="model/map/0900/003/"
         path=root+"model03.ism2"
         mesh=root+"model05.ism2"
@@ -52,6 +100,7 @@ class IsmMaterialTests(unittest.TestCase):
             xyz=np.column_stack([np.tile(quad,(2,1)),np.repeat([-z,z],6)])
             return dict(parts={slot:np.arange(12).reshape(4,3)},vertices=xyz,
                         normals=np.repeat([[0,0,1],[0,0,-1]],6,axis=0),
+                        uv=np.tile(quad,(2,1))/[4,2],
                         diffuseSamplers={slot:[leaf]})
         rear=panels("m09_screen","screen.dds",3.)
         front=panels("m09_display_03","m09_display_03_c.dds",2.95)
@@ -68,9 +117,31 @@ class IsmMaterialTests(unittest.TestCase):
         target,=inspect()
         self.assertEqual((target["archive"],target["index"],target["path"],target["role"]),
                          ("mine",2,image,"overlay"))
+        raw=dict(meshes=[{"parts":[]}],textures={},missingDiffuse=1,textureIssues=[{"reason":"missing"}])
+        def render(data):
+            return display(data,4,rear,{}, {},None,path)
+        preview=render(raw)
+        original,overlay=preview["meshes"]
+        self.assertIs(original,raw["meshes"][0])
+        self.assertEqual((len(raw["meshes"]),len(raw["textures"])),(1,0))
+        self.assertEqual(preview["missingDiffuse"],1)
+        self.assertEqual(preview["textureIssues"],raw["textureIssues"])
+        part,=overlay["parts"]
+        self.assertEqual(part["sourceMaps"],[target])
+        self.assertTrue(preview["textures"][part["texture"]])
+        ids=np.frombuffer(base64.b64decode(part["indices"]),"<i4").reshape(-1,3)
+        for key,source,width in [("positions","vertices",3),("normals","normals",3),("uv","uv",2)]:
+            array=np.frombuffer(base64.b64decode(overlay[key]),"<f4").reshape(-1,width)
+            np.testing.assert_array_equal(array[ids],front[source].astype("<f4").reshape(-1,3,width))
+        self.assertIs(render(preview),preview)
         for z in (3.,3.02,2.4):
             front=panels("m09_display_03","m09_display_03_c.dds",z)
             self.assertFalse(inspect())
+            self.assertIs(render(raw),raw)
+        front=panels("m09_display_03","m09_display_03_c.dds",2.95)
+        front["uv"][:]=np.nan
+        self.assertEqual(inspect(),[target])
+        self.assertIs(render(raw),raw)
         front=panels("m09_display_03","other.dds",2.95)
         self.assertFalse(inspect())
         front=panels("m09_display_03","m09_display_03_c.dds",2.95)

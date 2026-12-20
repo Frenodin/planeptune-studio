@@ -1,4 +1,4 @@
-"""Display-only experiments for ISM2 two-sampler terrain.
+"""Display-only ISM2 terrain blending and adjacent screen panels.
 
 The authoritative model, source links, GLB and material IDs are untouched.
 A renderer can interpolate the returned weights per pixel. The grouped
@@ -115,6 +115,21 @@ def groups(raw,game,view,bindings,images,read,*,steps=8):
 
 def display(result,game,view,bindings,images,read,path):
     """Derive WPF preview draws without replacing the source model or its IDs."""
+    if (game==4 and path=="model/map/0900/003/model03.ism2" and
+            len(result.get("meshes",()))==1 and "_adjacentDisplay" in view):
+        # The foreground lives in model05 and has its own UVs. Keep it
+        # selectable and leave model03's missing-map diagnostic intact.
+        from donor_model import pack
+        layer,pixels,target=view["_adjacentDisplay"]
+        token="m09_display_03"
+        textures=result["textures"]
+        if token in textures or len(textures)>=256:return result
+        packed=pack([("",layer,dict.fromkeys(layer["parts"],token))],{token:pixels})
+        mesh,=packed["meshes"]
+        part,=mesh["parts"]
+        image=packed["textures"][part["texture"]]
+        part.update(texture=token,sourceMaps=[target])
+        return dict(result,meshes=[result["meshes"][0],mesh],textures={**textures,token:image})
     if ("/map/" not in path or len(result.get("meshes",()))!=1 or
             not any(len(v)==2 for v in view.get("diffuseSamplers",{}).values())):
         return result

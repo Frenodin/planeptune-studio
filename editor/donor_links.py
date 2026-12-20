@@ -13,6 +13,9 @@ def slots(view):
 def read(root, cli, game, archive, name, index):
     from donor_model import ism_layout
     from rebirth_build import open_donor
+    if game in (1,2,3,4,5,15,16,17) and "@model/" in name:
+        from donor_cl3_children import slots as indexed_slots
+        return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)
     if game in (6,7,18,19) and not name.startswith("unity/"):
         from donor_unity_prefab import slots as indexed_slots
         return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)

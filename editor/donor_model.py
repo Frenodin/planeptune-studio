@@ -94,6 +94,11 @@ def ism_layout(source,archive,name,index,*,preview=False):
 
 
 def ism(source,archive,name,index,*,variant=None,override=None,display_blend=False):
+    if "@model/" in name:
+        if variant is not None or override is not None:
+            raise ValueError("Embedded ISM2 material override")
+        from donor_cl3_children import model
+        return model(source,archive,name,index)
     from donor_ism_materials import resolve
     view,paths,read,path,folder=ism_layout(source,archive,name,index,preview=True)
     bindings,images,issues,links=resolve(source,archive,name,index,view,paths,read,path,folder,variant,override)

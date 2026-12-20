@@ -43,15 +43,8 @@ def effect(raw, game, name, level, info, layer=0):
 
 
 def indexed(source,archive,name,index,level,info,layer):
-    from donor_model import ism_source
-    from donor_cl3 import directory
-    path,_,key=name.rpartition("@image/")
-    require(path.split("#")[0].lower().endswith(".cl3") and key.isdecimal() and len(key)<=5,
-            "CL3 texture record")
-    raw=ism_source(source,archive,path,index)[0]
-    entries,_=directory(raw,source.game)
-    require(0<=int(key)<len(entries),"CL3 texture index")
-    m=entries[int(key)]
-    require(m.name.lower().endswith((".tid",".dds",".bmp",".png",".jpg",".jpeg"))
+    from donor_cl3_children import IMAGES, select
+    _,_,raw,_,_,m=select(source,archive,name,index,"@image/")
+    require(m.name.lower().endswith(IMAGES)
             and 0<m.length<=96<<20,"CL3 image")
     return effect(raw[m.offset:m.offset+m.length],source.game,m.name,level,info,layer)

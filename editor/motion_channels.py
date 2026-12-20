@@ -96,6 +96,10 @@ def read(root,cli,game,archive,name,index,member=None):
         source=open_donor(dict(game=game,folder=root),Path(cli).parent)
         return inspect(source,archive,name,index,member)
     check(game in (1,2,3,4,5,15,16,17),"game")
+    if "@model/" in name:
+        from donor_cl3_children import describe as inspect
+        source=open_donor(dict(game=game,folder=root),Path(cli).parent)
+        return inspect(source,archive,name,index,member)
     check(PATH.fullmatch(name.lower().split("#")[0]),"motion path")
     source=open_donor(dict(game=game,folder=root),Path(cli).parent)
     return describe(ism_source(source,archive,name,index)[0],member)
