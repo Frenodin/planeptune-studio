@@ -423,6 +423,12 @@
       "after": 1,
       "ru": "Движение 103 Юни из Re;Birth2. Внизу видны шкала времени, скорость и кнопки шага.",
       "en": "Uni’s Re;Birth2 motion 103 with the timeline, playback speed and frame controls."
+    },
+    {
+      "src": "rebirth3-lip-timeline",
+      "after": 5,
+      "ru": "В Re;Birth3 график начинается с кадра 73. Вертикальная линия показывает выбранный отсчёт, под графиком видна исходная метка A.",
+      "en": "The Re;Birth3 clip starts at frame 73. The vertical line marks the selected sample. Its original label A appears below the chart."
     }
   ],
   "import-links": [

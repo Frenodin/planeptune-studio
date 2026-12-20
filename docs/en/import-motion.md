@@ -39,3 +39,22 @@ For a single field clip, keep the desired form and motion selected and click **T
 After export and package activation, `Ctrl+M` plays the controlled hero’s assigned motion on the field when controls are available and no battle or event is running. For a clip with a trajectory, the wizard’s **In place** option affects displacement. SvS handles movement in combat. Use [combat assignments](import-combat.md) for attacks or several moves.
 
 The internal `.svsanim` clip is checked before export. Limits include 2–3,600 frames, up to 61 seconds and up to 4 MiB including expression images. If extra facial poses push the clip over the size limit, the result can use six states.
+
+## Inspect lip sync frame by frame
+
+In a build from `main`, open **Import from other games** and select Re;Birth1. Find `voice/battle/lip/00010101.lip` and click **View data**. The first six of its 55 rows describe the file. The remaining 49 are mouth samples. You can inspect them without the voice recording.
+
+1. Return to the entry and click **Motion tracks**. Select **Label SLT**. The first value is 1. The source row below the chart shows the timecode `00:00:00` and the label `SLT`.
+2. Click **Play** or click a point on the chart. Switch to **Label A** to find frames marked with that vowel. A high step indicates that the selected label is active. A low step means a different label is active. The height of the step does not measure loudness.
+3. Expand **Keys and control points** to see the time in seconds and the value for each sample. The original timecode gives minutes, seconds and the frame within that second. All tested files use 60 frames per second.
+
+The viewer lists 13 tracks. Six show the labels `A`, `I`, `U`, `E`, `O` and `SLT`. Three show the original codes `C`, `V` and `S`. The last four preserve the original numeric fields. You can read the timing without playing speech or animating a face. Check the language and archive when looking for a voice line in the [media library](import-media.md). The name in a LIP header may differ from the filename.
+
+### Why durations differ
+
+- In Re;Birth3, open `voice/event/lip/51230029.lip`. The first sample has timecode `00:01:13`, frame 73 when counting from zero. The chart shows all 276 recorded frames. The file `voice_en/event/lip/90210017.lip` contains a single sample.
+- In VII, the header of `voice_en/chara/lip/000522703.lip` indicates six frames. The file contains eight rows of labels. The viewer shows all eight and explains the difference.
+- In Virtual Stars, open `002/a15be242-78f0f4ac.txt#106`. This archived TXT file contains 94 frames of lip sync data. For regular subtitle TXT files, click **View data**.
+- In VIIR, open `052/FACIAL/aca18ae9-78f0f4ac.lip#6319`. It contains eight frames. The adjacent `.envelope` file holds a separate 120 Hz voice envelope.
+
+We checked 195,967 files from Re;Birth1–3, VII, Sega Hard Girls, Virtual Stars, mk2, Victory, ReVerse and VIIR. The data had one extra frame in 7,519 files and two in 27,679 files.
