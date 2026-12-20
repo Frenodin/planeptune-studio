@@ -192,6 +192,9 @@ namespace Svs.ModManager {
             public int objects {get;set;}
             public long size {get;set;}
             public object[][] clips {get;set;}
+            public object[][] extra {get;set;}
+            public Dictionary<string,string> labels {get;set;}
+            public bool video {get;set;}
             public Dictionary<string,string> waves {get;set;}
             public double seconds {get;set;}
         }
@@ -627,7 +630,7 @@ namespace Svs.ModManager {
                     L("Обычная форма · HDD от прототипа SvS","Base form · SvS prototype HDD");
                 if(sourceRows!=null){
                     rows=sourceRows;sourceRows=null;scope.IsEnabled=true;
-                    B("Banks").Content=title.SelectedIndex<5?L("Звуковые банки","Sound banks"):L("Звук и видео","Audio and video");
+                    B("Banks").Content=L("Звук и видео","Audio and video");
                 }
                 if(choosingClip)return;
                 scope.IsEnabled=title.SelectedIndex<11;
@@ -713,7 +716,7 @@ namespace Svs.ModManager {
                 if(row!=null)try{Clipboard.SetText(row.Id);info.Text=L("Скопировано  ","Copied  ")+row.Id;}
                 catch(System.Runtime.InteropServices.ExternalException ex){info.Text=ex.Message;}
             };
-            B("Banks").Content=title.SelectedIndex<5?L("Звуковые банки","Sound banks"):L("Звук и видео","Audio and video");
+            B("Banks").Content=L("Звук и видео","Audio and video");
             B("Banks").ToolTip=L("Озвучка, музыка и видео из игры","Game voices, music and movies");
             B("Banks").Click+=async delegate{
                 StopStream();
@@ -725,9 +728,9 @@ namespace Svs.ModManager {
                         info.Text=L("Чтение каталога медиа…","Reading media index…");
                         var clips=await Transfer(Path.Combine(scripts,"donor_media.py"),
                             new[]{SourcePath(g),cli,g.ToString(),"@banks","-", "0","-","-1"});
-                        var sounds=clips.clips.Select(c=>{
+                        var sounds=clips.clips.Concat(clips.extra??new object[0][]).Select(c=>{
                             string key=c[0].ToString(),i=c[1].ToString(),name=Path.GetFileNameWithoutExtension(key);
-                            if(g>5){
+                            if(g>5 || c.Length==5){
                                 string role=c[4].ToString();
                                 return new Row{Archive=key,Index=i,Name=c[3].ToString(),Id=apps[g-1]+"/"+key+"#"+i,
                                     StoredIsSize=true,Bytes=c[2].ToString(),Stored=c[2].ToString(),
@@ -743,12 +746,17 @@ namespace Svs.ModManager {
                                 Kind=Group.Audio,Role=music?L("Музыка","Music"):voice?L("Озвучка","Voice"):se?L("Звуковые эффекты","Sound effects"):L("Звук","Audio"),Icon="\uE8D6"};
                         }).ToArray();
                         if(sounds.Length==0)throw new InvalidDataException(L("Медиа не найдены.","No media found."));
-                        foreach(var clip in sounds)clip.SubjectGroup=clip.Kind;
+                        foreach(var clip in sounds){
+                            clip.SubjectGroup=clip.Kind;
+                            string caption;
+                            if(clips.labels!=null && clips.labels.TryGetValue(clip.Archive+"#"+clip.Index,out caption))
+                                clip.ModelSearch=clip.ModelLabel=caption;
+                        }
                         sourceRows=rows;rows=sounds;
                         B("Banks").Content=L("Все файлы","All files");
                     }else{
                         rows=sourceRows;sourceRows=null;
-                        B("Banks").Content=title.SelectedIndex<5?L("Звуковые банки","Sound banks"):L("Звук и видео","Audio and video");
+                        B("Banks").Content=L("Звук и видео","Audio and video");
                     }
                     scope.IsEnabled=sourceRows==null && g<12;
                     MediaChanged();
@@ -1373,7 +1381,7 @@ namespace Svs.ModManager {
             scope.IsEnabled=game<11;
             if(game>=11)scope.SelectedIndex=0;
             B("Banks").Visibility=Visibility.Visible;
-            B("Banks").Content=title.SelectedIndex<5?L("Звуковые банки","Sound banks"):L("Звук и видео","Audio and video");
+            B("Banks").Content=L("Звук и видео","Audio and video");
             var picker=E<ComboBox>("Person");
             query.Text=browserTarget.Query;
             picker.ItemsSource=null;picker.IsEnabled=false;

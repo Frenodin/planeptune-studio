@@ -4,10 +4,10 @@ use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 use std::ffi::OsString;
 use std::fs::File;
-use std::io::{self, Read, Seek, SeekFrom};
+use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::path::Path;
 
-pub const USAGE: &str = "svs-mod-manager dw-pack list|index|verify ARCHIVE.pac\nsvs-mod-manager dw-pack entry|read ARCHIVE.pac INDEX\nsvs-mod-manager dw-pack read-many ARCHIVE.pac TABLE_SHA256 INDEX,INDEX,...\nsvs-mod-manager dw-pack cpk INDEX.cpk";
+pub const USAGE: &str = "svs-mod-manager dw-pack list|index|verify ARCHIVE.pac\nsvs-mod-manager dw-pack entry|read ARCHIVE.pac INDEX\nsvs-mod-manager dw-pack read-many|cl3-index ARCHIVE.pac TABLE_SHA256 INDEX,INDEX,...\nsvs-mod-manager dw-pack stream ARCHIVE.pac TABLE_SHA256 INDEX\nsvs-mod-manager dw-pack cpk INDEX.cpk";
 const HEADER: usize = 20;
 const ROW: usize = 288;
 const CHUNK: u32 = 131072;
@@ -281,9 +281,27 @@ fn decoded(input: &mut impl Read, entry: &Entry) -> io::Result<Vec<u8>> {
     if entry.declared > 256 * 1024 * 1024 {
         return Err(io::Error::other("resource exceeds 256 MiB"));
     }
+    let mut result = Vec::with_capacity(entry.declared as usize);
+    decode_into(input, entry, &mut result)?;
+    if !result.is_empty() {
+        let signature: &[u8] = match entry.name.to_ascii_lowercase().rsplit('.').next() {
+            Some("ism2") => b"ISM2",
+            Some("tid") => b"TID",
+            Some("cl3") => b"CL3",
+            Some("cpk") => b"DW_PACK\0",
+            _ => b"",
+        };
+        if !result.starts_with(signature) {
+            return Err(io::Error::other("unexpected decoded signature"));
+        }
+    }
+    Ok(result)
+}
+
+fn decode_into(input: &mut impl Read, entry: &Entry, dest: &mut impl Write) -> io::Result<()> {
     let mut reader = input.take(u64::from(entry.stored));
     let (sizes, _) = chunk_table(&mut reader, entry)?;
-    let mut result = vec![0; entry.declared as usize];
+    let mut remaining = entry.declared as usize;
     let workers = if sizes.len() < 24 {
         1
     } else {
@@ -292,12 +310,11 @@ fn decoded(input: &mut impl Read, entry: &Entry) -> io::Result<Vec<u8>> {
             .min(4)
     };
     let mut scratch = Vec::new();
-    // Bound extra compressed data to 32 blocks, even for a 256 MiB asset.
-    for (batch, output) in sizes
-        .chunks(32 * 12)
-        .zip(result.chunks_mut(32 * CHUNK as usize))
-    {
+    let mut output = Vec::new();
+    // At most 4 MiB of decoded video and 8 MiB of source blocks per batch.
+    for batch in sizes.chunks(32 * 12) {
         let count = batch.len() / 12;
+        output.resize(remaining.min(count * CHUNK as usize), 0);
         let mut offsets = vec![0usize];
         for row in batch.chunks_exact(12) {
             let size = word(row, 4) as usize;
@@ -316,38 +333,95 @@ fn decoded(input: &mut impl Read, entry: &Entry) -> io::Result<Vec<u8>> {
             Ok(())
         };
         if workers == 1 || count == 1 {
-            decode(0, output)?;
-            continue;
+            decode(0, &mut output)?;
+        } else {
+            let width = count.div_ceil(workers);
+            std::thread::scope(|scope| -> io::Result<()> {
+                let mut jobs = Vec::new();
+                for (index, part) in output.chunks_mut(width * CHUNK as usize).enumerate() {
+                    jobs.push(scope.spawn(move || decode(index * width, part)));
+                }
+                for job in jobs {
+                    job.join()
+                        .map_err(|_| io::Error::other("DW_PACK worker"))??;
+                }
+                Ok(())
+            })?;
         }
-        let width = count.div_ceil(workers);
-        std::thread::scope(|scope| -> io::Result<()> {
-            let mut jobs = Vec::new();
-            for (index, part) in output.chunks_mut(width * CHUNK as usize).enumerate() {
-                jobs.push(scope.spawn(move || decode(index * width, part)));
-            }
-            for job in jobs {
-                job.join()
-                    .map_err(|_| io::Error::other("DW_PACK worker"))??;
-            }
-            Ok(())
-        })?;
+        dest.write_all(&output)?;
+        remaining -= output.len();
     }
-    if result.len() != entry.declared as usize || reader.limit() != 0 {
+    if remaining != 0 || reader.limit() != 0 {
         return Err(io::Error::other("decoded size mismatch"));
     }
-    if !result.is_empty() {
-        let signature: &[u8] = match entry.name.to_ascii_lowercase().rsplit('.').next() {
-            Some("ism2") => b"ISM2",
-            Some("tid") => b"TID",
-            Some("cl3") => b"CL3",
-            Some("cpk") => b"DW_PACK\0",
-            _ => b"",
-        };
-        if !result.starts_with(signature) {
-            return Err(io::Error::other("unexpected decoded signature"));
+    Ok(())
+}
+
+fn stream_movie(input: &mut impl Read, entry: &Entry, dest: &mut impl Write) -> io::Result<()> {
+    // The longest PC VII ending is 479,643,425 bytes.
+    if !entry.name.to_ascii_lowercase().ends_with(".usm")
+        || !(16..=512 << 20).contains(&entry.declared)
+    {
+        return Err(io::Error::other("expected a movie up to 512 MiB"));
+    }
+    decode_into(input, entry, dest)
+}
+
+// Fetch the directory of a CL3 collection without expanding its textures or
+// audio. Its size follows from the first block and may cross block boundaries.
+fn cl3_directory_size(header: &[u8], declared: u32) -> io::Result<usize> {
+    if header.len() < 144
+        || !matches!(&header[..4], b"CL3L" | b"CL3B")
+        || !header[64..].starts_with(b"FILE_COLLECTION\0")
+    {
+        return Err(io::Error::other("expected CL3 directory"));
+    }
+    let field = |at: usize| {
+        let value = word(header, at);
+        if header[3] == b'B' {
+            value.swap_bytes()
+        } else {
+            value
+        }
+    };
+    let count = field(96);
+    let start = field(104);
+    if !(1..=16384).contains(&count)
+        || !(144..=4096).contains(&start)
+        || start > declared
+        || field(100) > declared - start
+        || count * 560 > field(100)
+    {
+        return Err(io::Error::other("CL3 directory extent"));
+    }
+    Ok((start + count * 560) as usize)
+}
+
+fn cl3_prefix(input: &mut impl Read, entry: &Entry) -> io::Result<Vec<u8>> {
+    let mut reader = input.take(u64::from(entry.stored));
+    let (sizes, _) = chunk_table(&mut reader, entry)?;
+    let mut scratch = Vec::new();
+    let mut prefix = Vec::new();
+    let mut length = 0;
+    for row in sizes.chunks_exact(12) {
+        let n = word(row, 4) as usize;
+        if n > 2 * CHUNK as usize {
+            return Err(io::Error::other("oversized compressed block"));
+        }
+        scratch.resize(n, 0);
+        reader.read_exact(&mut scratch)?;
+        let start = prefix.len();
+        prefix.resize(start + word(row, 0) as usize, 0);
+        decode_block(&scratch, &mut prefix[start..])?;
+        if start == 0 {
+            length = cl3_directory_size(&prefix, entry.declared)?;
+        }
+        if prefix.len() >= length {
+            prefix.truncate(length);
+            return Ok(prefix);
         }
     }
-    Ok(result)
+    Err(io::Error::other("truncated CL3 directory"))
 }
 
 fn cpk(file: &mut File, bytes: u64) -> Result<Vec<u8>, String> {
@@ -424,6 +498,7 @@ fn batch(
     dir: &Directory,
     digest: &str,
     selection: &str,
+    directories: bool,
     mut emit: impl FnMut(&[u8]) -> Result<(), String>,
 ) -> Result<(), String> {
     if dir.header_and_table_sha256 != digest {
@@ -437,7 +512,12 @@ fn batch(
             .ok()
             .and_then(|i| dir.entries.get(i))
             .ok_or("invalid batch index")?;
-        bytes += u64::from(entry.declared);
+        if directories && !entry.name.to_ascii_lowercase().ends_with(".cl3") {
+            return Err("expected CL3 batch".into());
+        }
+        if !directories {
+            bytes += u64::from(entry.declared);
+        }
         if rows.len() >= 2048 || bytes > 64 << 20 {
             return Err("DW_PACK batch exceeds limit".into());
         }
@@ -446,8 +526,19 @@ fn batch(
     for entry in rows {
         file.seek(SeekFrom::Start(entry.offset))
             .map_err(|e| e.to_string())?;
-        let data = decoded(file, entry)
-            .map_err(|e| format!("#{} {}: {e}", entry.index, entry.name))?;
+        let data = if directories {
+            cl3_prefix(file, entry)
+        } else {
+            decoded(file, entry)
+        }
+        .map_err(|e| format!("#{} {}: {e}", entry.index, entry.name))?;
+        if directories {
+            bytes += (4 + data.len()) as u64;
+            if bytes > 64 << 20 {
+                return Err("DW_PACK directory batch exceeds limit".into());
+            }
+            emit(&(data.len() as u32).to_le_bytes())?;
+        }
         emit(&data)?;
     }
     Ok(())
@@ -465,7 +556,7 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
     } else {
         None
     };
-    let many = if action == "read-many" {
+    let many = if action == "read-many" || action == "cl3-index" || action == "stream" {
         Some((args.next().ok_or(USAGE)?, args.next().ok_or(USAGE)?))
     } else {
         None
@@ -473,7 +564,17 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
     if args.next().is_some()
         || !matches!(
             action.to_str(),
-            Some("read" | "read-many" | "cpk" | "index" | "list" | "verify" | "entry")
+            Some(
+                "read"
+                    | "read-many"
+                    | "cl3-index"
+                    | "stream"
+                    | "cpk"
+                    | "index"
+                    | "list"
+                    | "verify"
+                    | "entry"
+            )
         )
     {
         return Err(USAGE.into());
@@ -488,11 +589,29 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
     }
     let mut dir = directory(&mut file, meta.len())?;
     if let Some((digest, selection)) = many {
+        if action == "stream" {
+            if dir.header_and_table_sha256 != digest.to_str().ok_or(USAGE)? {
+                return Err("DW_PACK directory changed".into());
+            }
+            let entry = selection
+                .to_str()
+                .and_then(|v| v.parse::<usize>().ok())
+                .and_then(|i| dir.entries.get(i))
+                .ok_or("invalid movie index")?;
+            if io::IsTerminal::is_terminal(&io::stdout()) {
+                return Err("binary DW_PACK output requires a pipe".into());
+            }
+            file.seek(SeekFrom::Start(entry.offset))
+                .map_err(|e| e.to_string())?;
+            return stream_movie(&mut file, entry, &mut io::stdout().lock())
+                .map_err(|e| format!("#{} {}: {e}", entry.index, entry.name));
+        }
         return batch(
             &mut file,
             &dir,
             digest.to_str().ok_or(USAGE)?,
             selection.to_str().ok_or(USAGE)?,
+            action == "cl3-index",
             send,
         );
     }
@@ -541,6 +660,53 @@ mod tests {
     }
     const DATA: usize = HEADER + ROW * 2;
     #[test]
+    fn movie_stream_checks_chunks_and_partial_last_batch() {
+        let mut dir = parse(&sample()).unwrap();
+        let entry = &mut dir.entries[0];
+        let mut bytes = vec![0u8; 16 + 33 * 12];
+        for (i, n) in [0x1234, 33, CHUNK, 16 + 33 * 12].into_iter().enumerate() {
+            put(&mut bytes, 4 * i, n);
+        }
+        for i in 0..33 {
+            let pos = 16 + i * 12;
+            put(&mut bytes, pos, if i < 32 { CHUNK } else { 23 });
+            put(&mut bytes, pos + 4, 2);
+            put(&mut bytes, pos + 8, i as u32 * 2);
+            bytes.extend_from_slice(&[0x20, 0x80]);
+        }
+        entry.stored = bytes.len() as u32;
+        entry.declared = 32 * CHUNK + 23;
+        let mut target = Vec::new();
+        assert!(stream_movie(&mut &bytes[..], entry, &mut target).is_err());
+        entry.name = "movie.usm".into();
+        stream_movie(&mut &bytes[..], entry, &mut target).unwrap();
+        assert_eq!(target.len(), entry.declared as usize);
+        assert!(target.iter().all(|v| *v == b'A'));
+        assert_eq!(target, decoded(&mut &bytes[..], entry).unwrap());
+        assert!(stream_movie(&mut &bytes[..bytes.len() - 1], entry, &mut io::sink()).is_err());
+        entry.declared = (512 << 20) + 1;
+        assert!(stream_movie(&mut &bytes[..], entry, &mut io::sink()).is_err());
+        assert!(decoded(&mut &bytes[..], entry).is_err());
+    }
+
+    #[test]
+    fn collection_prefix_can_cross_a_block() {
+        let mut head = vec![0; 224];
+        head[..4].copy_from_slice(b"CL3L");
+        head[64..79].copy_from_slice(b"FILE_COLLECTION");
+        put(&mut head, 96, 260);
+        put(&mut head, 100, 150000);
+        put(&mut head, 104, 224);
+        assert_eq!(cl3_directory_size(&head, 150224).unwrap(), 224 + 260 * 560);
+        assert!(cl3_directory_size(&head, 150223).is_err());
+        assert!(cl3_directory_size(&head[..64], 150224).is_err());
+        put(&mut head, 96, u32::MAX);
+        assert!(cl3_directory_size(&head, 150224).is_err());
+        put(&mut head, 96, 260);
+        put(&mut head, 104, u32::MAX);
+        assert!(cl3_directory_size(&head, 150224).is_err());
+    }
+    #[test]
     fn bounded_huffman() {
         let mut out = [0; 5];
         decode_block(&[0x20, 0x80], &mut out).unwrap();
@@ -584,16 +750,17 @@ mod tests {
         let mut file = io::Cursor::new(&b);
         let digest = &dir.header_and_table_sha256;
         let mut parts = Vec::new();
-        batch(&mut file, &dir, digest, "1,0,1", |part| {
+        batch(&mut file, &dir, digest, "1,0,1", false, |part| {
             parts.push(part.to_vec());
             Ok(())
         })
         .unwrap();
         assert_eq!(parts, vec![vec![], expected, vec![]]);
         for bad in ["", "0,", "0,2", "-1", &"1,".repeat(2049)] {
-            assert!(batch(&mut file, &dir, digest, bad, |_| panic!()).is_err());
+            assert!(batch(&mut file, &dir, digest, bad, false, |_| panic!()).is_err());
         }
-        assert!(batch(&mut file, &dir, "stale", "0", |_| panic!()).is_err());
+        assert!(batch(&mut file, &dir, "stale", "0", false, |_| panic!()).is_err());
+        assert!(batch(&mut file, &dir, digest, "0", true, |_| panic!()).is_err());
     }
     #[test]
     fn list_reads_only_table() {

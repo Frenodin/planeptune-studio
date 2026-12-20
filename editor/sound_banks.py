@@ -9,6 +9,15 @@ def table(blob):
     if not blob:
         return []
     payload = blob[:8]+bytes(2)+blob[10:]
+    # Some single-row ACF / ACB Header revisions count fewer bytes in the
+    # stride than the fields actually occupy. The string table immediately
+    # follows the true row. Accept only the observed layouts.
+    if len(payload)>=32 and payload.startswith(b"@UTF"):
+        size,start,strings,binary,title,cols,stride,count=struct.unpack_from(">5IHHI",payload,4)
+        if (count==1 and strings-start<65536 and (cols,strings-start-stride) in ((64,8),(96,24))
+                and 24+5*cols<=start<strings<=binary<=size<=len(payload)-8
+                and strings+title+7<=binary and payload.startswith(b"Header\0",8+strings+title)):
+            payload=payload[:26]+struct.pack(">H",strings-start)+payload[28:]
     try:
         return utf(payload)
     except UnicodeDecodeError:
@@ -17,19 +26,20 @@ def table(blob):
         return utf(payload, encoding="cp932")
 
 
-def names(bank):
+def names(bank,*,streaming=False):
     result={}
     waves=table(bank.get("WaveformTable"))
     cues=table(bank.get("CueTable"))
     tracks=table(bank.get("TrackTable"))
     sequences=table(bank.get("SequenceTable"))
-    events=table(bank.get("TrackEventTable"))
+    events=table(bank.get("TrackEventTable") or bank.get("CommandTable"))
     synth=table(bank.get("SynthTable"))
     def resolve(kind,i,depth=0):
         if depth>8:return
         if kind==1:
             w=waves[i]
-            yield w.get("MemoryAwbId",w.get("Id",-1))
+            code=w.get("StreamAwbId" if streaming else "MemoryAwbId",w.get("Id",-1))
+            if code not in (-1,65535):yield code
         if kind==2:
             for ref,n in struct.iter_unpack(">HH",synth[i]["ReferenceItems"]):
                 yield from resolve(ref,n,depth+1)
@@ -79,11 +89,13 @@ def waves(raw):
             result[ident]=(" · ".join(dict.fromkeys(ids.get(ident,[]))) or f"AWB #{ident}",awb[offset:end])
             offset=(end+align-1)//align*align
         return result
-    if not awb.startswith(b"AFS2"):raise ValueError(tr("Нет встроенных звуков.","No embedded sound."))
+    if len(awb)<16 or not awb.startswith(b"AFS2"):raise ValueError(tr("Нет встроенных звуков.","No embedded sound."))
     width,id_width=awb[5],awb[6]
     count,align=struct.unpack_from("<IH",awb,8)
     if not 0<count<65536 or not align or width not in (2,4,8) or id_width not in (2,4):raise ValueError("AWB")
     offset=16+count*id_width
+    table_end=offset+(count+1)*width
+    if table_end>len(awb):raise ValueError("AWB table")
     def number(at,size):return int.from_bytes(awb[at:at+size],"little")
     ids=names(bank)
     result={}
@@ -92,7 +104,7 @@ def waves(raw):
         begin=number(offset+i*width,width)
         begin=(begin+align-1)//align*align
         end=number(offset+(i+1)*width,width)
-        if not begin<end<=len(awb) or ident in result:raise ValueError("AWB offset")
+        if not table_end<=begin<end<=len(awb) or ident in result:raise ValueError("AWB offset")
         result[ident]=(" · ".join(dict.fromkeys(ids.get(ident,[]))) or f"AWB #{ident}",awb[begin:end])
     return result
 

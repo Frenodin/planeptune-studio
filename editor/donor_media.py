@@ -28,8 +28,8 @@ def bank(path):
             yield duration>>4,fmt,start+off,n,seek,seeklen,count
 
 
-def xwb(path,i):
-    samples,fmt,pos,n,seek,seeklen,count=next(row for j,row in enumerate(bank(path)) if j==i)
+def xwb(path,i,record=None):
+    samples,fmt,pos,n,seek,seeklen,count=record if record is not None else next(row for j,row in enumerate(bank(path)) if j==i)
     codec,ch,rate,align,bits=fmt&3,(fmt>>2)&7,(fmt>>5)&0x3ffff,(fmt>>23)&255,fmt>>31
     if not 0<n<=128*1024**2 or ch not in (1,2) or not 8000<=rate<=96000 or samples>rate*1800:raise ValueError("XWB track")
     buf=b"WAVE"
@@ -77,6 +77,25 @@ def tracks(root,game):
             yield [key,i,n,round(samples/rate,2),(fmt>>2)&7,rate]
 
 
+def adx_input(data):
+    """Keep the declared ADX samples and omit a standalone CRI end record.
+
+    The stereo streams in a few ACBs have a single 18-byte end marker after
+    the last pair of blocks. Demuxers otherwise treat that marker as a
+    truncated stereo frame. Never strip bytes from a partial data block.
+    """
+    if len(data)<24 or data[:2]!=b"\x80\x00":
+        return data,[]
+    h,codec,block,bits,ch,rate,count=read(">H4BII",data,2)
+    if not ((codec,block,bits)==(3,18,4) and ch in (1,2) and 8000<=rate<=96000
+            and count and h>=20 and data[h-2:h+4]==b"(c)CRI"):
+        return data,[]
+    end=h+4+((count+31)//32)*block*ch
+    if len(data)==end+18 and data[end:]==b"\x80\x01\x00\x0e"+bytes(14):
+        data=data[:end]
+    return data,["-af",f"atrim=end_sample={count}"] if len(data)==end and count%32 else []
+
+
 def export(data,dir,label,video=False):
     dir.mkdir(parents=True,exist_ok=True)
     tag=hashlib.sha256(data).hexdigest()[:16]
@@ -95,7 +114,8 @@ def export(data,dir,label,video=False):
         else:
             kind="hca" if data.startswith(b"HCA") else "xwma" if data[8:12]==b"XWMA" else (
                 "wav" if data.startswith(b"RIFF") else "ogg" if data.startswith(b"OggS") else "mp3" if data.startswith((b"ID3",b"\xff\xfb",b"\xff\xf3")) else "adx")
-            ffmpeg(["-f",kind,"-i","pipe:0","-map","0:a:0","-c:a","pcm_s16le","-ar","48000",str(path)],data)
+            payload,filters=adx_input(data) if kind=="adx" else (data,[])
+            ffmpeg(["-f",kind,"-i","pipe:0","-map","0:a:0",*filters,"-c:a","pcm_s16le","-ar","48000",str(path)],payload)
             with wave.open(str(path),"rb") as w:
                 if not w.getnframes() or w.getsampwidth()!=2:raise ValueError("PCM")
         path.replace(dest)
@@ -106,7 +126,7 @@ def export(data,dir,label,video=False):
     return dict(path=str(dest),size=dest.stat().st_size)
 
 
-def transfer(root,cli,game,archive,name,index,dest,track):
+def original(root,cli,game,archive,name,index,dest,track):
     from rebirth import Install,APP_IDS
     root=root.resolve(strict=True)
     if game>5:
@@ -114,16 +134,34 @@ def transfer(root,cli,game,archive,name,index,dest,track):
         return other(root,cli,game,archive,name,index,dest,track)
     if not 1<=game<=5 or (root/"Steam_appid.txt").read_text(encoding="utf-8-sig").strip()!=APP_IDS[game-1]:
         raise ValueError("AppID")
-    if archive=="@banks":return dict(clips=list(tracks(root,game)))
+    if archive=="@banks":
+        from donor_embedded_media import pac_entries
+        from donor_sound_names import labels
+        rows=list(tracks(root,game))
+        return dict(clips=rows,labels=labels(root,rows),extra=[r.record() for r in pac_entries(Install(cli,root))])
     label=APP_IDS[game-1]+"-"+Path(name).stem+"-"+str(index)
     if archive.lower().endswith(".xwb"):
         raw=xwb(dict(banks(root,game))[archive],index)
         label=APP_IDS[game-1]+"-"+Path(archive).stem+"-"+str(index)
+    elif game==4 and archive.lower().endswith(".mp3"):
+        folder=(root/"DeluxeSet"/"Soundtrack").resolve(strict=True)
+        path=(root/archive).resolve(strict=True)
+        if not (folder.is_relative_to(root) and path.is_relative_to(folder) and path.name==name and index==0
+                and path.relative_to(root).as_posix()==archive and 0<path.stat().st_size<=128<<20):
+            raise ValueError("Soundtrack ID")
+        raw=path.read_bytes()
     else:
+        from donor_embedded_media import BASE,selected
         source=Install(cli,root)
-        row=source.choose(name,archive)
-        if row.index!=index or row.size>512*1024**2:raise ValueError("ID / 512 MB")
-        raw=source.read(row)
+        if index>=BASE:
+            raw=selected(source,archive,name,index)
+        else:
+            row=source.choose(name,archive)
+            if row.index!=index or row.size>512*1024**2:raise ValueError("ID / 512 MB")
+            if row.name.lower().endswith(".usm"):
+                from donor_movie import pac_movie
+                return pac_movie(source,row,dest,label)
+            raw=source.read(row)
         ext=Path(name).suffix.lower()
         if ext==".acb":
             from sound_banks import waves
@@ -133,8 +171,17 @@ def transfer(root,cli,game,archive,name,index,dest,track):
             label+="-"+str(track)
         elif ext in (".usm",".mp4",".wmv",".bik",".bk2"):
             return export(raw,dest,label,True)
-        elif ext not in (".hca",".adx",".wav",".ogg"):raise ValueError(ext)
+        elif ext not in (".hca",".adx",".wav",".ogg",".mp3"):raise ValueError(ext)
     return export(raw,dest,label)
+
+
+def transfer(root,cli,game,archive,name,index,dest,track):
+    from donor_movie import prepare
+    if track!=-1 and Path(name).suffix.lower() in (".usm",".mp4",".pam",".movie",".wmv",".sfd",".bik",".bk2"):
+        with tempfile.TemporaryDirectory() as tmp:
+            data=original(root,cli,game,archive,name,index,Path(tmp),-1)
+            return prepare(root,Path(data["path"]),dest,track)
+    return original(root,cli,game,archive,name,index,dest,track)
 
 
 @contextlib.contextmanager
@@ -153,7 +200,7 @@ def bink_source(path):
         yield c.c_void_p(address),0x04000000
 
 
-def bink_movie(root,path,movie,cancel=None):
+def bink_movie(root,path,movie,cancel=None,*,audio=0):
     """Use only verified local 64-bit decoders. Never ship one with Studio."""
     import ctypes as c
     from studio_media import media_tool
@@ -185,10 +232,10 @@ def bink_movie(root,path,movie,cancel=None):
     api.BinkCopyToBuffer.argtypes=[handle,handle,c.c_int32,u,u,u,u]
     api.BinkCopyToBuffer.restype=None
     with bink_source(path) as source:
-        return decode_frames(api,source,path,movie,cancel,tool,width,height,num,den,count)
+        return decode_frames(api,source,path,movie,cancel,tool,width,height,num,den,count,audio)
 
 
-def decode_frames(api,source,path,movie,cancel,tool,width,height,num,den,count):
+def decode_frames(api,source,path,movie,cancel,tool,width,height,num,den,count,audio):
     import ctypes as c
     import subprocess
     import time
@@ -200,7 +247,8 @@ def decode_frames(api,source,path,movie,cancel,tool,width,height,num,den,count):
         frame=c.create_string_buffer(width*height*4)
         args=[tool,"-nostdin","-y","-hide_banner","-loglevel","error","-f","rawvideo",
               "-pix_fmt","bgr0","-s",f"{width}x{height}","-r",f"{num}/{den}","-i","pipe:0",
-              "-protocol_whitelist","file","-f","bink","-i",str(path),"-map","0:v:0","-map","1:a:0?",
+              "-protocol_whitelist","file","-f","bink","-i",str(path),"-map","0:v:0",
+              *(["-map",f"1:a:{audio}"] if audio>=0 else []),
               *video_options(movie)]
         with tempfile.TemporaryFile() as errors,subprocess.Popen(args,stdin=subprocess.PIPE,
                 stderr=errors,stdout=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW) as proc:
@@ -233,7 +281,7 @@ def video_options(movie):
 
 def preview(root,cli,game,archive,name,index,dest,track,cancel=None):
     """Prepare a single playable file. The caller owns dest for the player's lifetime."""
-    result=transfer(root,cli,game,archive,name,index,dest,track)
+    result=original(root,cli,game,archive,name,index,dest,track)
     if cancel is not None and cancel.is_set():raise InterruptedError("Preview cancelled")
     if "waves" in result:
         if not result["waves"]:raise ValueError("ACB · 0")
@@ -252,14 +300,8 @@ def preview(root,cli,game,archive,name,index,dest,track,cancel=None):
     if path.suffix==".wav":
         with wave.open(str(path),"rb") as w:
             return dict(path=str(path),seconds=w.getnframes()/w.getframerate())
-    movie=dest/"preview.mp4"
-    options=["-protocol_whitelist","file","-fflags","+genpts"]
-    if ext==".usm":options+=["-f","usm"]
-    if ext==".bk2":
-        seconds=bink_movie(root,path,movie,cancel)
-        return dict(path=str(movie),video=True,seconds=seconds)
-    else:ffmpeg([*options,"-i",str(path),"-map","0:v:0","-map","0:a:0?",*video_options(movie)],cancel=cancel)
-    return dict(path=str(movie),video=True)
+    from donor_movie import prepare
+    return prepare(root,path,dest,track,cancel)
 
 
 if __name__=="__main__":

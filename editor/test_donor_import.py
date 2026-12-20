@@ -79,7 +79,7 @@ class ImportTests(unittest.TestCase):
     def test_preview_bank(self):
         from donor_media import preview
         from unittest.mock import patch
-        with tempfile.TemporaryDirectory() as tmp,patch("donor_media.transfer") as transfer:
+        with tempfile.TemporaryDirectory() as tmp,patch("donor_media.original") as transfer:
             args=(Path(tmp),None,2,"test.pac","voice.acb",3,Path(tmp))
             transfer.return_value={"waves":{"42":"A"}}
             self.assertEqual(preview(*args,-1),transfer.return_value)

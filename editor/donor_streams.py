@@ -30,9 +30,21 @@ class Entry:
     def record(self):
         ext=Path(self.name).suffix.lower()
         tag=(self.archive+"/"+self.name).lower()
-        kind="video" if ext in MOVIES else "music" if any(k in tag for k in ("bgm","jingle","ost/","soundtrack")) else (
-            "voice" if any(k in tag for k in ("voice","chara","event","adv.","adven.","battle","radio","skit")) or
-            re.search(r"/[ng]\d+(en)?\.(wwb|acb)",tag) else "audio")
+        # A battle or event folder also holds effects. Keep explicit sound
+        # effects out of the voice filter even under those folders.
+        if ext in MOVIES:
+            kind="video"
+        elif any(k in tag for k in ("bgm","jingle","ost/","soundtrack")):
+            kind="music"
+        elif (self.archive.lower()=="se" or any(k in tag for k in (
+                "/se/","/event/effect/","/battle/parts/","/battle/trans","/event/sound/",
+                "/event_sound_","/event_adv_sound_","/skill/","_se.acb"))):
+            kind="audio"
+        elif (any(k in tag for k in ("voice","chara","event","adv.","adven.","battle","radio","skit"))
+                or re.search(r"/[ng]\d+(en)?\.(wwb|acb)",tag)):
+            kind="voice"
+        else:
+            kind="audio"
         return [self.archive,self.index,self.size,self.name,kind]
 
 
@@ -86,8 +98,15 @@ def entries(s,root,g,only=None):
         return
     if g in range(14,18):
         for k in s.archives:
-            if k.lower() in ("movie","sound","game","game2") and (only is None or k==only):
+            if k.lower() in ("movie","sound","game","game2","system") and (only is None or k==only):
                 yield from from_disc(s,k)
+        if g in (14,15,16) and only in (None,"ICON1.PAM"):
+            path=(s.root/"ICON1.PAM").resolve()
+            if path.is_file() and path.is_relative_to(s.root):
+                yield Entry("ICON1.PAM","ICON1.PAM",0,path.stat().st_size,path)
+        if only is None:
+            from donor_embedded_media import disc_entries
+            yield from disc_entries(s)
         return
     if g==18 and not s.loose:
         for k,(lo,size) in sorted(s.files.items(),key=lambda x:x[1][0]):
@@ -106,11 +125,14 @@ def entries(s,root,g,only=None):
                         else:
                             tail=b""
                             begin=pos
-                        end=s.keys[bisect.bisect_left(s.keys,pos+n)]
+                        end=switch_end(s,pos+n)
                         cache=tail+s.read(f,pos+len(tail),end-pos-len(tail))
                     return cache[pos-begin:pos-begin+n]
                 rows=list(cpk(part,size))
             for i,name,offset,n in rows:yield Entry(k,name,i,n,None,lo+offset,"switch")
+        if only is None:
+            from donor_switch_media import entries as bundle_entries
+            yield from bundle_entries(s)
         return
     if g==21:root=s.root
     search=root/"finalizedWin64" if g==21 else root
@@ -133,7 +155,7 @@ def entries(s,root,g,only=None):
             for i,(samples,fmt,pos,n,*_) in enumerate(bank(p)):
                 rate=(fmt>>5)&0x3ffff
                 if rate and n:yield Entry(k,f"{p.stem} #{i} · {samples/rate:.2f} s",i,n,p,pos,"xwb")
-        elif ext==".pck" and g==11 and p.stem.lower() in ("bgm","voice","voicedlc","se"):
+        elif ext==".pck" and g==11 and p.stem.lower() in ("bgm","voice","voicedlc","se","sedlc"):
             from noire import directory
             with p.open("rb") as f:
                 for i,name,pos,n,z in directory(f,size):
@@ -147,13 +169,31 @@ def entries(s,root,g,only=None):
     if g==21:
         from viir_media import entries as embedded
         yield from embedded(s,only)
+    if g==12 and only is None:
+        from donor_embedded_media import virtual_entries
+        yield from virtual_entries(s)
+    if g in (18,19) and only is None:
+        from donor_switch_media import entries as bundle_entries
+        yield from bundle_entries(s)
     if g in (6,7) and (only is None or only=="Unity"):
         for i,k in enumerate(sorted(s.ids)):
             if k.lower().endswith(".acb.bytes"):yield Entry("Unity",k,i,0,None,0,"unity")
 
 
+def switch_end(s,pos):
+    # Zstandard is forward-only. A compressed block is decoded as a unit.
+    # Uncompressed spans can contain entire movies and permit exact boundaries.
+    j=bisect.bisect_left(s.keys,pos)
+    if s.keys[j]==pos or not s.blocks[j-1][2]:return pos
+    return s.keys[j]
+
+
 def blocks(s,r):
-    if r.method in ("rpg","viir"):
+    if r.method in ("embedded","switch-acb"):
+        if r.method=="embedded":from donor_embedded_media import selected
+        else:from donor_switch_media import selected
+        yield selected(s,r.archive,r.name,r.index)
+    elif r.method in ("rpg","viir"):
         if r.method=="rpg":from super_rpg import audio
         else:from viir_media import audio
         yield audio(s,r)
@@ -174,7 +214,7 @@ def blocks(s,r):
             while j<r.size:
                 count=min(8<<20,r.size-j)
                 if r.path is None and j+count<r.size:
-                    end=s.keys[bisect.bisect_left(s.keys,r.offset+j+count)]
+                    end=switch_end(s,r.offset+j+count)
                     count=min(end-r.offset-j,r.size-j)
                 b=s.read(f,r.offset+j,count) if r.path is None else f.read(count)
                 check(len(b)==count,"Media truncated")
@@ -206,23 +246,34 @@ def transfer(root,cli,g,archive,name,index,dest,track):
     from rebirth_build import open_donor
     check(g in range(6,22),"Source")
     source=open_donor(dict(game=g,folder=root),cli.parent)
-    if archive=="@banks":return dict(clips=[r.record() for r in entries(source,root,g)])
+    if archive=="@banks":
+        from donor_sound_names import labels
+        rows=[r.record() for r in entries(source,root,g)]
+        return dict(clips=rows,labels=labels(source.root if g==21 else root,rows))
     return extract(source,root,g,archive,name,index,dest,track)
 
 
 def extract(source,root,g,archive,name,index,dest,track):
     from donor_media import export
     from sound_banks import waves
-    rows=entries(source,root,g,archive)
-    try:r=next((x for x in rows if x.index==index and x.name==name),None)
-    finally:rows.close()
-    check(r is not None and index>=0,"Media ID")
+    from donor_embedded_media import BASE
     ext=Path(name).suffix.lower()
     label=f"game{g}-"+re.sub("[^A-Za-z0-9_-]+","-",Path(name).stem)[-52:]+"-"+str(index)
-    if ext in MOVIES:return movie(source,r,dest,label,ext)
-    check(r.size<=LIMIT,"Audio >128 MiB")
-    data=b"".join(blocks(source,r))
-    if ext==".acb" or r.method=="unity":
+    if (g==12 or 14<=g<=17) and index>=BASE:
+        from donor_embedded_media import selected
+        data=selected(source,archive,name,index)
+    elif g in (18,19) and archive.endswith(".bundle"):
+        from donor_switch_media import selected
+        data=selected(source,archive,name,index)
+    else:
+        rows=entries(source,root,g,archive)
+        try:r=next((x for x in rows if x.index==index and x.name==name),None)
+        finally:rows.close()
+        check(r is not None and index>=0,"Media ID")
+        if ext in MOVIES:return movie(source,r,dest,label,ext)
+        check(r.size<=LIMIT,"Audio >128 MiB")
+        data=b"".join(blocks(source,r))
+    if ext==".acb" or g in (6,7) and archive=="Unity":
         items=waves(data)
         check(items,"ACB")
         if track<0:return dict(waves={str(k):v[0] for k,v in items.items()})

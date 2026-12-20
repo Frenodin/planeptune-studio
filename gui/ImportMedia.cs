@@ -127,6 +127,23 @@ namespace Svs.ModManager {
             SetPlaying(true);
         }
 
+        static Dictionary<string,string> TrackChoices(Imported media){
+            if(!media.video)return media.waves.ToDictionary(k=>k.Key,k=>"#"+k.Key+"   "+k.Value);
+            var choices=new Dictionary<string,string>{{"-1",L("Оригинал · основная дорожка","Original · default audio")}};
+            if(media.waves.Count==0){
+                choices["-1"]=L("Оригинал · без звука","Original · no audio");
+                return choices;
+            }
+            foreach(var pair in media.waves)choices.Add(pair.Key,L("Видео · ","Video · ")+pair.Value);
+            choices.Add("-3",L("Видео без звука","Video without audio"));
+            foreach(var pair in media.waves){
+                int channel;
+                if(Int32.TryParse(pair.Key,out channel) && channel>=0 && channel<64)
+                    choices.Add((channel+65536).ToString(),L("Только звук · ","Audio only · ")+pair.Value);
+            }
+            return choices;
+        }
+
         async void StartStream(){
             var row=list.SelectedItem as Row;
             if(row==null || streamRequest!=null)return;
@@ -138,7 +155,7 @@ namespace Svs.ModManager {
                 StreamStatus.Text=L("Подготовка…","Preparing…");
                 try{
                     int g=title.SelectedIndex+1;
-                    string[] args={SourcePath(g),cli,g.ToString(),row.Archive,row.Name,row.Index,"--preview",Tracks.SelectedValue as string??"-1"};
+                    string[] args={SourcePath(g),cli,g.ToString(),row.Archive,row.Name,row.Index,"--preview",Tracks.SelectedValue as string??(row.Kind==Group.Video?"-2":"-1")};
                     await streamGate.WaitAsync(token);
                     try{
                         for(int pass=0;pass<2;pass++){
@@ -161,10 +178,10 @@ namespace Svs.ModManager {
                                             await Task.Run(()=>proc.WaitForExit());
                                             return;
                                         }
-                                        if(pass!=0 || media.waves.Count==0)throw new InvalidDataException("ACB");
+                                        if(pass!=0 || (!media.video && media.waves.Count==0))throw new InvalidDataException("Media tracks");
                                         settingTracks=true;
                                         try{
-                                            Tracks.ItemsSource=media.waves.ToDictionary(k=>k.Key,k=>"#"+k.Key+"   "+k.Value);
+                                            Tracks.ItemsSource=TrackChoices(media);
                                             Tracks.SelectedIndex=0;
                                             Tracks.Visibility=Visibility.Visible;
                                             args[7]=(string)Tracks.SelectedValue;

@@ -14,6 +14,7 @@ IMPORT_MODULES = (
     "donor_cl3", "donor_gbin", "donor_ps3_tables", "donor_stcm", "motion_channels",
     "donor_structured", "donor_unity_data", "donor_cri_data", "donor_ue_data",
     "donor_legacy_data", "donor_legacy_image", "donor_action_data",
+    "donor_embedded_media", "donor_movie", "donor_switch_media", "donor_sound_names",
     "donor_ninja_data", "donor_ninja_tables", "donor_ninja_ui", "donor_ninja_aux",
     "donor_noire_data", "donor_noire_db", "donor_noire_script",
     "console_tid", "donor_ism_materials", "donor_ism_blend", "donor_cl3_image",
