@@ -50,7 +50,7 @@ def _paths(table,key):
             if path and path!=key:yield path
 
 
-def _textures(source,arc,key,model):
+def _textures(source,arc,key,model,cache=None):
     table=source.table(arc)
     archive=source.archives[arc].name
     def read(path,group):
@@ -63,7 +63,12 @@ def _textures(source,arc,key,model):
     # 16x16 placeholders in a mesh frequently have full versions in Tex*.PSSG.
     result={}
     for path in _paths(table,key):
-        for ident,item in read(path,tree(source.read(arc,path))["TEXTURE"]):
+        key_tex=("library",arc,path)
+        if cache is not None and key_tex in cache:library=cache[key_tex]
+        else:
+            library=tree(source.read(arc,path))["TEXTURE"]
+            if cache is not None:cache[key_tex]=library
+        for ident,item in read(path,library):
             result.setdefault(ident,item)
     for ident,item in read(key,model["TEXTURE"]):
         if (re.search(r"_[cbs]1$",ident) and ident[:-1] in result and item[1][1]["width"]==16):
@@ -151,7 +156,7 @@ def _constants(model):
                 break
 
 
-def scene(source,archive,name,index,render,*,asset=None):
+def scene(source,archive,name,index,render,*,asset=None,world=False,cache=None):
     from donor_legacy_image import pssg
     from donor_model import pack
     arc,key,model=asset if asset is not None else _asset(source,archive,name)
@@ -162,10 +167,10 @@ def scene(source,archive,name,index,render,*,asset=None):
     check(blocks and streams,"PSSG indices only")
     collision=key.lower().endswith("/collision.pssg")
     colours=dict(_constants(model))
-    textures={} if collision else _textures(source,arc,key,model)
+    textures={} if collision else _textures(source,arc,key,model,cache)
     objects,images,slots,references=[],{},[],[]
     for root in model["ROOTNODE"]:
-        for tag,desc,world in _walk(root,np.eye(4)):
+        for tag,desc,matrix in _walk(root,np.eye(4)):
             stream=streams[desc["indices"].removeprefix("#")]
             shader=desc["shader"].removeprefix("#")
             names=shaders.get(shader,[])
@@ -187,15 +192,21 @@ def scene(source,archive,name,index,render,*,asset=None):
             label=shader
             if refs:
                 label=refs[0]["path"]
-                if label not in images:images[label]=png(pssg(textures[refs[0]["original"].lower()][1]))
+                if label not in images:
+                    refkey=("png",arc,label)
+                    if cache is not None and refkey in cache:images[label]=cache[refkey]
+                    else:
+                        images[label]=png(pssg(textures[refs[0]["original"].lower()][1]))
+                        if cache is not None:cache[refkey]=images[label]
             elif not names and shader in colours and not collision:
                 if label not in images:images[label]=png(Image.new("RGB",(2,2),colours[shader]))
             elif collision:
                 if label not in images:images[label]=png(Image.new("RGB",(2,2),_colour(shader)))
-            view=_geometry(blocks,stream,world,tag=="MODIFIERNETWORKINSTANCE")
+            view=_geometry(blocks,stream,matrix,tag=="MODIFIERNETWORKINSTANCE")
             objects.append((desc["id"],view,{"main":label}))
             references.append((shader,refs))
     if not render:return slots
+    if world:return objects,images
     result=pack(objects,images)
     for mesh,(shader,refs) in zip(result["meshes"],references):
         mesh["parts"][0].update(sourcePart=shader,sourceMaps=refs)

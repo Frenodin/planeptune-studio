@@ -53,7 +53,7 @@ namespace Svs.ModManager {
             if(game==11)return row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
-            if(game==14 && path.EndsWith(".pssg"))return true;
+            if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg")))return true;
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
             if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|nodes|anm|lip|envelope|itom)$");

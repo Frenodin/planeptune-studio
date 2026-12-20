@@ -27,11 +27,8 @@ def location(source,asset):
     if source.game==12:
         from virtual_world import cells
         return cells(source,asset)
-    if source.game in (8,9,10,11):
+    if source.game in (8,9,10,11,14):
         from donor_legacy_world import cells
-        return cells(source,asset)
-    if source.game==14:
-        from classic_world import cells
         return cells(source,asset)
     if source.game in (6,7,18,19):
         from unity_world import cells

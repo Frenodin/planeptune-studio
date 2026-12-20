@@ -90,6 +90,9 @@ def read(root, cli, game, archive, name, index):
             r"FieldModelInfo\.bin|Mission/MissionInfo\.bin|Game/(?:PlacementObject\.bin|FieldBarrier\.cat/0#\d+))",name)):
         from donor_legacy_world import data_rows
         lines=data_rows(source,archive,name,index)
+    elif game==14 and re.fullmatch(r"3D/(?:Battle|Dungeon)/\d{4}/Edit/\d{2}/(?:(?:Init|Edit)3D\.h|main\.stcm2)#\d+",name):
+        from donor_legacy_world import data_rows
+        lines=data_rows(source,archive,name,index)
     elif (game==14 and name.lower().split("#")[0].endswith(".pssg") or
           game==11 and name.lower().split("#")[0].endswith(".anm")):
         from donor_legacy_model import data_rows

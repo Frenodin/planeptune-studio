@@ -1212,7 +1212,6 @@ namespace Svs.ModManager {
 
                         selectedGame==13?(row.UeKind=="World"?@"\.umap#\d+$":null):
                         selectedGame==12?@"^(?:001|008|009|055|056)/MODEL/MAP/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl)#\d+$":
-                        selectedGame==14?@"^3D/Dungeon/\d{4}/\d{4}/(?:Model\d+|Collision)\.PSSG(?:#\d+)?$":
                         selectedGame==18?@"/(?:high|low)_map_\d{4}_\d{3}_finalizescene_scenes_all\.bundle(?:#\d+)?$":
                         selectedGame==20?@"^(?:levels/\d{3}/[^/]+\.unity|data/scenes/\d{3}/[^/]+\.asset)$":
                         selectedGame==21?@"^0(?:57|58|61|62)/MODEL(?:_L)?/(?:MAP|ROOM)/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl[x]?)#\d+$":
