@@ -1,4 +1,5 @@
 """Import one local XACT, CRI or movie asset, keeping the source installation read-only."""
+import contextlib
 import hashlib
 import json
 from pathlib import Path
@@ -136,11 +137,25 @@ def transfer(root,cli,game,archive,name,index,dest,track):
     return export(raw,dest,label)
 
 
+@contextlib.contextmanager
+def bink_source(path):
+    """Keep the original file mapped for the decoder's lifetime on Unicode paths."""
+    import ctypes as c
+    import mmap
+    text=str(path)
+    if text.isascii() and len(text)<240:
+        yield c.cast(c.c_char_p(text.encode("ascii")),c.c_void_p),0
+        return
+    # BinkOpen takes a narrow filename or an address with BINKFROMMEMORY.
+    # A private mapping keeps the input read-only without a second file on disk.
+    with path.open("rb") as file, mmap.mmap(file.fileno(),0,access=mmap.ACCESS_COPY) as mapping:
+        address=c.addressof(c.c_ubyte.from_buffer(mapping))
+        yield c.c_void_p(address),0x04000000
+
+
 def bink_movie(root,path,movie,cancel=None):
     """Use only verified local 64-bit decoders. Never ship one with Studio."""
     import ctypes as c
-    import subprocess
-    import time
     from studio_media import media_tool
     tool=media_tool("ffmpeg")
     base=root.resolve()
@@ -162,14 +177,23 @@ def bink_movie(root,path,movie,cancel=None):
     api=c.WinDLL(str(library),winmode=0x800)
     handle=c.c_void_p
     u=c.c_uint32
-    api.BinkOpen.argtypes=[c.c_char_p,u]
+    api.BinkOpen.argtypes=[handle,u]
     api.BinkOpen.restype=handle
     for func in (api.BinkDoFrame,api.BinkNextFrame,api.BinkClose):
         func.argtypes=[handle]
         func.restype=None
     api.BinkCopyToBuffer.argtypes=[handle,handle,c.c_int32,u,u,u,u]
     api.BinkCopyToBuffer.restype=None
-    decoder=api.BinkOpen(str(path).encode("mbcs","strict"),0)
+    with bink_source(path) as source:
+        return decode_frames(api,source,path,movie,cancel,tool,width,height,num,den,count)
+
+
+def decode_frames(api,source,path,movie,cancel,tool,width,height,num,den,count):
+    import ctypes as c
+    import subprocess
+    import time
+    u=c.c_uint32
+    decoder=api.BinkOpen(*source)
     if not decoder:raise ValueError("BinkOpen")
     try:
         if list((u*3).from_address(decoder))!=[width,height,count]:raise ValueError("Bink dimensions")

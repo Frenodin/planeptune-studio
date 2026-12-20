@@ -15,6 +15,20 @@ from unlimited_switch import Unlimited,palette
 
 
 class ImportTests(unittest.TestCase):
+    def test_bink_source_accepts_non_ansi_paths(self):
+        import ctypes
+        from donor_media import bink_source
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"Клип 音.bk2"
+            path.write_bytes(b"KB2j\x00\x01")
+            with bink_source(path) as (address,flags):
+                self.assertEqual(flags,0x04000000)
+                self.assertEqual(ctypes.string_at(address,6),path.read_bytes())
+            self.assertEqual(path.read_bytes(),b"KB2j\x00\x01")
+        with bink_source(Path("cutscene.bk2")) as (address,flags):
+            self.assertEqual(flags,0)
+            self.assertEqual(ctypes.string_at(address),b"cutscene.bk2")
+
     def test_texture_stream_bgra_and_last_chunk(self):
         import json
         from donor_image import write_level
