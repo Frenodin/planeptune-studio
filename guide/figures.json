@@ -359,6 +359,18 @@
       "after": 1,
       "ru": "Юни из Re;Birth2. Панель справа позволяет рассматривать части модели отдельно.",
       "en": "Uni from Re;Birth2. The right panel lets you isolate parts of her model."
+    },
+    {
+      "src": "rb2-fungus-reward",
+      "after": 5,
+      "ru": "В квесте №7 цель ссылается на таблицу противников, а награда ведёт к предмету №1826.",
+      "en": "Quest 7 points to the enemy table for its objective and to item 1826 for its reward."
+    },
+    {
+      "src": "rb2-motion-tracks",
+      "after": 6,
+      "ru": "Движение 001. График показывает значения выбранного канала на протяжении клипа.",
+      "en": "Motion 001. The graph follows the selected channel through the clip."
     }
   ],
   "import-vii": [

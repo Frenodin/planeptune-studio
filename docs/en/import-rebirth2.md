@@ -32,3 +32,23 @@ Open [Select character…](import-heroes.md). The tested edition lists 22 profil
 |---|---|
 | Base + HDD | `#1` Neptune, `#3` Noire, `#4` Blanc, `#5` Vert, `#6` Nepgear, `#8` Uni, `#9` Rom, `#10` Ram |
 | Base | `#11` IF, `#12` Compa, `#13` Falcom, `#15` Cyberconnect2, `#16` Broccoli, `#17` MarvelousAQL, `#18` Tekken, `#19` Histoire, `#20` Red, `#21` Cave, `#22` 5pb., `#23` Kei Jinguji, `#24` Mina Nishizawa, `#25` Chika Hakozaki |
+
+## Trace quest 7 from the enemy to the reward
+
+Use a build from `main` to inspect the condition and reward in the source tables. Start with **All categories** and choose **Base game** if the scope filter is available.
+
+1. Search for `351710/data/SYSTEM00000.pac#50`. Confirm that the row points to `database/stquest.gbin`. Click **View data**. This table has 183 records.
+2. Type `#7` in the search box inside the table. The remaining quest is **For Her Sake**. It asks you to defeat three **Fungus** enemies (ID 111) and awards one **Lucky Band** (ID 1826).
+3. Click **→ database/stcharamonster.gbin** above the fields. Open the enemy table and search for `#111`. Confirm that the name is Fungus.
+4. Return to the file catalog. Search for `351710/data/SYSTEM00000.pac#45` and open `database/stitem.gbin`. Look up `#1826` among the 2,174 entries. The Lucky Band description tells you which stat the item increases.
+
+If you see 50 where you expected quest 7, check which search box you used. The file inside an archive and the record inside a table have separate IDs. Both tables open read-only. To build your own quest for Sisters VS Sisters, select the target game’s enemy and reward in the [quest editor](story-quests.md).
+
+## Inspect a motion in a CL3 archive
+
+1. Search the file catalog for `model/chara/005/motion/001.cl3`. Select entry 1277 in `data/GAME200000.pac` and click **Motion tracks**. This command is available in builds from `main`.
+2. Check the header. The clip has 99 tracks and 495 channels. It runs at 30 fps for about 5.33 seconds. One track can carry several channels, including rotation around each axis.
+3. Select a channel whose value changes. Click **Play**, then **Pause** and drag the slider. Expand **Keys and control points** to match the original values to the graph.
+4. Compare this clip with `model/chara/353/motion/002.cl3`. That motion has one track, five channels and lasts just 0.083 seconds at 24 fps. Dragging the slider makes it easier to inspect the short clip.
+
+The script `event/script/0001/main.cl3` has the same extension. Click **View data**. You should see 1,484 commands and two global records. Searching for `#1551` returns 263 uses of that opcode. For an example with spoken lines, open `event/script/0004/main.cl3` and filter by **Dialogue**. This scene has 56 lines. Opening the file never runs the script.
