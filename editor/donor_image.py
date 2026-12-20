@@ -166,8 +166,13 @@ def material_maps(source, archive, path, refs=()):
 def level_image(source,game,archive,name,index,level,layer=0):
     meta={}
     if (game<=5 or game in (15,16,17)) and "@image/" in name:
-        from donor_cl3_image import indexed
-        img=indexed(source,archive,name,index,level,meta,layer)
+        parent=name.rpartition("@image/")[0]
+        if parent.lower().endswith(".ti") or parent.partition("#")[0].lower().endswith(".ti"):
+            from donor_battle_parts import image
+            img=image(source,archive,name,index,level,meta,layer)
+        else:
+            from donor_cl3_image import indexed
+            img=indexed(source,archive,name,index,level,meta,layer)
     elif game>5 or is_font(game,name) or is_portrait(game,name) or (game==4 and name.lower().endswith(".mpd")):
         img=indexed_image(source,game,archive,name,index,level,meta,layer)
     elif game==4 and ".cl3#" in name and not layer:

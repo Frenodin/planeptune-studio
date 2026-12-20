@@ -94,6 +94,11 @@ def ism_layout(source,archive,name,index,*,preview=False):
 
 
 def ism(source,archive,name,index,*,variant=None,override=None,display_blend=False):
+    if name.partition("#")[0].lower().endswith(".mgp2") or name.endswith(".mgp2"):
+        if variant is not None or override is not None:
+            raise ValueError("MGP2 material override")
+        from donor_battle_parts import model
+        return model(source,archive,name,index)
     if "@model/" in name:
         if variant is not None or override is not None:
             raise ValueError("Embedded ISM2 material override")

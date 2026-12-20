@@ -32,6 +32,12 @@ namespace Svs.ModManager {
                 kind=="CMS_UNUSED"?L("Параметры без слоя","Unassigned presets"):
                 kind=="CMS_FACES"?L("Треугольники","Triangles"):
                 kind=="CMS_XYZ"?L("Вершины","Vertices"):
+                kind=="MGP2_MODEL"?L("Геометрия эффекта","Effect geometry"):
+                kind=="MGP2_SURFACE"?L("Поверхность","Surface"):kind=="MGP2_POLYGON"?L("Полигон","Polygon"):
+                kind=="MGP2_POINT"?L("Вершина","Vertex"):kind=="CW_CLIP"?L("Фрагмент","Clip"):
+                kind=="CWD_DATA"?L("Эффект CWD","CWD effect"):kind=="TI_DATA"?L("Атлас TI","TI atlas"):
+                kind=="TI_SPRITE"?L("Спрайт","Sprite"):kind=="TI_REGION"?L("Область","Region"):
+                kind=="CW_KEY"?L("Ключ эффекта","Effect key"):kind=="CW_OBJECT"?L("Объект эффекта","Effect object"):
                 kind=="ISM2_MODEL"?L("Модель ISM2","ISM2 model"):
                 kind=="ISM2_MOTION"?L("Движение ISM2","ISM2 motion"):
                 kind=="NINJA_TMO"?L("Клип TMO2","TMO2 clip"):
@@ -86,6 +92,8 @@ namespace Svs.ModManager {
             if(row==null || sourceRows!=null)return false;
             if(row.NodesOnly || row.Picture && KeyPath(row).EndsWith(".ffu"))return true;
             string path=KeyPath(row);
+            if((game==2 || game==4 || game==17) && (path.EndsWith(".mgp2") || path.EndsWith(".ti") || path.EndsWith(".cwd")) ||
+                game==3 && path.EndsWith(".ssa.bak") || game==2 && path=="sce_sys/param.sfo.backup")return true;
             if(UnityGame(game) && path.EndsWith(".cpk"))return true;
             if((game<=5 || game>=14 && game<=17 || game==11) &&
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:mpb|ma|ssa|amb)$"))return true;
@@ -141,10 +149,25 @@ namespace Svs.ModManager {
             var row=list.SelectedItem as Row;
             if(!CanReadData(row))return;
             timer.Stop();
+            ShowSourceData(w,row,0);
+        }
+
+        // A CL3 member uses its parent's archive and index. No filename in the
+        // original effect may redirect the viewer to a different source.
+        static string EffectAddress(string root,DataLine item){
+            if(item==null || !root.Split('#')[0].EndsWith(".cl3",StringComparison.OrdinalIgnoreCase))return null;
+            if(item.kind=="MGP2_MODEL")return root+"@model/"+item.key+".mgp2";
+            if(item.kind=="CWD_DATA" || item.kind=="TI_DATA")return root+"@data/"+item.key+(item.kind=="TI_DATA"?".ti":".cwd");
+            if(item.link==null || !item.link.StartsWith(root+"@",StringComparison.Ordinal))return null;
+            string suffix=item.link.Substring(root.Length);
+            return System.Text.RegularExpressions.Regex.IsMatch(suffix,@"^@(?:image/[0-9]+(?:\.[0-9]+)?|model/[0-9]+(?:\.[0-9]+)?\.mgp2|data/[0-9]+(?:\.[0-9]+)?\.(?:ti|cwd))$")?item.link:null;
+        }
+
+        void ShowSourceData(Window owner,Row row,int depth){
             Window dialog;
             using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("ImportData.xaml"))
                 dialog=(Window)XamlReader.Load(stream);
-            dialog.Owner=w;dialog.MaxWidth=SystemParameters.WorkArea.Width;dialog.MaxHeight=SystemParameters.WorkArea.Height;
+            dialog.Owner=owner;dialog.MaxWidth=SystemParameters.WorkArea.Width;dialog.MaxHeight=SystemParameters.WorkArea.Height;
             bool unityData=title.SelectedIndex==18 && row.NodesOnly;
             dialog.Title=(row.NodesOnly?row.Role:L("Чтение данных","Data viewer"))+" · "+row.Name;
             ((TextBlock)dialog.FindName("DataHeading")).Text=dialog.Title;
@@ -158,6 +181,20 @@ namespace Svs.ModManager {
             body.VerticalContentAlignment=VerticalAlignment.Top;
             var caption=(TextBlock)dialog.FindName("DataTitle");
             var link=(Button)dialog.FindName("DataLink");
+            var geometry=(Button)dialog.FindName("DataGeometry");
+            geometry.Content=L("Вершины и материалы","Vertices and materials");
+            string root=row.Name.Split('@')[0];
+            string member=null;
+            Action<string> openEffect=path=>{
+                try{
+                    var child=new Row{Name=path,Archive=row.Archive,Index=row.Index,Dlc=row.Dlc,Id=row.Id};
+                    if(path.StartsWith(root+"@model/",StringComparison.Ordinal)){
+                        child.Kind=Group.Models;
+                        OpenIndexedModel(dialog,title.SelectedIndex+1,child);
+                    }else if(depth<3 && path!=row.Name)ShowSourceData(dialog,child,depth+1);
+                }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
+            };
+            geometry.Click+=delegate{if(member!=null)openEffect(member.Replace("@model/","@data/"));};
             var cols=((GridView)entries.View).Columns;
             cols[1].Header=L("Тип","Type");cols[2].Header=L("Смещение","Offset");cols[3].Header=L("Текст","Text");
             if(KeyPath(row).EndsWith(".ttf"))((Label)dialog.FindName("DataHint")).Content=L("Символ, U+0041 или #ID","Character, U+0041 or #ID");
@@ -180,12 +217,13 @@ namespace Svs.ModManager {
                 game==11 && r.kind=="EXI_MODEL" || game==10 && r.kind=="CAT_MODEL" || (game==12 || game==21) && r.kind=="CMS_GROUP" || isVariant(r));
             Func<DataLine,bool> isMip=r=>r!=null && (game==12 || game==21) && r.kind=="SSKK_MIP";
             Func<DataLine,bool> isFxImage=r=>r!=null && (game==8 || game==9) && r.kind=="BR_IMAGE";
-            Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || isFxImage(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
+            Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || isFxImage(r) || r!=null && r.kind=="TI_SPRITE" || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
                 KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
             Action<DataLine> showTexture=r=>{
-                if(!isTexture(r))return;
+                if(!isTexture(r) && (member==null || !member.Contains("@image/")))return;
                 var map=new TexturePreview.Map{path=isGlyph(r) || isMip(r)?row.Name:
+                    member!=null && member.StartsWith(root+"@image/",StringComparison.Ordinal) && r.kind!="TI_SPRITE"?member:
                     isFxImage(r)?row.Name+"@texture/"+r.key+".dds":row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:0,
                     initialLevel=isMip(r)?Int32.Parse(r.key):0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
                 try{
@@ -196,9 +234,14 @@ namespace Svs.ModManager {
             entries.SelectionChanged+=delegate{
                 var item=entries.SelectedItem as DataLine;
                 target=null;
-                if(item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item) && !innerModel(item)){
+                member=(game<=5 || game>=15 && game<=17)?EffectAddress(root,item):null;
+                bool mesh=member!=null && member.Contains("@model/");
+                bool image=member!=null && member.Contains("@image/");
+                if(member==row.Name || depth>=3 && !mesh && !image)member=null;
+                geometry.Visibility=mesh && depth<3?Visibility.Visible:Visibility.Collapsed;
+                if(member==null && item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item) && !innerModel(item)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
-                    bool numbered=(game==8 || game==9 || game==10 || game==11 || game==12 || game==14 || game==21) && item.link.IndexOf('#')>=0;
+                    bool numbered=(game==8 || game==9 || game==10 || game==11 || game==12 || game==14 || game==17 || game==21) && item.link.IndexOf('#')>=0;
                     var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
                         KeyPath(r)==targetKey && (r.Archive==row.Archive || !r.Dlc))
                         .OrderByDescending(r=>r.Archive==row.Archive).Take(2).ToArray();
@@ -206,8 +249,9 @@ namespace Svs.ModManager {
                         target=matches[0];
                 }
                 bool motion=item!=null && (game==10 && item.kind=="NINJA_TMO" || game==14 && item.kind=="MHF_EVENT" && target!=null);
-                link.Visibility=motion || target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
-                link.Content=motion?L("Открыть дорожки","Open tracks"):
+                link.Visibility=member!=null || motion || target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
+                link.Content=mesh?L("Открыть 3D","Open 3D"):image?L("Открыть изображение","Open image"):
+                    member!=null?L("Открыть данные","Open data"):motion?L("Открыть дорожки","Open tracks"):
                     item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
                     isRegistry(item)?L("Открыть в реестре","Open in registry"):
                     innerModel(item)?(item.kind=="PS3_MOTION" || item.kind=="ISM2_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
@@ -215,7 +259,7 @@ namespace Svs.ModManager {
                     isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
-                    (target==null && !isRegistry(item) && !isTexture(item) && !innerModel(item) && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
+                    (member==null && target==null && !isRegistry(item) && !isTexture(item) && !innerModel(item) && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
                 if(item!=null && item.parent.HasValue){
                     var parent=records.FirstOrDefault(x=>x.key==item.parent.Value.ToString());
                     body.Text+="\n\n"+(parent==null?L("Корневой узел","Root node"):
@@ -241,7 +285,8 @@ namespace Svs.ModManager {
                         if(item.kind=="ISM2_MODEL" || item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL" || item.kind=="EXI_MODEL" || item.kind=="CMS_GROUP" || isVariant(item))OpenIndexedModel(dialog,game,child);
                         else using(var curves=new CurveInspector(this,child,game,dialog))curves.Show();
                     }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
-                }else if(isTexture(item))showTexture(item);
+                }else if(isTexture(item) || member!=null && member.Contains("@image/"))showTexture(item);
+                else if(member!=null)openEffect(member);
                 else if(target!=null)dialog.DialogResult=true;
             };
             entries.MouseDoubleClick+=delegate(object sender,System.Windows.Input.MouseButtonEventArgs e){

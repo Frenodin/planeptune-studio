@@ -81,6 +81,8 @@ def indexed_data(source, archive, name, index):
 def read(root, cli, game, archive, name, index):
     from rebirth_build import open_donor
     from donor_ffu import supported as is_font
+    classic=game<=5 or game in (15,16,17)
+    if classic:from donor_battle_parts import supported as is_effect
     if game==14:from donor_ps3_assets import supported as is_ps3_asset
     if game==11:from donor_noire_extra import supported as is_noire_extra
     if game in (12,21):from donor_collision import supported as is_collision
@@ -95,6 +97,9 @@ def read(root, cli, game, archive, name, index):
     elif game in (6,7,18,19) and name.partition("#")[0].lower().endswith(".cpk"):
         from donor_bank_index import rows
         lines=rows(source,archive,name,index)
+    elif classic and is_effect(game,name):
+        from donor_battle_parts import data_rows
+        lines=data_rows(source,archive,name,index)
     elif game==14 and is_ps3_asset(name):
         from donor_ps3_assets import data_rows
         lines=data_rows(source,archive,name,index)

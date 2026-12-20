@@ -401,6 +401,12 @@ namespace Svs.ModManager {
                         Kind=Group.Scripts;Role=L("Текст командного файла","Batch file source");
                     }
                 }
+                if((game==1 || game==3 || game==16) && (ext==".mgp2" || ext==".ti" || ext==".cwd")){
+                    Kind=ext==".mgp2"?Group.Models:Group.Effects;Include(Group.Effects);Include(Group.Tables);
+                    Icon=ext==".mgp2"?"\uE809":"\uE768";
+                    Role=ext==".mgp2"?L("Геометрия эффекта · MGP2","Effect geometry · MGP2"):
+                        ext==".ti"?L("Разметка спрайтов · TI","Sprite regions · TI"):L("Ключи эффекта · CWD","Effect keys · CWD");
+                }
                 if(game==10 && ext==".exi"){
                     Kind=Group.Models;Picture=true;Include(Group.Effects);Include(Group.Tables);Include(Group.Textures);
                     Icon="\uE809";Role=L("Геометрия эффектов · EXI2","Effect geometry · EXI2");

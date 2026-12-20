@@ -18,10 +18,18 @@ _KEY = re.compile(_NUMBER + r"(?:\." + _NUMBER + r")?")
 
 def _kind(raw, member):
     """Distinguish meshes from the many namesake ISM2 motion files."""
-    if not member.name.lower().endswith(".ism2") or member.length < 40:
-        return "CL3"
+    name = member.name.lower()
     start = member.offset
-    if raw[start:start+4] != b"ISM2":
+    header = raw[start:start+min(4, member.length)]
+    if name.endswith(".mgp2") and header == b"MGP2" and member.length >= 1584:
+        return "MGP2_MODEL"
+    if name.endswith(".cwd") and header in (b"CWDL", b"CWDB") and member.length >= 2780:
+        return "CWD_DATA"
+    if name.endswith(".ti") and header[:3] in (b"TIL", b"TIB") and member.length >= 296:
+        return "TI_DATA"
+    if not name.endswith(".ism2") or member.length < 40:
+        return "CL3"
+    if header != b"ISM2":
         return "CL3"
     order = ">" if int.from_bytes(raw[start+16:start+20], "big") == member.length else "<"
     length, count = struct.unpack_from(order+"2I", raw, start+16)

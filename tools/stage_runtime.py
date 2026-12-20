@@ -13,7 +13,7 @@ COMPILED = {"Planeptune Studio.exe", "Planeptune Studio.exe.config", "svs-mod-ma
 IMPORT_MODULES = (
     "donor_legacy_motion", "donor_legacy_rig", "donor_pssg_channels",
     "donor_legacy_tables", "donor_sample_channels",
-    "donor_data_vii", "donor_cl3", "donor_cl3_children", "donor_gbin", "donor_ps3_tables", "donor_stcm", "motion_channels",
+    "donor_data_vii", "donor_battle_parts", "donor_cl3", "donor_cl3_children", "donor_gbin", "donor_ps3_tables", "donor_stcm", "motion_channels",
     "donor_structured", "donor_unity_data", "donor_cri_data", "donor_ue_data",
     "donor_legacy_data", "donor_legacy_media_data", "donor_motion_portrait", "donor_portrait_playback", "donor_loose_media", "donor_legacy_image", "donor_action_data",
     "donor_bank_index", "donor_embedded_media", "donor_movie", "donor_switch_media", "donor_sound_names",

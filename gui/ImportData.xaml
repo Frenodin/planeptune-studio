@@ -28,6 +28,7 @@
             <Border Grid.Column="1" Background="{DynamicResource MenuPaper}" Margin="12,0,0,0" Padding="16">
                 <DockPanel>
                     <TextBlock x:Name="DataTitle" DockPanel.Dock="Top" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <Button x:Name="DataGeometry" DockPanel.Dock="Top" HorizontalContentAlignment="Left" Margin="0,0,0,8" Visibility="Collapsed"/>
                     <Button x:Name="DataLink" DockPanel.Dock="Top" HorizontalContentAlignment="Left" Margin="0,0,0,8" Visibility="Collapsed"/>
                     <TextBox x:Name="DataBody" IsReadOnly="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" FontFamily="Consolas" Padding="8"/>
                 </DockPanel>
