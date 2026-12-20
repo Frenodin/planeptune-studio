@@ -281,7 +281,8 @@ namespace Svs.ModManager {
                 string path=Name.Split('#')[0].Replace('\\','/').ToLowerInvariant();
                 string ext=Path.GetExtension(path);
                 if(game==3 && NumberedAttachment(path))ext=".ism2";
-                bool image=(game==10 || game==11 || game==20) && ext==".tex" || ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
+                bool image=(game==11 || game==20) && path.EndsWith("-6c786150.raw") ||
+                    (game==10 || game==11 || game==20) && ext==".tex" || ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
                 string leaf=Path.GetFileName(path);
                 bool surface=game==13 && ext==".pssg" && Bytes!="262" && leaf!="collision.pssg" &&
                     leaf!="locate.pssg" && leaf!="locator.pssg" && leaf!="newmodel02.pssg" && leaf!="newmodel03.pssg";
@@ -349,6 +350,10 @@ namespace Svs.ModManager {
                         Kind=Group.Tables;Include(Group.Effects);
                         Icon="\uE8A5";Role=ext==".mat"?L("Материал","Material"):L("Шейдер","Shader");
                     }
+                }
+                if((game==11 || game==20) && GxMaterial(path)){
+                    Kind=Group.Tables;Include(Group.Textures);Icon="\uE8A5";
+                    Role=L("Материал","Material");
                 }
                 if(game==12 && (ext==".ttf" || ext==".png")){
                     Kind=Group.Textures;Picture=true;

@@ -63,6 +63,9 @@ namespace Svs.ModManager {
             }
         }
 
+        static bool GxMaterial(string path){
+            return System.Text.RegularExpressions.Regex.IsMatch(path,@"(?:\.(?:mdcx?|sskkx?)|-(?:3322f6e4|c457b87e)\.bin)$");
+        }
         bool CanReadData(Row row){
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
@@ -87,6 +90,7 @@ namespace Svs.ModManager {
             if(game==10)return CanLocateMedia(game,row) ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"^fxed/(?:ch\d\d|com)\.cat/0$") || path.EndsWith(".acf") || path.EndsWith(".tch") || row.IsLegacyMap && path.EndsWith(".cat/0") || path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
+            if((game==12 || game==21) && (GxMaterial(path) || path.EndsWith("-6c786150.raw")))return true;
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|msqp|mtsq|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return path.EndsWith(".ttf") || path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
             if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3")))return true;
@@ -140,12 +144,14 @@ namespace Svs.ModManager {
                 game==14 && KeyPath(row).EndsWith(".co3") && (r.kind=="CO3_ATLAS" || r.kind=="CO3_FRAME" || r.kind=="CO3_POLYGON"));
             Func<DataLine,bool> innerModel=r=>r!=null && (game==14 && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION") ||
                 game==10 && r.kind=="CAT_MODEL");
-            Func<DataLine,bool> isTexture=r=>isGlyph(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
+            Func<DataLine,bool> isMip=r=>r!=null && (game==12 || game==21) && r.kind=="SSKK_MIP";
+            Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
                 KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
             Action<DataLine> showTexture=r=>{
                 if(!isTexture(r))return;
-                var map=new TexturePreview.Map{path=isGlyph(r)?row.Name:row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
+                var map=new TexturePreview.Map{path=isGlyph(r) || isMip(r)?row.Name:row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:0,
+                    initialLevel=isMip(r)?Int32.Parse(r.key):0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
                 try{
                     TexturePreview.Show(dialog,r.text+" · "+row.Name,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"donor_image.py"),
                         SourcePath(game),cli,new[]{map});
@@ -166,6 +172,7 @@ namespace Svs.ModManager {
                 link.Visibility=target!=null || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
                 link.Content=item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
                     innerModel(item)?(item.kind=="PS3_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
+                    isMip(item)?L("Открыть уровень ","Open mip ")+item.key:
                     isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+

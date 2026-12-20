@@ -197,7 +197,7 @@ class VirtualStars:
             f.seek(off)
             data=f.read(n)
         check(len(data)==n,name)
-        if kind in ("txt","xml"):
+        if kind in ("txt","xml") or kind=="raw" and fmt==0x6c786150:
             check(size==n,"text size")
             raw=data
         else:

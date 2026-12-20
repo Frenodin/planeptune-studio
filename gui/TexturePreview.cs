@@ -36,6 +36,7 @@ namespace Svs.ModManager {
             public int game {get;set;}
             internal string slot,embedded;
             internal int initialPage;
+            internal int initialLevel;
             public override string ToString(){
                 bool en=EditorText.English;
                 string use=role=="colour"?(en?"Base colour":"Основной цвет"):
@@ -57,6 +58,7 @@ namespace Svs.ModManager {
             public int alphaMax {get;set;}
             public int faces {get;set;}
             public int layers {get;set;}
+            public int[] depthByLevel {get;set;}
             internal byte[] bgra;
 
             internal static Level Embedded(string png){
@@ -182,6 +184,7 @@ namespace Svs.ModManager {
             readonly bool en=EditorText.English;
             Button versions;
             Level data;
+            int[] depthByLevel;
             BitmapSource bitmap;
             CancellationTokenSource loading,painting;
             bool updating,closed,auto=true;
@@ -235,7 +238,7 @@ namespace Svs.ModManager {
                 window.Closed+=delegate{closed=true;if(loading!=null)loading.Cancel();if(painting!=null)painting.Cancel();if(shared==null)Task.Run(()=>decoder.Dispose());};
                 window.Loaded+=delegate{Load(true);};
                 map.SelectionChanged+=delegate{Load(true);};
-                layer.SelectionChanged+=delegate{if(!updating && layer.SelectedIndex>=0)Load(true,true);};
+                layer.SelectionChanged+=delegate{if(!updating && layer.SelectedIndex>=0)Load(depthByLevel==null,true);};
                 level.SelectionChanged+=delegate{if(!updating && level.SelectedIndex>=0)Load(false);};
                 channel.SelectionChanged+=delegate{Paint();};
             }
@@ -263,7 +266,20 @@ namespace Svs.ModManager {
                 var chosen=(Map)map.SelectedItem;
                 int index=first?0:level.SelectedIndex;
                 int sub=first && !changingLayer?chosen.initialPage:Math.Max(0,layer.SelectedIndex);
-                if(first && !changingLayer){layer.Visibility=Visibility.Collapsed;layer.Items.Clear();}
+                if(first && !changingLayer){depthByLevel=null;layer.Visibility=Visibility.Collapsed;layer.Items.Clear();}
+                if(!first && depthByLevel!=null && index>=0 && index<depthByLevel.Length){
+                    int depth=depthByLevel[index];
+                    if(depth!=layer.Items.Count){
+                        updating=true;
+                        try{
+                            sub=Math.Min(sub,depth-1);
+                            layer.Items.Clear();
+                            for(int i=1;i<=depth;i++)layer.Items.Add((en?"Slice ":"Срез ")+i);
+                            layer.SelectedIndex=sub;
+                            layer.Visibility=depth>1?Visibility.Visible:Visibility.Collapsed;
+                        }finally{updating=false;}
+                    }
+                }
                 if(first){updating=true;level.Items.Clear();updating=false;auto=true;}
                 data=null;bitmap=null;image.Source=null;
                 tools.IsEnabled=false;
@@ -285,12 +301,17 @@ namespace Svs.ModManager {
                     if(first){
                         updating=true;
                         try{
+                            if(data.depthByLevel!=null){
+                                if(data.depthByLevel.Length!=data.levels || Array.Exists(data.depthByLevel,n=>n<1 || n>4096))
+                                    throw new InvalidDataException("Mip depth");
+                                depthByLevel=data.depthByLevel;
+                            }
                             if(!changingLayer && (data.layers>1 || data.faces==6)){
                                 if(data.faces==6){
                                     foreach(var axis in new[]{"+X","−X","+Y","−Y","+Z","−Z"})layer.Items.Add(axis);
                                 }else{
                                     bool font=(data.codec??"").StartsWith("FFU ",StringComparison.Ordinal) || (data.codec??"").StartsWith("TTF ",StringComparison.Ordinal);
-                                    string label=font?(en?"Page ":"Страница "):(en?"Image ":"Кадр ");
+                                    string label=font?(en?"Page ":"Страница "):depthByLevel!=null?(en?"Slice ":"Срез "):(en?"Image ":"Кадр ");
                                     for(int i=1;i<=data.layers;i++)layer.Items.Add(label+i);
                                 }
                                 layer.SelectedIndex=sub;
@@ -299,6 +320,10 @@ namespace Svs.ModManager {
                             for(int i=0;i<data.levels;i++)level.Items.Add("Mip "+i+"  ·  "+Math.Max(1,data.width>>i)+" × "+Math.Max(1,data.height>>i));
                             level.SelectedIndex=0;
                         }finally{updating=false;}
+                        if(!changingLayer && chosen.initialLevel>0 && chosen.initialLevel<level.Items.Count){
+                            level.SelectedIndex=chosen.initialLevel;
+                            return;
+                        }
                     }
                     Paint();
                 }catch(Exception e){

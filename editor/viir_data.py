@@ -184,9 +184,14 @@ def data_rows(source,archive,name,index):
     from virtual_stars_data import scene_rows, lines
     readers = dict(csh=csh_rows,lip=lip_rows,envelope=envelope_rows,anm=anm_rows,mdl=controls,mdlx=controls,
                    itom=itom,csd=scene_rows,tip=lambda b:lines(b,"TIP"),tik=lambda b:lines(b,"TIK"))
-    i,j,k = source.resolve(archive,name,index,(*readers,"gbin","gstr","cl3","mpk","msqp","mtsq"))
+    import gx_material_data
+    i,j,k = source.resolve(archive,name,index,(*readers,"gbin","gstr","cl3","mpk","msqp","mtsq",
+                                            *gx_material_data.KINDS))
     check(k is None,"data identity")
     kind = source.entry(i,j)[1][2]
+    if kind in gx_material_data.KINDS:
+        yield from gx_material_data.data_rows(source,i,j,kind)
+        return
     raw = source.read(i,j,kind)
     if kind=="mtsq":
         from gx_sequences import event_rows

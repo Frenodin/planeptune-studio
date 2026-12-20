@@ -124,9 +124,14 @@ def data_rows(source,archive,name,index):
         check(p.stat().st_size<=8<<20,"subtitle size")
         yield from lines(p.read_bytes(),"SUB")
         return
-    kinds = ("mdl","mpk","gbin","gstr","CL3","csh","csd","txt","xml","tip","tik","mtsq","msqp")
+    import gx_material_data
+    kinds = ("mdl","mpk","gbin","gstr","CL3","csh","csd","txt","xml","tip","tik","mtsq","msqp",
+             *gx_material_data.KINDS)
     i,j,_ = source.resolve(archive,name,index,kinds)
     kind = source.table(i)[1][j][2]
+    if kind in gx_material_data.KINDS:
+        yield from gx_material_data.data_rows(source,i,j,kind)
+        return
     if kind=="mdl":
         from virtual_nodes import node_rows
         yield from node_rows(source,archive,name)
