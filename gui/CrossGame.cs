@@ -339,6 +339,17 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;Icon="\uE768";
                     Role=ext==".amb"?L("Кривые AMB","AMB curves"):L("Огибающая голоса","Voice envelope");
                 }
+                if(game==5 || game==6){
+                    if(ext==".tif"){
+                        Picture=true;Kind=Group.Textures;Icon="\uEB9F";
+                        Role=L("Текстура","Texture");
+                    }else if(ext==".fbx"){
+                        Kind=Group.Models;Icon="\uE809";Role=L("Модель","Model");
+                    }else if(ext==".shader" || ext==".shadergraph" || ext==".compute" || ext==".mat"){
+                        Kind=Group.Tables;Include(Group.Effects);
+                        Icon="\uE8A5";Role=ext==".mat"?L("Материал","Material"):L("Шейдер","Shader");
+                    }
+                }
                 if(game==12 && (ext==".ttf" || ext==".png")){
                     Kind=Group.Textures;Picture=true;
                     if(ext==".ttf"){

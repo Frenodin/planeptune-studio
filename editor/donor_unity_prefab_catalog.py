@@ -293,7 +293,7 @@ def select(source,archive,name,index,variant=None):
         obj = values[ordinal][1]
         require(name==variant_path(index,ordinal,obj),"Unity prefab label")
     elif source.game in (6,7):
-        require(original.lower().endswith(".prefab") and source.ids.get(original)==index,
+        require(original.lower().endswith((".prefab",".fbx")) and source.ids.get(original)==index,
                 "Unity prefab address")
         label = source.container_key(name)
         matches = [p.deref() for key,p in local_addresses(catalog)

@@ -75,7 +75,9 @@ namespace Svs.ModManager {
             if((game==1 || game>=15 && game<=17) && path.Contains("/scope/") && path.EndsWith(".bin"))return true;
             if((game<=3 || game==5) && (path=="sce_sys/param.sfo" ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"^(?:ver[0-9]{3}/)?dlc[0-9]{3}\.txt$")))return true;
-            if(game==6 || game==7)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas)$");
+            if(game==6 || game==7)return row.Archive=="Unity" || row.Archive.EndsWith("/main.json",StringComparison.OrdinalIgnoreCase) ||
+                path=="data.unity3d" || path=="resources/unity default resources" || path=="resources/unity_builtin_extra" ||
+                System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas|fbx|tif|bmp|mat|shader|shadergraph|compute)$");
             if(game==8 || game==9)return CanLocateMedia(game,row) || path.EndsWith(".xai") || row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
                 path.EndsWith(".cat/5") || path.EndsWith(".cat/11") || path=="bootstrap/bootstrap.cat/9" ||
                 (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
@@ -86,7 +88,9 @@ namespace Svs.ModManager {
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return path.EndsWith(".ttf") || path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
             if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3")))return true;
-            if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
+            if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".assets") || path.EndsWith(".json") ||
+                game==18 && (SwitchStartup(path) || path.EndsWith(".ress") || path.EndsWith(".config") ||
+                path.EndsWith(".xml") || path.EndsWith(".dat") || path=="data/rawsettings" || path=="data/streamingassets/master_version");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
             if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|tip|tik|nodes|anm|lip|envelope|itom)$");
             if((game==1 || game==3 || game==5) && row.Dlc &&

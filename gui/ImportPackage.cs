@@ -60,6 +60,10 @@ namespace Svs.ModManager {
             ModelPreview.ShowSource(parent,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"rebirth_preview.py"),SourcePath(game),record,cli);
         }
         static bool UnityGame(int game){return game==6 || game==7 || game==18 || game==19;}
+        static bool SwitchStartup(string path){
+            return path=="data/managed/metadata/global-metadata.dat" || path=="data/level0" || path=="data/globalgamemanagers" ||
+                   path=="data/resources/unity default resources" || path=="data/resources/unity_builtin_extra";
+        }
         bool CanOpenPackage(Row row){
             if(row==null || sourceRows!=null)return false;
             string path=KeyPath(row);
@@ -67,7 +71,7 @@ namespace Svs.ModManager {
             if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap");
             if(game==6 || game==7)return row.Archive.EndsWith(".bundle",StringComparison.OrdinalIgnoreCase) || path=="data.unity3d" ||
                 path=="resources/unity default resources" || path=="resources/unity_builtin_extra";
-            return (game==18 || game==19) && (path.EndsWith(".bundle") ||
+            return game==18 && SwitchStartup(path) || (game==18 || game==19) && (path.EndsWith(".bundle") ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"^data/(?:globalgamemanagers|resources|sharedassets\d+)\.assets$"));
         }
         void ShowPackage(){

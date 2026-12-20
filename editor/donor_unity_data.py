@@ -434,8 +434,16 @@ def _objects(source, objects, path, *, bundle=False):
 def unity_rows(source, archive, name, index):
     if source.game in (6, 7):
         from game_maker import PREFIX
+        if index>=len(source.names):
+            from donor_unity_resources import extra_rows
+            yield from extra_rows(source,archive,name,index)
+            return
         require(0 <= index < len(source.names) and source.names[index].removeprefix(PREFIX) == name,
                 "Addressable identity")
+        if index not in source.packs and not source.links[index]:
+            from donor_unity_resources import legacy_rows
+            yield from legacy_rows(source,archive,name,index)
+            return
         if index in source.packs:
             require(archive == name, "Bundle identity")
             env = _pc_bundle(source, index)
@@ -445,6 +453,10 @@ def unity_rows(source, archive, name, index):
                 from donor_unity_resources import scene_rows
                 yield from scene_rows(source,archive,name,index)
                 return
+            if name.lower().endswith((".shadergraph",".mat",".shader",".compute",".tif",".bmp",".fbx")):
+                from donor_unity_resources import direct_rows
+                yield from direct_rows(source,archive,name,index)
+                return
             yield from _objects(source, _asset(source, name), name)
             return
     else:
@@ -452,7 +464,11 @@ def unity_rows(source, archive, name, index):
         require(tag == str(index) and 0 <= index < len(source.files) and list(source.files)[index] == key,
                 "RomFS identity")
         expected = source.label(key) if source.game == 19 else ("RomFS v0" if source.loose else "RomFS")
-        require(archive == expected and key.lower().endswith((".bundle", ".json")), "RomFS archive")
+        require(archive == expected, "RomFS archive")
+        if not key.lower().endswith((".bundle",".json")) or key=="Data/StreamingAssets/aa/catalog.json":
+            from donor_unity_startup import rows as startup
+            yield from startup(source,archive,key,index)
+            return
         env = _switch_bundle(source, key)
         if key.endswith(".json"):
             yield from _json_rows(env, 0, PurePosixPath(key).name)

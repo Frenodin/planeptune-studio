@@ -41,6 +41,8 @@ def _identity(source, archive, index):
         key = source.names[index].removeprefix(PREFIX)
         if index in source.packs:
             pack = index
+        elif not source.links[index] and archive=="Unity":
+            return key,"data.unity3d"
         else:
             _check(source.links[index], "address dependency")
             pack = source.links[index][0]
@@ -70,6 +72,13 @@ def _load(source, pack):
             _check(0 < path.stat().st_size <= 256 << 20,"startup bundle")
             return bundle(path.read_bytes())
         return _pc_bundle(source,pack)
+    from donor_unity_startup import SERIALIZED
+    if source.game==18 and pack in SERIALIZED:
+        from donor_unity_startup import raw_file
+        import UnityPy
+        env = UnityPy.Environment()
+        env.load_file(raw_file(source,pack),name=Path(pack).name)
+        return env
     if pack.endswith(".assets"):
         return _startup(source,pack)
     _check(pack.lower().endswith(".bundle"), "bundle extension")
@@ -192,6 +201,11 @@ class Catalog:
     def direct(self, name):
         _check(self.source.game in (6,7) and name in self.source.ids,"address")
         address = self.source.container_key(name)
+        if self.pack=="data.unity3d":
+            from donor_unity_resources import resident
+            refs = resident(self,address)
+            _check(refs,"Resources address")
+            return refs
         refs = [ptr.deref() for key,ptr in local_addresses(self) if key==address and not ptr.file_id]
         _check(refs,"catalog address")
         return refs
@@ -695,45 +709,9 @@ def _relation(catalog, obj, ptr, index, label):
     yield record(ident,"COLLECTION",obj.byte_start,title,f"{filename}\nPathID = {ident}",link)
 
 
-def _brief(value, depth=0):
-    if isinstance(value,(bytes,bytearray,memoryview)):
-        return f"{len(value)} B"
-    if isinstance(value,(list,tuple)):
-        if depth>=6 or len(value)>64:
-            return f"[{len(value)}]"
-        return [_brief(v,depth+1) for v in value]
-    if isinstance(value,dict):
-        if depth>=6:
-            return f"[{len(value)}]"
-        return {k:_brief(v,depth+1) for k,v in value.items()}
-    if isinstance(value,str):
-        return value[:65536]
-    return value
-
-
 def _properties(catalog,obj,index):
-    from donor_structured import fields
-    typ = obj.type.name
-    tree = obj.read_typetree()
-    for key,value in tree.items():
-        if isinstance(value,dict) and set(value)=={"m_FileID","m_PathID"}:
-            from types import SimpleNamespace
-            ptr = SimpleNamespace(file_id=value["m_FileID"],path_id=value["m_PathID"])
-            if ptr.path_id:
-                yield from _relation(catalog,obj,ptr,index,key)
-                continue
-        if isinstance(value,list) and len(value)>32:
-            # Keep long serialized arrays navigable without sending millions of
-            # binary samples to the text control. Meshes and images have their
-            # own decoded views, as do animation curves and object references.
-            cap = 4096
-            for i in range(0,min(cap,len(value)),32):
-                span = value[i:i+32]
-                title = f"{key}  [{i}…{i+len(span)-1}] / {len(value)}"
-                text = "\n".join(f"[{i+j}]   "+fields(_brief(v)) for j,v in enumerate(span))
-                yield record(i,typ,obj.byte_start,title,text[:65536])
-        else:
-            yield record(key,typ,obj.byte_start,key,fields(_brief(value))[:65536])
+    from donor_unity_fields import properties
+    yield from properties(catalog,obj,index)
 
 
 def _details(catalog, obj, index, name):
@@ -746,7 +724,13 @@ def _details(catalog, obj, index, name):
         yield from _objects(catalog.source,[obj],name)
         return
     yield record(obj.path_id,typ,address,title,description)
-    if typ=="Texture2D":
+    if typ=="Shader":
+        from donor_unity_shader import shader_rows
+        yield from shader_rows(obj)
+    elif typ=="ComputeShader":
+        from donor_unity_shader import compute_rows
+        yield from compute_rows(obj)
+    elif typ=="Texture2D":
         from UnityPy.enums import TextureFormat
         t = obj.read()
         codec = TextureFormat(t.m_TextureFormat).name
@@ -804,6 +788,7 @@ def _details(catalog, obj, index, name):
             yield record(key,"Float",address,key,f"{value:g}")
         for key,c in properties.m_Colors:
             yield record(key,"RGBA",address,key,str(c))
+        yield from _properties(catalog,obj,index)
     elif typ=="AnimationClip":
         from super_rpg_data import _animation
         for line in _animation(obj):
@@ -819,6 +804,7 @@ def _details(catalog, obj, index, name):
         for pair in go.m_Component:
             yield from _relation(catalog,obj,pair.component,index,"Component")
         yield record("active",typ,address,"m_IsActive",str(go.m_IsActive))
+        yield from _properties(catalog,obj,index)
     elif typ in ("SkinnedMeshRenderer","MeshRenderer"):
         renderer = obj.read()
         for ptr in renderer.m_Materials:
@@ -829,6 +815,10 @@ def _details(catalog, obj, index, name):
 
 
 def data_rows(source,archive,name,index):
+    if source.game==18 and name.startswith(f"unity/{index}/md/"):
+        from donor_unity_metadata import selected
+        yield from selected(source,archive,name,index).detail(index,name)
+        return
     if name.startswith(f"unity/{index}/prefab/"):
         from donor_unity_prefab import data_rows as prefab_rows
         yield from prefab_rows(source,archive,name,index)
@@ -837,9 +827,7 @@ def data_rows(source,archive,name,index):
     size = 0
     for i,line in enumerate(_details(catalog,obj,index,name)):
         size += len(line["fields"])+len(line["text"])+128
-        if size>26<<20 or i>=49000:
-            yield record("…",obj.type.name,obj.byte_start,"…",f"{obj.byte_size} B")
-            return
+        _check(size<=28<<20 and i<50000,"object data limit")
         yield line
 
 
@@ -863,6 +851,9 @@ def _detail(source,archive,index,query):
 def serve(source,archive,name,index,commands,output):
     import json
     from collections import Counter
+    if source.game==18 and name.partition("#")[0]=="Data/Managed/Metadata/global-metadata.dat":
+        from donor_unity_metadata import serve as metadata
+        return metadata(source,archive,name,index,commands,output)
     original,_ = _identity(source,archive,index)
     _check(original==name,"catalog row")
     catalog = _catalog(source,archive,name,index)
