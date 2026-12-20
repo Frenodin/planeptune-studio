@@ -123,8 +123,14 @@ namespace Svs.ModManager {
                 Find<Button>("Back").Content=L("← Назад","← Back");
                 Find<Button>("ShowOnModel").Content=L("На модели","On model");
                 Find<Button>("ShowOnModel").Click+=delegate{
-                    if(data==null || String.IsNullOrEmpty(data.model))return;
+                    if(data==null)return;
                     Stop();
+                    if(String.IsNullOrEmpty(data.model)){
+                        var chosen=owner.ModelForMotion(game);
+                        if(chosen==null)return;
+                        owner.ShowPairedMotion(dialog,chosen,source,game,data.member,(int)frame.Value);
+                        return;
+                    }
                     var item=new Row{Name=data.model,Archive=source.Archive,Index=source.Index,Role=source.Role};
                     owner.OpenIndexedModel(dialog,game,item);
                 };
@@ -176,6 +182,7 @@ namespace Svs.ModManager {
                 Stop();updating=true;members.IsEnabled=false;
                 data=null;channels.ItemsSource=null;Select();
                 Find<Button>("ShowOnModel").Visibility=Visibility.Collapsed;
+                Find<TextBlock>("PoseModel").Visibility=Visibility.Collapsed;
                 Text("Summary").Text="";
                 Text("Status").Text=L("Чтение дорожек…","Reading tracks…");
                 try{
@@ -188,7 +195,18 @@ namespace Svs.ModManager {
                         (next.channels.Length>0 && (next.step<=0 || next.frames==0)))
                         throw new System.IO.InvalidDataException(L("Повреждённые каналы","Invalid channels"));
                     data=next;
-                    if(!String.IsNullOrEmpty(data.model))Find<Button>("ShowOnModel").Visibility=Visibility.Visible;
+                    var show=Find<Button>("ShowOnModel");
+                    var pin=Find<TextBlock>("PoseModel");
+                    pin.Visibility=Visibility.Collapsed;
+                    if(!String.IsNullOrEmpty(data.model))show.Visibility=Visibility.Visible;
+                    else if((UnityGame(game) || game==13) && data.channels.Length>0){
+                        var chosen=owner.ModelForMotion(game);
+                        pin.Text=chosen==null?L("Сначала выберите модель этой игры и нажмите «Для анимации».",
+                            "Select a model from this game and click Use for motion first."):ModelTitle(chosen);
+                        pin.ToolTip=chosen==null?pin.Text:chosen.Name;
+                        pin.Visibility=Visibility.Visible;
+                        if(chosen!=null)show.Visibility=Visibility.Visible;
+                    }
                     if(name==null)members.ItemsSource=data.members;
                     members.SelectedItem=data.member;
                     frame.Maximum=Math.Max(data.frames-1,0);frame.Value=0;

@@ -18,6 +18,47 @@ using System.Windows.Threading;
 
 namespace Svs.ModManager {
     internal sealed partial class CrossGame {
+        sealed class PinnedModel {
+            public string Folder;
+            public Row Selection;
+        }
+        readonly Dictionary<int,PinnedModel> poseModels=new Dictionary<int,PinnedModel>();
+        readonly string poseGameRoot;
+        Row ModelForMotion(int game){
+            PinnedModel item;
+            return poseModels.TryGetValue(game,out item) &&
+                   String.Equals(item.Folder,SourcePath(game),StringComparison.OrdinalIgnoreCase)?item.Selection:null;
+        }
+        void PinModel(int game,Row row){
+            if(row==null)return;
+            poseModels[game]=new PinnedModel{Folder=SourcePath(game),Selection=row};
+        }
+        static string ModelTitle(Row selection){
+            return Path.GetFileNameWithoutExtension(selection.Name.Split('#')[0])+" · #"+selection.Index;
+        }
+        void SetPinButton(Button button,int game,Row candidate,bool allow){
+            button.Visibility=allow?Visibility.Visible:Visibility.Collapsed;
+            if(!allow)return;
+            var current=ModelForMotion(game);
+            bool same=current!=null && current.Name==candidate.Name && current.Index==candidate.Index &&
+                current.Archive==candidate.Archive;
+            button.Content=same?L("✓ Для анимации","✓ Animation model"):L("Для анимации","Use for motion");
+            button.ToolTip=L("Затем выберите клип в этой игре и откройте «Дорожки движения».",
+                "Then select a clip from this game and open Motion tracks.")+
+                (current==null?"":"\n"+L("Сейчас выбрана ","Selected ")+current.Name);
+        }
+        static object SourceRef(Row row){
+            return new {archive=row.Archive,name=row.Name,index=Int32.Parse(row.Index)};
+        }
+        void ShowPairedMotion(Window parent,Row model,Row clip,int game,string member,int frame){
+            var request=new {game=game,mesh=SourceRef(model),motion=SourceRef(clip),svs=poseGameRoot,member=member,frame=frame};
+            string json=new JavaScriptSerializer().Serialize(request);
+            string key=Convert.ToBase64String(Encoding.UTF8.GetBytes(json)).Replace('/','_').Replace('+','-');
+            var file=new GameAsset{asset="@pose/"+key,bundle=clip.Archive,pathID=clip.Index};
+            string name=ModelTitle(model)+"  ·  "+(member??Path.GetFileName(clip.Name));
+            var record=new CatalogRecord{kind="resource",name=name,en=name,prefab=file,prefabVariants=new GameAsset[0]};
+            ModelPreview.ShowSource(parent,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"rebirth_preview.py"),SourcePath(game),record,cli);
+        }
         static bool UnityGame(int game){return game==6 || game==7 || game==18 || game==19;}
         bool CanOpenPackage(Row row){
             if(row==null || sourceRows!=null)return false;
@@ -124,7 +165,7 @@ namespace Svs.ModManager {
             readonly ComboBox kinds;
             readonly ListView objects,fields;
             readonly TextBlock status,caption,total;
-            readonly Button open,follow,up,copy;
+            readonly Button open,follow,up,copy,rig;
             readonly TextBox query,filter,details;
             readonly Image image;
             readonly ProgressBar busy;
@@ -156,7 +197,14 @@ namespace Svs.ModManager {
                 status=Find<TextBlock>("Status");caption=Find<TextBlock>("Name");total=Find<TextBlock>("Total");
                 busy=Find<ProgressBar>("Reader");
                 copy=Find<Button>("Copy");copy.Content=L("Копировать путь","Copy path");
-                open=Find<Button>("Open");follow=Find<Button>("Follow");
+                open=Find<Button>("Open");follow=Find<Button>("Follow");rig=Find<Button>("Rig");
+                rig.Click+=delegate{
+                    if(Current==null || rig.Visibility!=Visibility.Visible)return;
+                    var item=new Row{Name=Current.Name,Archive=root.Archive,Index=root.Index,Role=KindName};
+                    owner.PinModel(game,item);
+                    owner.SetPinButton(rig,game,item,true);
+                    status.Text=L("Выберите клип и откройте «Дорожки движения». Модель ","Select a clip and open Motion tracks. Model ")+ModelTitle(item);
+                };
                 image=Find<Image>("Image");details=Find<TextBox>("Details");
                 query=Find<TextBox>("Query");filter=Find<TextBox>("Filter");
                 var cols=((GridView)objects.View).Columns;
@@ -305,7 +353,7 @@ namespace Svs.ModManager {
             void ClearItem(){
                 caption.Text="";caption.ToolTip=null;
                 properties=new DataLine[0];fields.ItemsSource=null;filter.Clear();details.Clear();
-                open.Visibility=Visibility.Collapsed;image.Source=null;image.Visibility=Visibility.Collapsed;
+                open.Visibility=rig.Visibility=Visibility.Collapsed;image.Source=null;image.Visibility=Visibility.Collapsed;
                 follow.Visibility=Visibility.Collapsed;copy.IsEnabled=false;
             }
             void SelectObject(){
@@ -314,6 +362,8 @@ namespace Svs.ModManager {
                 if(item==null){Working(false);status.Text=L("Объекты не найдены.","No matching objects.");return;}
                 copy.IsEnabled=true;
                 caption.Text=KindName+" · "+item.Title;caption.ToolTip=item.Name;
+                owner.SetPinButton(rig,game,new Row{Name=item.Name,Archive=root.Archive,Index=root.Index},
+                    item.Name.EndsWith(".mesh",StringComparison.Ordinal) && (game!=13 || KindName=="SkeletalMesh"));
                 string action=ActionFor(item);
                 open.Content=action;open.Visibility=action==null?Visibility.Collapsed:Visibility.Visible;
                 Working(true);status.Text=L("Чтение свойств…","Reading properties…");

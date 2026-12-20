@@ -445,6 +445,7 @@ namespace Svs.ModManager {
                 throw new InvalidDataException(L("Выберите папку игры с ","Choose a game folder with ")+"Steam_appid.txt ("+apps[game]+") "+L("и","and")+" "+archive);
         }
         public CrossGame(Window parent,string executable,ManagerPreferences settings, string python, string scripts,Func<Window,string,int,string,object,Task> import,string svsRoot=null,CatalogRecord[] stock=null,WorldBridge bridge=null){
+            poseGameRoot=svsRoot;
             cli=executable; preferences=settings; pythonExe=python;gmrScript=Path.Combine(scripts,"game_maker.py");
             using(var stream=typeof(CrossGame).Assembly.GetManifestResourceStream("CrossGame.xaml"))
                 w=(Window)System.Windows.Markup.XamlReader.Load(stream);
@@ -1063,6 +1064,16 @@ namespace Svs.ModManager {
                 finally{progress.IsIndeterminate=false;converting=false;w.IsEnabled=true;}
             }));
             var modelButton=B("Model");
+            var rigButton=B("Rig");
+            rigButton.Click+=delegate{
+                var row=list.SelectedItem as Row;
+                if(row==null || rigButton.Visibility!=Visibility.Visible)return;
+                int game=title.SelectedIndex+1;
+                PinModel(game,row);
+                SetPinButton(rigButton,game,row,true);
+                E<TextBlock>("PreviewHint").Text=L("Модель выбрана. Откройте клип и нажмите «На модели».",
+                    "Model selected. Open a clip, then choose On model.");
+            };
             modelButton.Content=L("Открыть в 3D","View in 3D");
             modelButton.ToolTip=L("Выбранная модель · двойной щелчок или Enter","Selected model · double-click or Enter");
             modelButton.Click+=delegate{
@@ -1203,6 +1214,8 @@ namespace Svs.ModManager {
                 B("Cell").Visibility=row!=null && !row.Dlc?B("World").Visibility:Visibility.Collapsed;
                 ShowSelection(row);
                 modelButton.Visibility=row!=null && sourceRows==null && row.Kind==Group.Models?Visibility.Visible:Visibility.Collapsed;
+                SetPinButton(rigButton,title.SelectedIndex+1,row,modelButton.Visibility==Visibility.Visible &&
+                    (UnityGame(title.SelectedIndex+1) || row.UeKind=="SkeletalMesh"));
                 B("Picture").Visibility=row!=null && row.Picture?Visibility.Visible:Visibility.Collapsed;
                 E<TextBlock>("Selected").Text=row==null?"":(row.ModelLabel??row.Role)+"  ·  "+row.Size+"  ·  "+(row.Hero==null?"":row.Hero+"  ·  ")+row.Name+"\n"+row.Id+"   ·   "+(row.Offset==null?row.Archive:L("Смещение ","Offset ")+row.Offset);
             };

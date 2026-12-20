@@ -30,6 +30,16 @@ if __name__=="__main__":
     p.add_argument("--reader",required=True)
     p.add_argument("--asset",required=True)
     opts=p.parse_args()
+    if opts.asset.startswith("@pose/"):
+        from donor_pose import preview
+        try:
+            if len(opts.asset)>26000:raise ValueError("Motion request length")
+            request=json.loads(base64.b64decode(opts.asset[6:],altchars=b"-_",validate=True))
+            result=preview(opts.game,opts.reader,request)
+            print(json.dumps(result,allow_nan=False,separators=(",",":")))
+        except (ValueError,TypeError,KeyError,IndexError,StopIteration,OSError) as exc:
+            raise SystemExit("3D · "+(str(exc) or "Motion selection"))
+        raise SystemExit
     if opts.asset.startswith("@motion/"):
         from import_motion import preview
         request=json.loads(base64.urlsafe_b64decode(opts.asset[8:]))

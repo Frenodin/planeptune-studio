@@ -261,7 +261,7 @@ namespace Svs.ModManager
                 Path.GetFileNameWithoutExtension(asset.Split('?')[0]);
             if(record.kind=="resource" && selected!=null){
                 UI<TextBlock>("ModelIdentity").Text=selected.bundle+"   ·   #"+selected.pathID;
-                if(asset.StartsWith("@motion/"))UI<Button>("CopyModelId").Content=EditorText.English?"Copy clip ID":"Копировать ID клипа";
+                if(asset.StartsWith("@motion/") || asset.StartsWith("@pose/"))UI<Button>("CopyModelId").Content=EditorText.English?"Copy clip ID":"Копировать ID клипа";
                 UI<TextBlock>("ModelName").Text=asset.StartsWith("@player/")?asset.Split(new[]{'/'},5)[4].Split('?')[0]:record.Name;
             }
             if(asset=="@world.glb")UI<TextBlock>("ModelIdentity").Text=EditorText.English?"Static environment · GLB":"Статическое окружение · GLB";
@@ -320,7 +320,7 @@ namespace Svs.ModManager
             {
                 if (request.IsCancellationRequested) return;
                 status.Text = ex.GetBaseException().Message;
-                if(asset!=null && asset.StartsWith("@motion/"))status.Text=MotionFailure(status.Text);
+                if(asset!=null && (asset.StartsWith("@motion/") || asset.StartsWith("@pose/")))status.Text=MotionFailure(status.Text);
                 status.ToolTip = status.Text;
                 AutomationProperties.SetItemStatus(status, EditorText.T("Ошибка"));
                 if (fitting) UI<TextBlock>("FitSummary").Text=status.Text;
