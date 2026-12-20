@@ -18,7 +18,7 @@ IMPORT_MODULES = (
     "donor_legacy_data", "donor_legacy_image", "donor_action_data",
     "donor_embedded_media", "donor_movie", "donor_switch_media", "donor_sound_names",
     "donor_noire_world", "donor_noire_layout",
-    "donor_ninja_world", "donor_ninja_layout", "donor_pssg_world",
+    "donor_ninja_world", "donor_ninja_layout", "donor_pssg_world", "donor_inner_pssg", "donor_co3",
     "donor_cat_world", "donor_legacy_world", "donor_ffu",
     "donor_legacy_model", "donor_legacy_pssg", "donor_legacy_tmd", "donor_legacy_noire", "donor_legacy_anm",
     "donor_switch_index",

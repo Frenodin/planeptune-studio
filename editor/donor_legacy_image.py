@@ -21,7 +21,7 @@ def _surface(raw, start, w, h, codec, levels, level, info, layer=0, faces=1, dep
     sizes=[]
     for mip in range(levels):
         x,y=max(1,w>>mip),max(1,h>>mip)
-        size=((x+3)//4)*((y+3)//4)*(8 if block==1 else 16) if block else x*y*(1 if codec=="A8" else 4)
+        size=((x+3)//4)*((y+3)//4)*(8 if block==1 else 16) if block else x*y*{"A8":1,"RG8":2}.get(codec,4)
         sizes.append(size*max(1,depth>>mip))
     span=sum(sizes)
     stop=start+span*faces
@@ -48,6 +48,10 @@ def _surface(raw, start, w, h, codec, levels, level, info, layer=0, faces=1, dep
         image=Image.new("RGBA",dims,(255,255,255,255))
         image.putalpha(Image.frombytes("L",dims,data))
         return image
+    if codec=="RG8":
+        # Display both unsigned components in byte order. No authored alpha.
+        r,g=Image.frombytes("LA",dims,data).split()
+        return Image.merge("RGBA",(r,g,Image.new("L",dims),Image.new("L",dims,255)))
     return Image.frombytes("RGBA",dims,data,"raw",codec)
 
 
@@ -90,7 +94,7 @@ def pssg(node,level=0,info=None,layer=0):
     raw,=[v[2] for v in block[3] if v[0]=="TEXTUREIMAGEBLOCKDATA"]
     require(len(raw)==block[1]["size"],"PSSG image block")
     fmt=a["texelFormat"]
-    codec={"u8x4":"BGRA","ui8x4":"BGRA","dxt1":"DXT1","dxt3":"DXT3","dxt5":"DXT5"}.get(fmt)
+    codec={"u8x4":"BGRA","ui8x4":"BGRA","u8x2":"RG8","dxt1":"DXT1","dxt3":"DXT3","dxt5":"DXT5"}.get(fmt)
     require(codec,"PSSG texel format")
     img=_surface(raw,0,a["width"],a["height"],codec,1+a.get("numberMipMapLevels",0),level,info)
     if info is not None:info["codec"]="PSSG · "+codec+" · "+str(a.get("id",""))[:80]

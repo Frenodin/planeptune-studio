@@ -152,3 +152,9 @@ def scripts(raw, path, game, *, related=None, archive=""):
             require(dependencies == member.count, "CL3 script links")
     if main is None or len(files) > 1 or links:
         yield from members(raw, files, links)
+    if game == 14:
+        from donor_inner_pssg import rows
+        for i, member in enumerate(files):
+            start = member.offset
+            if member.length >= 8 and raw[start:start+4] == b"PSSG":
+                yield from rows(raw[start:start+member.length], i, member.name, start)

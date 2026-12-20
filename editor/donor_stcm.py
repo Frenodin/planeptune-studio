@@ -247,6 +247,10 @@ class Script:
             title = name or f"GLOBAL   0x{pos:06X}"
             start = pos+16 if typed else pos
             raw = self.data[start:end]
+            if game == 14 and typed and raw[:4] == b"PSSG":
+                from donor_inner_pssg import rows
+                yield from rows(raw, pos, title, start, padded=True)
+                continue
             if raw[-64:-60] in (b"GBNL", b"GBNB") or raw[:4] in (b"GSTL", b"GSTB"):
                 yield from event_table(raw, start, game, related, self.encoding, title)
                 continue

@@ -21,7 +21,10 @@ def read(root, cli, game, archive, name, index):
         else:from donor_unity_preview import slots as indexed_slots
         return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)
     if game in (8,9,10,11,14):
-        from donor_legacy_model import slots as indexed_slots
+        if game==14 and "@model/" in name:
+            from donor_inner_pssg import slots as indexed_slots
+        else:
+            from donor_legacy_model import slots as indexed_slots
         return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)
     if game in (12,20,21):
         if game==12:from virtual_preview import slots as indexed_slots

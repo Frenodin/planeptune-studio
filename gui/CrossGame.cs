@@ -339,6 +339,10 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;Icon="\uE768";
                     Role=ext==".amb"?L("Кривые AMB","AMB curves"):L("Огибающая голоса","Voice envelope");
                 }
+                if(game==13 && ext==".co3"){
+                    Kind=Group.Textures;Picture=true;Include(Group.Tables);Include(Group.Animations);
+                    Icon="\uEB9F";Role=L("Атлас и кадры CO3","CO3 atlas and frames");
+                }
                 if(ext==".ffu" && (game<5 || game==11 || game>=13 && game<=16 || game==20)){
                     Kind=Group.Textures;Picture=true;Include(Group.Tables);
                     Icon="\uE8D2";Role=L("Шрифт · FFU","Font · FFU");

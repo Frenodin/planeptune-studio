@@ -44,6 +44,9 @@ def indexed_data(source, archive, name, index):
                 for r in source.arc_members[archive])
     raw, paths, local = ism_source(source, archive, name, index)
     game = source.game
+    if game==14 and name.partition("#")[0].lower().endswith(".co3"):
+        from donor_co3 import Sprite
+        return Sprite(raw).rows()
     if game == 4:
         from donor_data_vii import tables
         selected = tables(raw, name)

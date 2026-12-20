@@ -129,6 +129,9 @@ def single(view,images):
 
 def other(source,archive,name,index):
     game=source.game
+    if game==14 and "@model/" in name:
+        from donor_inner_pssg import model
+        return model(source,archive,name,index)
     if game in (6,7,18,19) and name.startswith("unity/"):
         from donor_unity_preview import embedded_model
         return embedded_model(source,archive,name,index)

@@ -24,7 +24,9 @@ namespace Svs.ModManager {
                 kind=="GSTR"?L("Строка","String"):kind=="CL3"?L("Файл CL3","CL3 entry"):
                 kind=="GLOBAL"?L("Данные","Global data"):kind=="COLLECTION"?L("Связь","Reference"):
                 kind=="camera"?L("Камера","Camera"):kind=="node"?L("Узел","Node"):
-                kind=="empty"?L("Пустая сцена","Empty scene"):
+                kind=="CO3_ATLAS"?L("Атлас","Atlas"):kind=="CO3_FRAME"?L("Кадр","Frame"):kind=="CO3_POLYGON"?L("Полигон","Polygon"):
+                kind=="PS3_MODEL"?L("Модель PSSG","PSSG model"):kind=="PS3_IMAGE"?L("Текстура PSSG","PSSG texture"):
+                kind=="PS3_MOTION"?L("Движение PSSG","PSSG motion"):kind=="empty"?L("Пустая сцена","Empty scene"):
                 kind=="material"?L("Материал","Material"):kind=="morph"?L("Мимика","Expression"):kind=="collider"?L("Коллизия","Collider"):kind;}}
             public string Address {get{return "0x"+offset.ToString("X6");}}
             public string Title {get{return (text??"").Split('\n')[0];}}
@@ -60,7 +62,7 @@ namespace Svs.ModManager {
             if(game==11)return row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
-            if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg")))return true;
+            if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3")))return true;
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
             if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|tip|tik|nodes|anm|lip|envelope|itom)$");
@@ -102,13 +104,15 @@ namespace Svs.ModManager {
             DataLine[] records=null;
             Row target=null;
             int game=title.SelectedIndex+1;
-            Func<DataLine,bool> isGlyph=r=>r!=null && r.kind=="FFU" && r.page.HasValue && KeyPath(row).EndsWith(".ffu");
-            Func<DataLine,bool> isTexture=r=>isGlyph(r) || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
+            Func<DataLine,bool> isGlyph=r=>r!=null && r.page.HasValue && (r.kind=="FFU" && KeyPath(row).EndsWith(".ffu") ||
+                game==14 && KeyPath(row).EndsWith(".co3") && (r.kind=="CO3_ATLAS" || r.kind=="CO3_FRAME" || r.kind=="CO3_POLYGON"));
+            Func<DataLine,bool> innerModel=r=>game==14 && r!=null && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION");
+            Func<DataLine,bool> isTexture=r=>isGlyph(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
                 KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
             Action<DataLine> showTexture=r=>{
                 if(!isTexture(r))return;
-                var map=new TexturePreview.Map{path=isGlyph(r)?row.Name:row.Name+"@image/"+r.key,initialPage=isGlyph(r)?r.page.Value:0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
+                var map=new TexturePreview.Map{path=isGlyph(r)?row.Name:row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
                 try{
                     TexturePreview.Show(dialog,r.text+" · "+row.Name,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"donor_image.py"),
                         SourcePath(game),cli,new[]{map});
@@ -124,8 +128,9 @@ namespace Svs.ModManager {
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];
                 }
-                link.Visibility=target!=null || isTexture(item)?Visibility.Visible:Visibility.Collapsed;
-                link.Content=isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
+                link.Visibility=target!=null || isTexture(item) || innerModel(item)?Visibility.Visible:Visibility.Collapsed;
+                link.Content=innerModel(item)?(item.kind=="PS3_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
+                    isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
                     (target==null && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
@@ -138,14 +143,20 @@ namespace Svs.ModManager {
             };
             link.Click+=delegate{
                 var item=entries.SelectedItem as DataLine;
-                if(isTexture(item))showTexture(item);
+                if(innerModel(item)){
+                    var child=new Row{Name=row.Name+"@model/"+item.key+".pssg",Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
+                    try{
+                        if(item.kind=="PS3_MODEL")OpenIndexedModel(dialog,game,child);
+                        else using(var curves=new CurveInspector(this,child,game,dialog))curves.Show();
+                    }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
+                }else if(isTexture(item))showTexture(item);
                 else if(target!=null)dialog.DialogResult=true;
             };
             entries.MouseDoubleClick+=delegate(object sender,System.Windows.Input.MouseButtonEventArgs e){
                 var rowItem=ItemsControl.ContainerFromElement(entries,e.OriginalSource as DependencyObject) as ListViewItem;
-                if(rowItem!=null && isTexture(rowItem.DataContext as DataLine)){
+                if(rowItem!=null && rowItem.IsSelected && link.Visibility==Visibility.Visible){
                     e.Handled=true;
-                    showTexture(rowItem.DataContext as DataLine);
+                    link.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,link));
                 }
             };
             Action filter=delegate{
