@@ -242,6 +242,53 @@ def _material(source, entry, obj):
         yield _row(key,"RGBA",0,key,str(value))
 
 
+def _mesh(obj):
+    """Uncompressed, single-stream Unity meshes in resources.assets."""
+    data = obj.read()
+    stream = data.m_VertexData
+    count = stream.m_VertexCount
+    channels = [(i, c.stream, c.offset, c.format, c.dimension)
+                for i,c in enumerate(stream.m_Channels) if c.dimension]
+    check(channels == [(0,0,0,0,3),(1,0,12,0,3),(3,0,24,0,2),(7,0,32,0,4)], "mesh layout")
+    check(0 < count < 50000 and len(stream.m_DataSize) == 48*count, "vertex data")
+    check(data.m_IndexFormat in (0,1) and 0 < len(data.m_SubMeshes) <= 1024, "mesh index format")
+    width = 2 if data.m_IndexFormat == 0 else 4
+    index = bytes(data.m_IndexBuffer)
+    verts = bytes(stream.m_DataSize)
+    raw = obj.get_raw_data()
+    start = raw.find(index)
+    xyz = raw.find(verts, start+len(index))
+    check(index and start >= 4 and xyz >= 4 and _u32(raw,start-4) == len(index)
+          and _u32(raw,xyz-4) == len(verts), "mesh offsets")
+    check(1+len(data.m_SubMeshes)+count+len(index)//(width*3) <= 50000, "mesh rows")
+    yield _row(obj.path_id, "Mesh", 0, data.m_Name,
+               f"Vertices = {count}\nSubmeshes = {len(data.m_SubMeshes)}\nIndices = {len(index)//width}"
+               f"\nVertex stride = 48 B\nIndex stride = {width} B")
+    for i in range(count):
+        values = unpack_from("<12f", verts, i*48)
+        check(all(map(math.isfinite,values)), "mesh attributes")
+        pos = ", ".join(f"{n:.9g}" for n in values[:3])
+        info = (f"XYZ = {values[:3]}\nNormal = {values[3:6]}\nUV0 = {values[6:8]}"
+                f"\nTangent = {values[8:12]}")
+        yield _row(i, "Vertex", xyz+i*48, f"#{i}   ({pos})", info)
+    cursor = 0
+    for i, sub in enumerate(data.m_SubMeshes):
+        check(sub.topology == 0 and sub.firstByte == cursor and sub.indexCount > 0
+              and sub.indexCount%3 == 0 and cursor+width*sub.indexCount <= len(index), "mesh submesh")
+        base = sub.baseVertex or 0
+        end = sub.firstVertex+sub.vertexCount
+        check(0 <= sub.firstVertex < end <= count, "mesh vertex range")
+        yield _row(i, "SubMesh", start+cursor, f"#{i}   ·   {sub.indexCount//3} △",
+                   f"First vertex = {sub.firstVertex}\nVertices = {sub.vertexCount}\nBase vertex = {base}")
+        for j in range(sub.indexCount//3):
+            ids = tuple(base+v for v in unpack_from("<3H" if width==2 else "<3I", index, cursor))
+            check(sub.firstVertex <= min(ids) and max(ids) < end, "mesh triangle")
+            yield _row(f"{i}.{j}", "Triangle", start+cursor, f"△ {j}   {ids}",
+                       f"Submesh = {i}\nVertices = {ids}")
+            cursor += 3*width
+    check(cursor == len(index), "mesh index coverage")
+
+
 def _animation(obj):
     import numpy as np
     clip = obj.read()
@@ -336,6 +383,8 @@ def rows(source, entry):
             yield from _named(source, entry, obj, raw, offset, cls)
     elif entry.kind == "Material":
         yield from _material(source, entry, obj)
+    elif entry.kind == "Mesh":
+        yield from _mesh(obj)
     elif entry.kind == "AnimationClip":
         yield from _animation(obj)
     elif entry.kind == "TextAsset":

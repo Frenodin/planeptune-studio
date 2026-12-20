@@ -458,6 +458,10 @@ namespace Svs.ModManager {
                     Icon="\uE707";
                     Role=path.StartsWith("levels/")?L("Уровень","Level"):L("Сцена интерфейса","Interface scene");
                 }
+                if(game==19 && ext==".mesh"){
+                    Kind=Group.Models;Include(Group.Tables);
+                    Icon="\uE809";Role=L("Сетка Unity","Unity mesh");
+                }
                 if(game==19 && IsSpine(this)){
                     Include(Group.Animations);
                     Role=L("Модель Spine · 2D","Spine model · 2D");

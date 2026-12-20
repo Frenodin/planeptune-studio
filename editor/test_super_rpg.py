@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from struct import pack, unpack_from
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -103,6 +104,37 @@ class SpineTests(unittest.TestCase):
 
 
 class MetadataTests(unittest.TestCase):
+    def test_mesh_records_and_bounds(self):
+        entry = rpg.Resource("resources.assets",1,"sample.mesh",0,"Mesh",1)
+        obj = Mock(path_id=1)
+        src = Mock()
+        src.choose.return_value = entry
+        src.obj.return_value = obj
+        channels = [SimpleNamespace(dimension=0) for _ in range(8)]
+        for i,offset,dimension in ((0,0,3),(1,12,3),(3,24,2),(7,32,4)):
+            channels[i] = SimpleNamespace(stream=0,offset=offset,dimension=dimension,format=0)
+        verts = b"".join(pack("<12f",x,y,0,0,0,1,x,y,1,0,0,1)
+                         for x,y in ((0,0),(1,0),(0,1)))
+        stream = SimpleNamespace(m_VertexCount=3,m_DataSize=verts,m_Channels=channels)
+        sub = SimpleNamespace(topology=0,firstByte=0,indexCount=3,firstVertex=0,vertexCount=3,baseVertex=0)
+        for mode,fmt in enumerate(("<3H","<3I")):
+            for last in (2,3):
+                index = pack(fmt,0,1,last)
+                obj.read.return_value = SimpleNamespace(m_Name="sample",m_VertexData=stream,m_SubMeshes=[sub],
+                                                        m_IndexFormat=mode,m_IndexBuffer=index)
+                obj.get_raw_data.return_value = pack("<I",len(index))+index+pack("<I",len(verts))+verts
+                result = rpg.data_rows(src,entry.archive,entry.name,entry.index)
+                if last == 3:
+                    with self.assertRaises(ValueError):
+                        list(result)
+                else:
+                    rows = list(result)
+                    self.assertEqual([r["kind"] for r in rows],["Mesh"]+["Vertex"]*3+["SubMesh","Triangle"])
+                    self.assertEqual(rows[1]["offset"],8+len(index))
+                    self.assertIn("UV0 = (1.0, 0.0)",rows[2]["fields"])
+                    self.assertEqual(rows[-1]["offset"],4)
+                    self.assertIn("(0, 1, 2)",rows[-1]["fields"])
+
     def test_footers_determine_locale_order(self):
         header = _text("private")*4+bytes(8)+pack("<I",1)
         term = _text("Items/key")+bytes(4)+_text("")+pack("<I",2)+_text("one")+_text("一")
@@ -145,6 +177,12 @@ class InstalledTests(unittest.TestCase):
         result = rpg.playback(self.src,form["meshArchive"],form["mesh"],form["meshId"],count=2)
         self.assertIn("Run",result["clips"])
         self.assertEqual(len(set(result["frames"])),2)
+
+    def test_plane_mesh_data(self):
+        key = "meshes/resources.assets/Plane001.mesh"
+        result = list(rpg.data_rows(self.src,"resources.assets",key,2262))
+        self.assertEqual(sum(r["kind"]=="Vertex" for r in result),81)
+        self.assertEqual(sum(r["kind"]=="Triangle" for r in result),128)
 
     def test_language_and_map(self):
         entry, = [v for v in self.src.table(rpg.ASSETS).values() if v.name.endswith("/I2Languages.asset")]
