@@ -1,6 +1,8 @@
 # Import from other games
 
-Planeptune Studio can browse assets from 19 Neptunia releases and use selected assets in mods for **Sisters VS Sisters on PC**. Start with one installed game. You can inspect a model or listen to a clip without starting SvS or installing a mod.
+Planeptune Studio can browse assets from 21 Neptunia releases and use selected assets in mods for **Sisters VS Sisters on PC**. Start with one installed game. You can inspect a model or listen to a clip without starting SvS or installing a mod.
+
+The `main` build adds [Super Neptunia RPG](import-super-rpg.md) and [Megadimension VIIR](import-viir.md). These two choices are absent from `v0.1-beta.1`.
 
 ## Connect a source
 

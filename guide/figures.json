@@ -373,6 +373,22 @@
       "en": "Motion 001. The graph follows the selected channel through the clip."
     }
   ],
+  "import-super-rpg": [
+    {
+      "src": "rpg-spine-run",
+      "after": 2,
+      "ru": "Нептун в окне Spine. Движение Run и облик cat можно менять независимо друг от друга.",
+      "en": "Neptune in the Spine player. The Run animation and the cat skin can be selected independently."
+    }
+  ],
+  "import-viir": [
+    {
+      "src": "viir-neptune",
+      "after": 2,
+      "ru": "Обычная форма Нептун из VIIR с костюмом Parka Dress, деревянным мечом и белыми заколками.",
+      "en": "Neptune’s base form from VIIR with the Parka Dress, Wooden Sword and White D-Clips."
+    }
+  ],
   "import-vii": [
     {
       "src": "vert-next",

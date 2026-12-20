@@ -160,6 +160,8 @@
 - [PC · Re;Birth2](import-rebirth2.md)
 - [PC · Re;Birth3](import-rebirth3.md)
 - [PC · Megadimension VII](import-vii.md)
+- [PC · Megadimension VIIR](import-viir.md)
+- [PC · Super Neptunia RPG](import-super-rpg.md)
 - [PC · Sega Hard Girls](import-shg.md)
 - [PC · Game Maker R:Evolution](import-game-maker.md)
 - [PC · Riders VS Dogoos](import-riders.md)

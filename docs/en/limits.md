@@ -16,7 +16,7 @@ This guide covers [v0.1-beta.1](https://github.com/Frenodin/planeptune-studio/re
 
 ## Games, characters and equipment
 
-- The [19-source matrix](import-support.md) covers individual editions. The Switch profile for SvS is a data source. The target client remains the PC version. The list excludes **Super Neptunia RPG**. Console profiles expect accessible files in the documented directory layout.
+- The [compatibility matrix](import-support.md) covers individual editions. The Switch profile for SvS is a data source. The target client remains the PC version. [Super Neptunia RPG](import-super-rpg.md) characters keep their flat geometry. Console profiles expect accessible files in the documented directory layout.
 - **Can I use clothes from another game?** Open the source catalog and its [loadouts](import-sets.md). Where the relationship is supported, choose an outfit in the set. For a separate model, check [fit, weights and bones](hero-rig.md). An arbitrary outfit does not automatically acquire an SvS item ID. Add an item and shop offer through [records](hero-gear.md).
 - **Can I use IF or Compa?** For example, [PS3 BLUS30701](import-ps3.md) lists IF `#6` and Compa `#5`. Those IDs belong to the source. In the [wizard](hero-wizard.md), choose an available ID and suitable prototype, then inspect the model composition and every form separately.
 - **Will every hero get NEXT?** Check the available [VII](import-vii.md) forms and [transformation conditions](hero-transformation.md). Missing models and motions require separate preparation.
