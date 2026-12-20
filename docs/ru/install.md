@@ -2,6 +2,8 @@
 
 Для готового выпуска понадобятся **Windows 10 или 11 x64**, **.NET Framework 4.8**, Steam-версия **Neptunia: Sisters VS Sisters** сборки `11797782` и SVS Fix от Frenodin. На этом этапе не нужны другие игры серии, Python, Rust или отдельный набор разработчика.
 
+> Установили Studio? [Создайте свой первый мод без кода](make-mod.md) или [добавьте скачанный файл](install-mod.md).
+
 ## Где скачать SVS Fix и Planeptune Studio
 
 | Файл | Назначение |

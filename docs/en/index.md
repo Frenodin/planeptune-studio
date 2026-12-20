@@ -1,14 +1,16 @@
 # Planeptune Studio
 
-Planeptune Studio is a Windows editor and mod manager for **Neptunia: Sisters VS Sisters**. This guide follows **0.1 Beta.1** with tasks you can repeat on your own files. Start with [installation](install.md) or pick a task below. Download the [practice files for nine exercises](exercises.md) to follow along.
+A Windows editor and mod manager for **Neptunia: Sisters VS Sisters**. New to **0.1 Beta.1**? Start with [installing Studio](install.md), pick a task below or download [files for nine exercises](exercises.md).
 
-## Your first ten minutes
+## What do you want to do?
 
-1. **Explore the catalog.** In the [game editor](catalog.md), look up Uni with `#6`. Follow her equipment links, then find Smart Rifle `#200602`. The [asset browser](assets.md) explains why one weapon has three results.
-2. **Try a loadout.** In the [3D viewer](hero-fitting.md), select the rifle and the blue serval ears. Rotate the model and compare how the weapon attaches across forms.
-3. **Build a file.** Complete [First mod](first-mod.md), add the result to a [clean profile](profiles.md) and review which files it would install.
+- **Make your own mod.** In [the no-code lesson](make-mod.md), lower the price of a Beam Saber from 750 to 600. Check it in a separate profile, turn it off and restore it.
+- **Use a file you downloaded.** [Identify the file](install-mod.md), import the packages into a profile and review the result. Deploying to a test client is a separate step.
+- **Find out why nothing changed in game.** [Trace your edit](mod-help.md). Your project, profile and installed game can show different values.
+- **Explore Studio first.** Find Uni by ID 6 and her Smart Rifle #200602 in the [catalog](catalog.md). [Try a loadout in 3D](hero-fitting.md) or [practice on a training copy](project-practice.md).
+- **Write a script.** The First mod button in Studio opens the [Lua greeting](first-mod.md). You can skip this exercise when editing prices.
 
-You can leave the game closed for all three exercises. The battle, in-game scripting and map testing guides explain when you need a test client.
+Keep the game closed for these first checks. [Download the practice files](exercises.md) if you want to try more examples.
 
 ## What would you like to change?
 

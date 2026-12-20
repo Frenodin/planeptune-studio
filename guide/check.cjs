@@ -11,6 +11,10 @@ const check=(ok,message)=>{if(!ok)problems.push(message)}
 const list=dir=>fs.readdirSync(path.join(root,dir),{recursive:true,withFileTypes:true}).filter(d=>d.isFile()).map(d=>path.relative(root,path.join(d.parentPath,d.name)).replaceAll('\\','/'))
 const expected=new Set([...pages,'sitemap.xml','.nojekyll',...list('wiki'),...langs.flatMap(list)])
 const versions=new Map()
+const guideScript=read('wiki/guide.js')
+const tasks=guideScript.split('const taskRoutes=[')[1]?.split('\n]')[0]||''
+const routes=Array.from(tasks.matchAll(/\['([\w-]+\.html(?:#s\d+)?)',\//g),m=>m[1])
+check(routes.length>0,'Missing search task routes')
 for(const name of ['Planeptune.png','guide.css','guide.js']){
  const source=fs.readFileSync(path.join(__dirname,name))
  check(source.equals(fs.readFileSync(path.join(root,'wiki',name))),'Rebuild the guide to update '+name)
@@ -47,6 +51,8 @@ for(const f of pages){
   check((s.match(/<h2 id=/g)||[]).length===(md.match(/^## /gm)||[]).length,f+' heading count')
   const content=s.split('<article>')[1].split('</article>')[0]
   check(!/<(?:iframe|script|form)\b|\son[a-z]+="/i.test(content),f+' unexpected active markup')
+  check(!s.includes('<!-- shot:'),f+' unexpanded screenshot')
+  if(s.includes('data-lesson='))check(content.includes('<h2 id="s1">'),f+' needs numbered lesson headings')
   if(f.startsWith('en/'))check(anchors.get('ru/'+f.slice(3)).size===anchors.get(f).size,f+' mismatched headings')
  }
 }
@@ -69,6 +75,8 @@ for(const [file,s] of files){
 }
 for(const lang of langs){
  const index=JSON.parse(inspect(lang+'/search.js').replace(/^const chapters=/,'').replace(/;\s*$/,''))
+ const searchable=new Set(index.map(row=>row[0]))
+ for(const route of routes)check(searchable.has(route),lang+' missing task search destination '+route)
  const n=slugs.reduce((n,slug)=>n+(files.get(lang+'/'+slug+'.html').match(/<h2 id=/g)||[]).length+1,0)
  check(index.length===n,'search section count '+lang)
  for(const [url] of index){

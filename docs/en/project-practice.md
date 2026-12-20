@@ -2,6 +2,8 @@
 
 The built-in **Neptune’s first mod** lesson walks through saving, exporting and disabling a mod in a separate training library. Studio fixes the character and values for this exercise. To use your own data, start with [Northern Patrol](project-start.md).
 
+> These edits stay in the training copy. To make a .svsmod file, [start with an empty project and change one price](make-mod.md).
+
 ## Open the exercise
 
 1. In Help, choose **First steps** → **Neptune’s first mod** → **Start lesson**. For a lesson in progress, choose **Continue**.

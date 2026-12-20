@@ -1,6 +1,6 @@
 # All articles
 
-Browse by topic or press **Ctrl+K** to search. New to Studio? Try [First mod](first-mod.md) and the [interface tour](catalog.md). For game detection issues, start with [startup troubleshooting](errors.md).
+Press **Ctrl+K** to search by task. [Create a mod](make-mod.md), [install a downloaded mod](install-mod.md) or [find out why it isn’t working](mod-help.md). If Studio won’t start, check [installation](install.md).
 
 <!-- DIRECTORY -->
 
@@ -8,7 +8,10 @@ Browse by topic or press **Ctrl+K** to search. New to Studio? Try [First mod](fi
 
 - [Overview](index.md)
 - [Install & update](install.md)
-- [First mod](first-mod.md)
+- [Make a mod without code](make-mod.md)
+- [Install a mod](install-mod.md)
+- [Troubleshoot a mod](mod-help.md)
+- [Lua greeting](first-mod.md)
 - [Guided lessons](lessons.md)
 - [Practice files](exercises.md)
 - [Where changes go](workflow.md)

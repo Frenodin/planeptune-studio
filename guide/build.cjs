@@ -80,7 +80,9 @@ for(const lang of langs){
   if(item.gif)measure(base+'.gif')
   const caption=esc(item[lang])
   const ctrl=item.gif?`<button class="play" data-poster="${path}.png" data-gif="${path}.gif" aria-pressed="false">${svg('Play',15)}${svg('Square',14)}<span>${t.demo}</span></button>`:''
-  return `<figure class="screen"><button type="button" class="enlarge" aria-label="${t.expand} · ${caption}"><img width="${w}" height="${h}" loading="${first?'eager':'lazy'}" decoding="async" src="${path}.png" alt="${caption}"><span class="max">${svg('Maximize2',17)}</span></button><figcaption>${ctrl}<span>${caption}</span></figcaption></figure>`
+  const image=`<figure class="screen"><button type="button" class="enlarge" aria-label="${t.expand} · ${caption}"><img width="${w}" height="${h}" loading="${first?'eager':'lazy'}" decoding="async" src="${path}.png" alt="${caption}"><span class="max">${svg('Maximize2',17)}</span></button><figcaption>${ctrl}<span>${caption}</span></figcaption></figure>`
+  if(!item.fold)return image
+  return `<details class="walk-photo"><summary>${svg('Image',18)}<span>${caption}</span>${svg('ChevronDown',16)}</summary>${image}</details>`
  }
  for(const [i,p] of pages.entries()){
   let source=read(path.join(drafts,lang,p.slug+'.md')).trim()
@@ -102,7 +104,14 @@ for(const lang of langs){
    if(k)sections.push(heading)
    const clean=plain(part.replace(/^<h[12]>.*?<\/h[12]>/s,''))
    search.push([p.href+(k?'#s'+k:''),heading,p[lang],p[other],clean,p.g[lang]])
-   const illustrations=figures.filter(m=>(m.after||0)===k).map(m=>picture(m,k===0&&figureIdx++===0)).join('')
+   const here=figures.filter(m=>(m.after||0)===k)
+   for(const item of here.filter(m=>m.inline)){
+    const marker='<!-- shot:'+item.src+' -->'
+    if(part.split(marker).length!==2)throw Error('Missing or repeated '+marker+' in '+lang+'/'+p.slug+' section '+k)
+    part=part.replace(marker,()=>picture(item,false))
+   }
+   if(part.includes('<!-- shot:'))throw Error('Unregistered screenshot in '+lang+'/'+p.slug+' section '+k)
+   const illustrations=here.filter(m=>!m.inline).map(m=>picture(m,k===0&&figureIdx++===0)).join('')
    if(!k&&illustrations)return part.replace('</p>','</p>'+illustrations)
    return part+illustrations
   }).join('')

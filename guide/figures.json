@@ -1562,5 +1562,185 @@
       "ru": "У Extender три зависимых пакета, включая Вегу. Кнопка отключения недоступна.",
       "en": "Extender has three dependent packages, including Vega. The disable button is unavailable."
     }
+  ],
+  "make-mod": [
+    {
+      "src": "saber-result",
+      "after": 1,
+      "inline": true,
+      "ru": "Так выглядит результат. В строке «Цена покупки» рядом стоят 750 и 600. Две другие строки совпадают.",
+      "en": "Here is the result to look for. The Buy price row shows 750 and 600 side by side. The other two rows match."
+    },
+    {
+      "src": "saber-navigation",
+      "after": 2,
+      "inline": true,
+      "ru": "В раскрытом меню «Проект мода» стоит сразу под «Каталогом».",
+      "en": "Mod project is directly below Catalog in the expanded menu."
+    },
+    {
+      "src": "saber-manager",
+      "after": 2,
+      "inline": true,
+      "fold": true,
+      "ru": "Где находится «Редактор игры» в менеджере",
+      "en": "Find Game editor in the manager"
+    },
+    {
+      "src": "saber-new",
+      "after": 2,
+      "inline": true,
+      "fold": true,
+      "ru": "В какое поле ввести имя проекта",
+      "en": "Where to enter the project name"
+    },
+    {
+      "src": "saber-project",
+      "after": 2,
+      "inline": true,
+      "fold": true,
+      "ru": "Как убедиться, что проект выбран",
+      "en": "Check that Studio selected your project"
+    },
+    {
+      "src": "saber-selected",
+      "after": 3,
+      "inline": true,
+      "ru": "Каталог показывает исходные цены. По номеру меч найдётся и при другой локализации.",
+      "en": "The catalog shows the original prices. The ID works even if the game text is in a different language."
+    },
+    {
+      "src": "saber-records",
+      "after": 3,
+      "inline": true,
+      "fold": true,
+      "ru": "Где открыть «Редактор записей» для выбранного меча",
+      "en": "Find Record editor with the saber selected"
+    },
+    {
+      "src": "saber-price",
+      "after": 4,
+      "inline": true,
+      "ru": "Меняем верхнее поле цены. Если ошиблись до сохранения, нажмите «Отменить ввод».",
+      "en": "Edit the first price field. Before saving, use Cancel editing if you make a mistake."
+    },
+    {
+      "src": "saber-saved",
+      "after": 5,
+      "inline": true,
+      "ru": "Перед экспортом виден один изменённый предмет. Кнопка «Параметры .svsmod» доступна после сохранения.",
+      "en": "One modified item and the enabled Fields .svsmod button after saving."
+    },
+    {
+      "src": "saber-done",
+      "after": 5,
+      "inline": true,
+      "fold": true,
+      "ru": "Какое сообщение появляется при успешном экспорте",
+      "en": "The message after a successful export"
+    },
+    {
+      "src": "saber-openlibrary",
+      "after": 6,
+      "inline": true,
+      "fold": true,
+      "ru": "Где открыть библиотеку из редактора",
+      "en": "Reach the library from the game editor"
+    },
+    {
+      "src": "saber-profile",
+      "after": 6,
+      "inline": true,
+      "fold": true,
+      "ru": "Создаём отдельный профиль. Имя проекта и имя профиля могут отличаться.",
+      "en": "Create a separate profile. You can give it a different name from the project."
+    },
+    {
+      "src": "saber-empty",
+      "after": 6,
+      "inline": true,
+      "fold": true,
+      "ru": "Как выбрать оба файла в пустом профиле",
+      "en": "Where to select the files in an empty profile"
+    },
+    {
+      "src": "saber-trust",
+      "after": 6,
+      "inline": true,
+      "ru": "В этом опыте Studio показывает общий модуль версии 1.1.0. Отсутствие подписи видно прямо в окне.",
+      "en": "The example shows one shared component, version 1.1.0. Studio marks it as unsigned."
+    },
+    {
+      "src": "saber-verified",
+      "after": 7,
+      "inline": true,
+      "fold": true,
+      "ru": "Пример успешной проверки внизу окна. Выше может быть отдельное сообщение о ненастроенном стенде.",
+      "en": "Successful verification appears at the bottom. A separate message above it can refer to an unconfigured test stand."
+    },
+    {
+      "src": "saber-result",
+      "after": 7,
+      "inline": true,
+      "ru": "Изменилось одно поле из трёх. В сборке два пакета. Цену задаёт пакет данных.",
+      "en": "One of three fields changed. Of the two packages, only the data package sets a price."
+    },
+    {
+      "src": "saber-toggle",
+      "after": 8,
+      "inline": true,
+      "ru": "Снимайте флажок у данных скидки, оставив общий модуль.",
+      "en": "Clear the checkbox for the discount data, keeping the shared component."
+    },
+    {
+      "src": "saber-disabled",
+      "after": 8,
+      "inline": true,
+      "fold": true,
+      "ru": "Что проверяет окно «Влияние на сохранения»",
+      "en": "What the Save impact dialog checks"
+    },
+    {
+      "src": "saber-off",
+      "after": 8,
+      "inline": true,
+      "fold": true,
+      "ru": "Как выглядит профиль после отключения",
+      "en": "The profile after disabling the discount"
+    }
+  ],
+  "install-mod": [
+    {
+      "src": "saber-empty",
+      "after": 2,
+      "inline": true,
+      "ru": "Пример пустого профиля Saber перед выбором файлов. Если внизу недоступен стенд, можно закончить импорт.",
+      "en": "The empty Saber profile before choosing files. You can finish importing even with no test stand configured."
+    },
+    {
+      "src": "saber-verified",
+      "after": 2,
+      "inline": true,
+      "fold": true,
+      "ru": "Две строки примера после проверки. Когда другие моды уже есть в библиотеке, смотрите именно столбец «Состояние пакета».",
+      "en": "Two verified packages in our example. Check the Membership column if you have other mods in the library."
+    },
+    {
+      "src": "saber-result",
+      "after": 3,
+      "inline": true,
+      "ru": "Эту таблицу заполняют пакеты изменений параметров. «В профиле» показывает результат расчёта менеджера.",
+      "en": "Data edits populate this table. In profile shows what the manager calculated."
+    }
+  ],
+  "mod-help": [
+    {
+      "src": "saber-undo",
+      "after": 2,
+      "inline": true,
+      "fold": true,
+      "ru": "Кнопка сброса появляется на ранее изменённой записи.",
+      "en": "Reset record appears after you save a change."
+    }
   ]
 }

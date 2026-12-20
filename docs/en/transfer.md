@@ -33,3 +33,23 @@ A regular export omits the load order. If order matters, use the next option.
 4. Review the versions and disk space. Click **Import into new profile**. Review the code list. Compare the order and [both rifle prices](conflicts.md) with the source profile at export time.
 
 Check [trust](trust.md), [settings, saves](profiles-data.md) and disabled entries separately in the new profile. Your project sources are also [stored separately](project-relink.md). For terminal checks, see [exchange commands](cli-exchange.md).
+
+## Send the saber discount to a friend
+
+Suppose you finished [the no-code lesson](make-mod.md) and want to share the **600** version. The project may already contain the next price of 650. Open **Mods → Effective fields** for `Saber` and check the **In profile** column for weapon `200502`. A profile export uses the enabled packages.
+
+1. Check the **Mods** tab. This example needs only the price data and StudioFields. If other mods are enabled, use a separate profile for sharing. Leave your regular setup intact.
+2. Open **Import and profiles…**. At the bottom of the library, enter a new folder outside the storage location and click **Export profile**. Open the resulting folder. Our profile had no conflicts and produced two files.
+
+| File in our example | What the other player receives |
+| --- | --- |
+| `local.svs.records.a86acf1362ec99aa-1.0.0.svsmod` | One price edit. The letters and digits in the name can change with the edit. |
+| `local.svs.studio.fields-1.1.0.svsmod` | A shared component containing `StudioFields.dll`. Tell the recipient that this package includes executable code. |
+
+If you can redistribute both files, send them together. Include the versions and instructions for removing the mod. If your friend already uses the shared component, have them check its version and source before importing. Keep your project for future edits. Your friend can play without your game folder, logs or saves.
+
+> Beam Saber MK-2 discount, item #200502. Studio 0.1 Beta.1, Steam build 11797782. Buy for 600 instead of 750. Sell for 375. Includes price data and the unsigned StudioFields 1.1.0 component. Check the source before installation. To remove the discount, disable the price data package. If the profile was deployed to a test client, roll it back first.
+
+**How to check the handoff.** We created a profile called `Reader` in a separate empty library and [imported both packages](install-mod.md#s2). Both files matched the original checksums, and the manager reported zero conflicts. **Effective fields** showed one change, a buy price of 750 → 600. This check required neither the author’s project nor a running game.
+
+If you see 650, compare the data package ID with the one enabled by the author. If you see both offers, [check for a conflict](mod-help.md#s5). To include a decision already made across several mods, [share a collection with load order](transfer.md#s3).

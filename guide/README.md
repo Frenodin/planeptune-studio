@@ -9,6 +9,10 @@ The [English](https://frenodin.github.io/planeptune-studio/en/) and [Russian](ht
 3. For an illustration, add a PNG for each locale to `docs/wiki/media/{en,ru}/` and a matching entry in `figures.json`. Use a base filename without extension. Use `after: 0` for introductory media or the 1-based heading number. An animated example also needs a GIF of the same name and `"gif": true`. Inspect every frame for personal data. Supply a useful caption in both languages.
 4. Keep downloadable text examples in `guide/examples`. The builder copies the allowlisted files into `docs/wiki/examples`.
 
+For a step-by-step lesson, set `"steps": true` in the topic index. Each second-level heading gets a completion checkbox. Both locales share the same progress key in the browser, so preserve section order and IDs when revising published lessons. Set `"inline": true` on a figure and place the matching `<!-- shot:base-filename -->` on a separate line in the corresponding section of both Markdown files. Set `"fold": true` to make a supplementary image expandable. Captions should describe what the reader will see.
+
+The task aliases in `guide.js` point to existing sections and supplement full-text search. Keep numerical IDs, Lua event identifiers and exact errors searchable. When adding an alias, test a natural question in each language and a nearby unrelated phrase.
+
 ## Build and check
 
 From this directory use Node.js 22.13 or newer. The deployed pages are static and also open directly from disk via `docs/index.html`.

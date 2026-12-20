@@ -2,6 +2,8 @@
 
 The library stores package versions. A profile picks the versions that should work together. Multiple profiles can use the same package and share its stored files.
 
+> Adding a file for the first time? [Follow the installation and rollback walkthrough](install-mod.md).
+
 ## Create an empty profile
 
 1. In the manager, open **Mods → Import and profiles…**. The editor also has a shortcut to the **Mod library**.

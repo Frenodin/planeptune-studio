@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://frenodin.github.io/planeptune-studio/ru/</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/ru/install.html</loc></url>
+<url><loc>https://frenodin.github.io/planeptune-studio/ru/make-mod.html</loc></url>
+<url><loc>https://frenodin.github.io/planeptune-studio/ru/install-mod.html</loc></url>
+<url><loc>https://frenodin.github.io/planeptune-studio/ru/mod-help.html</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/ru/first-mod.html</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/ru/lessons.html</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/ru/exercises.html</loc></url>
@@ -185,6 +188,9 @@
 <url><loc>https://frenodin.github.io/planeptune-studio/ru/cli-services.html</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/en/</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/en/install.html</loc></url>
+<url><loc>https://frenodin.github.io/planeptune-studio/en/make-mod.html</loc></url>
+<url><loc>https://frenodin.github.io/planeptune-studio/en/install-mod.html</loc></url>
+<url><loc>https://frenodin.github.io/planeptune-studio/en/mod-help.html</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/en/first-mod.html</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/en/lessons.html</loc></url>
 <url><loc>https://frenodin.github.io/planeptune-studio/en/exercises.html</loc></url>

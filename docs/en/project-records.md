@@ -2,6 +2,8 @@
 
 Use **Record editor** to change values in game tables and create separate entries from built-in records. All eight sections save edits in one document, `Records.svsdata.json`. The category on screen may cover only part of an export.
 
+> New to this window? [Change one item price and check it in a profile](make-mod.md#s3). The lesson shows both parts of the export.
+
 ## Open the right table
 
 Click **Record editor** in the game editor. From an item, skill, enemy or quest card, Studio tries to open the corresponding entry. Otherwise select a table from the top list.

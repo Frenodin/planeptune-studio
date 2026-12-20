@@ -12,9 +12,29 @@
     "group": "start"
   },
   {
+    "slug": "make-mod",
+    "ru": "Создать мод без кода",
+    "en": "Make a mod without code",
+    "group": "start",
+    "steps": true
+  },
+  {
+    "slug": "install-mod",
+    "ru": "Установить готовый мод",
+    "en": "Install a mod",
+    "group": "start",
+    "steps": true
+  },
+  {
+    "slug": "mod-help",
+    "ru": "Мод не работает",
+    "en": "Troubleshoot a mod",
+    "group": "start"
+  },
+  {
     "slug": "first-mod",
-    "ru": "Первый мод",
-    "en": "First mod",
+    "ru": "Приветствие на Lua",
+    "en": "Lua greeting",
     "group": "start"
   },
   {

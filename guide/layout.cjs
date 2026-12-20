@@ -29,9 +29,9 @@ ${groups}
 <div class="drawer-bottom">Planeptune Studio ${release}</div></nav></dialog>`
  }
  const actions=[
-  ['install','ArrowDownToLine',tr('Установка','Install Studio'),tr('Выберите папку игры и проверьте SVS Fix.','Choose the game folder and check SVS Fix.')],
-  ['first-mod','Package',tr('Первый мод','Your first mod'),tr('Соберите приветствие из Ластейшна без запуска игры.','Build a greeting from Lastation with the game closed.')],
-  ['exercises','BookOpenCheck',tr('Файлы для практики','Practice files'),tr('Скачайте примеры для девяти упражнений.','Download the files for nine hands-on exercises.')]
+  ['make-mod','PencilLine',tr('Создать мод','Make a mod'),tr('Снизьте цену меча с 750 до 600. Проверьте скидку без кода и запуска игры.','Reduce a sword’s price from 750 to 600. Check it without coding or launching the game.')],
+  ['install-mod','PackageOpen',tr('Установить мод','Install a mod'),tr('Добавьте скачанный файл в профиль. Проверьте зависимости и узнайте, как всё вернуть.','Add a download to a profile, check its dependencies and learn how to undo it.')],
+  ['mod-help','LifeBuoy',tr('Мод не работает','Fix a problem'),tr('Найдите пропавшую правку или разберитесь, почему в игре осталась старая цена.','Find a missing edit or figure out why the original price still shows up in the game.')]
  ]
  const start=actions.map(([id,icon,label,summary])=>`<a href="${id}.html">${svg(icon,33)}<b>${label} ${svg('ChevronRight',18)}</b><span>${summary}</span></a>`).join('')
  const groupLinks=nav.map((g,i)=>`<a href="contents.html#s${i+1}">${svg(g.icon,20)}<span>${esc(g[lang])}</span>${svg('ChevronRight',17)}</a>`).join('')
@@ -43,7 +43,9 @@ ${groups}
 ${book(tr('Руководство','User Guide'),'../wiki/'+logo)}
 </div></div>
 <div class="bound">
-<section class="starting"><h2 class="headline" id="start">${first}</h2><div class="first-steps">${start}</div></section>
+<section class="starting"><h2 class="headline" id="start">${first}</h2>
+<p class="setup-link">${tr('Впервые здесь?','New here?')} <a href="install.html">${tr('Установите Studio и SVS Fix','Install Studio and SVS Fix')}</a></p>
+<div class="first-steps">${start}</div></section>
 <section class="library"><h2 class="headline" id="topics">${topics}</h2><div>${groupLinks}</div></section>
 </div>`
 
@@ -65,7 +67,8 @@ ${book(tr('Руководство','User Guide'),'../wiki/'+logo)}
   const trail=`<div class="crumb"><a href="index.html">${tr('Руководство','Guide')}</a>${svg('ChevronRight',14)}<a class="section" href="contents.html#s${groupIndex+1}">${esc(p.g[lang])}</a></div>`
   const toc=sectionLinks?`<div class="toc"><div class="aside-title">${t.aside}</div>${sectionLinks}</div>`:''
   const outline=`<aside aria-label="${t.aside}">${toc}<div class="extras">${download}<a href="contents.html">${svg('List',16)} ${all}</a></div></aside>`
-  return `${shell}<div class="frame"><main id="content">${trail}<article>${body.replace('</p>',()=>'</p>'+jump)}</article>${foot}</main>${outline}</div>`
+  const lesson=p.steps?' data-lesson="'+esc(p.slug)+'"':''
+  return `${shell}<div class="frame"><main id="content"${lesson}>${trail}<article>${body.replace('</p>',()=>'</p>'+jump)}</article>${foot}</main>${outline}</div>`
  }
  return {page}
 }

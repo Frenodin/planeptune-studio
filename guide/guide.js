@@ -61,6 +61,50 @@ function watchScroll(){if(!frame){frame=true;requestAnimationFrame(highlight)}}
 addEventListener('scroll',watchScroll,{passive:true})
 addEventListener('load',highlight);addEventListener('resize',watchScroll);highlight()
 
+// Keep progress local. Both languages have matching section IDs.
+const lesson=$('main[data-lesson]')
+if(lesson){
+ const storageKey='ps-guide-checks-v1:'+lesson.dataset.lesson
+ const headings=$$('article h2[id]')
+ let completed=[]
+ try{
+  const saved=JSON.parse(localStorage.getItem(storageKey))
+  if(Array.isArray(saved))completed=saved
+ }catch{}
+ const panel=document.createElement('div'),count=document.createElement('output')
+ const resume=document.createElement('a'),clear=document.createElement('button')
+ panel.className='task-progress'
+ clear.textContent=tr('Снять отметки','Clear checks')
+ panel.append(count,resume,clear)
+ headings[0].before(panel)
+ const checks=headings.map((h,i)=>{
+  const label=document.createElement('label'),check=document.createElement('input')
+  label.className='task-check'
+  check.type='checkbox';check.checked=completed.includes(h.id)
+  check.setAttribute('aria-label',tr('Шаг пройден · ','Step complete · ')+h.textContent)
+  label.append(check,tr('Шаг пройден','Step complete'))
+  if(headings[i+1])headings[i+1].before(label)
+  else h.parentNode.append(label)
+  return check
+ })
+ function updateProgress(save){
+  const done=headings.filter((h,i)=>checks[i].checked).map(h=>h.id)
+  const next=headings.findIndex((h,i)=>!checks[i].checked)
+  count.value=tr('Пройдено ','Done ')+done.length+tr(' из ',' of ')+headings.length
+  resume.hidden=next<0||!done.length
+  if(!resume.hidden){
+   resume.href='#'+headings[next].id
+   resume.textContent=tr('Продолжить с шага ','Continue at step ')+(next+1)
+  }
+  clear.hidden=!done.length
+  for(const a of [...toc,...$$('.jump a')])a.classList.toggle('completed',done.includes(a.hash.slice(1)))
+  if(save)try{localStorage.setItem(storageKey,JSON.stringify(done))}catch{}
+ }
+ checks.forEach(c=>c.onchange=()=>updateProgress(true))
+ clear.onclick=()=>{checks.forEach(c=>c.checked=false);updateProgress(true)}
+ updateProgress(false)
+}
+
 for(const dlg of [zoom,find,drawer]){
  dlg.querySelector('.close').onclick=()=>dlg.close()
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})
@@ -137,7 +181,36 @@ function mark(node,source,terms,start=0,end=source.length){
  node.append(source.slice(pos,end))
  if(end<source.length)node.append('…')
 }
-const suggestions=['first-mod','install','world-map','hero-fitting','import-support','script-start','errors'].map(s=>s+'.html')
+const suggestions=['make-mod','install-mod','mod-help','install','world-map','hero-fitting','import-support','script-start'].map(s=>s+'.html')
+// Natural-language requests supplement literal matches. Exact record IDs,
+// event names and quoted errors still go through the full-text search.
+const taskRoutes=[
+ ['errors.html#s2',/incomplete loader|loader installation is incomplete|неполная установка загрузчика/],
+ ['errors.html#s3',/unknown file version|неизвестная версия (файла|пакета)/],
+ ['install.html#s1',/^(?:установка|установка редактора|installation|setup|install studio|svs ?fix|свс ?фикс)$|(?:скачать|где взять|download|установить|install) (?:studio|planeptune|svs ?fix|редактор)/],
+ ['mod-help.html#s5',/конфликт.*цен|две цен|двух цен|price conflict|two prices/],
+ ['mod-help.html#s4',/два (?:файл|пакет)|two (?:files|packages)|studiofields\.dll/],
+ ['mod-help.html#s3',/не собирается|куда (сохранил|экспортир)|где .*сборк|where .*export|cannot build/],
+ ['mod-help.html#s2',/(?:верну|откры|продолж|найти).*проект|(?:resume|reopen|open my).*project|(?:сохран|каталог|карточк).*(?:750|стар.*цен)|(?:saved|catalog|card).*(?:750|old price)/],
+ ['mod-help.html#s6',/мод.{0,12}не (?:вид|работ|примен|появ)|ничего не (?:поменял|изменил)|где мой мод|игр.*остал.*цен|nothing changed|where (?:is|are) my mods?|mod.{0,8}(?:not (?:work|show)|doesn.t work)/],
+ ['transfer.html',/(?:подел|переда|отправ).*(?:мод|профил|сборк)|(?:share|send).*(?:\bmods?\b|profile|collection)/],
+ ['make-mod.html#s8',/(?:верн|сброс|отмен).*(?:цен|скидк)|(?:restore|reset|undo).*(?:price|discount)/],
+ ['install-mod.html#s5',/^(?:откат|roll ?back)$|(?:отключ|удал|отмен|убра).*мод(?:ы|а)?(?![а-я])|(?:undo|disable|remove|uninstall|roll back).*\bmods?\b/],
+ ['install-mod.html#s1',/(?:откры|что такое|open|what is).*svsmod/],
+ ['install-mod.html#s2',/(?:постав|кида|кину|устан|подключ|загруз|добав).*(?:мод(?:ы|а)?(?![а-я])|svsmod)|куда.*svsmod|готовый мод|(?:install|put|import|add).*(?:\bmods?\b|svsmod)|downloaded mod/],
+ ['make-mod.html#s3',/цен[уаые] (?:покупки|продажи|оруж|предмет|меч)|(?:измен|поменя|сниз|смен|уменьш).*цен|скидк.*меч|(?:buy|sell|weapon|item|saber) price|(?:change|lower|edit).*price/],
+ ['hero-wizard.html',/(?:добав|созда|сделат).*персонаж|(?:созда|добав).*геро|(?:add|make|create).*character|new playable hero/],
+ ['import-sets.html',/(?:перен|импорт|пример).*?(?:костюм|одежд)|(?:import|transfer|try on).*(?:costume|outfit|clothes)/],
+ ['world-encounter.html',/(?:постав|добав|размест|расстав).*(?:враг|противни|моб[ао])|(?:add|place|spawn).*(?:enemy|enemies)/],
+ ['story-rewards.html',/наград.*(?:квест|задани)|квест.*наград|quest reward|reward.*quest/],
+ ['hero-exe.html#s2',/(?:созда|сдела|нов).*(?:навык|умени)|(?:create|make|new).*skill/],
+ ['first-mod.html',/приветств.*lua|приветств.*ластейшн|перв.*скрипт|lua greeting|first script/],
+ ['make-mod.html',/^(?:модд?инг|modding|мой первый мод|свой мод)$|начать.*модд?инг|(?:start|new to).*modding|(?:сдела|созда|собра|перв).{0,24}мод(?:ы|а)?(?![а-я])|(?:make|create|build|first).{0,22}\bmod\b/]
+]
+function taskRoute(text){
+ if(!text||text.includes('#')||/^[a-z_]+\.[a-z_]+$/.test(text))return
+ return taskRoutes.find(([,pattern])=>pattern.test(text.replace(/[?!.]+$/,'')))?.[0]
+}
 let selection=0,sections,loading=false,failed=false,submitPending=false
 const searchNote=$('#matches'),retry=document.createElement('button')
 retry.className='retry'
@@ -207,13 +280,21 @@ function list(){
   }
   return
  }
- const t=norm(input.value),terms=t?[...new Set(t.split(' '))].map(token):[]
+ const t=norm(input.value),task=taskRoute(t)
+ const common=/^(?:как|где|что|я|в|на|по|мне|у|из|с|и|а|для|how|the|to|do|i|a|an|in|my|where|with|for|on|is|of)$/
+ const words=[...new Set(t.split(' '))]
+ const content=words.filter(w=>!common.test(w))
+ const terms=t?(content.length?content:words).map(token):[]
  const byNumber=/^#?\d+$/.test(t),event=/^[a-z_]+(?:\.[a-z_]+)+$/.test(t)
  const matches=[],mentions=new Map()
  for(const c of sections){
   let score=0,idx=-1
   const head=c.url===c.key
   if(!t&&(!head||!suggestions.includes(c.key)))continue
+  if(task===c.url){
+   matches.push({c,score:1000,idx:-1})
+   continue
+  }
   if(t){
    for(const get of terms){
     const j=get(c.body)?.[0]??-1

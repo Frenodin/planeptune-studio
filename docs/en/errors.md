@@ -2,6 +2,8 @@
 
 First identify where the message appears. Setup checks the game folder and loader. The catalog checks versions of game files. Reinstalling one component rarely solves an error in the other.
 
+> If the catalog opens but your mod doesn’t work, [check the project, build, profile and deployment](mod-help.md#s2).
+
 ## Match the symptom
 
 | Message or symptom | First step |

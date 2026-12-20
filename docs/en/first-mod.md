@@ -1,6 +1,8 @@
-# Build your first mod
+# Your first script. A greeting from Lastation
 
 Send a short greeting from Lastation. First check the message in a simulated map entry. Then locate the package and verify its dependencies. Leave the game closed for this exercise.
+
+> This lesson follows the **First mod** button under scripting. To edit an item without code, [try the Beam Saber discount](make-mod.md).
 
 ## Check the game folder
 
