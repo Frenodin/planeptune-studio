@@ -138,6 +138,9 @@ def other(source,archive,name,index):
     if game in (12,21) and "/collision." in name.lower():
         from donor_collision import model
         return model(source,archive,name,index)
+    if game==11 and name.partition("#")[0].lower().endswith(".exi"):
+        from donor_noire_extra import model
+        return model(source,archive,name,index)
     if game==14 and "@model/" in name:
         from donor_inner_pssg import model
         return model(source,archive,name,index)

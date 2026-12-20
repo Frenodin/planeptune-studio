@@ -81,6 +81,7 @@ def indexed_data(source, archive, name, index):
 def read(root, cli, game, archive, name, index):
     from rebirth_build import open_donor
     from donor_ffu import supported as is_font
+    if game==11:from donor_noire_extra import supported as is_noire_extra
     if game in (12,21):from donor_collision import supported as is_collision
     require(1 <= game <= 21, "Source")
     source = open_donor(dict(game=game, folder=root), Path(cli).parent)
@@ -93,6 +94,9 @@ def read(root, cli, game, archive, name, index):
     elif game in (6,7,18,19) and name.partition("#")[0].lower().endswith(".cpk"):
         from donor_bank_index import rows
         lines=rows(source,archive,name,index)
+    elif game==11 and is_noire_extra(name):
+        from donor_noire_extra import data_rows
+        lines=data_rows(source,archive,name,index)
     elif game==11 and name.lower().partition("#")[0].endswith((".env",".mpb",".amb",".ma",".ssa")):
         from donor_legacy_data import indexed
         from donor_legacy_tables import tables

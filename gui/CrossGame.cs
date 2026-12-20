@@ -384,6 +384,12 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;HasCurves=true;Include(Group.Tables);Include(Group.Characters);
                     Icon="\uE768";Role=L("Движение портрета","Portrait motion");
                 }
+                if(game==10 && ext==".exi"){
+                    Kind=Group.Models;Picture=true;Include(Group.Effects);Include(Group.Tables);Include(Group.Textures);
+                    Icon="\uE809";Role=L("Геометрия эффектов · EXI2","Effect geometry · EXI2");
+                }else if(game==10 && (ext==".exl" || ext==".dat" && leaf.StartsWith("synctoy_"))){
+                    Kind=Group.Tables;Icon="\uE80A";Role=ext==".exl"?L("Параметры мимики","Expression parameters"):"SyncToy";
+                }
                 if(game==9 && (path=="argb.ttex" ||
                         System.Text.RegularExpressions.Regex.IsMatch(Name,@"^binary/texture\.cat/0#(?:[1-9]|1\d|20)$"))){
                     Kind=Group.Textures;Picture=true;Include(Group.Tables);
