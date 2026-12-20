@@ -441,6 +441,13 @@ def cells(source, asset):
 
 
 def preview(source, archive, name, index):
+    asset, sep, suffix = name.partition(".mesh@use/")
+    if sep:
+        check(suffix.isascii() and suffix.isdigit() and 0 < len(suffix) < 20, "stage renderer")
+        r = source.choose(archive, asset+".mesh", index)
+        check(r.kind == "Mesh", "stage placement")
+        from super_rpg_surface import stage
+        return stage(source, r, int(suffix))
     r = source.choose(archive, name, index)
     if r.kind == "scene":
         from super_rpg_world import preview as scene

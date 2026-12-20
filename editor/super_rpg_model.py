@@ -205,14 +205,8 @@ def geometry(source, entry):
 def preview(source, entry):
     from rebirth_preview import scene
     if entry.kind == "Mesh":
-        from UnityPy.helpers.MeshHelper import MeshHandler
-        from donor_model import single
-        h = MeshHandler(source.obj(entry.archive, entry.path_id).read())
-        h.process()
-        p = np.asarray(h.m_Vertices)[:, :3]
-        uv = np.asarray(h.m_UV0)[:, :2] if h.m_UV0 else np.zeros((len(p), 2))
-        return single(dict(vertices=p, uv=uv, parts={str(i):np.asarray(v).reshape(-1, 3)
-                      for i, v in enumerate(h.get_triangles())}), {})
+        from super_rpg_surface import stage
+        return stage(source, entry)
     return scene(*geometry(source, entry))
 
 

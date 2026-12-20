@@ -26,9 +26,16 @@ namespace Svs.ModManager
             public string slot {get;set;}
             public string name {get;set;}
         }
+        private sealed class SurfaceUse
+        {
+            public long id { get; set; }
+            public string name { get; set; }
+        }
+
         private sealed class SceneData
         {
             internal string cacheKey;
+            public SurfaceUse[] sourcePlacements {get;set;}
             public string roofTexture {get;set;}
             public MeshData[] meshes { get; set; }
             public Dictionary<string, string> textures { get; set; }
@@ -85,6 +92,7 @@ namespace Svs.ModManager
         private CancellationTokenSource pending;
         private Point origin;
         private double pitch = 8;
+        private bool stageSurface;
         private bool portraitMode;
 
         public static void Show(Window owner, string python, string script, string game, CatalogRecord record, CatalogRecord[] catalog)
@@ -203,7 +211,7 @@ namespace Svs.ModManager
             surface.SizeChanged += delegate { Frame(); };
             yaw.ValueChanged += delegate { Frame(); };
             zoom.ValueChanged += delegate { Frame(); };
-            ((Button)window.FindName("ResetView")).Click += delegate { spin.IsChecked = false; worldFocus=null; pitch = portraitMode?0:world?60:8; yaw.Value = portraitMode?0:15; zoom.Value = world?1.35:1; Frame(); };
+            ((Button)window.FindName("ResetView")).Click += delegate { spin.IsChecked = false; worldFocus=null; pitch = portraitMode?0:world?60:stageSurface?28:8; yaw.Value = portraitMode?0:15; zoom.Value = world?1.35:stageSurface?1.5:1; Frame(); };
             UI<Button>("SourceInspect").Click+=delegate{if(inspectSource!=null)inspectSource(null);};
             Point down=new Point();
             bool picking=false;
@@ -232,6 +240,31 @@ namespace Svs.ModManager
                 zoom.Value = Math.Max(zoom.Minimum, Math.Min(zoom.Maximum, zoom.Value * Math.Pow(1.12, e.Delta / 120.0)));
                 e.Handled = true;
             };
+        }
+
+        private void BindSurfaceUses(SceneData scene, GameAsset file)
+        {
+            var uses=scene.sourcePlacements;
+            if(uses==null || uses.Length<2 || variants.Items.Count!=1 || file==null ||
+               !file.asset.StartsWith("@file/20/",StringComparison.Ordinal) ||
+               !file.asset.EndsWith(".mesh",StringComparison.OrdinalIgnoreCase))return;
+            stageSurface=true;
+            pitch=28;
+            zoom.Value=1.5;
+            string label=EditorText.English?"Scene":"Сцена";
+            var choices=uses.Select((use,index)=>new GameAsset{
+                asset=file.asset+(index==0?"":"@use/"+use.id.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+                bundle=file.bundle,pathID=file.pathID,PreviewCaption=use.name+"  ·  #"+use.id
+            }).ToArray();
+            restoringVariant=true;
+            try {
+                variants.ItemsSource=choices;
+                variants.SelectedIndex=0;
+                UI<Label>("VariantLabel").Content=label;
+                UI<Label>("VariantLabel").Margin=new Thickness(0,0,10,0);
+                AutomationProperties.SetName(variants,label);
+                UI<Border>("VariantPanel").Visibility=Visibility.Visible;
+            } finally {restoringVariant=false;}
         }
 
         private async void LoadSelected()
@@ -275,6 +308,7 @@ namespace Svs.ModManager
                     return new {Scene=scene, Model=CreateModel(scene,request.Token)};
                 }, request.Token);
                 if (request.IsCancellationRequested) return;
+                if(sourceReader!=null)BindSurfaceUses(preview.Scene,selected);
                 if(asset!="@world.glb")exchangeScene=preview.Scene;
                 var displayed=BindMaterials(preview.Scene,preview.Model);
                 displayedOutfit=preview.Scene.outfit;
@@ -290,9 +324,10 @@ namespace Svs.ModManager
                     UI<Button>("VersionTools").IsEnabled=true;
                 }
                 viewBounds=preview.Model.Bounds;
-                ground.Content = asset=="@world.glb" ? null : Platform(viewBounds);
+                ground.Content = asset=="@world.glb" || preview.Scene.sourcePlacements!=null ? null : Platform(viewBounds);
                 Frame();
-                status.Text = EditorText.T("Модель загружена · ") + (asset=="@world.glb"?record.Name:Path.GetFileName(asset.Split('?')[0]));
+                status.Text = EditorText.T("Модель загружена · ") + (asset=="@world.glb"?record.Name:
+                    preview.Scene.sourcePlacements!=null?Path.GetFileName(record.Name):Path.GetFileName(asset.Split('?')[0]));
                 if(preview.Scene.equipment!=null && preview.Scene.equipment.Length>0)
                     status.Text=(sourceReader==null?"":status.Text+"   ·   ")+(EditorText.English?"Outfit · ":"Комплект · ")+String.Join(" · ",preview.Scene.equipment);
                 if(preview.Scene.inactivePreview)

@@ -184,6 +184,20 @@ class InstalledTests(unittest.TestCase):
         self.assertEqual(sum(r["kind"]=="Vertex" for r in result),81)
         self.assertEqual(sum(r["kind"]=="Triangle" for r in result),128)
 
+    def test_original_stage_materials(self):
+        path = "meshes/resources.assets/Plane001.mesh"
+        base = rpg.preview(self.src, "resources.assets", path, 2262)
+        self.assertEqual(len(base["sourcePlacements"]),3)
+        seen = {}
+        for use in base["sourcePlacements"]:
+            scene = rpg.preview(self.src,"resources.assets",path+"@use/"+str(use["id"]),2262)
+            self.assertEqual(scene["missingDiffuse"],0)
+            part = scene["meshes"][0]["parts"][0]
+            seen[use["name"]] = part["sourceMaps"][0]["index"]
+        self.assertEqual(seen,{"lastation_road_fight":1169,"leanbox_forest_fight":2093,"forest_cutscenes":2093})
+        with self.assertRaises(ValueError):
+            rpg.preview(self.src,"resources.assets",path+"@use/1",2262)
+
     def test_language_and_map(self):
         entry, = [v for v in self.src.table(rpg.ASSETS).values() if v.name.endswith("/I2Languages.asset")]
         records = rpg.data_rows(self.src,entry.archive,entry.name,entry.index)
