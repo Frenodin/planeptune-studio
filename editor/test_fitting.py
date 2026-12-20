@@ -19,6 +19,20 @@ class FittingTests(unittest.TestCase):
         form_asset = self.assets.equipment_models[form]["asset"]
         return resolve_outfit(self.assets, form_asset, hero, weapon, costume, accessory, processors)
 
+    def test_uni_diffuse_mask_is_not_hair_transparency(self):
+        from io import BytesIO
+        from PIL import Image
+        for model in ("C0600_001", "C0610_001", "C0650_001"):
+            with self.subTest(model=model):
+                scene = assembled(self.assets, self.assets.equipment_models[model]["asset"], (), materials=True)
+                hair = {m["key"] for m in scene["materials"] if m["name"] in ("001_M_hair","001_M_hair_front")}
+                layers = [p for mesh in scene["meshes"] for p in mesh["parts"] if p.get("material") in hair]
+                self.assertEqual(len(hair), 2)
+                self.assertEqual({p["material"] for p in layers}, hair)
+                for key in {p["texture"] for p in layers}:
+                    image = Image.open(BytesIO(base64.b64decode(scene["textures"][key])))
+                    self.assertEqual(image.getchannel("A").getextrema(), (255,255))
+
     def test_owner_slot_and_costume_rules(self):
         normal = self.outfit("C0100_001")
         self.assertTrue(normal["body"].endswith("/C0150_001.prefab"))

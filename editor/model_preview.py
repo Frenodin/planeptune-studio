@@ -22,8 +22,24 @@ def binary(values, dtype):
     return base64.b64encode(np.asarray(values, dtype=dtype).tobytes()).decode("ascii")
 
 
-def texture_png(reference, size):
+def opaque_hair(mat):
+    """Use RGB for opaque toon hair. Uni stores a mask in the diffuse alpha."""
+    if not mat.m_Name.lower().endswith(("_m_hair", "_m_hair_front")):
+        return False
+    values = dict(mat.m_SavedProperties.m_Floats)
+    return (values.get("_SurfaceType") == 0 and values.get("_TransparentEnabled") == 0
+            and values.get("_AlphaCutoffEnable") == 0 and values.get("_ClippingMode") == 0
+            and values.get("_SrcBlend") == 1 and values.get("_DstBlend") == 0
+            and values.get("_ZWrite") == 1 and mat.m_CustomRenderQueue < 2450
+            and "_IS_TRANSCLIPPING_OFF" in (mat.m_ShaderKeywords or "").split())
+
+
+def texture_png(reference, size, *, opaque=False):
     image = reference.read().image.convert("RGBA")
+    if opaque:
+        # Do this before resampling. With zero alpha a premultiplied thumbnail
+        # loses the underlying hair colour even if opacity is restored later.
+        image.putalpha(255)
     image.thumbnail((size, size), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
     image.save(buf, "PNG")
@@ -67,7 +83,7 @@ def socket_offsets(assets, prefab, wanted):
 # complete editor previews, never the transient renders used while building atlases.
 PREVIEW_LIMIT = 128 * 1024**2
 PREVIEW_ROOT = RESOURCE_CACHE / "ModelCache"
-PREVIEW_VERSION = 3
+PREVIEW_VERSION = 4
 
 def _preview_key(assets, request):
     from material_editor import project_file
@@ -185,15 +201,18 @@ def assembled(assets, asset, mounts, animations=False, materials=False, saved_ap
     def material_texture(material):
         if not material.path_id:
             return ""
-        props = dict(material.read().m_SavedProperties.m_TexEnvs)
+        mat = material.read()
+        props = dict(mat.m_SavedProperties.m_TexEnvs)
         for key in ("_MainTex", "_BaseMap", "_BaseColorMap"):
             prop = props.get(key)
             if not prop or not prop.m_Texture.path_id:
                 continue
             ref = prop.m_Texture
-            texture_id = f"{source}/{ref.file_id}/{ref.path_id}"
+            opaque = opaque_hair(mat)
+            # Other materials can reuse this texture with different blending.
+            texture_id = ("opaque/" if opaque else "") + f"{source}/{ref.file_id}/{ref.path_id}"
             if texture_id not in textures:
-                textures[texture_id] = texture_png(ref, 512)
+                textures[texture_id] = texture_png(ref, 512, opaque=opaque)
             return texture_id
         return ""
 
