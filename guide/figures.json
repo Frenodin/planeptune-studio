@@ -853,6 +853,12 @@
       "after": 2,
       "ru": "Peashy в форме HDD. Элементы комплекта перечислены отдельно от тела.",
       "en": "Peashy's HDD form. The parts of the set are listed separately from the body."
+    },
+    {
+      "src": "rb3-motion-source",
+      "after": 3,
+      "ru": "Под списком движений видно, что для костюма #1962 редактор нашёл клип 121 у основной модели Peashy.",
+      "en": "The hint below Motion tells you that clip 121 for outfit #1962 comes from Peashy’s base model."
     }
   ],
   "import-shg": [
@@ -945,6 +951,12 @@
       "after": 2,
       "ru": "Юни в mk2 для PS3. Владельца оружия можно сверить по подписи и комплекту.",
       "en": "Uni in mk2 for PS3. Use the label and loadout to check the weapon owner."
+    },
+    {
+      "src": "mk2-uni-loadout",
+      "after": 3,
+      "ru": "Комплект Юни для движения 204. После смены костюма на Radiant Purple в списке выделена вторая модель.",
+      "en": "Uni’s loadout for motion 204. Choosing Radiant Purple selects the second mesh in the list."
     }
   ],
   "import-victory": [
@@ -953,6 +965,13 @@
       "after": 2,
       "ru": "Ром в форме HDD из Victory. Проверка внешности предшествует выбору движения.",
       "en": "Rom in her HDD form from Victory. Check appearance before choosing a motion."
+    },
+    {
+      "src": "victory-coat",
+      "after": 2,
+      "ru": "Ром в Violet Coat #1864. Проверьте положение Melee Pencil на кадре 31 из 40.",
+      "en": "Rom wearing Violet Coat #1864. Check the position of Melee Pencil at frame 31 of 40.",
+      "fold": true
     }
   ],
   "import-reverse": [
@@ -961,6 +980,19 @@
       "after": 2,
       "ru": "RED из ReVerse. В пределах одной сцены видны тело и дополнительные части модели.",
       "en": "RED from ReVerse. The body and additional parts appear in a single scene."
+    },
+    {
+      "src": "reverse-jersey",
+      "after": 3,
+      "ru": "Костюм #2803 меняет выбранный файл на MODEL/CHARA/001/002.ism2. У Нептун появляется движение 207.",
+      "en": "Outfit #2803 selects MODEL/CHARA/001/002.ism2 and adds motion 207 for Neptune."
+    },
+    {
+      "src": "reverse-jersey-pose",
+      "after": 3,
+      "ru": "Кадр 43 из 56. Убедитесь, что Нептун держит Bamboo Sword за рукоять.",
+      "en": "Frame 43 of 56. Check that Neptune grips the Bamboo Sword by its handle.",
+      "fold": true
     }
   ],
   "import-unlimited": [

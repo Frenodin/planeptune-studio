@@ -8,21 +8,34 @@ In [settings](import-start.md), select `PS3_GAME` containing `PARAM.SFO` or its 
 
 ## Compare Rom’s forms
 
-1. In **Select character…**, choose `#9`. Check folders `MODEL/CHARA/041/` and `MODEL/CHARA/079/`. Keep the game name with the path. In Re;Birth3, folder `041` belongs to Nepgear.
-2. Open **Model · 3D**. Check Ice Coat, Ice Muffin and Die Pencil. On HDD, compare the position of Die Pencil with the Dee-Ess Light parts.
-3. In the [motion panel](import-motion.md), select `106` for the base form. The browser entry is `MODEL/CHARA/041/MOTION/106.cl3#4926`. For HDD, choose `121` and compare with `MODEL/CHARA/079/MOTION/121.cl3#6926`.
-4. Enable expressions if available for the clip and check the face. The file `MODEL/CHARA/041/face.anm#4900` sits beside the body. Use the [bone map](import-bones.md) for manual skeleton adjustments.
+1. Choose **Select character… → #9 · Rom → Base**. Check folder `MODEL/CHARA/041/`. HDD uses `MODEL/CHARA/079/`. In [Re;Birth3](import-rebirth3.md), code `041` belongs to Nepgear.
+2. Open **Model · 3D**. Check the original Ice Coat `#1863`, Ice Muffin `#2422` and Die Pencil `#1180`. On HDD, compare the pencil’s position with the Dee-Ess Light parts.
+3. Return to the base form. In [equipment](import-sets.md), set **Outfit → Violet Coat** `#1864`, **Accessory → Violet Muffin** `#2423` and **Weapon → Melee Pencil** `#1181`. Choose **Motion → 106 → ▶ Preview**. Pause halfway through to check the grip.
+4. Switch to **HDD**. The equipment selection resets. Choose `121` and preview it. You can also check `110` on this form.
 
 | Form | Browser path | Listed clips | Clip · frames · fps |
 |---|---|---:|---|
 | Base | `MODEL/CHARA/041/002.ism2#4899` | 51 | `106` · 40 · 30 |
 | HDD | `MODEL/CHARA/079/002.ism2#6899` | 48 | `121` · 50 · 30 |
+| HDD | `MODEL/CHARA/079/002.ism2#6899` | 48 | `110` · 30 · 30 |
 
-An entry in the list can still fail at preview time. In the tested copy, `MODEL/CHARA/079/MOTION/110.cl3#6925` appears in the HDD list but produces `Bad clip timing`. Keep the form selected and try `121` or `004`. The latter produced 20 frames at 30 fps.
+## Compare the graph with motion on the model
 
-## Locate English data
+1. Find `MODEL/CHARA/079/MOTION/110.cl3#6925` in the [browser](import-browser.md). Open **Motion tracks**. In the tested version this clip has 109 tracks and 545 channels and runs for one second at 30 fps.
+2. Select a channel whose value changes, click the graph and expand **Keys and control points**. For comparison, open `MODEL/CHARA/079/MOTION/121.cl3#6926`. This clip has 111 tracks and 553 channels.
+3. For [playback on the model](import-motion.md), select `110.cl3#6925` in the browser and click **Find skeleton**. Confirm Rom, HDD and `110`, then click **▶ Preview**. Studio mapped 52 tracks automatically. If an older build reports `Bad clip timing`, update Studio. You can use `121` in the meantime.
 
-In the [table viewer](import-data.md), enter `database_en/stQuest.gbin#35` or `database_en/stGallery.gbin#25`. For a [movie](import-media.md), try `en/game_event001.usm`.
+On the base form, clip `106` is in `MODEL/CHARA/041/MOTION/106.cl3#4926`. Click **View data** for the adjacent `MODEL/CHARA/041/face.anm#4900`. It has 54 records. Select `#0` to see which textures supply the eyes, brows and mouth.
+
+## Check the pencil and texture levels
+
+1. Open `database_en/stItem.gbin#29` in the [data viewer](import-data.md). The table has 1,845 rows. Compare `#1180` and `#1181`. Both pencils use `MODEL/WEAPON/011/R_weapon.ism2`. Die Pencil gets its color from `TEXTURE/002/` and Melee Pencil from `TEXTURE/001/`.
+2. Find `MODEL/DUNGEON/MAP/TEXTURE/m16_sky_c.tid#10424` and click **Image**. The list offers six levels of detail. Switch from **Mip 0** (1,024 × 512) to **Mip 1** (512 × 256). You see the same texture at different sizes.
+3. For a comparison with PC, open `EVENT/MA/0137/tex_01.tid#396`. The image measures 1,280 × 976 in this version. In [Re;Birth3](import-rebirth3.md) the same folder holds a 5,536 × 4,221 version.
+
+## Find English data, audio and a map
+
+Search for `database_en/stQuest.gbin#35` or `database_en/stGallery.gbin#25`. These tables have 181 and 98 rows respectively. For [audio](import-media.md), find `VOICE/EVENT/90609028.hca#11858` in `SOUND.CPK` and click **Show in media library → Preview**. Press `Alt+←` to return to the file. For a movie, try `en/game_event001.usm`.
 
 [Whole map](import-maps.md) from `MODEL/DUNGEON/MAP/0300/001/col_ground.ism2` collects three sections, `001`–`003`. The sample project has 31 objects. The corresponding [Re;Birth3](import-rebirth3.md) sample has 32.
 

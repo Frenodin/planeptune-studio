@@ -8,21 +8,35 @@ In [settings](import-start.md), select `PS3_GAME` or its parent. Studio needs `P
 
 ## Find Uni by the correct number
 
-1. Select `#2`. For the base body, enter `BLUS30901/GAME.CPK/MODEL/CHARA/006/002.ism2#2868`. This is row `3059` in the tested list.
-2. Enter only `#2868`. The numeric filter checks the number column. In this copy you get `MODEL/CHARA/006/MOTION/004.ism2#2871`. Use [Copy ID](import-browser.md) for an unambiguous reference.
-3. Click **Model · 3D** for Uni's profile. The base set includes Mystique Black, Rifle and Black Circle. HDD uses Cradle parts.
-4. Compare [motion](import-motion.md) `204` on the base form and `106` on HDD. The paths end in `MOTION/204.ism2` and `MOTION/106.ism2`. To adjust arms and feet, open the [bone map](import-bones.md).
+1. In the [browser](import-browser.md), choose **All categories** and paste `BLUS30901/GAME.CPK/MODEL/CHARA/006/002.ism2#2868`. Select Uni’s body. The number column shows `3059`, while the path ends with `2868`, the entry number inside the archive.
+2. Try searching for `#2868`. The numeric filter checks the number column, so the result in `GAME.CPK` is now the clip `MODEL/CHARA/006/MOTION/004.ism2#2871`. To return to a specific file, save its full address with **Copy ID**.
+3. Choose **Select character… → #2 · Uni → Base**, then **Model · 3D**. The original set includes Mystique Black `#7008`, Black Circle `#8052` and Rifle `#3101`. HDD shows the Cradle parts.
 
 | Form | Browser path | Listed clips | Clip · frames · fps |
 |---|---|---:|---|
 | Base | `MODEL/CHARA/006/002.ism2#2868` | 66 | `204` · 103 · 30 |
-| HDD | `MODEL/CHARA/092/002.ism2#9886` | 49 | `106` · 25 · 15 |
+| HDD | `MODEL/CHARA/092/002.ism2#9886` | 49 | `106` · 50 · 30 |
 
-## Data, map and voice
+## Change colors and check the weapon in motion
 
-- Try `database/stQuest.gbin#29` in the [data viewer](import-data.md). For the gallery, look for `database/stGallery.gbin#25`.
-- For a [map](import-maps.md), choose `MODEL/DUNGEON/MAP/0200/001/col_ground.ism2`. Compare sections `001`, `002`, `004` and `005` with [Re;Birth2](import-rebirth2.md).
-- For [audio](import-media.md), open `SOUND/VOICE/BATTLE/00000001.hca`. For a movie, try `logo_5pb.usm`.
+1. On the base form, set [equipment](import-sets.md) to **Outfit → Radiant Purple** `#7009`, **Accessory → Purple Circle** `#8053` and **Weapon → Heavy Revolver** `#3102`. In the tested copy Uni has 4 outfits, 32 accessories and 18 weapons.
+2. Choose **Motion → 204 → ▶ Preview**. For [playback on the model](import-motion.md), also set the PC SvS folder in settings. Pause the clip and compare the positions of the hand and weapon across several frames. Automatic bone mapping produced 52 tracks on the model.
+3. To inspect the color separately, find `MODEL/CHARA/006/TEXTURE/002/body_c.tid#3069` and click **Image**. For the weapon, find `database/stItem.gbin#27` in `SYSTEM.CPK`, click **View data** and enter `#3102` inside the table of 1,100 rows. Heavy Revolver uses `MODEL/WEAPON/007/R_weapon.ism2#15282`.
+4. Switch to **HDD** and choose `106`. The preview has 50 frames at 30 fps. Returning to the base form resets the equipment lists to **Default**. Select the specific items again before entering the wizard if you want to keep them.
+
+## Tell a motion from a model in the MOTION folder
+
+- Open **Motion tracks** on `MODEL/CHARA/006/MOTION/204.ism2#2903`. The source has 141 tracks and 705 channels. To start from this file, click **Find skeleton**, confirm Uni and her base form, then click **▶ Preview**. The 3D window counts only tracks mapped to the skeleton.
+- The file `MODEL/CHARA/001/MOTION/001.ism2#1739` has 134 tracks and 670 channels. Click **Play**, then **Pause**, and click the graph. The clip lasts six seconds at 30 fps.
+- The file `MODEL/CHARA/503/MOTION/Model.ism2#13176` contains geometry. Click **View in 3D**. The same command works for `MODEL/PROCESSOR/001/TEXTURE/001/head.ism2#14591` even though it sits among the textures.
+
+## Inspect an effect, a recording and a map
+
+1. Find `SKILL/00014/main.CL3#15934` and click **View data**. Choose the **CL3 entry** type, find `nep_syougeki_tex.tid` and click **Open image**. The embedded texture is 64 × 64. Viewing the file never runs the skill.
+2. For a [voice line](import-media.md), find `SOUND/VOICE/EVENT/0923003.hca#26122`. Click **Show in media library → Preview**. Press `Alt+←` to return to the row in `GAME.CPK`. For a movie, try `logo_5pb.usm`.
+3. For a [map](import-maps.md), choose `MODEL/DUNGEON/MAP/0200/001/col_ground.ism2` and click **Whole map**. The sample project has 47 objects across sections `001`, `002`, `004` and `005`. Compare this set with [Re;Birth2](import-rebirth2.md).
+
+You can also open `database/stQuest.gbin#29` and `database/stGallery.gbin#25` in the [data viewer](import-data.md). The tested copy has 160 and 133 rows respectively.
 
 ## Heroes and forms
 

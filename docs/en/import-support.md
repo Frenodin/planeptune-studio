@@ -4,7 +4,7 @@ The `main` build opens 21 editions. Version `v0.1-beta.1` covers the 19 sources 
 
 ## How to read the numbers
 
-- **Files** and **Media** count two different lists in the tested copies. They contain 872,537 and 449,211 rows respectively. The lists overlap. A row can represent an archive, a container or an individual track. DLC and release differences affect the totals.
+- **Files** and **Media** count two different lists in the tested copies. They contain 872,543 and 449,211 rows respectively. The lists overlap. A row can represent an archive, a container or an individual track. DLC and release differences affect the totals.
 - **Heroes / forms** counts the source profiles and form models available to the wizard in the tested data. The 272 profiles correspond to 437 forms. The same character in different games counts separately. VII and VIIR each include four NEXT forms.
 - **In SvS** shows which models from one sample project per original source (19 in total) were exported and previously verified in SvS on PC, build `11797782`. The sample was Noire for Unlimited and Neptune for the other games. These checks cover 37 models. The other examples on the game pages are exercises to try in the editor.
 
@@ -30,7 +30,7 @@ The `main` build opens 21 editions. Version `v0.1-beta.1` covers the 19 sources 
 | [PS3 · Victory](import-victory.md) | CPK · ISM2 | 54069 | 25715 | 10 / 20 | Base + HDD |
 | [PS5 · ReVerse](import-reverse.md) | CPK · ISM2 | 63135 | 30486 | 25 / 35 | Base + HDD |
 | [Switch · Sisters VS Sisters](import-switch.md) | Unity · RomFS | 2477 | 19198 | 12 / 21 | Base + HDD |
-| [Switch · Unlimited](import-unlimited.md) | Unity · RomFS | 5844 | 15293 | 12 / 24 | Base + HDD |
+| [Switch · Unlimited](import-unlimited.md) | Unity · RomFS | 5850 | 15293 | 12 / 24 | Base + HDD |
 
 ## Which action is available
 

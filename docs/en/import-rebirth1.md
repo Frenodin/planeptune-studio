@@ -8,19 +8,36 @@ In [import settings](import-start.md), select the folder with `Steam_appid.txt` 
 
 ## Assemble the MAGES. set
 
-1. Enter the full ID below. Confirm `model/chara/191/002.ism2`. Use **View in 3D** for the individual file.
-2. Select character `#14` and click **Model · 3D**. Check for Magic Uniform, Magic Academy Hat and Mage Staff in the default set.
-3. Open [Items](import-items.md) and find `#3571`, Mayushii Hat. Return to the character, change the accessory in the [equipment list](import-sets.md) and compare it with `#3570`. Check for clipping against the hair as the head turns.
-4. Choose `101` to test [motion](import-motion.md). This source provides no separate HDD form for MAGES. Check the prototype settings in the wizard if the mod needs a transformation.
+1. In the [browser](import-browser.md), choose **Base game → All categories**. Paste `282900/data/GAME200000.pac#8117`. Confirm `model/chara/191/002.ism2` and click **View in 3D**. Use **Show** to compare the outfit with **File only**.
+2. Return to the browser. Choose **Select character… → #14 · MAGES. → Base**, then **Model · 3D**. Check the original Magic Uniform `#2919`, Magic Academy Hat `#3570` and Mage Staff `#2380`.
+3. In [equipment](import-sets.md), set **Outfit → Mayushii** `#2920` and **Accessory → Mayushii Hat** `#3571`. Choose **Weapon → Mage Staff** for this example. Both hats use the model in folder `511`. Mayushii Hat gets its color from `model/accessory/511/texture/002/acce_c.tid`.
+4. Choose **Motion → 101 → ▶ Preview**. Pause [playback](import-motion.md) and check the hat against the hair as the head turns. To play a motion on a model, also set the PC SvS folder in settings.
 
 | Form | Full ID | Listed clips | Clip · frames · fps |
 |---|---|---:|---|
 | Base | `282900/data/GAME200000.pac#8117` | 41 | `101` · 35 · 30 |
 
-## Other resources
+MAGES. has one form in this game. To see the original clip values separately, search for `model/chara/191/motion/101.cl3` and click **Motion tracks**. The file has 131 tracks and 655 channels. Studio mapped 52 tracks to the skeleton when preparing the model preview.
 
-- For a [map](import-maps.md), find `model/dungeon/map/0300/001/col_ground.ism2`. **Whole map** collects sections `001` and `003`. A gap at `002` is valid.
-- For [audio](import-media.md), open **Audio and video** and enter `282900/data/SOUND.xwb#5541`. In the tested copy this is a single channel lasting 3.72 seconds.
+## Find a letter on a font page
+
+1. Search for `282900/data/SYSTEM00000.pac#390`, the file `window/font/advfont.ffu`. Click **View data**. The tested version has 7,110 records.
+2. Enter `#65` inside the viewer. This record holds the lowercase Latin letter `a` with code `U+0061`. The FFU record number and character code can differ.
+3. Click **Open page 2**. On the 280 × 352 sheet, find the letter at X = 2, Y = 1. To browse all 112 pages, open the file with **Image** and use the page list.
+
+## Inspect a CPK inside an add-on
+
+This example requires `NRB1DLC000000007`. Choose **DLC** and search for `282900/DLC/NRB1DLC000000007/DL0100000.pac#8`. Click **View data** for `dl01.cpk`. Its directory has 1,630 entries.
+
+1. Find `#131072` in the directory. Copy or note the path `dl01.cpk/database/stability07.gbin`.
+2. Return to the browser and enter that path. Click **View data**. The table has four rows, starting with `Virus Immunity`.
+3. For an example with geometry, search for `dl01.cpk/model/accessory/662/head.ism2` and click **View in 3D**. Restore **Base game** for the next exercises.
+
+## Map, portrait and audio
+
+- On the [map](import-maps.md) entry `model/dungeon/map/0300/001/col_ground.ism2`, click **Whole map**. The sample project has two sections, `001` and `003`, and 20 objects. For a different map, try `model/dungeon/map/1400/001/model16.ism2`. Click **View nodes**. The file contains the node `model16_wall` and material `alpha002_mat`. It has no mesh.
+- For the portrait `event/mp/0011/face.mpb`, use **View data** to inspect the layers. For `event/mp/0011/anm/0101.amb`, open **Motion tracks**. This animation has 83 channels and lasts one second at 30 fps.
+- For [audio](import-media.md), open **Audio and video** and enter `282900/data/SOUND.xwb#5541`. In the tested copy this is a single channel lasting 3.72 seconds. Files with the `.lip` extension hold lip sync data. For example, `voice/battle/lip/00010101.lip` opens as a table with 55 rows.
 - For the [gallery](import-gallery.md), compare `database/stgallery.gbin` in `data/SYSTEM00000.pac` with thumbnails in `data/GAME00000.pac`.
 
 ## Heroes and forms

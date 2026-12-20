@@ -10,19 +10,35 @@ Keep the associated archives `GAME.cpk`, `GAME2.cpk`, `MOVIE.cpk`, `SOUND.cpk` a
 
 ## Check RED
 
-1. Select `#24`. Check for `MODEL/CHARA/261/` in the path. In the tested index, the row number is `9779` and the entry inside `GAME2.cpk` is `16104`.
-2. Open **Model · 3D** and check for Benizakura and Hairpiece R. Some other ISM2 files contain utility nodes. Use [data view](import-data.md) for those when available.
-3. Choose [motion](import-motion.md) `107` and match it with `MODEL/CHARA/261/MOTION/107.cl3#16132`. Check the face and hand positions. This edition supports [manual bone mapping](import-bones.md).
+1. Choose **Select character… → #24 · RED → Base**. Find `PPSA02721/GAME2.cpk/MODEL/CHARA/261/002.ism2#16104`. In the [browser](import-browser.md) the row number is `9779`, while the entry inside `GAME2.cpk` has number `16104`.
+2. Under **Outfit**, choose Benizakura `#5571`. Under **Accessory**, choose Hairpiece R `#5591`. Click **Model · 3D**. In the tested version RED has one option in each of these lists. **Weapon** is disabled because her profile has no separate weapon model to select.
+3. Choose **Motion → 107 → ▶ Preview**. Pause to check the hands. For [playback on the model](import-motion.md), also set the PC SvS folder in settings. This edition supports [manual bone mapping](import-bones.md).
 
 | Form | Browser path | Listed clips | Clip · frames · fps |
 |---|---|---:|---|
 | Base | `MODEL/CHARA/261/002.ism2#16104` | 52 | `107` · 35 · 30 |
 
-## Other resources
+## Open a motion from a different Neptune outfit
 
-The two Falcom profiles use numbers `#13` and `#30`. Neptune also has `#1` and `#31`. To return to a selection, keep the source character ID and [full model address](import-browser.md).
+1. Select **#1 · Neptune → Base**. Parka One-Piece `#2801` uses the model in `MODEL/CHARA/005/` and has 73 clips. The list has no `207`.
+2. Change the [outfit](import-sets.md) to Jersey Dress `#2803`. It uses `MODEL/CHARA/001/002.ism2#1543`. Motion `207` is now available. For this test choose Black D-Clips `#3002` and Bamboo Sword `#2002`.
+3. Select **Motion → 207 → ▶ Preview**. The preview produced 56 frames at 30 fps and 52 mapped tracks. If you select Parka One-Piece again, the motion resets to **SvS** because `207` is absent from that list.
+4. To start from the file, find `MODEL/CHARA/001/MOTION/207.cl3#1582`. Click **Find skeleton**, choose Neptune `#1` with Jersey Dress and click **▶ Preview**. Use **Motion tracks** to inspect the 100 source tracks and 500 channels.
 
-The files `database/stQuest.gbin#295` and `database/stquest10.gbin#296` are separate tables. For a [map](import-maps.md), find `MODEL/DUNGEON/MAP/0300/001/col_ground.ism2`. The project includes sections `001` and `003`. For a [movie](import-media.md), search for `MOVIE/EN/game_event_001.usm`.
+Neptune also has profile `#31` with the same model folders. The two Falcom profiles use different folders. For `#13` it is `171` and for `#30` it is `161`. Keep the profile number with the full file ID.
+
+## Compare tables and textures
+
+1. Click **View data** on `database/stItem.gbin#212`. The [table](import-data.md) has 2,389 rows. Find `#2803` inside it and confirm the name Jersey Dress. The `database_arrange` folder holds a different item table with 2,695 rows.
+2. Compare `database/stQuest.gbin#295` and `database/stquest10.gbin#296`. The first has 179 rows and the second has 13. Enter `#1003` in the second to find Proof of the Wild.
+3. For an environment cube map, find `map/environment/0300/cube.tid#726` and click **Image**. Switch from `+X` to `−Z`. This file has six faces of 512 × 512 each.
+4. For comparison, open `MODEL/DUNGEON/MAP/2200/TEXTURE/m22_graas01_c.tid`. The spelling is `graas`. Its list has four levels of detail. Switching from **Mip 0** to **Mip 1** reduces the size from 1,024 × 1,024 to 512 × 512.
+
+## Map, voice and video
+
+For a [map](import-maps.md), find `MODEL/DUNGEON/MAP/0300/001/col_ground.ism2` and click **Whole map**. The sample project has two sections, `001` and `003`, with 15 objects each.
+
+For a [voice line](import-media.md), find `VOICE/EVENT/80206015.hca#8538`. Click **Show in media library → Preview**. Press `Alt+←` to return to the row in `SOUND.cpk`. For a movie, try `MOVIE/EN/game_event_001.usm`.
 
 ## Heroes and forms
 
