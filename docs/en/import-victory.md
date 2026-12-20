@@ -46,3 +46,19 @@ Open [Select character…](import-heroes.md). The tested edition lists 10 profil
 | Forms | ID and name in this game |
 |---|---|
 | Base + HDD | `#1` Neptune, `#2` Plutia, `#3` Noire, `#4` Blanc, `#5` Vert, `#6` Nepgear, `#7` Peashy, `#8` Uni, `#9` Rom, `#10` Ram |
+
+## Tell a browser number from an archive position
+
+Version 0.1 Beta.2 lets you compare two entries in `GAME.CPK`. Choose **All categories** in the [browser](import-browser.md) and enter `#53`. Entry 53 has a path ending in `CAreaMax/main.CL3#50`. Searching for the full path `BATTLE/PARTS/CGuardBreak/main.CL3#53` selects a different row, entry 56. The suffix on a path gives its position inside the CPK.
+
+1. Find `BLUS31150/GAME.CPK/BATTLE/PARTS/CAreaMax/main.CL3#50`. Click **View data** and select **Effect geometry**. There are four MGP2 models.
+2. Find `#7`, the file `04.mgp2`. Click **Open 3D** to rotate this part or **Vertices and materials** to inspect its 16 source points and eight polygons. The surface lists `tex4.dds`. Click **Open image** to see the linked texture.
+3. Return to the CL3 list. Clear the query, then choose **CWD effect → main.CWD → Open data**. Select **Effect key** and enter `#13`. The `HEX` event at frame 0 uses a different part, `01.mgp2` with 198 triangles.
+
+## Inspect the lettering background and the full sheet
+
+1. Click **View data** for `BATTLE/PARTS/CGuardBreak/main.CL3#53`. Choose **TI atlas** and select `#3`, the file `BACK.TI`. Click **Open data**.
+2. Select **Sprite**. Use **Open image** to compare `#0` and `#1`, the left and right background regions. Each measures 384 × 128. Select `TI_FILE` to inspect the shared 384 × 256 sheet.
+3. For an example with a single region, search the browser for `EVENT/EFFECT/027.CL3#328`, entry 333. The one sprite in `moya.TI` occupies the full 128 × 128 sheet.
+
+The test object `MODEL/DUNGEON/MAP/OBJECT/001/model.ism2#10062` at entry 10069 has four materials without their source maps. Its mesh matches the [sample from mk2](import-mk2.md). Both games store two motions beside it and lack the body, eye and mouth images. The 3D viewer shows the model in a neutral color.

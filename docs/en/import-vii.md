@@ -57,3 +57,29 @@ Open [Select character…](import-heroes.md). The tested edition lists 16 profil
 | Base + HDD + NEXT | `#1` Neptune, `#2` Noire, `#3` Blanc, `#4` Vert |
 | Base + HDD | `#5` Nepgear, `#6` Uni, `#7` Rom, `#8` Ram, `#11` Uzume Tennouboshi |
 | Base | `#9` IF, `#10` Compa, `#12` Neptune, `#13` S-Sha, `#14` B-Sha, `#15` C-Sha, `#16` K-Sha |
+
+## Find a model and a motion inside an effect
+
+Version 0.1 Beta.2 lets you inspect another CL3 inside the selected archive. Return to **Base game → All categories**. Find the outer file in the browser, then enter the shorter `#` queries in the **Data viewer**.
+
+1. Find `460120/CONTENTS/GAME00002.pac#6`, the file `model/chara/303/effect/001.cl3`. Click **View data** and enter `#0.6`. The first number selects `E01.cl3` and the second selects entry 6 inside it. Several other embedded archives also contain a file named `BloomEnergy_soft.mgp2`.
+2. Click **Open 3D**. Close the model and click **Vertices and materials**. The file has nine source points and eight triangles. Select **Surface** and click **Open image**. This opens image `#0.7` from that same `E01.cl3`.
+3. Return to the original list and enter `#0.0`. Click **Open data** for `E01.CWD`. Choose **Effect key** and find `#7`. The command at frame 0 leads to the same model. This lets you check which of the identically named parts the effect uses.
+4. Now click **View data** for `460120/CONTENTS/GAME00004.pac#51`, the file `skill/05509/main.cl3`. Choose **ISM2 model** and find `#108`. Click **Open 3D** to inspect a model with two materials. Change the type to **ISM2 motion**, enter `#112` and click **Open tracks**. The graphs show the original clip with 95 frames and 137 channels.
+
+## Open a sprite and check its ID
+
+At `460120/CONTENTS/GAME00004.pac#115` click **View data** for `skill/06302/main.cl3`. Select **TI atlas**, enter `#20` and open `ZNP_S_Text.TI`. Choose **Sprite**, enter `#1` and click **Open image**. This strip is 73 pixels high on the actual sheet. The original layout used a sheet half the size.
+
+- At `460120/CONTENTS/SYSTEM00000.pac#226` compare atlases `#3` and `#5` inside `global/cw/cutin/frame.cl3`. The first has a background image. The second stores a **Region** named `ZNP_cutin_01.png` without a link to a sheet. The image button is unavailable for that row. The neighboring `frame_couple.cl3` has similar entries.
+- At `460120/CONTENTS/GAME00000.pac#36` open `Lose.CWD` and select **Effect key → #0**. This key requests block 0, but the linked TI contains only IDs 1 through 4. Click **Open data** and check the `TI_BLOCK` list. The same warning appears in `colosseum/cw/win.cl3` and on key `#24` in `world/command/bg/0701.cl3`.
+
+## Understand model warnings
+
+- Use **View in 3D** for `460120/CONTENTS/GAME00003.pac#266`, the file `model/map/0900/003/model03.ism2`. The rear surface of the screen is missing `screen.dds`. Two panels from `model05.ism2` at entry 268 sit in front of it. Under **Inspect materials** select **Overlay on adjacent model** to see `m09_display_03_c.tid`. You can hide the panels in the individual preview. **Whole map** assembles seven objects and includes the panels once.
+- At `460120/CONTENTS/GAME00001.pac#5649` all four materials are present in `model/chara/021/002.ism2`. The **Damaged triangles skipped** message refers to seven faces. All 21 of their vertices lack numeric coordinates in the source. Nearby models contain no exact copy of this area. Studio shows the remaining 14,931 triangles.
+- Entry `460120/CONTENTS/GAME00001.pac#860` is an empty temporary file. Click **View data**, then follow the arrow to `model/attach/a2104/model.ism2` to select the model with geometry.
+
+## Listen to variations of one sound
+
+Click **View data** for `460120/CONTENTS/SYSTEM00000.pac#426`, the file `wavnamelist.dat`. Search for `system_abu` and select **Sound track**. The tested version has 65 variations. Choose a row and click **Show in media library**. The names `game_ahq` and `game_aio` have no confirmed tracks.

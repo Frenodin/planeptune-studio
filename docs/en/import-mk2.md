@@ -46,3 +46,18 @@ Open [Select character…](import-heroes.md). The tested edition lists 13 profil
 |---|---|
 | Base + HDD | `#1` Nepgear, `#2` Uni, `#3` Rom, `#4` Ram, `#5` Neptune, `#6` Vert, `#7` Noire, `#8` Blanc |
 | Base | `#9` Compa, `#10` IF, `#11` Gust, `#12` Nisa, `#13` 5pb. |
+
+## Follow an effect command to an image
+
+In 0.1 Beta.2 you can follow a CWD event to a region of an image. Choose **All categories** in the [browser](import-browser.md) and paste `BLUS30901/GAME.CPK/BATTLE/PARTS/CGuardBreak/main.CL3#3`.
+
+1. Click **View data**. Choose **CWD effect**, select `main.CWD` and click **Open data**. It contains 13 objects and 166 keys.
+2. Choose **Effect key** and find `#11`. This command for `GUARD` at frame 0 references `GUARD BREAK.TI`. Click **Open data**. The atlas has four regions.
+3. Choose **Sprite → #0 → Open image**. The `GUARD` region measures 256 × 64. To see the full 256 × 128 sheet, close the image, select type `TI_FILE` and click **Open image**.
+4. For a 3D component, search the browser for `BATTLE/PARTS/CAreaMax/main.CL3#0`. Inside `main.CWD` select **Effect key → #4 → Open 3D**. You will see `01.mgp2` with 198 triangles. Close the model and click **Vertices and materials** on the same row to inspect the table.
+
+## Compare a thumbnail and a model material
+
+- Find `MODEL/ACCESSORY/084/TEXTURE/001/Thumbs.db#1480` in `GAME.CPK`. The number column shows `1479`. Click **View data**, then **Thumbnail → #0 → Open image**. This database holds one 96 × 96 JPEG. Search for `Thumbs.db#1483` and `Thumbs.db#6221` to see the other thumbnails.
+- Return to the model from `503/MOTION` above and click **Inspect materials**. The `tex` material stores the name `tex.dds`. Its color comes from `MODEL/CHARA/503/TEXTURE/001/Tex_c.tid#13193`. The texture coordinates match across all 14,820 triangles of both model variants.
+- At `MODEL/DUNGEON/MAP/OBJECT/001/model.ism2#14028`, entry 14030, you can inspect the untextured mesh. This test model lacks four primary textures. Only two motions sit next to it. Even the closest character model uses a different layout for the eyes and mouth, so Studio keeps a neutral color.

@@ -48,3 +48,23 @@ Open [Select character…](import-heroes.md). The tested edition lists 25 profil
 |---|---|
 | Base + HDD | `#1` Neptune, `#3` Noire, `#4` Blanc, `#5` Vert, `#6` Nepgear, `#8` Uni, `#9` Rom, `#10` Ram, `#22` Uzume Tennouboshi, `#31` Neptune |
 | Base | `#11` IF, `#12` Compa, `#13` Falcom, `#14` MAGES., `#15` CyberConnect2, `#16` Broccoli, `#17` MarvelousAQL, `#18` Tekken, `#24` RED, `#25` Cave, `#26` 5pb., `#27` Kei Jinguji, `#28` Mina Nishizawa, `#29` Chika Hakozaki, `#30` Falcom |
+
+## Follow a skill event to two sprites
+
+In version 0.1 Beta.2 you can check an effect command and the two images used by its layout. Choose **All categories** in the [browser](import-browser.md).
+
+1. Paste `PPSA02721/GAME2.cpk/SKILL/03401/ConcentratedLine2D.CWD#24651`. Click **View data** for entry 1396. Choose **Effect key** and find `#22`. The `UnderRight` event at frame 0 references `TI_BLOCK #0`.
+2. Follow the arrow to `ConcentratedLine_2D.TI#24652`. The browser selects entry 1397. Click **View data** and select **Sprite**. Use **Open image** to compare `#0` and `#1`. The first region comes from the `_A.tid` sheet and the second from `_B.tid`.
+3. Both regions measure 254 × 254. The original layout used a 192 × 192 sheet and the shipped textures measure 256 × 256. Studio uses relative coordinates and keeps the margin at the edge. For the full sheet, select `TI_FILE`, follow the arrow to the corresponding TID and click **Image**.
+
+## Compare a standalone model with an embedded one
+
+- Find `SKILL/36403/temp/MagicField.mgp2#25768` in `GAME2.cpk` at entry 305. Click **View in 3D → Inspect materials** and compare `fog_A`, `fog_B` and `fog_C`. To check the numbers, return to the file and click **View data**. It contains 247 source points and 340 triangles.
+- In `GAME.cpk` click **View data** for `BATTLE/PARTS/CAreaMax/main.cl3#347` at entry 1182. Choose **Effect geometry → #1 → Open 3D**. The embedded `01.mgp2` model contains 198 triangles. **Vertices and materials** is available directly in the CL3 list.
+- If the model size is zero, start with **View data**. In `GAME2.cpk` entry 3527, `MODEL/PROCESSOR/001/EQUIP_02_L.ism2#22513`, leads to the matching right part at entry 3528. Both entries are empty. The link lets you check the other side even when it also lacks geometry.
+
+## Play the cursor sound
+
+1. Find `PPSA02721/SYSTEM.cpk/wavnamelist.dat#759` at entry 4. Click **View data** and enter `CURSOR`. Choose the **Sound track** row with ID `#3`. Its position in the name table is 1242.
+2. Click **Show in media library**. Track 3 is selected in `sound/se/systemse.acb`, bank 752. Click **Preview** to play it.
+3. For other names, check the row type. Of 1,858 names in the tested edition, 39 have confirmed matches in the bank. **Sound name** rows retain their original numbers and any available links to tables. A name alone cannot identify a track.
