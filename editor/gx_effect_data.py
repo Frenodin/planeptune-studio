@@ -90,7 +90,12 @@ def archive_rows(source,i,j,kind):
         with source.path(arc).open("rb") as stream:
             stream.seek(start)
             return directory(stream,size)
-    # OLF and KEY remain strictly catalogue-only. Do not fetch a prefix.
+    from viir_samples import layout, data_rows
+    view = layout(i, kind, address, fmt) if source.game == 21 else None
+    if view:
+        require(size <= 1 << 20, "VIIR sample table")
+        return list(data_rows(source.read(i, j, kind), view))
+    # Leave any other system entry unopened.
     require(source.game==21 and (kind,fmt) in (("olf",0x42ee97bd),("key",0x121783d5)),"Gx opaque type")
     return [record("GDAT",j,start,source.name(i,j),f"{arc}   ·   #{j}",
                    f"CSH   ·   {address:08X}   ·   {fmt:08X}",

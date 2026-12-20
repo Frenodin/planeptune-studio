@@ -449,7 +449,11 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;Include(Group.Tables);HasCurves=true;
                     Icon="\uE768";Role=L("Мимика · BSP","Facial motion · BSP");
                 }
-                if((game==11 || game==20) && (ext==".key" || ext==".olf")){
+                if(game==20 && (path=="051/e2493aa0-121783d5.key" || path=="051/e2493aa8-121783d5.key")){
+                    Kind=Group.Tables;HasCurves=true;Icon="\uE9D9";Role=L("Таблица отсчётов · KEY","Indexed samples · KEY");
+                }else if(game==20 && path=="051/11ce7bb0-42ee97bd.olf"){
+                    Kind=Group.Tables;Icon="\uE8A5";Role=L("Двоичные данные · OLF","Binary data · OLF");
+                }else if((game==11 || game==20) && (ext==".key" || ext==".olf")){
                     Kind=Group.Tables;Role=L("Только запись каталога","Directory entry only");
                 }
                 if(ext==".ffu" && (game<5 || game==11 || game>=13 && game<=16 || game==20)){

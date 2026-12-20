@@ -30,6 +30,8 @@ namespace Svs.ModManager {
                 kind=="CO3_ATLAS"?L("Атлас","Atlas"):kind=="CO3_FRAME"?L("Кадр","Frame"):kind=="CO3_POLYGON"?L("Полигон","Polygon"):
                 kind=="PrefabVariant"?L("Вариант префаба","Prefab variant"):
                 kind=="CMS"?L("Файлы коллизий","Collision files"):
+                kind=="KEY_HEADER" || kind=="OLF_HEADER"?L("Заголовок","Header"):
+                kind=="KEY_SAMPLE"?L("Отсчёт","Sample"):kind=="OLF_BYTES"?L("Байты","Bytes"):
                 kind=="CSD_PRESETS"?L("Сцена коллизий","Collision scene"):
                 kind=="CSD_PRESET"?L("Параметры слоя","Layer preset"):
                 kind=="CMS_GROUP"?L("Слой коллизий","Collision layer"):

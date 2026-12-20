@@ -29,6 +29,7 @@ namespace Svs.ModManager {
                game==21 && path.EndsWith(".envelope"))return true;
             if(game>=8 && game<=10 || game==14)return row.HasCurves;
             if(game==11)return KeyPath(row).EndsWith(".anm") && row.Bytes!="96";
+            if(game==21 && row.HasCurves && path.EndsWith(".key"))return true;
             if(game==12 && path.EndsWith(".bsp"))return true;
             if(game==12 || game==21)return path.EndsWith(".mpk") || path.EndsWith(".msqp") || path.EndsWith(".mtsq");
             if(game==13)return row.UeKind=="AnimSequence" || row.UeKind=="AnimMontage" || row.UeKind=="Skeleton";
@@ -50,6 +51,7 @@ namespace Svs.ModManager {
             public int tracks {get;set;}
             public double step {get;set;}
             public double seconds {get;set;}
+            public int[] sampleIndices {get;set;}
             public bool normalizedTime {get;set;}
             public int frames {get;set;}
             public CurveRow[] channels {get;set;}
@@ -160,7 +162,7 @@ namespace Svs.ModManager {
                 };
                 Find<Button>("Play").Click+=delegate{
                     if(timer.IsEnabled){Stop();return;}
-                    if(data==null || data.frames<2)return;
+                    if(data==null || data.frames<2 || data.sampleIndices!=null)return;
                     startFrame=frame.Value>=frame.Maximum?0:(int)frame.Value;
                     Find<Button>("Play").Content=L("Пауза","Pause");
                     clock.Restart();timer.Start();
@@ -199,7 +201,8 @@ namespace Svs.ModManager {
                     if(next==null || next.channels==null || next.frames<0 || next.frames>1000000 ||
                         next.channels.Any(c=>c.components<1 || c.components>4 ||
                             c.keyStride<0 || c.keyStride>128 || c.keyStride==1) ||
-                        (next.channels.Length>0 && (next.step<=0 || next.frames==0)))
+                        (next.sampleIndices!=null && next.sampleIndices.Length!=next.frames) ||
+                        (next.channels.Length>0 && (next.step<=0 && next.sampleIndices==null || next.frames==0)))
                         throw new System.IO.InvalidDataException(L("Повреждённые каналы","Invalid channels"));
                     data=next;
                     var show=Find<Button>("ShowOnModel");
@@ -218,12 +221,14 @@ namespace Svs.ModManager {
                     members.SelectedItem=data.member;
                     frame.Maximum=Math.Max(data.frames-1,0);frame.Value=0;
                     Text("Summary").Text=L("Дорожки ","Tracks ")+data.tracks+"   ·   "+L("Каналы ","Channels ")+data.channels.Length+
-                        (data.normalizedTime?L("   ·   Доля времени от 0 до 100 %","   ·   Normalized time from 0 to 100%"):
+                        (data.sampleIndices!=null?L("   ·   Отсчёты ","   ·   Samples ")+data.frames:data.normalizedTime?L("   ·   Доля времени от 0 до 100 %","   ·   Normalized time from 0 to 100%"):
                             (data.step>0?"   ·   "+(1/data.step).ToString("0.##")+" fps":"")+"   ·   "+data.seconds.ToString("0.###")+L(" с"," s"));
                     Text("Summary").ToolTip=data.skeleton;
                     Text("Status").Text=L("Выберите дорожку. Щёлкните на графике для перехода к кадру.",
                                            "Select a track. Click the plot to jump to a frame.");
                     if(data.channels.Length==0)Text("Status").Text=L("В исходном клипе нет ключей движения.","The source clip has no motion keys.");
+                    else if(data.sampleIndices!=null)Text("Status").Text=L("Точки в порядке записи. Номер из файла указан у курсора.",
+                        "Samples in record order. The cursor shows the original index.");
                     else if(data.reference)Text("Status").Text=L("Исходная поза скелета","Skeleton reference pose")+" · "+data.skeleton;
                     else if(!String.IsNullOrEmpty(data.coordinates))
                         Text("Status").Text=data.coordinates+"   ·   "+(String.IsNullOrEmpty(data.skeleton)?source.Name:data.skeleton);
@@ -255,7 +260,7 @@ namespace Svs.ModManager {
                 values=selected==null?new float[0]:CurveRow.Read(selected.values);
                 var keys=selected==null?new float[0]:CurveRow.Read(selected.keys);
                 frame.IsEnabled=values.Length>0 && data!=null && data.frames>1;
-                Find<Button>("Play").IsEnabled=frame.IsEnabled;
+                Find<Button>("Play").IsEnabled=frame.IsEnabled && data.sampleIndices==null;
                 if(!frame.IsEnabled)Stop();
                 Text("Name").Text=selected==null?L("Выберите канал","Select a channel"):selected.Title;
                 Text("Bounds").Text="";
@@ -269,7 +274,8 @@ namespace Svs.ModManager {
                     Text("Bounds").Text="0x"+selected.offset.ToString("X")+"   ·   "+L("Ключи ","Keys ")+(keys.Length/width)+
                         (values.Length>0?"   ·   min "+values.Min().ToString("G6")+"   ·   max "+values.Max().ToString("G6"):L("   ·   Пустой канал","   ·   Empty channel"));
                     if(!String.IsNullOrEmpty(selected.storage))text.AppendLine(selected.storage);
-                    text.AppendLine(selected.keyStride>0?L("Время (с)    Исходные значения","Time (s)     Source values"):
+                    text.AppendLine(data.sampleIndices!=null?L("Индекс       Исходные значения","Index        Source values"):
+                        selected.keyStride>0?L("Время (с)    Исходные значения","Time (s)     Source values"):
                         L("Время (с)    Контрольные точки P0, P1, P2, P3","Time (s)     Control points P0, P1, P2, P3"));
                     for(int i=0;i<keys.Length;i+=width){
                         text.Append(keys[i].ToString("G7").PadRight(13));
@@ -318,7 +324,7 @@ namespace Svs.ModManager {
                 int i=(int)frame.Value;
                 marker.X1=marker.X2=Left(i);
                 int start=data.firstFrame;
-                Text("Cursor").Text=data.normalizedTime?"t/T   ·   "+(100.0*(data.start+(start+i)*data.step)).ToString("0.0")+" %":
+                Text("Cursor").Text=data.sampleIndices!=null?"#"+data.sampleIndices[i]+"   ·   "+(i+1)+" / "+data.frames:data.normalizedTime?"t/T   ·   "+(100.0*(data.start+(start+i)*data.step)).ToString("0.0")+" %":
                     (start+i+1)+" / "+Math.Max(data.frames,data.sourceFrames)+" · "+
                     (data.start+(start+i)*data.step).ToString("0.000")+L(" с"," s");
                 var names=selected.components==1?new[]{L("Значение","Value")}:selected.axis==7?
