@@ -437,6 +437,10 @@ namespace Svs.ModManager {
                     Icon="\uE707";Role=ext==".cms"?L("Коллизии карты · CMS","Map collisions · CMS"):
                         L("Параметры коллизий","Collision presets");
                 }
+                if(game==20 && ext==".collision" && !IsGxCollision(21,path)){
+                    Kind=Group.Tables;Include(Group.Maps);Icon="\uE707";
+                    Role=L("Параметры коллизий сцены · CSD","Scene collision presets · CSD");
+                }
                 if((game==3 || game==20) && ext==".mpd"){
                     Picture=true;Kind=Group.Textures;Include(Group.Maps);Include(Group.Tables);
                     Icon="\uE707";Role=L("Карта маршрутов · MPD","Route map · MPD");

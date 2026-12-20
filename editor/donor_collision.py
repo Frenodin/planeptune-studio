@@ -42,6 +42,31 @@ def presets(data):
     return result, data[pos:]
 
 
+def scene_presets(source, archive, name, index):
+    """Some VIIR scenes supply presets and a CSD under one path, without a CMS."""
+    require(source.game == 21 and not supported(21, name), "Scene preset source")
+    i,j,k = source.resolve(archive, name, index, ("collision",))
+    require(k is None, "Scene preset identity")
+    address, fmt = source.table(i)[1][j][-2:]
+    scene = source.find(i, "csd", address)
+    require(fmt == 0x150964AA and scene is not None and source.find(i, "cms", address) is None,
+            "Scene preset link")
+    target = source.name(i, scene)
+    settings, tail = presets(source.read(i, j, "collision"))
+    require(len(tail) >= 12, "Scene preset footer")
+    n, = struct.unpack_from("<I",tail)
+    require(0 < n <= 512 and n+12 == len(tail), "Scene preset path")
+    path = tail[4:4+n].decode("cp932")
+    require(sorted(entry["slot"] for _,entry in settings) == list(range(len(settings))),
+            "Scene preset slots")
+    yield record("CSD","CSD_PRESETS",0,target,fields(dict(scene=target,preset=path,
+        pathId=f"{address:08X}",slots=len(settings),footer=tail[-8:].hex(),cms=None)),target)
+    for label,entry in settings:
+        title=label.decode("cp932")
+        yield record(entry["slot"],"CSD_PRESET",entry["offset"],
+                     f"{title}   ·   0x{entry['mask']:X}",fields(dict(entry,label=title)))
+
+
 def _color(label):
     label = label.lower()
     for prefix, color in (("col_ground", "46AB94"), ("col_camera", "5F89E9"),

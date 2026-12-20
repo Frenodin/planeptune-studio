@@ -28,6 +28,8 @@ namespace Svs.ModManager {
                 kind=="CO3_ATLAS"?L("Атлас","Atlas"):kind=="CO3_FRAME"?L("Кадр","Frame"):kind=="CO3_POLYGON"?L("Полигон","Polygon"):
                 kind=="PrefabVariant"?L("Вариант префаба","Prefab variant"):
                 kind=="CMS"?L("Файлы коллизий","Collision files"):
+                kind=="CSD_PRESETS"?L("Сцена коллизий","Collision scene"):
+                kind=="CSD_PRESET"?L("Параметры слоя","Layer preset"):
                 kind=="CMS_GROUP"?L("Слой коллизий","Collision layer"):
                 kind=="CMS_UNUSED"?L("Параметры без слоя","Unassigned presets"):
                 kind=="CMS_FACES"?L("Треугольники","Triangles"):
@@ -130,7 +132,7 @@ namespace Svs.ModManager {
                 CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if((game==12 || game==21) && (path.EndsWith(".xwb") || path.EndsWith(".xsb") ||
                 path.EndsWith(".xgs") || path.EndsWith(".usm")))return true;
-            if(IsGxCollision(game,path))return true;
+            if(IsGxCollision(game,path) || game==21 && path.EndsWith(".collision"))return true;
             if((game==4 || game==21) && path.EndsWith(".mpd"))return true;
             if((game==12 || game==21) && System.Text.RegularExpressions.Regex.IsMatch(path,
                 @"(?:\.(?:bls|bsp|rsc|rss|coj|mik|mip|hfp|psb|vsb|spk|olf|key)|-(?:318c2802|466fded3|9b2871cd|f320276c|365db194|49fc98bc|306b709c)\.(?:bin|raw))$"))return true;

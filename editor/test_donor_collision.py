@@ -27,6 +27,31 @@ def section(game, labels, records):
 
 
 class GxSectionTests(unittest.TestCase):
+    def test_scene_only_presets_match_exact_csd_and_never_adopt_adjacent_mesh(self):
+        labels=[(b"col_camera",0,3),(b"col_ground001",1,3),(b"col_ground001_a",2,1)]
+        raw=preset(labels)+struct.pack("<I",4)+b"test"+bytes(8)
+        name="057/f150b0b4-150964aa.collision#1384"
+        scene="057/f150b0b4-78ee6cef.csd#1385"
+        entries={("csd",7):1385,("cms",8):1387}
+        s=SimpleNamespace(game=21,resolve=lambda *args:(57,1384,None),
+            table=lambda i:("arc",{1384:(5,6,"collision",7,0x150964aa)}),
+            find=lambda i,k,token:entries.get((k,token)),name=lambda i,j:{1385:scene}[j],
+            read=lambda *args:raw)
+        def inspect():
+            return list(collision.scene_presets(s,"arc",name,93738))
+        rows=inspect()
+        self.assertEqual(rows[0]["link"],scene)
+        self.assertEqual([x["key"] for x in rows[1:]],["0","1","2"])
+        self.assertTrue(all(x["kind"]=="CSD_PRESET" for x in rows[1:]))
+        self.assertIn("0x1",rows[3]["text"])
+        entries["cms",7]=123
+        with self.assertRaises(ValueError):inspect()
+        del entries["cms",7]
+        raw=raw[:-1]
+        with self.assertRaises(ValueError):inspect()
+        del entries["csd",7]
+        with self.assertRaises(ValueError):inspect()
+
     def test_virtual_stars_matches_labels_not_slot_and_keeps_unused_preset(self):
         a,b = b"Col_Ground",b"Col_Wall"
         s = section(12,[a,b],[(b,0,3),(a,1,5),(b"absent",2,1)])

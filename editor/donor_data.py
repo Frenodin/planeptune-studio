@@ -93,6 +93,9 @@ def read(root, cli, game, archive, name, index):
     if game in (12,21) and is_collision(game,name):
         from donor_collision import Collision
         lines=Collision(source,archive,name,index).rows()
+    elif game==21 and name.partition("#")[0].lower().endswith(".collision"):
+        from donor_collision import scene_presets
+        lines=scene_presets(source,archive,name,index)
     elif is_font(game,name):
         from donor_ffu import font
         lines=font(source,archive,name,index).rows()
