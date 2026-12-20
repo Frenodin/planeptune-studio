@@ -241,6 +241,7 @@ namespace Svs.ModManager {
         }
         Person Player { get {return E<ComboBox>("Person").SelectedItem as Person;} }
         sealed partial class Row {
+            public bool IsLegacyMap;
             public string Name { get; set; }
             public string UeKind {get;set;}
             public string Archive { get; set; }
@@ -1197,7 +1198,7 @@ namespace Svs.ModManager {
                     string selectionPattern=selectedGame<=5 || (selectedGame>=15 && selectedGame<=17)?
                         @"^model/(?:dungeon/)?map/\d{4}/\d{3}/(model\d+|col_ground|col_camera)\.ism2(?:#\d+)?$":
                         selectedGame==6 || selectedGame==7?@"/HIGH/Model/Map/\d{4}/\d{3}/Division/FinalizeScene\.unity$":
-                        selectedGame==8 || selectedGame==9?@"^bg/bg\d+_\d+\.cat/data#\d+$":
+
                         selectedGame==13?(row.UeKind=="World"?@"\.umap#\d+$":null):
                         selectedGame==12?@"^(?:001|008|009|055|056)/MODEL/MAP/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl)#\d+$":
                         selectedGame==10?@"^mdl/tmd/bg\d+_\d+\.tmd2$":
@@ -1207,7 +1208,7 @@ namespace Svs.ModManager {
                         selectedGame==20?@"^(?:levels/\d{3}/[^/]+\.unity|data/scenes/\d{3}/[^/]+\.asset)$":
                         selectedGame==21?@"^0(?:57|58|61|62)/MODEL(?:_L)?/(?:MAP|ROOM)/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl[x]?)#\d+$":
                         selectedGame==19?@"/map_\d{4}_\d{3}__qual_low_scenes_all\.bundle(?:#\d+)?$":null;
-                    locationRow=selectionPattern!=null && System.Text.RegularExpressions.Regex.IsMatch(row.Name,selectionPattern,System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                    locationRow=row.IsLegacyMap || selectionPattern!=null && System.Text.RegularExpressions.Regex.IsMatch(row.Name,selectionPattern,System.Text.RegularExpressions.RegexOptions.IgnoreCase);
                 }
                 B("Location").Visibility=locationRow?Visibility.Visible:Visibility.Collapsed;
                 B("World").Visibility=row!=null && sourceRows==null && title.SelectedIndex<5 &&

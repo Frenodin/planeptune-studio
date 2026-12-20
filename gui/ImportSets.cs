@@ -68,6 +68,7 @@ namespace Svs.ModManager {
                 .Where(x=>x.path.IndexOf(".pck/",StringComparison.OrdinalIgnoreCase)>0)
                 .Select(x=>x.path.Substring(0,x.path.IndexOf(".pck/",StringComparison.OrdinalIgnoreCase)+4)),StringComparer.OrdinalIgnoreCase);
             var exports=links.Where(x=>x.kind=="ueExport").ToLookup(x=>x.id.ToString(),x=>x.title,StringComparer.Ordinal);
+            var legacyMaps=links.Where(x=>x.kind=="legacyMap").ToLookup(x=>x.id.ToString(),StringComparer.Ordinal);
             var movements=links.Where(x=>x.kind=="legacyMotion").ToLookup(x=>x.id.ToString(),StringComparer.Ordinal);
             var models=links.Where(x=>x.kind=="tmdModel").ToLookup(x=>x.id.ToString(),StringComparer.Ordinal);
             var banks=links.Where(x=>x.kind=="imageBank").ToLookup(x=>x.path,StringComparer.Ordinal);
@@ -111,6 +112,9 @@ namespace Svs.ModManager {
                         markerPacks.Contains(r.Archive)?L("Движение узлов · маркеры","Node motion · markers"):L("Анимация на модели","Animated model");
                     // Preserve the selected ANM instead of substituting the character's default kit.
                     continue;
+                }
+                if(legacyMaps.Contains(r.Index) && legacyMaps[r.Index].Any(x=>x.archive==r.Archive)){
+                    r.Include(Group.Maps);r.IsLegacyMap=true;
                 }
                 if(movements.Contains(r.Index) && movements[r.Index].Any(x=>x.archive==r.Archive)){
                     r.HasCurves=true;

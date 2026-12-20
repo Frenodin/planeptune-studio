@@ -43,7 +43,7 @@ namespace Svs.ModManager {
             if(row.NodesOnly)return true;
             string path=KeyPath(row);
             if(game==6 || game==7)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|csv|bytes|json|playable|controller|overridecontroller|spriteatlas)$");
-            if(game==8 || game==9)return path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
+            if(game==8 || game==9)return row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
                 path.EndsWith(".cat/5") || path.EndsWith(".cat/11") || path=="bootstrap/bootstrap.cat/9" ||
                 (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
                     path=="text/text.cat/9" || path.StartsWith("dlc/") && path.EndsWith("_cos_name.cat/9"))) ||

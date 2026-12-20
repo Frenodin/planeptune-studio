@@ -218,7 +218,7 @@ def _draws(raw,w,ninja):
     check(len(seen)==total and covered==triangles,"TMD draw coverage")
     return n,faces,{k:np.concatenate(f) for k,f in parts.items()},bindings
 
-def scene(source,archive,name,index,render):
+def scene(source,archive,name,index,render,*,world=False):
     from donor_model import pack
     raw,atlas=_load(source,archive,name)
     ninja=source.game==10
@@ -272,6 +272,9 @@ def scene(source,archive,name,index,render):
         references.append((label,refs))
     if not render:return rows
     view["parts"]=parts
+    if world:
+        labels={i:(atlas.label if atlas else name)+f"/{i}.png" for i in images}
+        return [(name,view,{k:labels[v] for k,v in mappings.items()})],{labels[k]:v for k,v in images.items()}
     scene=pack([(name,view,mappings)],images)
     for i,(part,(tag,refs)) in enumerate(zip(scene["meshes"][0]["parts"],references)):
         part.update(sourcePart=tag,sourceMaps=refs)
