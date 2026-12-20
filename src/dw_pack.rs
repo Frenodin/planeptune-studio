@@ -7,7 +7,7 @@ use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom};
 use std::path::Path;
 
-pub const USAGE: &str = "svs-mod-manager dw-pack list|index|verify ARCHIVE.pac\nsvs-mod-manager dw-pack entry|read ARCHIVE.pac INDEX\nsvs-mod-manager dw-pack cpk INDEX.cpk";
+pub const USAGE: &str = "svs-mod-manager dw-pack list|index|verify ARCHIVE.pac\nsvs-mod-manager dw-pack entry|read ARCHIVE.pac INDEX\nsvs-mod-manager dw-pack read-many ARCHIVE.pac TABLE_SHA256 INDEX,INDEX,...\nsvs-mod-manager dw-pack cpk INDEX.cpk";
 const HEADER: usize = 20;
 const ROW: usize = 288;
 const CHUNK: u32 = 131072;
@@ -416,6 +416,43 @@ fn check(file: &mut File, entry: &mut Entry, buf: &mut [u8]) -> Result<(), Strin
     Ok(())
 }
 
+// A clip library can contain thousands of very small records. Read a bounded
+// selection from the same file handle as the checked directory. The caller
+// already has each decoded length, including legitimate zero-length records.
+fn batch(
+    file: &mut (impl Read + Seek),
+    dir: &Directory,
+    digest: &str,
+    selection: &str,
+    mut emit: impl FnMut(&[u8]) -> Result<(), String>,
+) -> Result<(), String> {
+    if dir.header_and_table_sha256 != digest {
+        return Err("DW_PACK directory changed".into());
+    }
+    let mut rows = Vec::new();
+    let mut bytes = 0u64;
+    for token in selection.split(',') {
+        let entry = token
+            .parse::<usize>()
+            .ok()
+            .and_then(|i| dir.entries.get(i))
+            .ok_or("invalid batch index")?;
+        bytes += u64::from(entry.declared);
+        if rows.len() >= 2048 || bytes > 64 << 20 {
+            return Err("DW_PACK batch exceeds limit".into());
+        }
+        rows.push(entry);
+    }
+    for entry in rows {
+        file.seek(SeekFrom::Start(entry.offset))
+            .map_err(|e| e.to_string())?;
+        let data = decoded(file, entry)
+            .map_err(|e| format!("#{} {}: {e}", entry.index, entry.name))?;
+        emit(&data)?;
+    }
+    Ok(())
+}
+
 pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
     let action = args.next().ok_or(USAGE)?;
     let path = args.next().ok_or(USAGE)?;
@@ -428,10 +465,15 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
     } else {
         None
     };
+    let many = if action == "read-many" {
+        Some((args.next().ok_or(USAGE)?, args.next().ok_or(USAGE)?))
+    } else {
+        None
+    };
     if args.next().is_some()
         || !matches!(
             action.to_str(),
-            Some("read" | "cpk" | "index" | "list" | "verify" | "entry")
+            Some("read" | "read-many" | "cpk" | "index" | "list" | "verify" | "entry")
         )
     {
         return Err(USAGE.into());
@@ -445,6 +487,15 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
         return send(&cpk(&mut file, meta.len())?);
     }
     let mut dir = directory(&mut file, meta.len())?;
+    if let Some((digest, selection)) = many {
+        return batch(
+            &mut file,
+            &dir,
+            digest.to_str().ok_or(USAGE)?,
+            selection.to_str().ok_or(USAGE)?,
+            send,
+        );
+    }
     if action == "index" {
         use std::io::Write;
         let mut writer = io::BufWriter::new(io::stdout().lock());
@@ -524,6 +575,25 @@ mod tests {
     }
     fn parse(b: &[u8]) -> Result<Directory, String> {
         directory(&mut &b[..], b.len() as u64)
+    }
+    #[test]
+    fn batch_checks_selection_before_reading_and_keeps_order() {
+        let b = sample();
+        let dir = parse(&b).unwrap();
+        let expected = decoded(&mut &b[DATA..], &dir.entries[0]).unwrap();
+        let mut file = io::Cursor::new(&b);
+        let digest = &dir.header_and_table_sha256;
+        let mut parts = Vec::new();
+        batch(&mut file, &dir, digest, "1,0,1", |part| {
+            parts.push(part.to_vec());
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(parts, vec![vec![], expected, vec![]]);
+        for bad in ["", "0,", "0,2", "-1", &"1,".repeat(2049)] {
+            assert!(batch(&mut file, &dir, digest, bad, |_| panic!()).is_err());
+        }
+        assert!(batch(&mut file, &dir, "stale", "0", |_| panic!()).is_err());
     }
     #[test]
     fn list_reads_only_table() {

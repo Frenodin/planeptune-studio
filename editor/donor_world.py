@@ -39,6 +39,36 @@ class DiscMap:
         return self.source.read(self.arc,self.entries[name])
 
 
+def _section_files(source, targets):
+    """Keep the original section order even when a damaged member needs isolation."""
+    if isinstance(source,DiscMap):
+        sizes=[source.source.table(source.arc)[source.entries[k]][-1] for k in targets]
+    else:
+        rows=[next((r for r in source.entries[k] if not r.dlc),source.entries[k][0]) for k in targets]
+        sizes=[r.size for r in rows]
+    pos=0
+    while pos<len(targets):
+        end=pos+1
+        total=sizes[pos]
+        while end<len(targets) and total+sizes[end]<=32<<20:
+            total+=sizes[end]
+            end+=1
+        batch=None
+        if end>pos+1:
+            try:
+                if isinstance(source,DiscMap):
+                    keys=[source.entries[k] for k in targets[pos:end]]
+                    batch=list(source.source.read_many(source.arc,keys))
+                else:
+                    batch=list(source.read_many(rows[pos:end]))
+            except (OSError,ValueError):
+                # Retry individually to attribute the error to the correct section.
+                pass
+        for i in range(pos,end):
+            yield targets[i],None if batch is None else batch[i-pos][1]
+        pos=end
+
+
 def collect(source,path,collision=False):
     match=re.fullmatch(r"(model/(?:dungeon/)?map/\d{4}/)(\d{3}/)(?:model\d+|col_ground|col_camera)\.ism2",path.lower())
     check(match,"map path")
@@ -56,8 +86,8 @@ def collect(source,path,collision=False):
     missing=[]
     objects=[]
     vertices=0
-    for target in targets:
-        try:v=rigid(load(target),ps3=source.game in (15,16))
+    for target,data in _section_files(source,targets):
+        try:v=rigid(load(target) if data is None else data,ps3=source.game in (15,16))
         except (ValueError,KeyError,IndexError,struct.error) as error:
             skipped.append([target,str(error)])
             continue

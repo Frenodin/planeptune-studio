@@ -121,9 +121,43 @@ class Disc:
         row,ident,offset,stored,size=table[path]
         b=self.invoke(archive,row)
         check(len(b)==size,path)
+        self._record(archive,path,b)
+        return b
+
+    def _record(self,archive,path,b):
+        row,ident,offset,stored,size=self.table(archive)[path]
         self.sources[archive,path]=dict(archive=self.archives[archive].relative_to(self.root).as_posix(),
                 index=row,id=ident,offset=offset,stored=stored,bytes=size,path=path,sha256=hashlib.sha256(b).hexdigest())
-        return b
+
+    def read_many(self,archive,paths):
+        """Return the same records as read(), sharing a checked TOC per batch."""
+        table=self.table(archive)
+        batch=[]
+        total=0
+        for path in paths:
+            check(path in table,path)
+            size=table[path][-1]
+            check(0<size<=64<<20,path)
+            if batch and (len(batch)==2048 or total+size>64<<20):
+                yield from self._read_batch(archive,batch,total)
+                batch=[]
+                total=0
+            batch.append(path)
+            total+=size
+        if batch:
+            yield from self._read_batch(archive,batch,total)
+
+    def _read_batch(self,archive,batch,total):
+        table=self.table(archive)
+        buf=self.invoke(archive,",".join(str(table[path][0]) for path in batch))
+        check(len(buf)==total,"CPK batch size")
+        start=0
+        for path in batch:
+            end=start+table[path][-1]
+            b=buf[start:end]
+            self._record(archive,path,b)
+            yield path,b
+            start=end
 
     def original_characters(self):
         db="list/main.DAT"

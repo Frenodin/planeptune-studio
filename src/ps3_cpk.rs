@@ -1,11 +1,11 @@
-//! PS3 / ReVerse CPK. Only list TOC or return a single checked entry on stdout.
+//! PS3 / ReVerse CPK. List TOC or return a bounded selection on stdout.
 use std::{
     ffi::OsString,
     fs::File,
     io::{Read, Seek, SeekFrom, Write},
 };
 type R<T> = Result<T, String>;
-pub const USAGE: &str = "svs-mod-manager ps3-cpk ARCHIVE [ROW]";
+pub const USAGE: &str = "svs-mod-manager ps3-cpk ARCHIVE [ROW[,ROW...]]";
 fn valid(v: bool, msg: &str) -> R<()> {
     if v { Ok(()) } else { Err(format!("CPK {msg}")) }
 }
@@ -179,11 +179,20 @@ fn expand(data: &[u8], size: usize) -> R<Vec<u8>> {
     }
     Ok(out)
 }
+fn selected_rows(selection: &str) -> R<Vec<usize>> {
+    let mut rows = Vec::new();
+    for token in selection.split(',') {
+        valid(rows.len() < 2048, "too many entries")?;
+        rows.push(token.parse::<usize>().map_err(|_| USAGE)?);
+    }
+    Ok(rows)
+}
+
 pub fn run(mut args: impl Iterator<Item = OsString>) -> R<()> {
     let path = args.next().ok_or(USAGE)?;
-    let single = args
+    let selection = args
         .next()
-        .map(|x| x.to_string_lossy().parse::<usize>().map_err(|_| USAGE))
+        .map(|x| selected_rows(&x.to_string_lossy()))
         .transpose()?;
     valid(args.next().is_none(), USAGE)?;
     let mut f = File::open(path).map_err(|e| e.to_string())?;
@@ -205,13 +214,10 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> R<()> {
         "TOC",
     )?;
     let mut stdout = std::io::BufWriter::new(std::io::stdout().lock());
-    let range = if let Some(i) = single {
+    let mut remaining = 64u64 << 20;
+    for n in 0..selection.as_ref().map_or(toc.rows, Vec::len) {
+        let i = selection.as_ref().map_or(n, |rows| rows[n]);
         valid(i < toc.rows, "index")?;
-        i..i + 1
-    } else {
-        0..toc.rows
-    };
-    for i in range {
         let v = |k| toc.val(i, k);
         let pos = start.checked_add(v("FileOffset")?).ok_or("CPK offset")?;
         let stored = v("FileSize")?;
@@ -223,11 +229,12 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> R<()> {
                 && ((stored > 0 && size > 0) || (base > content && stored == 0 && size == 0)),
             "range",
         )?;
-        if single.is_some() {
+        if selection.is_some() {
             valid(
-                size > 0 && size <= 64 << 20 && stored <= 64 << 20,
+                size > 0 && size <= remaining && stored <= 64 << 20,
                 "selection limit",
             )?;
+            remaining -= size;
             let b = read(&mut f, pos, stored as usize)?;
             stdout
                 .write_all(&expand(&b, size as usize)?)
@@ -258,6 +265,14 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> R<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn selections_are_ordered_and_bounded() {
+        assert_eq!(selected_rows("13,8,2,13").unwrap(), vec![13, 8, 2, 13]);
+        assert_eq!(selected_rows("1").unwrap(), vec![1]);
+        for bad in ["", "-1", "3,", ",2", "1,,2", &("0,".repeat(2048) + "0")] {
+            assert!(selected_rows(bad).is_err());
+        }
+    }
     #[test]
     fn bounds() {
         assert!(field(&[0], 0, 4).is_err());

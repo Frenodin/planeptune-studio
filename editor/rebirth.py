@@ -116,6 +116,37 @@ class Install:
             raise ValueError(f"Decoded length mismatch {r.name}")
         return data
 
+    def read_many(self, records):
+        """Stream (record, bytes) in input order without unpacking a PAC to disk."""
+        batch = []
+        size = 0
+        for r in records:
+            if not isinstance(r, Record) or r not in self.entries.get(r.name.casefold(), ()):
+                raise ValueError("Unknown record")
+            if batch and (batch[0].archive != r.archive or len(batch) == 2048
+                          or size + r.size > 64 << 20):
+                yield from self._read_batch(batch, size)
+                batch = []
+                size = 0
+            batch.append(r)
+            size += r.size
+        if batch:
+            yield from self._read_batch(batch, size)
+
+    def _read_batch(self, batch, size):
+        if len(batch) == 1:
+            yield batch[0], self.read(batch[0])
+            return
+        archive = batch[0].archive
+        data = self.run("read-many", self.root / archive, self.tables[archive]["headerAndTableSha256"],
+                        ",".join(str(r.index) for r in batch))
+        if len(data) != size:
+            raise ValueError("Decoded batch length mismatch")
+        offset = 0
+        for r in batch:
+            yield r, data[offset:offset + r.size]
+            offset += r.size
+
     def provenance(self, r, data):
         return dict(app=self.app, archive=r.archive, index=r.index, name=r.name,
                     bytes=len(data), sha256=sha256(data).hexdigest(),
