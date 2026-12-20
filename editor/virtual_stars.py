@@ -243,6 +243,10 @@ class VirtualStars:
         _,rows=self.table(i)
         check(0<=j<len(rows) and rows[j][2] in kinds,"resource type")
         self.register(i)
+        if rows[j][2]=="mtsq":
+            from gx_sequences import old_name
+            if old_name(self,i,j)==name:
+                return i,j,None
         check(self.name(i,j)==name,"resource ID")
         return i,j,None
 

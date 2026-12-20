@@ -306,7 +306,7 @@ namespace Svs.ModManager {
                     Kind=Group.Video;Icon="\uE714";Role=L("Видеоролик","Video");
                 }else if(path.Contains("voice") || path.Contains("sound/") || path.Contains("bgm") || ext==".adx" || ext==".at3" || ext==".at9" || ext==".acb" || ext==".awb" || ext==".wav" || ext==".ogg"){
                     Kind=Group.Audio;Icon="\uE8D6";Role=path.Contains("bgm")?L("Музыка","Music"):path.Contains("voice")?L("Озвучка","Voice"):L("Звук","Audio");
-                }else if(path.Contains("facial") || path.Contains("motion") || path.StartsWith("mot/") || path.Contains("/mot/") || ext==".tmo2" || ext==".mpk" || ext==".lip" || ext==".envelope" || ext==".anim" || ext==".ismp" || ext==".anm"){
+                }else if(path.Contains("facial") || path.Contains("motion") || path.StartsWith("mot/") || path.Contains("/mot/") || ext==".tmo2" || ext==".mpk" || ext==".msqp" || ext==".mtsq" || ext==".lip" || ext==".envelope" || ext==".anim" || ext==".ismp" || ext==".anm"){
                     Kind=Group.Animations;Icon="\uE768";Role=path.Contains("face") || path.Contains("facial")?L("Мимика","Facial animation"):L("Анимация","Animation");
                 }else if(path.Contains("database/") || path.Contains("database_db") || ext==".gbin" || ext==".gstr" || game==19 && ext==".asset" || game==20 && ext==".csh"){
                     Kind=Group.Tables;Icon="\uE8A5";Role=path.Contains("charaplayer")?L("Герои и формы","Players and forms"):path.Contains("stitem")?L("Предметы","Items"):path.Contains("skill")?L("Навыки","Skills"):L("Таблица данных","Data table");

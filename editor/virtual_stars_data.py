@@ -124,7 +124,7 @@ def data_rows(source,archive,name,index):
         check(p.stat().st_size<=8<<20,"subtitle size")
         yield from lines(p.read_bytes(),"SUB")
         return
-    kinds = ("mdl","mpk","gbin","gstr","CL3","csh","csd","txt","xml","tip","tik")
+    kinds = ("mdl","mpk","gbin","gstr","CL3","csh","csd","txt","xml","tip","tik","mtsq","msqp")
     i,j,_ = source.resolve(archive,name,index,kinds)
     kind = source.table(i)[1][j][2]
     if kind=="mdl":
@@ -132,7 +132,13 @@ def data_rows(source,archive,name,index):
         yield from node_rows(source,archive,name)
         return
     raw = source.read(i,j,kind)
-    if kind=="mpk":
+    if kind=="mtsq":
+        from gx_sequences import event_rows
+        yield from event_rows(raw,12)
+    elif kind=="msqp":
+        from gx_sequences import directory_rows
+        yield from directory_rows(source,i,raw)
+    elif kind=="mpk":
         yield from motion_rows(source,i,j,raw)
     elif kind=="csd":
         yield from scene_rows(raw)

@@ -85,8 +85,10 @@ def map_names(source, i):
 
 
 def register(source,i):
+    from gx_sequences import collect
     archive, rows = source.table(i)
     labels = source.labels
+    sequences = {}
     stems = {}
     if i == 51:
         from viir_people import portrait_id,portrait_name
@@ -131,6 +133,8 @@ def register(source,i):
                 data = payload(f,row,128)
                 if data.startswith(b"jointroot_000\0FOVY\0",44) and struct.unpack_from("<2I",data,32)==(224,12):
                     labels[i,j] = f"MOTION/CAMERA/{address:08x}-{kind}.nodes"
+            elif kind == "msqp":
+                collect(source,i,payload(f,row),sequences)
             elif kind == "csh":
                 try:
                     names = clips(payload(f,row))
@@ -152,6 +156,7 @@ def register(source,i):
                 main = next((title for title,_,_ in files if title.lower().endswith("main.dat")),None)
                 if main:
                     labels[i,j] = f"SCRIPT/{address:08x}/{main[:-4]}.cl3"
+    labels.update((pair,path) for pair,path in sequences.items() if path)
     for j,(_,_,kind,address,_) in enumerate(rows):
         if address in stems and kind in ("sskk","sskkx","mdc","mdcx","mdl","mdlx","cms","collision"):
             labels[i,j] = stems[address]+"."+kind

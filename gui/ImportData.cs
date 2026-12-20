@@ -87,14 +87,14 @@ namespace Svs.ModManager {
             if(game==10)return CanLocateMedia(game,row) ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"^fxed/(?:ch\d\d|com)\.cat/0$") || path.EndsWith(".acf") || path.EndsWith(".tch") || row.IsLegacyMap && path.EndsWith(".cat/0") || path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
-            if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|txt|xml|tip|tik)$");
+            if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|msqp|mtsq|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return path.EndsWith(".ttf") || path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
             if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3")))return true;
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".assets") || path.EndsWith(".json") ||
                 game==18 && (SwitchStartup(path) || path.EndsWith(".ress") || path.EndsWith(".config") ||
                 path.EndsWith(".xml") || path.EndsWith(".dat") || path=="data/rawsettings" || path=="data/streamingassets/master_version");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
-            if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|tip|tik|nodes|anm|lip|envelope|itom)$");
+            if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|msqp|mtsq|csh|csd|tip|tik|nodes|anm|lip|envelope|itom)$");
             if((game==1 || game==3 || game==5) && row.Dlc &&
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"^dl\d{2}\.cpk$"))return true;
             if(game==4 && System.Text.RegularExpressions.Regex.IsMatch(path,
@@ -156,7 +156,9 @@ namespace Svs.ModManager {
                 target=null;
                 if(item!=null && !String.IsNullOrEmpty(item.link)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
-                    var matches=rows.Where(r=>KeyPath(r)==targetKey && (r.Archive==row.Archive || !r.Dlc))
+                    bool numbered=(game==12 || game==21) && item.link.IndexOf('#')>=0;
+                    var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
+                        KeyPath(r)==targetKey && (r.Archive==row.Archive || !r.Dlc))
                         .OrderByDescending(r=>r.Archive==row.Archive).Take(2).ToArray();
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];

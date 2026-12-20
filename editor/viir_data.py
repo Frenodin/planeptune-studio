@@ -184,11 +184,17 @@ def data_rows(source,archive,name,index):
     from virtual_stars_data import scene_rows, lines
     readers = dict(csh=csh_rows,lip=lip_rows,envelope=envelope_rows,anm=anm_rows,mdl=controls,mdlx=controls,
                    itom=itom,csd=scene_rows,tip=lambda b:lines(b,"TIP"),tik=lambda b:lines(b,"TIK"))
-    i,j,k = source.resolve(archive,name,index,(*readers,"gbin","gstr","cl3","mpk"))
+    i,j,k = source.resolve(archive,name,index,(*readers,"gbin","gstr","cl3","mpk","msqp","mtsq"))
     check(k is None,"data identity")
     kind = source.entry(i,j)[1][2]
     raw = source.read(i,j,kind)
-    if kind=="gbin" and archive.startswith("DLC/") and raw.startswith(b"<title:"):
+    if kind=="mtsq":
+        from gx_sequences import event_rows
+        yield from event_rows(raw,21)
+    elif kind=="msqp":
+        from gx_sequences import directory_rows
+        yield from directory_rows(source,i,raw)
+    elif kind=="gbin" and archive.startswith("DLC/") and raw.startswith(b"<title:"):
         yield from dlc_text(raw)
     elif kind in ("gbin","gstr","cl3"):
         yield from decode(raw,name,21,archive=archive)

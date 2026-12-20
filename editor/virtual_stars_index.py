@@ -27,8 +27,10 @@ def image_names(name):
 
 
 def register(source,i):
+    from gx_sequences import collect
     archive,rows = source.table(i)
     labels = source.labels
+    sequences = {}
     ns = namespace(i)
     paths,actors,refs,sections = set(),set(),set(),set()
     active = None
@@ -58,6 +60,8 @@ def register(source,i):
                 data = read(row)
                 for m in re.finditer(rb"(?:PATCH/JP/1\d\d/)?(MODEL/(?:MAP|ROOM)/\d{4}/\d{3})/",data):
                     sections.add(m[1].decode("ascii"))
+            elif typ=="msqp":
+                collect(source,i,read(row),sequences)
             elif typ=="csh":
                 active = None
                 if n>1<<20:
@@ -91,6 +95,7 @@ def register(source,i):
     if i==1:
         # Only the collision pair was replaced. Its scene remains in archive 055.
         sections.add("MODEL/MAP/1000/050")
+    labels.update((pair,path) for pair,path in sequences.items() if path)
     for section in sections:
         j = source.find(i,"cms",key(ns+section+"/collision"))
         if j is not None:

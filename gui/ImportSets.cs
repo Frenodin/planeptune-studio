@@ -72,8 +72,13 @@ namespace Svs.ModManager {
             var movements=links.Where(x=>x.kind=="legacyMotion").ToLookup(x=>x.id.ToString(),StringComparer.Ordinal);
             var models=links.Where(x=>x.kind=="tmdModel").ToLookup(x=>x.id.ToString(),StringComparer.Ordinal);
             var banks=links.Where(x=>x.kind=="imageBank").ToLookup(x=>x.path,StringComparer.Ordinal);
-            var paths=links.Where(x=>x.path!=null && !nodes.Contains(x.path) && x.kind!="imageBank").ToLookup(x=>x.path,StringComparer.OrdinalIgnoreCase);
+            var aliases=links.Where(x=>x.kind=="gxAlias").ToLookup(x=>x.id.ToString(),StringComparer.Ordinal);
+            var paths=links.Where(x=>x.path!=null && !nodes.Contains(x.path) && x.kind!="imageBank" && x.kind!="gxAlias").ToLookup(x=>x.path,StringComparer.OrdinalIgnoreCase);
             foreach(var r in entries){
+                if(game==11 || game==20){
+                    var old=aliases[r.Index].FirstOrDefault(x=>x.archive==r.Archive);
+                    if(old!=null)r.ModelSearch=old.path;
+                }
                 if(game==5 || game==6){
                     string prefab=KeyPath(r);
                     if(Regex.IsMatch(prefab,@"/model/map/system/00[1-3]/systemlight\.prefab$") ||

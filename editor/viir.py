@@ -266,6 +266,10 @@ class VIIR:
             return i,j,k
         check(index == base, "GDAT index")
         self.register(i)
+        if row[2]=="mtsq":
+            from gx_sequences import old_name
+            if old_name(self,i,j)==name:
+                return i,j,None
         check(self.name(i,j) == name, "GDAT identity")
         return i,j,None
 

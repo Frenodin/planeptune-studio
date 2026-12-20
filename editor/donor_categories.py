@@ -101,6 +101,9 @@ def metadata(source):
     if source.game==12:
         from virtual_nodes import node_files
         hints.extend(node_files(source))
+    if source.game in (12,21):
+        from gx_sequences import aliases
+        hints.extend(aliases(source))
     if source.game in (1,2,3,16,17):
         hints.extend(ism_node_files(source))
     if source.game==13:

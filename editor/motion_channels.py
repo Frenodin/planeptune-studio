@@ -80,7 +80,11 @@ def read(root,cli,game,archive,name,index,member=None):
         source=open_donor(dict(game=game,folder=root),Path(cli).parent)
         return inspect_samples(source,archive,name,index,member)
     if game in (6,7,8,9,10,11,12,13,14,18,19,20,21):
-        if game in (12,21):from gx_motion_channels import describe as inspect
+        if game in (12,21):
+            if name.partition("#")[0].lower().endswith((".msqp",".mtsq")):
+                from gx_sequences import describe as inspect
+            else:
+                from gx_motion_channels import describe as inspect
         elif game in (8,9,10,11):from donor_legacy_motion import describe as inspect
         elif game==13:from donor_ue_motion import describe as inspect
         elif game==14:

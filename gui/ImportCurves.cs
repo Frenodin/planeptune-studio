@@ -29,7 +29,7 @@ namespace Svs.ModManager {
                game==21 && path.EndsWith(".envelope"))return true;
             if(game>=8 && game<=10 || game==14)return row.HasCurves;
             if(game==11)return KeyPath(row).EndsWith(".anm") && row.Bytes!="96";
-            if(game==12 || game==21)return KeyPath(row).EndsWith(".mpk");
+            if(game==12 || game==21)return path.EndsWith(".mpk") || path.EndsWith(".msqp") || path.EndsWith(".mtsq");
             if(game==13)return row.UeKind=="AnimSequence" || row.UeKind=="AnimMontage" || row.UeKind=="Skeleton";
             if(UnityGame(game) || game==20)return KeyPath(row).EndsWith(".anim");
             return (game<=5 || game>=15 && game<=17) &&
