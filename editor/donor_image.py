@@ -113,8 +113,14 @@ def material_maps(source, archive, path, refs=()):
 
 def level_image(source,game,archive,name,index,level,layer=0):
     meta={}
-    if game>5:
+    if (game<=5 or game in (15,16,17)) and "@image/" in name:
+        from donor_cl3_image import indexed
+        img=indexed(source,archive,name,index,level,meta,layer)
+    elif game>5:
         img=indexed_image(source,game,archive,name,index,level,meta,layer)
+    elif game==4 and ".cl3#" in name and not layer:
+        from donor_ism_materials import inner_image
+        img=inner_image(source,archive,name,index,level,meta)
     else:
         entry=source.choose(name,archive)
         if source.game!=game or entry.index!=index or entry.size>(96 if game==3 else 64)*1024*1024 or layer:

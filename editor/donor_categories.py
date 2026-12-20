@@ -59,19 +59,22 @@ def enemy_models(source):
 
 
 def ism_node_files(source):
-    """Only inspect small map entries, preserving DLC and archive identity."""
+    """Small map fragments and verified empty scene records, with archive identity."""
     from donor_static import node_rows
-    if source.game == 3:
+    if source.game in (1,2,3):
         rows = ((e.name,e.archive,e.size,e) for files in source.entries.values() for e in files)
-    else:
-        rows = ((path+"#"+str(row),source.archives["GAME2"].name,size,path)
-                for path,(row,_,_,_,size) in source.table("GAME2").items())
+    elif source.game in (16,17):
+        arc="game" if source.game==16 else "GAME2"
+        rows = ((path+"#"+str(row),source.archives[arc].name,size,path)
+                for path,(row,_,_,_,size) in source.table(arc).items())
+    else:return
     for key,archive,size,entry in rows:
-        if not (100 < size <= 4096 and key.lower().startswith("model/dungeon/map/")
+        empty=size==100 and key.partition("#")[0].lower().endswith(".ism2")
+        if not empty and not (100 < size <= 4096 and key.lower().startswith("model/dungeon/map/")
                 and re.search(r"/model\d+\.ism2(?:#\d+)?$",key,re.I)):
             continue
         try:
-            data = source.read(entry) if source.game==3 else source.read("GAME2",entry)
+            data = source.read(entry) if source.game<=3 else source.read(arc,entry)
             if list(node_rows(data)):
                 yield dict(kind="mapNodes",path=key,archive=archive)
         except (ValueError, KeyError, OSError, struct.error):
@@ -87,7 +90,7 @@ def metadata(source):
     if source.game==12:
         from virtual_nodes import node_files
         hints.extend(node_files(source))
-    if source.game in (3,17):
+    if source.game in (1,2,3,16,17):
         hints.extend(ism_node_files(source))
     if source.game==19:
         from unlimited_switch import data_files

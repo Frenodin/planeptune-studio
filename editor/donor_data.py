@@ -81,7 +81,7 @@ def read(root, cli, game, archive, name, index):
     elif game in (6,7,8,9,10,11,13,18,19):
         from donor_structured import data_rows
         lines = data_rows(source, archive, name, index)
-    elif game in (3,17) and name.lower().split("#")[0].endswith(".ism2"):
+    elif game in (1,2,3,16,17) and name.lower().split("#")[0].endswith(".ism2"):
         from donor_model import ism_source
         from donor_static import node_rows
         lines = node_rows(ism_source(source, archive, name, index)[0])

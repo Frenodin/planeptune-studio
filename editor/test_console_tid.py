@@ -25,6 +25,32 @@ def block(color):
 
 
 class ConsoleTextures(unittest.TestCase):
+    def test_indexed_cl3_big_endian_and_exact_palette(self):
+        from donor_cl3_image import effect
+        data = bytearray(file(0x93,2,2,bytes([0,1,1,0]),start=1152))
+        struct.pack_into(">I",data,64,96)
+        struct.pack_into(">I",data,76,8)
+        struct.pack_into(">I",data,84,1024)
+        data[128:136]=bytes((100,1,2,3,200,4,5,6))
+        tex = effect(data,15,"effect.tid",0,{})
+        self.assertEqual(tex.getpixel((1,0)),(4,5,6,200))
+        self.assertEqual(tex.getpixel((1,1)),(1,2,3,100))
+        data[84]=1
+        with self.assertRaises(ValueError):effect(data,15,"effect.tid",0,{})
+
+    def test_cl3_extra_mips_and_padding(self):
+        from donor_cl3_image import effect
+        data = bytearray(file(0x90,2,2,bytes((4,5,6,7))*5))
+        struct.pack_into("<I",data,4,144)
+        self.assertEqual(effect(bytes(data),17,"small.tid",1,{}).getpixel((0,0)),(4,5,6,7))
+        with self.assertRaises(ValueError):console_tid.texture(bytes(data),17)
+        data = bytearray(file(0x94,16,16,block(0xf800)*16+b"X"*56+bytes(584),four=b"DXT1"))
+        struct.pack_into("<I",data,64,96)
+        struct.pack_into("<I",data,76,24)
+        struct.pack_into("<I",data,88,184)
+        self.assertEqual(effect(bytes(data),17,"beam.tid",0,{}).getpixel((4,4)),(255,0,0,255))
+        with self.assertRaises(ValueError):effect(bytes(data),17,"beam.tid",1,{})
+
     def test_big_endian_argb_and_short_header(self):
         for tag in [0x93,0x13]:
             buf = file(tag,2,1,bytes([56,1,2,3,111,12,23,34]))
@@ -69,6 +95,11 @@ class ConsoleTextures(unittest.TestCase):
             console_tid.texture(file(0x87,3,3,pixels[:36]),16)
 
     def test_pc_full_levels_and_strip(self):
+        raw = bytes([255,1,2,3])*4+bytes([4,3,2,1])
+        mip = file(0x9a,2,2,raw,2)
+        self.assertEqual(megadimension.tid(mip,level=1).getpixel((0,0)),(3,2,1,4))
+        with self.assertRaises(ValueError):
+            megadimension.tid(file(0x9a,2,2,raw[:-1],2))
         for width,height,declared,size,actual in [(256,8,5,1472,4),(32,32,5,696,6)]:
             data = file(0x98,width,height,b"\0"*size,declared,b"DXT1")
             meta = {}

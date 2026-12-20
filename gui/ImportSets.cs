@@ -78,6 +78,7 @@ namespace Svs.ModManager {
                     r.Icon=kind=="cameraNodes" || kind=="starsNodes"?"\uE714":"\uE8A5";
                     r.Role=kind=="starsNodes"?L("Камера и эффекты","Camera and effects"):
                            kind=="cameraNodes"?L("Камера · узлы","Camera · nodes"):
+                           kind=="mapNodes" && r.Bytes=="100"?L("Пустая сцена","Empty scene"):
                            kind=="mapNodes"?L("Узлы карты","Map nodes"):
                            kind=="colliderNodes"?L("Узлы и коллизии","Nodes and colliders"):
                            r.MorphTable?L("Таблица мимики","Facial expressions"):L("Узлы эффекта","Effect nodes");

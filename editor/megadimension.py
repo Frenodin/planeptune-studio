@@ -41,13 +41,17 @@ def tid(d, *, level=0, info=None):
         return texture(d,level=level,info=info)
     if total==128 and d[3] in (0x80,0x88,0x90,0x98):total=128+length
     check(total==len(d)==length+128 and start==pos==128 and count==1 and
-          0<w<=8192 and 0<h<=8192 and w*h<=16777216 and 1<=mips<=14,"TID bounds")
-    if bpp==32 and d[3] in (0x80,0x82,0x92,0x90,0x98):
-        check(length==4*w*h and mips==1,"ARGB")
-        check(level==0,"TID level")
+          0<w<=8192 and 0<h<=8192 and w*h<=(33554432 if bpp==0 else 16777216)
+          and 1<=mips<=max(w,h).bit_length(),"TID bounds")
+    if bpp==32 and d[3] in (0x80,0x82,0x92,0x90,0x98,0x9a):
+        sizes=[4*max(1,w>>i)*max(1,h>>i) for i in range(mips)]
+        check(length==sum(sizes) and (mips==1 or d[3]==0x9a),"ARGB")
+        check(0<=level<mips,"TID level")
         layout="ARGB" if d[3]&2 else "RGBA"
-        if info is not None:info.update(levels=1,codec=layout)
-        return Image.frombytes("RGBA",(w,h),d[128:],"raw",layout)
+        if info is not None:info.update(levels=mips,codec=layout)
+        start=128+sum(sizes[:level])
+        return Image.frombytes("RGBA",(max(1,w>>level),max(1,h>>level)),
+                               d[start:start+sizes[level]],"raw",layout)
     check(d[3] in (0x80,0x88,0x90,0x98) and d[100:104] in (b"DXT1",b"DXT3",b"DXT5"),"DXT")
     fmt={b"DXT1":1,b"DXT3":2,b"DXT5":3}[d[100:104]]
     levels=[(8 if fmt==1 else 16)*((max(1,w>>i)+3)//4)*((max(1,h>>i)+3)//4) for i in range(mips)]

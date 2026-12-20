@@ -63,6 +63,8 @@ namespace Svs.ModManager
             public int portraitLayer {get;set;}
             public TexturePreview.Map[] sourceMaps {get;set;}
             public string sourcePart {get;set;}
+            public string blendParent {get;set;}
+            public bool outline {get;set;}
             public string emission {get;set;}
             public string indices { get; set; }
             public string texture { get; set; }
@@ -445,7 +447,7 @@ namespace Svs.ModManager
                         TriangleIndices = new Int32Collection(indices) };
                     if(normals!=null) geometry.Normals=normals;
                     Material material = materials[part.texture];
-                    batch.Children.Add(new GeometryModel3D(geometry, material) { BackMaterial = part.texture==scene.roofTexture?null:material });
+                    batch.Children.Add(new GeometryModel3D(geometry, material) { BackMaterial = part.outline || part.texture==scene.roofTexture?null:material });
                 }
                 if(mesh.instances!=null){
                     batch.Freeze();

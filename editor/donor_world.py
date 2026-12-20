@@ -8,8 +8,7 @@ import sys
 import hashlib
 from rebirth import Install
 from donor_static import rigid
-from rebirth_tid import texture,Image,np
-from megadimension import tid
+from rebirth_tid import Image,np
 
 
 def check(ok,key):
@@ -17,16 +16,8 @@ def check(ok,key):
 
 
 def console_texture(data):
-    check(len(data)>=128 and data[:3]==b"TID","TID")
-    w,h=struct.unpack_from(">II",data,68)
-    check(0<w<=4096 and 0<h<=4096 and struct.unpack_from(">II",data,88)==(len(data)-128,128),"TID bounds")
-    code={b"1TXD":1,b"3TXD":2,b"5TXD":3}.get(data[100:104])
-    if not code:
-        from ps3_disc import tid as ps3_image
-        return ps3_image(data)
-    n=((w+3)//4)*((h+3)//4)*(8 if code==1 else 16)
-    check(n<=len(data)-128,"TID block size")
-    return Image.frombytes("RGBA",(w,h),data[128:128+n],"bcn",code)
+    from console_tid import texture as console_tid
+    return console_tid(data,16)
 
 
 class DiscMap:
@@ -75,53 +66,40 @@ def collect(source,path,collision=False):
     prefix=match[1]+match[2]
     targets=sorted(k for k in source.entries if k.startswith(prefix+"model") and k.endswith(".ism2"))
     check(0<len(targets)<=128,"section count")
-    textures="model/map/texture/" if source.game==4 else "model/dungeon/map/texture/" if source.game in (15,16) else match[1]+"texture/"
+    from donor_ism_materials import map_materials
     def load(path):
         if isinstance(source,DiscMap):return source.load(path)
         rows=source.entries[path]
         entry=next((r for r in rows if not r.dlc),rows[0])
         return source.read(entry)
     skipped=[]
+    nodes=[]
     images={}
     missing=[]
     objects=[]
     vertices=0
     for target,data in _section_files(source,targets):
-        try:v=rigid(load(target) if data is None else data,ps3=source.game in (15,16))
+        try:
+            if data is None:data=load(target)
+            if len(data)<=4096:
+                from donor_static import node_rows
+                try:metadata=node_rows(data)
+                except (ValueError,KeyError,IndexError,struct.error):metadata=None
+                if metadata:
+                    nodes.append(dict(source=target,rows=metadata))
+                    continue
+            v=rigid(data,ps3=source.game in (15,16))
         except (ValueError,KeyError,IndexError,struct.error) as error:
             skipped.append([target,str(error)])
             continue
         vertices+=len(v["vertices"])
         check(vertices<=2000000,"vertex limit")
-        candidates=[k.lower()[:-4]+".tid" for k in v.pop("names") if "/" not in k and k.lower().endswith("_c.dds")]
-        index={}
-        for name,faces in v["parts"].items():
-            stem=name.removeprefix("mat_")
-            suffix=v["maps"].get(name,stem+"_c.tid")
-            if suffix not in candidates:
-                base=stem.rstrip("_0123456789")
-                choices=[k for k in candidates if k.startswith(base) and len(base)>=4]
-                if choices:suffix=choices[0]
-                elif len(candidates)==1:suffix=candidates[0]
-            key=textures+suffix
-            if key not in images:
-                check(len(images)<256,"material limit")
-                try:
-                    if key not in source.entries:raise ValueError("TID")
-                    payload=load(key)
-                    try:im=console_texture(payload) if isinstance(source,DiscMap) else (tid if source.game in (4,5) else texture)(payload)
-                    except ValueError:im=(texture if source.game in (4,5) else tid)(payload)
-                    im.thumbnail((1024,1024),Image.Resampling.LANCZOS)
-                    buf=io.BytesIO()
-                    im.save(buf,"PNG")
-                    images[key]=buf.getvalue()
-                except (KeyError,ValueError,struct.error):
-                    images[key]=None
-                    missing.append(key)
-            index[name]=key
+        folder=target.rsplit("/",1)[0]+"/"
+        index=map_materials(v,source.game,folder,source.entries,load,images,missing)
         objects.append((target,v,index))
     check(objects,"no geometry")
     meta=dict(source=prefix,app=source.app,skipped=skipped,missing=missing)
+    if nodes:meta["sourceNodes"]=nodes
     if collision:
         from world_collision import ism_layers
         meta["_colliders"],meta["collisionErrors"]=ism_layers(source,prefix,load)

@@ -22,9 +22,21 @@ def _layout(data,ps3):
 
 
 def node_rows(data):
-    """Read the scene and material names of small map fragments without a mesh."""
+    """Read map fragments and the empty PAC/CPK scene records without meshes."""
     require(len(data)<=4096,"map fragment size")
-    ints,children,sections=_layout(data,False)
+    ints,children,sections=_layout(data,int.from_bytes(data[16:20],"big")==len(data))
+    if len(data)==100 and sections=={33:48,3:80}:
+        require(ints(20)[0]==2 and ints(48,2)==(33,12) and
+                ints(80,5)==(3,20,0,0,0),"empty scene layout")
+        offsets=children(48)
+        require(offsets in ((64,),(68,69)) and data[offsets[0]]==0,"empty scene names")
+        fields="nodes=0, meshes=0"
+        if len(offsets)>1:
+            end=data.find(b"\0",69,80)
+            require(end>=69,"empty scene label")
+            label=data[69:end].decode("cp932")
+            if label:fields+=", "+label
+        return [dict(key="0",kind="empty",text="ISM2",fields=fields,offset=80)]
     require(ints(20)[0]==5 and sections.keys()=={3,33,46,97,98},"map fragment layout")
     for tag,p in sections.items():
         require(ints(p,2)==(tag,20 if tag==3 else 12),"map section")
@@ -51,6 +63,76 @@ def node_rows(data):
             fields=scene if tag==4 else name(ints(node+20)[0])
             rows.append(dict(key=str(len(rows)),kind=kind,text=label,fields=fields,offset=node))
     return rows
+
+
+def _diffuse(data,order,ints,children,section,names,images,effects):
+    """Look up the diffuse channel of each material's own effect.
+
+    An ISM2 effect can encode a constant RGB(A) instead of a texture, or
+    multiple samplers in one channel. Other channels include normal maps.
+    """
+    colours={}
+    samplers={}
+    for node in children(section):
+        if ints(node)[0]!=99:continue
+        slots=effects.get(ints(node+12)[0],())
+        if not slots:continue
+        for channel in children(node):
+            if ints(channel)[0]!=101:continue
+            for param in children(channel):
+                tag,kind,count,_=ints(param,4)
+                if tag&65535!=3:continue
+                if kind&65535==1 and count in (3,4):
+                    ints(param+16,count)
+                    rgba=unpack_from(order+f"{count}f",data,param+16)
+                    if all(0<=v<=1 for v in rgba):
+                        for slot in slots:colours[slot]=tuple(round(v*255) for v in rgba)
+                if kind&65535!=2 or not (4<=count<=64 and count%4==0):continue
+                leaves=[]
+                for key in ints(param+16,count)[::4]:
+                    if key>=len(names):continue
+                    leaf=images.get(names[key].removesuffix("-sampler"))
+                    if leaf and "/" not in leaf and "\\" not in leaf:leaves.append(leaf)
+                if leaves:
+                    for slot in slots:samplers[slot]=leaves
+    return colours,samplers
+
+
+def _mirrored_patch(xyz,normals,uv,groups,bad):
+    """Repair only a unique reflected UV twin with a matched one-ring.
+
+    All comparisons use the unmodified buffers. Never propagate a repair
+    through adjacent missing positions. Ambiguous UV islands are skipped.
+    """
+    flip=np.array([-1.,1.,1.])
+    repairs=[]
+    def neighbours(faces,i):
+        return np.unique(faces[(faces==i).any(axis=1)])
+    for i in np.flatnonzero(bad):
+        twins=np.flatnonzero(~bad & (uv==uv[i]).all(axis=1))
+        if len(twins)!=1:continue
+        j=twins[0]
+        finite=np.isfinite(xyz[i]).all()
+        if finite and np.max(np.abs(xyz[i]-xyz[j]*flip))>1.e-6:continue
+        for _,faces in groups:
+            left=neighbours(faces,i)
+            if not (4<=len(left)<=256):continue
+            right=neighbours(faces,j)
+            if not (4<=len(right)<=256):continue
+            matched=[]
+            for a in left:
+                if a==i or not np.isfinite(xyz[a]).all():continue
+                same=(uv[right]==uv[a]).all(axis=1)
+                if (same & (np.abs(xyz[right]-xyz[a]*flip)<=1.e-6).all(axis=1)).any():
+                    matched.append(tuple(xyz[a]))
+            if len(set(matched))<(3 if finite else 4):continue
+            repairs.append((i,j,finite))
+            break
+    for i,j,finite in repairs:
+        if not finite:xyz[i]=xyz[j]*flip
+        if not np.isfinite(normals[i]).all():normals[i]=normals[j]*flip
+        bad[i]=False
+    return len(repairs)
 
 
 def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,preview=False):
@@ -84,8 +166,10 @@ def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,previ
     # Link the material surface to its source image, including anonymous Maya materials.
     maps={}
     surfaces={}
+    colours,samplers={},{}
     if 46 in sections and 97 in sections:
         images={}
+        effects={}
         for node in children(sections[46]):
             tag,key,_,_,file=ints(node,5)
             if tag==45 and key<len(names) and file<len(names):
@@ -93,6 +177,7 @@ def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,previ
         for node in children(sections[97]):
             if ints(node)[0]!=13:continue
             material=names[ints(node+12)[0]].lower().removesuffix("_c")
+            effects.setdefault(ints(node+20)[0],[]).append(material)
             for params in children(node):
                 if ints(params)[0]!=108:continue
                 for field in children(params):
@@ -103,17 +188,22 @@ def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,previ
                         surfaces.setdefault(material,[]).append(path)
                     if re.search(r"_c(?:_[0-9]+)?\.dds$",path) and "/" not in path and "\\" not in path:
                         maps.setdefault(material,path[:-4]+".tid")
+        if 98 in sections and not collision:
+            colours,samplers=_diffuse(data,order,ints,children,sections[98],names,images,effects)
     arrays=[]
     batches={}
     start=0
     skipped=0
+    recovered=0
     total=0
     for obj in children(sections[11]):
         streams=children(obj)
         geom=streams[0]
         tag,_,_,_,n,stride=ints(geom,6)
         total+=n
-        require(tag==89 and 1<=n<=500000 and total<=2000000 and 24<=stride<=128,"static mesh")
+        # A VII map section stores 644,178 vertices in one stream. The
+        # aggregate cap still bounds the actual allocation across all objects.
+        require(tag==89 and 1<=n and total<=2000000 and 24<=stride<=128,"static mesh")
         attrs={ints(p)[0]:ints(p,6) for p in children(geom)}
         def field(index,dtype,size):
             _,width,fmt,step,offset,base=attrs[index]
@@ -132,6 +222,16 @@ def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,previ
             require((key,size,fmt,offset)==(8,2,18,0) and step in (0,4) and base+4*n<=len(data),"PS3 UV")
             uv=np.frombuffer(data,">f2",2*n,base).reshape(n,2).astype(float)
         else:uv=np.column_stack([field(i,"<f2",4)[:,3] for i in (2,14)]) if 14 in attrs else np.zeros((n,2))
+        groups=[]
+        for group in streams[1:]:
+            if ints(group)[0]!=70:continue
+            key=ints(group+12)[0]
+            idx=children(group)[0]
+            tag,width,amount,fmt=ints(idx,4)
+            require(tag==69 and width==20 and fmt in (5,7,65541,65543) and 0<amount<=3000000 and amount%3==0,"triangles")
+            faces=np.frombuffer(data,order+("u4" if fmt in (7,65543) else "u2"),amount,idx+width).reshape(-1,3)
+            require(faces.max()<n,"vertex")
+            groups.append((key,faces))
         remap=None
         if preview and 50 in sections and (np.isnan(xyz).any() or np.isnan(normals).any()):
             # Some character files contain a few NaN triples. Only the read-only
@@ -141,19 +241,14 @@ def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,previ
             bad=np.isnan(xyz[:,0])|np.isnan(normals[:,0])
             require(0<bad.sum()<=min(32,n//100) and np.isfinite(uv).all()
                     and np.nanmax(abs(xyz))<100000,"coordinates")
-            remap=np.cumsum(~bad,dtype=np.int32)-1
-            remap[bad]=-1
-            xyz,normals,uv=(v[~bad] for v in (xyz,normals,uv))
+            recovered+=_mirrored_patch(xyz,normals,uv,groups,bad)
+            if bad.any():
+                remap=np.cumsum(~bad,dtype=np.int32)-1
+                remap[bad]=-1
+                xyz,normals,uv=(v[~bad] for v in (xyz,normals,uv))
         require(all(np.isfinite(v).all() for v in (xyz,normals,uv)) and abs(xyz).max()<100000,"coordinates")
         arrays.append((xyz,normals,uv))
-        for group in streams[1:]:
-            if ints(group)[0]!=70:continue
-            key=ints(group+12)[0]
-            idx=children(group)[0]
-            tag,width,amount,fmt=ints(idx,4)
-            require(tag==69 and width==20 and fmt in (5,7,65541,65543) and 0<amount<=3000000 and amount%3==0,"triangles")
-            faces=np.frombuffer(data,order+("u4" if fmt in (7,65543) else "u2"),amount,idx+width).reshape(-1,3)
-            require(faces.max()<n,"vertex")
+        for key,faces in groups:
             if remap is not None:
                 faces=remap[faces]
                 valid=(faces>=0).all(axis=1)
@@ -168,6 +263,9 @@ def rigid(data,*,ps3=False,collision=False,bind_pose=False,equipment=False,previ
     result=dict(zip(("vertices","normals","uv"),map(np.concatenate,zip(*arrays)) ),
                 parts={name:np.concatenate(f) for name,f in batches.items()},names=names,maps=maps,surfaces=surfaces)
     if skipped:result["skippedTriangles"]=skipped
+    if recovered:result["recoveredVertices"]=recovered
+    if colours:result["diffuseColours"]=colours
+    if samplers:result["diffuseSamplers"]=samplers
     return result
 
 

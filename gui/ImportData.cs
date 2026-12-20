@@ -23,6 +23,7 @@ namespace Svs.ModManager {
                 kind=="GSTR"?L("Строка","String"):kind=="CL3"?L("Файл CL3","CL3 entry"):
                 kind=="GLOBAL"?L("Данные","Global data"):kind=="COLLECTION"?L("Связь","Reference"):
                 kind=="camera"?L("Камера","Camera"):kind=="node"?L("Узел","Node"):
+                kind=="empty"?L("Пустая сцена","Empty scene"):
                 kind=="material"?L("Материал","Material"):kind=="morph"?L("Мимика","Expression"):kind=="collider"?L("Коллизия","Collider"):kind;}}
             public string Address {get{return "0x"+offset.ToString("X6");}}
             public string Title {get{return (text??"").Split('\n')[0];}}
@@ -86,6 +87,18 @@ namespace Svs.ModManager {
             System.Windows.Automation.AutomationProperties.SetName(kind,L("Тип записи","Record type"));
             DataLine[] records=null;
             Row target=null;
+            int game=title.SelectedIndex+1;
+            Func<DataLine,bool> isTexture=r=>r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
+                KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+            Action<DataLine> showTexture=r=>{
+                if(!isTexture(r))return;
+                var map=new TexturePreview.Map{path=row.Name+"@image/"+r.key,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
+                try{
+                    TexturePreview.Show(dialog,r.text+" · "+row.Name,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"donor_image.py"),
+                        SourcePath(game),cli,new[]{map});
+                }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
+            };
             entries.SelectionChanged+=delegate{
                 var item=entries.SelectedItem as DataLine;
                 target=null;
@@ -96,8 +109,8 @@ namespace Svs.ModManager {
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];
                 }
-                link.Visibility=target!=null?Visibility.Visible:Visibility.Collapsed;
-                link.Content=target!=null?"→  "+target.Name:"";
+                link.Visibility=target!=null || isTexture(item)?Visibility.Visible:Visibility.Collapsed;
+                link.Content=isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
                     (target==null && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
@@ -108,8 +121,18 @@ namespace Svs.ModManager {
                 }
                 body.ScrollToHome();
             };
-            link.Click+=delegate{if(target!=null)dialog.DialogResult=true;};
-            int game=title.SelectedIndex+1;
+            link.Click+=delegate{
+                var item=entries.SelectedItem as DataLine;
+                if(isTexture(item))showTexture(item);
+                else if(target!=null)dialog.DialogResult=true;
+            };
+            entries.MouseDoubleClick+=delegate(object sender,System.Windows.Input.MouseButtonEventArgs e){
+                var rowItem=ItemsControl.ContainerFromElement(entries,e.OriginalSource as DependencyObject) as ListViewItem;
+                if(rowItem!=null && isTexture(rowItem.DataContext as DataLine)){
+                    e.Handled=true;
+                    showTexture(rowItem.DataContext as DataLine);
+                }
+            };
             Action filter=delegate{
                 if(records==null || kind.SelectedIndex<0)return;
                 string term=search.Text.Trim();

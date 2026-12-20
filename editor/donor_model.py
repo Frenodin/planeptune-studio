@@ -3,9 +3,9 @@ import base64
 import io
 import struct
 from pathlib import Path
-from rebirth_tid import Image, np, texture
+from rebirth_tid import Image, np
 from donor_static import rigid
-from donor_validation import classify, issue, material_issues
+from donor_validation import issue
 from classic_world import png, normals
 
 
@@ -92,90 +92,21 @@ def ism_layout(source,archive,name,index,*,preview=False):
     return view, paths, read, path, folder
 
 
-def ism(source,archive,name,index,*,variant=None,override=None):
-    from donor_people import expression,face_atlas
-    from megadimension import tid,colors
-    from donor_world import console_texture
-    from reverse_ps5 import texture as reverse_texture
-    game=source.game
+def ism(source,archive,name,index,*,variant=None,override=None,display_blend=False):
+    from donor_ism_materials import resolve
     view,paths,read,path,folder=ism_layout(source,archive,name,index,preview=True)
-    decode={4:tid,5:tid,15:console_texture,16:console_texture,17:reverse_texture}.get(game,texture)
-    root=folder+"texture/"
-    if variant is not None:
-        root+=f"{variant:03}/"
-        from donor_items import find
-        paths={k for k in paths if k.startswith(folder) and find(source,override,k)}
-        def read(key):
-            entry=find(source,override,key)
-            check(entry and 0<entry.size<=96<<20,"item texture")
-            return source.read(entry)
-    if "/map/" in path:
-        root="model/map/texture/" if game==4 else "model/dungeon/map/texture/" if game in (15,16) else folder.rstrip("/").rsplit("/",1)[0]+"/texture/"
-    files=sorted(k for k in paths if k.startswith(root))
-    textures={}
-    issues=[]
-    errors=(ValueError,KeyError,IndexError,struct.error,OSError)
-    if game==4 and any(k.endswith(".cl3") for k in files):
-        bundle=next(k for k in files if k.endswith(".cl3"))
-        try:
-            textures={k.lower()+".tid":v for k,v in colors(read(bundle),numbered=True).items()}
-        except errors:
-            issues.append(issue("unknown","CL3",bundle))
-    elif files and "/map/" not in path:
-        root=next((k.rsplit("/",1)[0]+"/" for k in files if k.endswith("_c.tid")),root)
-    if "face" in view["parts"] and root+"face_c.tid" not in paths and folder+"face.anm" in paths:
-        prefix=folder+"face/001/" if game==4 else root
-        try:
-            image=expression(read(folder+"face.anm"),lambda k:decode(read(prefix+k.lower())))
-            textures["face_c.tid"]=face_atlas(image,game)
-        except errors:
-            issues.append(issue("unknown","face",folder+"face.anm"))
-    images,bindings={},{}
-    refs=view["maps"]
-    issues.extend(material_issues(view["parts"],refs,
-                  {key for key in refs.values() if key in textures or root+key in paths}))
-    for slot,faces in view["parts"].items():
-        if slot=="face" and game==4:
-            ids=np.unique(faces)
-            view["uv"][ids,1]=1-view["uv"][ids,1]
-        stem=slot.removeprefix("mat_")
-        keys=[view["maps"].get(slot),stem+"_c.tid",stem+".tid"]
-        # Match the hero importer, but do not mask an explicit missing map.
-        if ("/chara/" in path and not keys[0] and stem in ("skin","body1","special_02","special_03")
-                and ("body_c.tid" in textures or root+"body_c.tid" in paths)):
-            keys.extend(["parts_c.tid","body_c.tid"])
-        if stem=="weapon":keys.append("tex_c.tid")
-        if stem=="special_01":keys.append("hair_c.tid")
-        if len(view["parts"])==1:
-            keys.extend(["tex_c.tid","body_c.tid","acce_c.tid"])
-        key=next((k for k in keys if k and (k in textures or root+k in paths)),stem+"_c.tid")
-        bindings[slot]=key
-        if key in images:continue
-        raw=None
-        try:
-            if key in textures:im=textures[key]
-            elif root+key in paths:
-                raw=read(root+key)
-                im=decode(raw)
-            else:
-                issues.append(issue("unresolved",slot,root+key))
-                continue
-            images[key]=png(im)
-        except errors as exc:
-            issues.append(issue(classify(raw,game,exc) if raw is not None else "read",slot,root+key))
-            continue
+    bindings,images,issues,links=resolve(source,archive,name,index,view,paths,read,path,folder,variant,override)
     result=pack([(path,view,bindings)],images)
-    if view.get("skippedTriangles"):
-        result["skippedTriangles"]=view["skippedTriangles"]
-    if game<=5:
-        from donor_image import material_maps
-        for part in result["meshes"][0]["parts"]:
-            slot=part["sourcePart"]
-            key=bindings[slot]
-            if key not in textures and key in images:
-                part["sourceMaps"]=material_maps(source,override or archive,root+key,view["surfaces"].get(slot,()))
+    for field in ("skippedTriangles", "recoveredVertices"):
+        if view.get(field):result[field]=view[field]
+    for part in result["meshes"][0]["parts"]:
+        maps=links.get(part["sourcePart"])
+        if maps:part["sourceMaps"]=maps
     affected={item["slot"] for item in issues}
     result["textureIssues"]=(issues+[w for w in result["textureIssues"] if w["slot"] not in affected])[:64]
+    if display_blend:
+        from donor_ism_blend import display
+        return display(result,source.game,view,bindings,images,read,path)
     return result
 
 
@@ -188,7 +119,7 @@ def preview_file(root, reader, asset):
                               and ":" not in k for k in (archive,name)),"model path")
     source=open_donor(dict(game=game,folder=root),Path(reader).parent)
     if game<=5 or game in (15,16,17):
-        return ism(source,archive,name,index)
+        return ism(source,archive,name,index,display_blend=True)
     return other(source,archive,name,index)
 
 

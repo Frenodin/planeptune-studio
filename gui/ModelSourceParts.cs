@@ -34,8 +34,19 @@ namespace Svs.ModManager {
         private void BindSourceMaps(SceneData scene,Model3DGroup full,PartData[] parts){
             var maps=new List<TexturePreview.Map>();
             var targets=new Dictionary<GeometryModel3D,int>();
+            var blends=new Dictionary<string,int>();
             for(int i=0;i<parts.Length;i++){
                 var part=parts[i];
+                // A terrain material can be rendered by several weighted
+                // draws. Picking any of them should inspect one source slot.
+                if(!String.IsNullOrEmpty(part.blendParent)){
+                    int existing;
+                    if(blends.TryGetValue(part.blendParent,out existing)){
+                        targets[(GeometryModel3D)full.Children[i]]=existing;
+                        continue;
+                    }
+                    blends.Add(part.blendParent,maps.Count);
+                }
                 var slot=SourcePartName(part.sourcePart??part.texture);
                 var group=part.sourceMaps;
                 if(group==null || group.Length==0){

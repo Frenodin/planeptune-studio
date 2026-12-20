@@ -16,7 +16,7 @@ IMPORT_MODULES = (
     "donor_legacy_data", "donor_action_data",
     "donor_ninja_data", "donor_ninja_tables", "donor_ninja_ui", "donor_ninja_aux",
     "donor_noire_data", "donor_noire_db", "donor_noire_script",
-    "console_tid",
+    "console_tid", "donor_ism_materials", "donor_ism_blend", "donor_cl3_image",
     "super_rpg", "super_rpg_atlas", "super_rpg_audio", "super_rpg_data", "super_rpg_json",
     "super_rpg_model", "super_rpg_playback", "super_rpg_pose", "super_rpg_render",
     "super_rpg_spine", "super_rpg_world",

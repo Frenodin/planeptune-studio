@@ -26,7 +26,7 @@ def inspect(source, row):
     _, archive, index, name, size = row
     if size == 0:
         return "skip", "empty", {}
-    if source.game in (3,17) and 100<size<=4096 and name.lower().startswith("model/dungeon/map/"):
+    if source.game in (1,2,3,16,17) and 100<size<=4096 and name.lower().startswith("model/dungeon/map/"):
         from donor_categories import ism_node_files
         if not hasattr(source, "_audit_nodes"):
             source._audit_nodes = {(item["archive"],item["path"]) for item in ism_node_files(source)}
@@ -51,9 +51,9 @@ def inspect(source, row):
             return "skip", f"Unity data only ({len(nodes)}), use data viewer", {}
     if size == 100 and name.split("#")[0].lower().endswith(".ism2"):
         from donor_model import ism_source
+        from donor_static import node_rows
         raw, _, _ = ism_source(source, archive, name, index)
-        if (raw[:4] == b"ISM2" and raw[32:48] == bytes.fromhex("21000000300000000300000050000000")
-                and raw[88:92] == bytes(4)):
+        if node_rows(raw)[0]["kind"]=="empty":
             return "skip", "empty ISM2 nodes", {}
     data = preview_metrics(preview(source, row))
     if data.get("skippedTriangles"):
