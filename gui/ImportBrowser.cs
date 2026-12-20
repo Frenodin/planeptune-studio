@@ -293,6 +293,8 @@ namespace Svs.ModManager {
             else if(B("Package").Visibility==Visibility.Visible)hint.Text=row.Kind==Group.Models?
                 L("Двойной щелчок откроет 3D. Внутри пакета можно выбрать отдельный объект.","Double-click for 3D. Browse the package to inspect individual objects."):
                 L("Откройте содержимое пакета, чтобы выбрать тип и найти объект по имени или ID.","Browse the package to choose a type and find an object by name or ID.");
+            else if(B("ToMedia").Visibility==Visibility.Visible)hint.Text=L("Дважды щёлкните, чтобы найти запись в медиатеке. Вернуться к файлу можно через Alt+←.",
+                "Double-click to locate the track or bank in the media library. Press Alt+← to return to this file.");
             else if(B("Data").Visibility==Visibility.Visible)hint.Text=L("Поля и команды доступны только для чтения.","Read-only fields and commands.");
             else if(B("Cell").Visibility==Visibility.Visible)hint.Text=L("Обзор участка без экспорта. Отдельная сфера неба скрыта.","View geometry without exporting. Separate sky domes are hidden.");
             else if(row.Kind==Group.Models)hint.Text=row.EmptyModel?L("В файле нет геометрии.","No geometry in this file."):

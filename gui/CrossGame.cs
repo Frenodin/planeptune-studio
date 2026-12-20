@@ -755,7 +755,11 @@ namespace Svs.ModManager {
             };
             B("Banks").Content=L("Звук и видео","Audio and video");
             B("Banks").ToolTip=L("Озвучка, музыка и видео из игры","Game voices, music and movies");
+            B("ToMedia").Content=L("Открыть в медиатеке","Show in media library");
+            B("ToMedia").Click+=delegate{OpenMediaForSelection();};
             B("Banks").Click+=async delegate{
+                var origin=mediaOrigin;
+                mediaOrigin=null;
                 StopStream();
                 if(converting || rows==null)return;
                 try{
@@ -793,6 +797,7 @@ namespace Svs.ModManager {
                                 if(hint=="voice")clip.Role=L("Озвучка · по признакам","Voice · inferred");
                             }
                         }
+                        if(origin!=null)FocusMedia(g,sounds,origin);
                         sourceRows=rows;rows=sounds;
                         B("Banks").Content=L("Все файлы","All files");
                     }else{
@@ -1176,6 +1181,7 @@ namespace Svs.ModManager {
                     package && row.Picture?B("Picture"):
                     package && modelButton.Visibility==Visibility.Visible?modelButton:
                     package && !row.NodesOnly?B("Package"):
+                    B("ToMedia").Visibility==Visibility.Visible?B("ToMedia"):
                     B("Data").Visibility==Visibility.Visible?B("Data"):
                     B("Cell").Visibility==Visibility.Visible?B("Cell"):
                     B("Media").Visibility==Visibility.Visible?B("Play"):
@@ -1214,6 +1220,7 @@ namespace Svs.ModManager {
                 B("Copy").IsEnabled=row!=null;
                 B("Picture").IsEnabled=row!=null && row.Picture;
                 B("MediaPath").Visibility=Visibility.Collapsed;
+                B("ToMedia").Visibility=sourceRows==null && CanLocateMedia(title.SelectedIndex+1,row)?Visibility.Visible:Visibility.Collapsed;
                 B("Media").Visibility=row!=null && (sourceRows!=null || (title.SelectedIndex<5 || title.SelectedIndex==19) &&
                     System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"\.(acb|hca|adx|at9|wav|ogg|usm|mp4|wmv|bik|bk2)$",System.Text.RegularExpressions.RegexOptions.IgnoreCase))?
                     Visibility.Visible:Visibility.Collapsed;

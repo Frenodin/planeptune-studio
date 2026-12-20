@@ -175,6 +175,7 @@ try {
     $sources += Join-Path $PSScriptRoot 'ImportImages.cs'
     $sources += Join-Path $PSScriptRoot 'ImportItems.cs'
     $sources += Join-Path $PSScriptRoot 'ImportMedia.cs'
+    $sources += Join-Path $PSScriptRoot 'ImportMediaLinks.cs'
     $sources += Join-Path $PSScriptRoot 'ImportData.cs'
     $sources += Join-Path $PSScriptRoot 'ImportPackage.cs'
     $sources += Join-Path $PSScriptRoot 'ImportCurves.cs'

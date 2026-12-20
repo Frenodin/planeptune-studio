@@ -42,6 +42,9 @@ def indexed(source, archive, name, index):
 
 
 def legacy_rows(source, archive, name, index):
+    from donor_legacy_media_data import KINDS, data_rows
+    if name.partition("#")[0].lower().endswith(KINDS):
+        return data_rows(source,archive,name,index)
     raw, start = indexed(source, archive, name, index)
     if source.game == 11:
         from donor_noire_data import noire_rows

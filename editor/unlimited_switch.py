@@ -185,6 +185,13 @@ class Unlimited:
             key="Data/"+path.name
             self.files[key]=path
             self.layers[key]=100
+        # Append independent media archives only after all existing IDs.
+        for path in sorted((self.root/"Data/StreamingAssets/Resource/CPK").glob("*")):
+            if path.suffix.lower()!=".cpk" or not path.is_file():continue
+            check(path.resolve().is_relative_to(self.root),path.name)
+            key=path.relative_to(self.root).as_posix()
+            self.files[key]=path
+            self.layers[key]=100
         self.ids={name:i for i,name in enumerate(self.files)}
 
     def index(self):
