@@ -65,3 +65,18 @@ The checks covered 2,206 clips and 2,483 montages with segments. Another 14 mont
 3. Select the row that links to `bg/Maps/map01_00.umap` and click the arrow with the filename. **Back** returns to the previous entry. To import the map from the main browser, use `#27516`.
 
 This view helps you check which resources an asset uses and which assets reference it. Some reverse links are missing from the original registry. Studio flags these cases next to the link.
+
+## Inspect colour and transparency
+
+- Open `#383`, `bg/Props/map04/map04_obj04.uasset`, in 3D. The note on the right explains that a mask and material settings produce the colour. Such a surface may have no single image of the final colour.
+- The sphere at `#38` has an empty material slot. The engine assigns its default material from `BaseEngine.ini`. Studio displays the UE4 grid at close range. The brightness stays fixed as you zoom out.
+- Open `#21541`, `EF_TubeRibbon00_SM.uasset`. A blue triangle shows the shape. Clear **Show hidden geometry in blue** and the triangle disappears. The original surface is fully transparent. The highlight is local to the preview.
+- The colour and opacity of `#23453` come from vertex data. Particles, level lighting and angle-dependent effects may look different during gameplay.
+
+## Trace a sound from a standalone package
+
+1. Select the whole game in the source tree. Search for `ActSETable.uasset`, record `#28645`. **Browse package** lists a table and its import metadata. This file lives outside the main PAK.
+2. Find `adv_impact4.uasset`, record `#28752`. Open **Browse package → SoundAtomCue**. A property links to a sound bank inside the main archive. Compare the source paths before and after the jump. For playback, open the [media library](import-media.md).
+3. The file `sys_voice.uasset` at `#40814` describes a whole `SoundAtomCueSheet`. The cue that requests playback and the audio data can reside in different files.
+
+The tested edition contains 12,114 standalone packages with 13,277 objects and 34,082 links. Of those links, 3,192 lead to objects in the same package.

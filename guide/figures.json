@@ -894,6 +894,13 @@
       "after": 2,
       "ru": "Узумэ в обычной форме. Перед проверкой клипа сравните положение рук и оружия.",
       "en": "Uzume in base form. Check her arms and weapon before testing the clip."
+    },
+    {
+      "src": "riders-empty-slot",
+      "after": 7,
+      "ru": "Выберите «Отдельно» у каждой части, чтобы проверить, какой из них назначен материал.",
+      "en": "Use Solo beside each part to check which part has a material assignment.",
+      "fold": true
     }
   ],
   "import-action-u": [
@@ -948,6 +955,13 @@
       "after": 2,
       "ru": "Ром и её оружие из 4 Goddesses Online. Активные части отмечены справа.",
       "en": "Rom and her weapon from 4 Goddesses Online. Enabled parts appear on the right."
+    },
+    {
+      "src": "4go-hidden-mesh",
+      "after": 8,
+      "ru": "Синяя подсветка показывает полностью прозрачную грань. Флажок справа возвращает исходный вид.",
+      "en": "A blue highlight reveals a fully transparent triangle. Clear the checkbox on the right to see the original appearance.",
+      "fold": true
     }
   ],
   "import-ps3": [

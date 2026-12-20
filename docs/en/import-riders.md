@@ -52,7 +52,7 @@ To preview `Humanoid` motion on a model, Studio needs its animation player and t
 
 ## Check a vehicle material and a layout scene
 
-In `#4450`, `V9001_001.prefab`, the original `bike_model` part has an empty material reference. Click **View in 3D** to see the neutral surface. Compare it with `#5315`, `gobj004_screenmonitor_1110.prefab`. Studio found the monitor’s material through its linked mesh. Click **Inspect materials** to examine the images.
+In `#4450`, `V9001_001.prefab`, the original `bike_model` part has an empty material reference. Click **View in 3D**. On the right, click **Solo** next to `bike_model [0]`. Studio displays the shape in grey. The original prefab disables this branch and its vertices have no colour values. Click **Show full set**, then isolate `001_M_bike_a`. Only that part has the original blue material. Compare it with `#5315`, `gobj004_screenmonitor_1110.prefab`. Studio found the monitor’s material through its linked mesh. Click **Inspect materials** to examine the images.
 
 For a file outside the model category, try `#5347`, `EF_BG_029_001.prefab`. Click **View data**, select **Prefab variant**, then **Open 3D**. The effect appears as a static model. Entries `#1888` and `#1368` share a source, layout scene `93000003` without geometry. Click **View nodes** to inspect its properties. For an example with two markers, select `#1626` and click **Whole map**.
 
