@@ -14,18 +14,38 @@ from studio_media import ffmpeg
 
 def bank(path):
     with path.open("rb") as f:
+        base=0
+        extent=path.stat().st_size
+        if path.suffix.lower()==".wsb":
+            # Action Unleashed and MegaTagmension normally pair each cue
+            # table with a separate WWB. System effects are stored directly
+            # after the SDBK in a second, explicitly bounded WSB segment.
+            wrapper=f.read(20)
+            if len(wrapper)!=20 or wrapper[16:]!=b"SDBK":
+                raise ValueError("WSB header")
+            start,length,base,n=read("<4I",wrapper)
+            if start!=16 or not 138<=length<=extent-start:
+                raise ValueError("WSB cue extent")
+            if not base and not n:
+                return
+            if base!=(start+length+15)&~15 or n<148 or base+n!=extent:
+                raise ValueError("WSB bank extent")
+            extent=n
+            f.seek(base)
         h=f.read(148)
-        if h[:4]!=b"WBND" or read("<3I",h,8)!=(44,52,96) or read("<I",h,124)[0]!=24:
+        if len(h)!=148 or h[:4]!=b"WBND" or read("<3I",h,8)!=(44,52,96) or read("<I",h,124)[0]!=24:
             raise ValueError("XWB header")
         pos,length,seek,seeklen,_,_,start,size,flags,count=read("<10I",h,20)
-        if not 0<count<=100000 or flags&0x20000 or length!=count*24 or start+size>path.stat().st_size:
+        if (not 0<count<=100000 or flags&0x20000 or length!=count*24 or pos<148 or pos+length>start
+                or start+size>extent or seeklen and (seek<148 or seek+seeklen>extent)):
             raise ValueError("XWB size")
-        f.seek(pos)
+        f.seek(base+pos)
         table=f.read(length)
+        if len(table)!=length:raise ValueError("XWB table")
         for i in range(count):
             duration,fmt,off,n,_,_=read("<6I",table,24*i)
             if off+n>size:raise ValueError("XWB offset")
-            yield duration>>4,fmt,start+off,n,seek,seeklen,count
+            yield duration>>4,fmt,base+start+off,n,base+seek,seeklen,count
 
 
 def xwb(path,i,record=None):

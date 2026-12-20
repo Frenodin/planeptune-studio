@@ -73,7 +73,7 @@ def labels(root,rows):
     """Return optional display labels. Unknown companion formats leave the audio list intact."""
     banks = defaultdict(set)
     for archive,i,*_ in rows:
-        if archive.lower().endswith((".awb",".wwb",".xwb")):
+        if archive.lower().endswith((".awb",".wwb",".wsb",".xwb")):
             banks[archive].add(i)
     titles = defaultdict(list)
     directories = defaultdict(dict)
@@ -92,7 +92,7 @@ def labels(root,rows):
             except (OSError,ValueError,KeyError,IndexError,struct.error):
                 continue
         else:
-            suffix = ".wsb" if ext==".wwb" else ".xsb"
+            suffix = ".wsb" if ext in (".wwb",".wsb") else ".xsb"
             directories[path.parent,suffix][path.stem.casefold()] = archive
     for (folder,suffix),lookup in directories.items():
         for path in sorted(folder.glob("*"+suffix)):

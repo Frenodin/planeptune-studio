@@ -11,7 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 
 from donor_embedded_media import BASE,header_rows,token,variable_rows
-from donor_media import adx_input,transfer
+from donor_media import adx_input,bank,transfer,xwb
 from donor_movie import adx_packets,arguments,describe,extension,prepare,selected
 from donor_sound_names import cues,labels,sound_waves
 from donor_streams import Entry,switch_end
@@ -163,6 +163,33 @@ class SoundTableTests(unittest.TestCase):
             self.assertEqual(list(cues(data)),[("wind",17,"Gust")])
         with self.assertRaises(ValueError):
             list(cues(bank[:-1]))
+
+    def test_wsb_embedded_wave_and_standalone_cue_sheet(self):
+        sheet=xsb()
+        offset=(16+len(sheet)+15)&~15
+        wave=bytearray(176)
+        struct.pack_into("<4s4I",wave,0,b"WBND",46,44,52,96)
+        struct.pack_into("<10I",wave,20,148,24,172,0,0,0,172,4,0x80000,1)
+        struct.pack_into("<I",wave,124,24)
+        fmt=(1<<31)|(2<<23)|(48000<<5)|(1<<2)
+        struct.pack_into("<6I",wave,148,2<<4,fmt,0,4,0,0)
+        wave[172:]=b"\1\0\2\0"
+        def pack(pos,n):
+            return (struct.pack("<4I",16,len(sheet),pos,n)+sheet).ljust(offset,b"\0")
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"Wind.wsb"
+            path.write_bytes(pack(0,0))
+            self.assertEqual(list(bank(path)),[])
+            path.write_bytes(pack(offset,len(wave))+wave)
+            entry,=bank(path)
+            self.assertEqual(entry[2:4],(offset+172,4))
+            self.assertTrue(xwb(path,0).endswith(wave[172:]))
+            self.assertEqual(labels(Path(d).resolve(),[["Wind.wsb",17]]),{"Wind.wsb#17":"Gust"})
+            for broken in (pack(offset-1,len(wave))+wave,pack(offset,len(wave)-1)+wave,
+                           pack(offset,len(wave))+wave[:-1]):
+                path.write_bytes(broken)
+                with self.assertRaises(ValueError):
+                    list(bank(path))
 
     def test_weighted_xact_event(self):
         data=bytearray(51)

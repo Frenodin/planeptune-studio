@@ -138,7 +138,7 @@ def entries(s,root,g,only=None):
     search=root/"finalizedWin64" if g==21 else root
     for p in sorted(search.rglob("*"),key=lambda x:x.as_posix().lower()):
         ext=p.suffix.lower()
-        if ext not in MOVIES.keys()|AUDIO|{".cpk",".pck",".awb",".wwb",".xwb"} or not p.is_file():continue
+        if ext not in MOVIES.keys()|AUDIO|{".cpk",".pck",".awb",".wwb",".wsb",".xwb"} or not p.is_file():continue
         k=p.relative_to(root).as_posix()
         if only is not None and only!=k:continue
         check(p.resolve().is_relative_to(root),"Media path")
@@ -150,7 +150,7 @@ def entries(s,root,g,only=None):
                     f.seek(pos)
                     return f.read(n)
                 for i,name,offset,n in cpk(part,size):yield Entry(k,name,i,n,p,offset)
-        elif ext in (".wwb",".xwb"):
+        elif ext in (".wwb",".xwb") or (ext==".wsb" and g in (8,9)):
             from donor_media import bank
             for i,(samples,fmt,pos,n,*_) in enumerate(bank(p)):
                 rate=(fmt>>5)&0x3ffff
