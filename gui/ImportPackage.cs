@@ -319,6 +319,8 @@ namespace Svs.ModManager {
             }
             string ActionFor(Item item){
                 if(item.Image)return L("Открыть текстуру","View texture");
+                if(item.Name.EndsWith(".anim",StringComparison.Ordinal) && root.UeKind!="AnimMontageData")
+                    return L("Дорожки движения","Motion tracks");
                 if(item.Name.EndsWith(".mesh",StringComparison.Ordinal) || (KindName=="World" && root.UeKind=="World"))
                     return L("Смотреть в 3D","View in 3D");
                 return null;
@@ -409,6 +411,8 @@ namespace Svs.ModManager {
                         TexturePreview.Show(dialog,KindName+" · "+item.Title,owner.pythonExe,
                             Path.Combine(Path.GetDirectoryName(owner.gmrScript),"donor_image.py"),owner.SourcePath(game),owner.cli,
                             new[]{map},0,owner.textureDecoder);
+                    }else if(item.Name.EndsWith(".anim",StringComparison.Ordinal)){
+                        using(var player=new CurveInspector(owner,row,game,dialog))player.Show();
                     }else owner.OpenIndexedModel(dialog,game,row);
                 }catch(Exception e){ShowError(e);}
             }

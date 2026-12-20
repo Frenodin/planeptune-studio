@@ -18,13 +18,23 @@ namespace Svs.ModManager {
     internal sealed partial class CrossGame {
         bool CanReadCurves(Row row){
             int game=title.SelectedIndex+1;
-            return row!=null && sourceRows==null && (game<=5 || game>=15 && game<=17) &&
+            if(row==null || sourceRows!=null)return false;
+            if(game==12 || game==21)return KeyPath(row).EndsWith(".mpk");
+            if(game==13)return row.UeKind=="AnimSequence" || row.UeKind=="AnimMontage" || row.UeKind=="Skeleton";
+            if(UnityGame(game) || game==20)return KeyPath(row).EndsWith(".anim");
+            return (game<=5 || game>=15 && game<=17) &&
                 Regex.IsMatch(KeyPath(row),@"^model/(?:chara|weapon|dungeon/map/object)/\d+/motion/(?:\d{3,4}(?:_\d+)?|base|battle)\.(?:cl3|ism2)$");
         }
 
         sealed class ClipData {
             public string[] members {get;set;}
             public string member {get;set;}
+            public string coordinates {get;set;}
+            public string skeleton {get;set;}
+            public bool reference {get;set;}
+            public int firstFrame {get;set;}
+            public int sourceFrames {get;set;}
+            public double start {get;set;}
             public int tracks {get;set;}
             public double step {get;set;}
             public double seconds {get;set;}
@@ -38,6 +48,10 @@ namespace Svs.ModManager {
             public int axis {get;set;}
             public int offset {get;set;}
             public int components {get;set;}
+            public int keyStride {get;set;}
+            public string richKeys {get;set;}
+            public int richStride {get;set;}
+            public string storage {get;set;}
             public double variation {get;set;}
             public string values {get;set;}
             public string keys {get;set;}
@@ -45,7 +59,10 @@ namespace Svs.ModManager {
                 get {
                     string label=axis==1?L("Смещение","Position"):
                         axis>=2 && axis<=4?L("Поворот ","Rotation ")+"XYZ"[axis-2]:
-                        axis==5?L("Масштаб","Scale"):L("Управление","Control")+" 0x"+offset.ToString("X");
+                        axis==5?L("Масштаб","Scale"):
+                        axis==6?L("Кватернион","Quaternion"):
+                        axis==7?L("Сферический поворот · ×π","Spherical rotation · ×π"):
+                        axis==12?L("Значение","Value"):L("Управление","Control")+" 0x"+offset.ToString("X");
                     return (track+1)+"   "+name+"  ·  "+label;
                 }
             }
@@ -78,7 +95,7 @@ namespace Svs.ModManager {
             readonly Slider frame;
             readonly Canvas plot;
             readonly Line marker=new Line{Stroke=Brushes.White,StrokeThickness=1.5};
-            readonly Brush[] palette={Brushes.DeepSkyBlue,Brushes.LightGreen,Brushes.Orange};
+            readonly Brush[] palette={Brushes.DeepSkyBlue,Brushes.MediumSeaGreen,Brushes.DarkOrange,Brushes.MediumOrchid};
             ClipData data;
             CurveRow selected;
             float[] values;
@@ -88,11 +105,11 @@ namespace Svs.ModManager {
             T Find<T>(string name){return (T)dialog.FindName(name);}
             TextBlock Text(string name){return Find<TextBlock>(name);}
 
-            public CurveInspector(CrossGame parent,Row row,int number){
+            public CurveInspector(CrossGame parent,Row row,int number,Window host=null){
                 owner=parent;source=row;game=number;
                 using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("ImportCurves.xaml"))
                     dialog=(Window)XamlReader.Load(stream);
-                dialog.Owner=parent.w;
+                dialog.Owner=host??parent.w;
                 dialog.MaxWidth=SystemParameters.WorkArea.Width;
                 dialog.MaxHeight=SystemParameters.WorkArea.Height;
                 dialog.Title=Text("Heading").Text=L("Дорожки движения","Motion tracks")+" · "+row.Name;
@@ -150,14 +167,24 @@ namespace Svs.ModManager {
                     var next=await owner.ReadIndexed<ClipData>(source,game,token,"motion_channels.py",
                         name==null?new string[0]:new[]{name});
                     if(token.IsCancellationRequested)return;
+                    if(next==null || next.channels==null || next.frames<0 || next.frames>1000000 ||
+                        next.channels.Any(c=>c.components<1 || c.components>4 ||
+                            c.keyStride<0 || c.keyStride>128 || c.keyStride==1) ||
+                        (next.channels.Length>0 && (next.step<=0 || next.frames==0)))
+                        throw new System.IO.InvalidDataException(L("Повреждённые каналы","Invalid channels"));
                     data=next;
                     if(name==null)members.ItemsSource=data.members;
                     members.SelectedItem=data.member;
-                    frame.Maximum=data.frames-1;frame.Value=0;
+                    frame.Maximum=Math.Max(data.frames-1,0);frame.Value=0;
                     Text("Summary").Text=L("Дорожки ","Tracks ")+data.tracks+"   ·   "+L("Каналы ","Channels ")+data.channels.Length+
-                        "   ·   "+(1/data.step).ToString("0.##")+" fps   ·   "+data.seconds.ToString("0.###")+L(" с"," s");
+                        (data.step>0?"   ·   "+(1/data.step).ToString("0.##")+" fps":"")+"   ·   "+data.seconds.ToString("0.###")+L(" с"," s");
+                    Text("Summary").ToolTip=data.skeleton;
                     Text("Status").Text=L("Выберите дорожку. Щёлкните на графике для перехода к кадру.",
                                            "Select a track. Click the plot to jump to a frame.");
+                    if(data.channels.Length==0)Text("Status").Text=L("В исходном клипе нет ключей движения.","The source clip has no motion keys.");
+                    else if(data.reference)Text("Status").Text=L("Исходная поза скелета","Skeleton reference pose")+" · "+data.skeleton;
+                    else if(!String.IsNullOrEmpty(data.coordinates))
+                        Text("Status").Text=data.coordinates+"   ·   "+(String.IsNullOrEmpty(data.skeleton)?source.Name:data.skeleton);
                     Filter();
                 }catch(Exception e){
                     if(!token.IsCancellationRequested)Text("Status").Text=e.GetBaseException().Message;
@@ -192,14 +219,28 @@ namespace Svs.ModManager {
                 Text("Bounds").Text="";
                 var text=new StringBuilder();
                 if(selected!=null){
-                    int width=1+4*selected.components;
+                    int width=selected.keyStride>0?selected.keyStride:1+4*selected.components;
+                    if(keys.Length%width!=0 || values.Length!=0 && values.Length!=selected.components*data.frames){
+                        Text("Status").Text=L("Неверная длина дорожки","Invalid track length");
+                        values=new float[0];frame.IsEnabled=Find<Button>("Play").IsEnabled=false;Draw();return;
+                    }
                     Text("Bounds").Text="0x"+selected.offset.ToString("X")+"   ·   "+L("Ключи ","Keys ")+(keys.Length/width)+
                         (values.Length>0?"   ·   min "+values.Min().ToString("G6")+"   ·   max "+values.Max().ToString("G6"):L("   ·   Пустой канал","   ·   Empty channel"));
-                    text.AppendLine(L("Время (с)    Контрольные точки P0, P1, P2, P3","Time (s)     Control points P0, P1, P2, P3"));
+                    if(!String.IsNullOrEmpty(selected.storage))text.AppendLine(selected.storage);
+                    text.AppendLine(selected.keyStride>0?L("Время (с)    Исходные значения","Time (s)     Source values"):
+                        L("Время (с)    Контрольные точки P0, P1, P2, P3","Time (s)     Control points P0, P1, P2, P3"));
                     for(int i=0;i<keys.Length;i+=width){
                         text.Append(keys[i].ToString("G7").PadRight(13));
                         for(int j=1;j<width;j++)text.Append(((j-1)%4==0 && j>1?"  |  ":"  ")+keys[i+j].ToString("G7"));
                         text.AppendLine();
+                    }
+                    if(selected.richStride==9 && !String.IsNullOrEmpty(selected.richKeys)){
+                        var rich=CurveRow.Read(selected.richKeys);
+                        text.AppendLine().AppendLine(L("Ключи интерполяции · исходные параметры","Interpolation keys · source parameters"));
+                        for(int i=0;i+8<rich.Length;i+=9){
+                            for(int j=0;j<9;j++)text.Append(rich[i+j].ToString("G7")).Append("  ");
+                            text.AppendLine();
+                        }
                     }
                 }
                 Find<TextBox>("Keys").Text=text.ToString();
@@ -234,9 +275,13 @@ namespace Svs.ModManager {
                 if(data==null || values==null || values.Length==0)return;
                 int i=(int)frame.Value;
                 marker.X1=marker.X2=Left(i);
-                Text("Cursor").Text=(i+1)+" / "+data.frames+" · "+(i*data.step).ToString("0.000")+L(" с"," s");
-                var names=selected.components==1?new[]{L("Значение","Value")}:new[]{L("X синий","X blue"),L("Y зелёный","Y green"),L("Z оранжевый","Z orange")};
-                Text("Values").Text=String.Join("   ",names.Select((x,j)=>x+" "+values[i*selected.components+j].ToString("G7")));
+                int start=data.firstFrame;
+                Text("Cursor").Text=(start+i+1)+" / "+Math.Max(data.frames,data.sourceFrames)+" · "+
+                    (data.start+(start+i)*data.step).ToString("0.000")+L(" с"," s");
+                var names=selected.components==1?new[]{L("Значение","Value")}:selected.axis==7?
+                    new[]{L("Азимут","Azimuth"),L("Высота","Elevation"),L("Половина угла","Half angle")}:
+                    new[]{L("X синий","X blue"),L("Y зелёный","Y green"),L("Z оранжевый","Z orange"),L("W лиловый","W purple")};
+                Text("Values").Text=String.Join("   ",names.Take(selected.components).Select((x,j)=>x+" "+values[i*selected.components+j].ToString("G7")));
             }
         }
     }

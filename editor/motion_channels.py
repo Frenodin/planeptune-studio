@@ -73,6 +73,12 @@ def describe(raw,member=None):
 def read(root,cli,game,archive,name,index,member=None):
     from donor_model import ism_source
     from rebirth_build import open_donor
+    if game in (6,7,12,13,18,19,20,21):
+        if game in (12,21):from gx_motion_channels import describe as inspect
+        elif game==13:from donor_ue_motion import describe as inspect
+        else:from donor_unity_motion import describe as inspect
+        source=open_donor(dict(game=game,folder=root),Path(cli).parent)
+        return inspect(source,archive,name,index,member)
     check(game in (1,2,3,4,5,15,16,17),"game")
     check(PATH.fullmatch(name.lower().split("#")[0]),"motion path")
     source=open_donor(dict(game=game,folder=root),Path(cli).parent)
