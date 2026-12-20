@@ -47,6 +47,8 @@ namespace Svs.ModManager {
                 (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
                     path=="text/text.cat/9" || path.StartsWith("dlc/") && path.EndsWith("_cos_name.cat/9"))) ||
                 (game==9 && path=="bootstrap/text.cat/9");
+            if(game==10)return path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
+            if(game==11)return path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
