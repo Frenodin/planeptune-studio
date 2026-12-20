@@ -46,7 +46,7 @@ namespace Svs.ModManager {
             }
         }
 
-        sealed class Level {
+        internal sealed class Level {
             public string codec {get;set;}
             public int width {get;set;}
             public int height {get;set;}
@@ -91,51 +91,88 @@ namespace Svs.ModManager {
             }
         }
 
-        static Level Read(ProcessStartInfo start,CancellationToken cancel){
-            cancel.ThrowIfCancellationRequested();
-            using(var child=Process.Start(start))
-            using(cancel.Register(delegate{try{if(!child.HasExited)child.Kill();}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}})){
-                var errors=child.StandardError.ReadToEndAsync();
-                try{
-                    using(var reader=new BinaryReader(child.StandardOutput.BaseStream)){
-                        if(reader.ReadUInt32()!=0x31584554)throw new InvalidDataException("TEX1");
-                        int size=reader.ReadInt32();
-                        if(size<2 || size>65536)throw new InvalidDataException("TEX1 header");
-                        var header=System.Text.Encoding.UTF8.GetString(reader.ReadBytes(size));
-                        var data=new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Level>(header);
-                        if(data.width<1 || data.height<1 || (long)data.width*data.height>67108864 ||
-                           data.levels<1 || data.levels>16 || data.layers<0 || data.layers>4096 ||
-                           (data.faces!=0 && data.faces!=6))throw new InvalidDataException("RGBA");
-                        data.bgra=new byte[data.width*data.height*4];
-                        for(int pos=0;pos<data.bgra.Length;){
-                            cancel.ThrowIfCancellationRequested();
-                            int got=reader.Read(data.bgra,pos,data.bgra.Length-pos);
-                            if(got==0)throw new EndOfStreamException("BGRA");
-                            pos+=got;
-                        }
-                        if(reader.BaseStream.ReadByte()!=-1)throw new InvalidDataException("TEX1 length");
-                        child.WaitForExit();cancel.ThrowIfCancellationRequested();
-                        if(child.ExitCode!=0)throw new InvalidDataException(errors.Result.Trim());
-                        return data;
+        // One decoder per open inspector. Images stream directly as BGRA, including
+        // small mips. Cancelling an in-flight frame invalidates its pipe, not the UI.
+        internal sealed class Decoder : IDisposable {
+            readonly object gate=new object();
+            Process child;
+            Task<string> errors;
+            string identity;
+            bool closed;
+
+            static void Stop(Process p){
+                try{if(!p.HasExited)p.Kill();}
+                catch(InvalidOperationException){}
+                catch(System.ComponentModel.Win32Exception){}
+            }
+            void Close(){
+                if(child==null)return;
+                Stop(child);child.Dispose();child=null;
+            }
+            public void Dispose(){
+                lock(gate){closed=true;Close();}
+            }
+            internal Level Read(ProcessStartInfo start,Map choice,int mip,int sub,CancellationToken cancel){
+                lock(gate){
+                    cancel.ThrowIfCancellationRequested();
+                    if(closed)throw new OperationCanceledException();
+                    string key=start.FileName+"\n"+start.Arguments;
+                    if(child==null || child.HasExited || identity!=key){
+                        Close();
+                        child=Process.Start(start);
+                        identity=key;
+                        errors=child.StandardError.ReadToEndAsync();
                     }
-                }catch(EndOfStreamException){
-                    child.WaitForExit();cancel.ThrowIfCancellationRequested();
-                    var message=errors.Result.Trim();
-                    if(message.Length>0)throw new InvalidDataException(message);
-                    throw;
-                }finally{
-                    try{if(!child.HasExited)child.Kill();}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}
+                    var proc=child;
+                    using(cancel.Register(()=>Stop(proc))){
+                        try{
+                            var json=new System.Web.Script.Serialization.JavaScriptSerializer();
+                            var bytes=System.Text.Encoding.UTF8.GetBytes(json.Serialize(new {
+                                archive=choice.archive,name=choice.path,index=choice.index,level=mip,layer=sub
+                            })+"\n");
+                            var stream=proc.StandardInput.BaseStream;
+                            stream.Write(bytes,0,bytes.Length);stream.Flush();
+                            using(var reader=new BinaryReader(proc.StandardOutput.BaseStream,System.Text.Encoding.UTF8,true)){
+                                var tag=reader.ReadUInt32();
+                                int size=reader.ReadInt32();
+                                if(size<1 || size>65536)throw new InvalidDataException("TEX1 header");
+                                var raw=reader.ReadBytes(size);
+                                if(raw.Length!=size)throw new EndOfStreamException("TEX1");
+                                var header=System.Text.Encoding.UTF8.GetString(raw);
+                                if(tag==0x52524554)throw new InvalidDataException(header);
+                                if(tag!=0x31584554)throw new InvalidDataException("TEX1");
+                                var data=json.Deserialize<Level>(header);
+                                if(data==null || data.width<1 || data.height<1 || (long)data.width*data.height>67108864 ||
+                                   data.levels<1 || data.levels>16 || data.layers<0 || data.layers>4096 ||
+                                   (data.faces!=0 && data.faces!=6))throw new InvalidDataException("RGBA");
+                                data.bgra=new byte[data.width*data.height*4];
+                                for(int pos=0;pos<data.bgra.Length;){
+                                    cancel.ThrowIfCancellationRequested();
+                                    int got=reader.Read(data.bgra,pos,data.bgra.Length-pos);
+                                    if(got==0)throw new EndOfStreamException("BGRA");
+                                    pos+=got;
+                                }
+                                return data;
+                            }
+                        }catch(EndOfStreamException){
+                            Close();cancel.ThrowIfCancellationRequested();
+                            var reason=errors.Result.Trim();
+                            if(reason.Length>0)throw new InvalidDataException(reason);
+                            throw;
+                        }catch{Close();throw;}
+                    }
                 }
             }
         }
 
-        internal static void Show(Window owner,string title,string python,string script,string folder,string cli,Map[] maps,int selected=0){
-            new Inspector(owner,title,python,script,folder,cli,maps,selected).window.ShowDialog();
+        internal static void Show(Window owner,string title,string python,string script,string folder,string cli,Map[] maps,int selected=0,Decoder shared=null){
+            new Inspector(owner,title,python,script,folder,cli,maps,selected,shared).window.ShowDialog();
         }
 
         sealed class Inspector {
             internal readonly Window window;
             readonly string python,script,folder,cli;
+            readonly Decoder decoder;
             readonly ComboBox map,channel,level,layer;
             readonly ScrollViewer canvas;
             readonly Image image;
@@ -153,7 +190,8 @@ namespace Svs.ModManager {
                 UI<TextBlock>("Hint").Text=text??"";
             }
 
-            internal Inspector(Window owner,string title,string python,string script,string folder,string cli,Map[] maps,int selected){
+            internal Inspector(Window owner,string title,string python,string script,string folder,string cli,Map[] maps,int selected,Decoder shared){
+                this.decoder=shared??new Decoder();
                 this.python=python;this.script=script;this.folder=folder;this.cli=cli;
                 using(var stream=typeof(TexturePreview).Assembly.GetManifestResourceStream("TexturePreview.xaml"))
                     window=(Window)System.Windows.Markup.XamlReader.Load(stream);
@@ -192,7 +230,7 @@ namespace Svs.ModManager {
                     if(Keyboard.Modifiers!=ModifierKeys.Control)return;
                     Zoom(e.Delta>0?1.25:.8);e.Handled=true;
                 };
-                window.Closed+=delegate{closed=true;if(loading!=null)loading.Cancel();if(painting!=null)painting.Cancel();};
+                window.Closed+=delegate{closed=true;if(loading!=null)loading.Cancel();if(painting!=null)painting.Cancel();if(shared==null)Task.Run(()=>decoder.Dispose());};
                 window.Loaded+=delegate{Load(true);};
                 map.SelectionChanged+=delegate{Load(true);};
                 layer.SelectionChanged+=delegate{if(!updating && layer.SelectedIndex>=0)Load(true,true);};
@@ -236,9 +274,9 @@ namespace Svs.ModManager {
                     Level loaded;
                     if(chosen.embedded!=null)loaded=await Task.Run(()=>Level.Embedded(chosen.embedded),request.Token);
                     else{
-                        var args=new[]{folder,cli,chosen.game.ToString(),chosen.archive,chosen.path,chosen.index.ToString(),index.ToString(),sub.ToString()};
-                        var start=EditorRuntime.Command(python,script,"--pixels "+String.Join(" ",Array.ConvertAll(args,StatusScreen.Argument)));
-                        loaded=await Task.Run(()=>Read(start,request.Token),request.Token);
+                        var args=new[]{folder,cli,chosen.game.ToString()};
+                        var start=EditorRuntime.Command(python,script,"--levels "+String.Join(" ",Array.ConvertAll(args,StatusScreen.Argument)),true);
+                        loaded=await Task.Run(()=>decoder.Read(start,chosen,index,sub,request.Token),request.Token);
                     }
                     if(request.IsCancellationRequested)return;
                     data=loaded;

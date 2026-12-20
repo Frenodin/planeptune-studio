@@ -63,8 +63,14 @@ namespace Svs.ModManager {
             var nodes=links.Where(x=>x.kind=="cameraNodes" || x.kind=="starsNodes" || x.kind=="effectNodes" ||
                                    x.kind=="morphTable" || x.kind=="colliderNodes" || x.kind=="mapNodes")
                 .ToLookup(x=>x.path,StringComparer.Ordinal);
-            var paths=links.Where(x=>x.path!=null && !nodes.Contains(x.path)).ToLookup(x=>x.path,StringComparer.OrdinalIgnoreCase);
+            var banks=links.Where(x=>x.kind=="imageBank").ToLookup(x=>x.path,StringComparer.Ordinal);
+            var paths=links.Where(x=>x.path!=null && !nodes.Contains(x.path) && x.kind!="imageBank").ToLookup(x=>x.path,StringComparer.OrdinalIgnoreCase);
             foreach(var r in entries){
+                if(banks.Contains(r.Name) && banks[r.Name].Any(x=>x.archive==r.Archive)){
+                    r.Picture=true;r.Kind=Group.Textures;r.Icon="\uEB9F";
+                    r.Role=L("Текстуры","Textures")+" · "+(r.Name.EndsWith(".gxt",StringComparison.OrdinalIgnoreCase)?"GXT":"DDS");
+                }
+                if(r.Picture && r.Kind!=Group.Textures)r.Include(Group.Textures);
                 if(r.ActorId>0 && enemies.Count!=0 && (r.SubjectGroup==Group.Characters || r.SubjectGroup==Group.Enemies)){
                     r.SubjectGroup=enemies.Contains(r.ActorId)?Group.Enemies:Group.Characters;
                     if(r.Kind==Group.Models)r.Role=r.SubjectGroup==Group.Enemies?L("Модель врага","Enemy model"):L("Модель персонажа","Character model");

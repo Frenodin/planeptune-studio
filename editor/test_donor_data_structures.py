@@ -1,11 +1,11 @@
 """Synthetic fixtures only. No game installation, executables or assets are needed."""
 import unittest
 from struct import pack, pack_into
-from types import SimpleNamespace
-from unittest.mock import patch
 
 from donor_cl3 import directory
-from donor_data import commands, decode, stars_data
+from donor_data import commands, decode
+from virtual_stars import VirtualStars
+from virtual_stars_data import data_rows as stars_data
 from donor_gbin import Gbin
 
 
@@ -129,17 +129,17 @@ class TableTests(unittest.TestCase):
 
     def test_virtual_stars_index_matches_prefix_archive_and_member(self):
         raw = gbin(pack("<I",3), [(0,0)])
-        source = SimpleNamespace(table=lambda i: ("archive", [(0,1,"gbin",1,2,3)]),
-                                 labels={}, game=12, read=lambda *args: raw)
+        source = VirtualStars.__new__(VirtualStars)
+        source.archives, source.starts = {1:"archive"}, {1:0}
+        source.registered, source.labels = {1}, {}
+        source.table = lambda i: ("archive", [(0,1,"gbin",1,2,3)])
+        source.read = lambda *args: raw
         name = "001/00000002-00000003.gbin#0"
-        with patch("pathlib.Path.glob", return_value=[]):
-            from pathlib import Path
-            source.root = Path(".")
-            row, = stars_data(source, "archive", name, 0)
-            self.assertIn("T0   3",row["fields"])
-            for archive, key, index in (("bad",name,0), ("archive",name,1), ("archive",name.replace("02","04"),0)):
-                with self.assertRaises(ValueError):
-                    stars_data(source, archive, key, index)
+        row, = stars_data(source, "archive", name, 0)
+        self.assertIn("T0   3",row["fields"])
+        for archive, key, index in (("bad",name,0), ("archive",name,1), ("archive",name.replace("02","04"),0)):
+            with self.assertRaises(ValueError):
+                list(stars_data(source, archive, key, index))
 
 
 class ScriptTests(unittest.TestCase):

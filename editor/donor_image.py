@@ -22,6 +22,9 @@ def preview(root, cli, game, archive, name, index):
 def indexed_image(source, game, archive, name, index, level, info, layer=0):
     if source.game!=game or not 0<=level<16 or not 0<=layer<4096:
         raise ValueError("Image identity")
+    if game in (8,9,10,11) or game==14 and name.partition("#")[0].lower().endswith(".pssg"):
+        from donor_legacy_image import image
+        return image(source,archive,name,index,level,info,layer)
     if game in (14,15,16,17):
         from donor_model import ism_source
         from console_tid import texture
@@ -154,6 +157,26 @@ def write_level(stream,meta,img):
         stream.write(tile.tobytes("raw","BGRA"))
 
 
+def levels(source,game,commands,output):
+    """Keep the validated index open while the inspector visits layers and mips."""
+    for line in commands:
+        try:
+            if len(line)>65536:raise ValueError("Texture request")
+            req=json.loads(line)
+            meta,img=level_image(source,game,req["archive"],req["name"],int(req["index"]),
+                                 int(req["level"]),int(req["layer"]))
+        except Exception as exc:
+            # A request failure is a complete frame too. Never append an error to
+            # a partially written pixel frame if the user closed the inspector.
+            message=(str(exc) or type(exc).__name__)[:512].encode("utf-8","replace")
+            output.write(struct.pack("<4sI",b"TERR",len(message)))
+            output.write(message)
+        else:
+            write_level(output,meta,img)
+            del img
+        output.flush()
+
+
 def serve(root, cli, game, commands, output):
     source = source_for(root,cli,game)
     for line in commands:
@@ -171,6 +194,10 @@ def serve(root, cli, game, commands, output):
 
 
 if __name__=="__main__":
+    if len(sys.argv)==5 and sys.argv[1]=="--levels":
+        root,cli,game=sys.argv[2:]
+        levels(source_for(root,cli,int(game)),int(game),sys.stdin.buffer,sys.stdout.buffer)
+        raise SystemExit(0)
     if sys.argv[1] in ("--level","--pixels"):
         root,cli,game,archive,name,index,level,*layer=sys.argv[2:]
         try:

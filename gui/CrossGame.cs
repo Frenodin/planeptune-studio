@@ -268,7 +268,10 @@ namespace Svs.ModManager {
             public void Classify(int game,HashSet<string> faces) {
                 string path=Name.Split('#')[0].Replace('\\','/').ToLowerInvariant();
                 string ext=Path.GetExtension(path);
-                bool image=(game==11 || game==20) && ext==".tex" || ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
+                bool image=(game==10 || game==11 || game==20) && ext==".tex" || ext==".tid" || ext==".png" || ext==".jpg" || ext==".bmp" || ext==".dds";
+                string leaf=Path.GetFileName(path);
+                bool surface=game==13 && ext==".pssg" && Bytes!="262" && leaf!="collision.pssg" &&
+                    leaf!="locate.pssg" && leaf!="locator.pssg" && leaf!="newmodel02.pssg" && leaf!="newmodel03.pssg";
                 bool model=game==19 && IsSpine(this) || game==20 && ext==".mdlx" || ext==".ism2" || ext==".tmd2" || ext==".tmd0" || ext==".mdl" ||
                     (ext==".pssg" && Path.GetFileName(path).StartsWith("model")) ||
                     (ext==".prefab" && path.Contains("/model/")) ||
@@ -281,8 +284,8 @@ namespace Svs.ModManager {
                 // Some processor slots are zero bytes. Some accessories have only an ISM2
                 // header, name table and empty node list (100 bytes), without a mesh section.
                 EmptyModel=model && (Bytes=="0" || ext==".ism2" && Bytes=="100");
-                Picture=(game<5 || game==11 || game>=19 || game>=13 && game<=16) && image;
-                if(image || ext==".gxt" || ext==".tex" || path.Contains("/texture") || path.Contains("/tex/")){
+                Picture=surface || (game<5 || game==10 || game==11 || game>=19 || game>=13 && game<=16) && image;
+                if(image || surface && !model || ext==".gxt" || ext==".tex" || path.Contains("/texture") || path.Contains("/tex/")){
                     Kind=Group.Textures;Icon="\uEB9F";
                     Role=path.Contains("icon")?L("Значок","Icon"):path.Contains("picture/chara") || path.Contains("portrait") || path.Contains("status_")?L("Портрет","Portrait"):L("Текстура","Texture");
                 }else if(ext==".usm" || ext==".mp4" || ext==".wmv" || ext==".bik" || ext==".pam" || path.Contains("movie/")){
@@ -1119,7 +1122,7 @@ namespace Svs.ModManager {
                 B("Picture").IsEnabled=false;
                 try{
                     var map=new TexturePreview.Map{path=row.Name,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
-                    TexturePreview.Show(w,row.Role+" · "+row.Name,pythonExe,Path.Combine(scripts,"donor_image.py"),SourcePath(game),cli,new[]{map});
+                    TexturePreview.Show(w,row.Role+" · "+row.Name,pythonExe,Path.Combine(scripts,"donor_image.py"),SourcePath(game),cli,new[]{map},0,textureDecoder);
                 }catch(Exception ex){if(list.SelectedItem==row)info.Text=L("Изображение недоступно · ","Preview unavailable · ")+ex.GetBaseException().Message;}
                 finally{if(list.SelectedItem==row)B("Picture").IsEnabled=true;}
             };
@@ -1183,7 +1186,7 @@ namespace Svs.ModManager {
                 if(e.Key==System.Windows.Input.Key.Escape && query.Text.Length!=0){query.Clear();e.Handled=true;}
             };
             timer.Tick+=delegate {timer.Stop();Filter();};
-            w.Closed+=delegate {timer.Stop();Cancel();StopImages();};
+            w.Closed+=delegate {timer.Stop();Cancel();StopImages();CloseTextureDecoder();};
             w.Loaded+=delegate {Scan();query.Focus();};
         }
         public void Show(){w.ShowDialog();}
@@ -1352,7 +1355,15 @@ namespace Svs.ModManager {
             });
             return parts.SelectMany(part=>part).ToArray();
         }
+        TexturePreview.Decoder textureDecoder;
+        void CloseTextureDecoder(){
+            var previous=textureDecoder;
+            textureDecoder=null;
+            if(previous!=null)Task.Run(()=>previous.Dispose());
+        }
         async void Scan(){
+            CloseTextureDecoder();
+            textureDecoder=new TexturePreview.Decoder();
             StopStream();
             Cancel();
             int game=title.SelectedIndex;

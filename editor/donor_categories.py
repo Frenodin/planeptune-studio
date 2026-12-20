@@ -87,6 +87,9 @@ def metadata(source):
         from noire_mdl import node_files
         return list(node_files(source))
     hints=[dict(kind="enemyId",id=i) for i in sorted(enemy_models(source))]
+    if source.game in (8,9,10):
+        from donor_legacy_image import pictures
+        hints.extend(pictures(source))
     if source.game==12:
         from virtual_nodes import node_files
         hints.extend(node_files(source))
