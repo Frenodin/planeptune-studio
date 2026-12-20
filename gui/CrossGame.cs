@@ -1387,7 +1387,7 @@ namespace Svs.ModManager {
                 string path=files[i],key=path.Substring(folder.Length).TrimStart('\\','/').Replace('\\','/');
                 bool dlc=key.StartsWith(game==4?"DLC_":"DLC/",StringComparison.OrdinalIgnoreCase);
 
-                bool nested=game==3 && dlc;
+                bool nested=dlc && (game==0 || game==2 || game==3 || game==4);
                 var start=new ProcessStartInfo(cli,(nested?"dw-pack index-arc ":"dw-pack index ")+StatusScreen.Argument(path)){
                     UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true,
                     StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8
@@ -1400,9 +1400,9 @@ namespace Svs.ModManager {
                         token.ThrowIfCancellationRequested();
                         string[] v=line.Split('\t');
                         if(v.Length!=5)throw new InvalidDataException(key);
-                        int ordinal;
+                        int ordinal=0;
                         bool inside=nested && Int32.TryParse(v[0],out ordinal) && ordinal>=65536;
-                        result.Add(new Row{Archive=key,Index=v[0],Name=v[1],Stored=v[2],Bytes=v[3],Offset=inside?"ARC · "+v[4]:v[4],Dlc=dlc,
+                        result.Add(new Row{Archive=key,Index=v[0],Name=v[1],Stored=v[2],Bytes=v[3],Offset=inside?(ordinal>=131072?"CPK · ":"ARC · ")+v[4]:v[4],Dlc=dlc,
                             Hero=game==4?ShgHero(key,v[1]):null,Id=apps[game]+"/"+key+"#"+v[0]});
                     }
                     p.WaitForExit();token.ThrowIfCancellationRequested();
@@ -1492,7 +1492,14 @@ namespace Svs.ModManager {
                     progress.Value=progress.Maximum;EndBrowse(browserTarget);
                     if(linkError!=null)info.Text+=L(" · Комплекты недоступны · "," · Outfits unavailable · ")+linkError;
                     if(globalId!=null){var target=rows.FirstOrDefault(r=>r.Id==globalId);globalId=null;if(target!=null){list.SelectedItem=target;list.ScrollIntoView(target);}}
-                }catch(Exception e){if(active==request)info.Text=e.GetBaseException().Message;}
+                }catch(Exception e){
+                    if(active==request){
+                        var multi=e as AggregateException;
+                        info.Text=multi==null?e.GetBaseException().Message:
+                            String.Join("\n",multi.Flatten().InnerExceptions.Select(x=>x.GetBaseException().Message)
+                                .Distinct(StringComparer.Ordinal).Take(3));
+                    }
+                }
                 finally{if(active==request){active=null;B("Stop").IsEnabled=false;B("Scan").IsEnabled=true;}}
             }
         }

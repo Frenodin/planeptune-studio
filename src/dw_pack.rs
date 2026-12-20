@@ -295,6 +295,13 @@ fn validate_payload(entry: &Entry, result: &[u8]) -> io::Result<()> {
             Some("ism2") => b"ISM2",
             Some("tid") => b"TID",
             Some("cl3") => b"CL3",
+            // Inside a DLC, dlNN.cpk can be a plain CRI archive or exactly
+            // the five byte placeholder DUMMY. Companion DW_PACK indices
+            // must still pass their own signature check.
+            Some("cpk") if dlc_cpk(&entry.name) && result.eq_ignore_ascii_case(b"dummy") => {
+                return Ok(());
+            }
+            Some("cpk") if dlc_cpk(&entry.name) && result.get(16..20) == Some(b"@UTF") => b"CPK ",
             Some("cpk") => b"DW_PACK\0",
             _ => b"",
         };
@@ -303,6 +310,14 @@ fn validate_payload(entry: &Entry, result: &[u8]) -> io::Result<()> {
         }
     }
     Ok(())
+}
+
+fn dlc_cpk(name: &str) -> bool {
+    let s = name.as_bytes();
+    s.len() == 8
+        && s[..2].eq_ignore_ascii_case(b"dl")
+        && s[2..4].iter().all(u8::is_ascii_digit)
+        && s[4..].eq_ignore_ascii_case(b".cpk")
 }
 
 fn decode_into(input: &mut impl Read, entry: &Entry, dest: &mut impl Write) -> io::Result<()> {
@@ -644,12 +659,7 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
     }
     if action == "index" || action == "index-arc" {
         use std::io::Write;
-        if action == "index-arc"
-            && dir
-                .entries
-                .iter()
-                .any(|r| r.name.eq_ignore_ascii_case("contents.arc"))
-        {
+        if action == "index-arc" && dir.entries.iter().any(arc::container) {
             let contents = arc::Contents::open(&mut file, &dir)?;
             dir.entries.extend(contents.entries);
         }
@@ -810,6 +820,24 @@ mod tests {
         }
         assert!(batch(&mut file, &dir, "stale", "0", false, |_| panic!()).is_err());
         assert!(batch(&mut file, &dir, digest, "0", true, |_| panic!()).is_err());
+    }
+    #[test]
+    fn nested_dlc_cpk_signature_does_not_change_companion_index() {
+        let mut r = parse(&sample()).unwrap().entries.remove(0);
+        r.name = "dl01.cpk".into();
+        let mut data = b"CPK \xFF\0\0\0\x40\0\0\0\0\0\0\0@UTF".to_vec();
+        assert!(validate_payload(&r, &data).is_ok());
+        assert!(validate_payload(&r, b"DUMMY").is_ok());
+        assert!(validate_payload(&r, b"dummy").is_ok());
+        assert!(validate_payload(&r, b"dummy\0").is_err());
+        assert!(validate_payload(&r, &data[..19]).is_err());
+        data[0] = b'A';
+        assert!(validate_payload(&r, &data).is_err());
+        data[0] = b'C';
+        r.name = "directory.cpk".into();
+        assert!(validate_payload(&r, &data).is_err());
+        assert!(validate_payload(&r, b"DUMMY").is_err());
+        assert!(validate_payload(&r, b"DW_PACK\0").is_ok());
     }
     #[test]
     fn list_reads_only_table() {

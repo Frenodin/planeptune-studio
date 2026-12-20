@@ -20,6 +20,19 @@ def decode(raw, path, game, *, related=None, paths=None, archive=""):
 
 def indexed_data(source, archive, name, index):
     from donor_model import ism_source
+    if source.game in (1,3,5) and re.fullmatch(r"dl[0-9]{2}\.cpk",name,re.I):
+        from rebirth import CPK_BASE
+        parent=source.choose(name,archive)
+        require(parent.index==index and parent.dlc,"DLC container")
+        if parent.size==5:
+            marker=source.read(parent)
+            require(marker.lower()==b"dummy","DLC placeholder")
+            return [dict(key="0",kind="DLC",offset=0,text=marker.decode("ascii"),fields="5 B")]
+        entries=source.cpk_members.get(archive)
+        require(entries and all(r.name.startswith(name.lower()+"/") for r in entries),"DLC CPK")
+        return (dict(key=str(r.index),kind="CPK",offset=r.offset,text=r.name,
+                     fields=f"#{r.index}   ·   TOC {r.index-CPK_BASE}   ·   0x{r.offset:X}   ·   {r.stored} → {r.size} B")
+                for r in entries)
     if source.game==4 and name.lower()=="contents.arc":
         from rebirth import ARC_BASE
         parent=source.choose(name,archive)

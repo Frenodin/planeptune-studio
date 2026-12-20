@@ -1,14 +1,14 @@
-//! VII DLC stores a big-endian ARC2 tree inside a compressed DW_PACK record.
-//! File offsets refer to the uncompressed ARC. Read only intersecting PAC
-//! blocks, even when the complete container exceeds the normal 256 MiB cap.
+//! VII DLC stores an ARC2 tree inside DW_PACK. Re;Birth1 and SHG use plain
+//! CRI CPK archives. Read only intersecting PAC blocks for both variants.
 use super::{
-    CHUNK, Directory, Entry, chunk_table, cl3_directory_size, decode_block, validate_payload,
-    virtual_path, word,
+    CHUNK, Directory, Entry, chunk_table, cl3_directory_size, decode_block, dlc_cpk,
+    validate_payload, virtual_path, word,
 };
 use std::collections::HashSet;
 use std::io::{self, Read, Seek, SeekFrom};
 
 pub(super) const BASE: usize = 1 << 16;
+const CPK_BASE: usize = 2 * BASE;
 const ROW: usize = 24;
 const MAX_ARCHIVE: u32 = 384 << 20; // largest supplied ARC is 367,821,040 bytes
 
@@ -154,13 +154,48 @@ pub(super) struct Contents {
     pub(super) entries: Vec<Entry>,
 }
 
+pub(super) fn container(entry: &Entry) -> bool {
+    entry.name.eq_ignore_ascii_case("contents.arc") || (dlc_cpk(&entry.name) && entry.declared > 5)
+}
+
+fn cpk_entries(
+    file: &mut (impl Read + Seek),
+    blocks: &Blocks,
+    outer: &Entry,
+) -> Result<Vec<Entry>, String> {
+    let rows = crate::ps3_cpk::plain_directory(blocks.size as u64, |pos, n| {
+        blocks
+            .range(file, pos as usize, n)
+            .map_err(|e| e.to_string())
+    })?;
+    let mut names = HashSet::new();
+    let mut entries = Vec::with_capacity(rows.len());
+    for (i, mut row) in rows.into_iter().enumerate() {
+        row.name.push(0);
+        let name = format!("{}/{}", outer.name, virtual_path(&row.name)?).to_lowercase();
+        if name.contains('#') || !names.insert(name.clone()) {
+            return Err("ambiguous CPK member".into());
+        }
+        entries.push(Entry {
+            index: CPK_BASE + i,
+            name,
+            offset: row.offset,
+            stored: row.stored,
+            declared: row.size,
+            flag: 5,
+            stored_sha256: None,
+        });
+    }
+    Ok(entries)
+}
+
 impl Contents {
     pub(super) fn open(file: &mut (impl Read + Seek), dir: &Directory) -> Result<Self, String> {
-        let outer = dir
-            .entries
-            .iter()
-            .find(|r| r.name.eq_ignore_ascii_case("contents.arc"))
-            .ok_or("missing contents.arc")?;
+        let mut containers = dir.entries.iter().filter(|e| container(e));
+        let outer = containers.next().ok_or("missing DLC container")?;
+        if containers.next().is_some() {
+            return Err("ambiguous DLC containers".into());
+        }
         if !(16..=MAX_ARCHIVE).contains(&outer.declared) {
             return Err("ARC size".into());
         }
@@ -173,18 +208,22 @@ impl Contents {
             size: outer.declared as usize,
             table,
         };
-        let mut bytes = blocks
-            .range(file, 0, blocks.size.min(CHUNK as usize))
-            .map_err(|e| e.to_string())?;
-        let (_, _, end) = header(&bytes, blocks.size)?;
-        if end > bytes.len() {
-            bytes.extend(
-                blocks
-                    .range(file, bytes.len(), end - bytes.len())
-                    .map_err(|e| e.to_string())?,
-            );
-        }
-        let entries = entries(&bytes, blocks.size)?;
+        let entries = if dlc_cpk(&outer.name) {
+            cpk_entries(file, &blocks, outer)?
+        } else {
+            let mut bytes = blocks
+                .range(file, 0, blocks.size.min(CHUNK as usize))
+                .map_err(|e| e.to_string())?;
+            let (_, _, end) = header(&bytes, blocks.size)?;
+            if end > bytes.len() {
+                bytes.extend(
+                    blocks
+                        .range(file, bytes.len(), end - bytes.len())
+                        .map_err(|e| e.to_string())?,
+                );
+            }
+            entries(&bytes, blocks.size)?
+        };
         let names: HashSet<_> = dir.entries.iter().map(|r| r.name.to_lowercase()).collect();
         if entries.iter().any(|e| names.contains(&e.name)) {
             return Err("ambiguous PAC and ARC path".into());
@@ -205,6 +244,19 @@ impl Contents {
     ) -> io::Result<Vec<u8>> {
         let at = entry.offset as usize;
         let length = entry.declared as usize;
+        if entry.index >= CPK_BASE {
+            let raw = self.blocks.range(file, at, entry.stored as usize)?;
+            let mut bytes = if entry.stored == entry.declared {
+                raw
+            } else {
+                crate::ps3_cpk::expand(&raw, length).map_err(io::Error::other)?
+            };
+            validate_payload(entry, &bytes)?;
+            if directory {
+                bytes.truncate(cl3_directory_size(&bytes, entry.declared)?);
+            }
+            return Ok(bytes);
+        }
         if directory {
             let mut data = self.blocks.range(file, at, length.min(CHUNK as usize))?;
             let n = cl3_directory_size(&data, entry.declared)?;

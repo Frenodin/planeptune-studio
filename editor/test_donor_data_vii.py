@@ -13,18 +13,18 @@ from donor_cl3 import entry_point
 from donor_data import indexed_data
 from donor_data_vii import events, itom, tables
 from donor_embedded_media import BASE, child, token
-from rebirth import ARC_BASE, Install
+from rebirth import ARC_BASE, CPK_BASE, Install
 
 
 class ViiDataTests(unittest.TestCase):
-    def install(self):
+    def install(self, cpk=False):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
-        (root/"Steam_appid.txt").write_text("460120", "ascii")
-        (root/"CONTENTS").mkdir()
+        (root/"Steam_appid.txt").write_text("282900" if cpk else "460120", "ascii")
+        base = root/("data/GAME200000.pac" if cpk else "CONTENTS/GAME00000.pac")
+        base.parent.mkdir()
         (root/"DLC").mkdir()
-        base = root/"CONTENTS"/"GAME00000.pac"
         dlc = root/"DLC"/"One00000.pac"
         base.write_bytes(bytes(320))
         dlc.write_bytes(bytes(640))
@@ -32,6 +32,10 @@ class ViiDataTests(unittest.TestCase):
             for path in paths:
                 if path == base:
                     yield path,b"0\tmodel/same.ism2\t4\t4\t308\n"
+                elif cpk:
+                    yield path,(b"0\tdl01.cpk\t10\t128\t596\n1\tmodel/same.ism2\t4\t4\t606\n"
+                                b"131072\tdl01.cpk/model/same.ism2\t4\t4\t104\n"
+                                b"131073\tdl01.cpk/skill/main.cl3\t4\t18\t112\n")
                 else:
                     yield path,(b"0\tcontents.arc\t10\t128\t596\n1\tmain.inf\t4\t4\t606\n"
                                 b"65538\tmodel/same.ism2\t4\t4\t104\n65539\tmodel/new.ism2\t4\t4\t112\n")
@@ -51,6 +55,33 @@ class ViiDataTests(unittest.TestCase):
             self.assertEqual([(r["key"], r["offset"]) for r in rows], [("65538",104), ("65539",112)])
             with self.assertRaises(ValueError):
                 indexed_data(source, archive, "contents.arc", 1)
+
+    def test_explicit_cpk_namespace_and_compressed_size(self):
+        source = self.install(cpk=True)
+        archive = "DLC/One00000.pac"
+        self.assertEqual(source.tables[archive]["entries"], 2)
+        self.assertEqual(source.choose("model/same.ism2").index,0)
+        self.assertEqual(source.choose("model/same.ism2",archive).index,1)
+        self.assertEqual(source.choose("dl01.cpk/model/same.ism2",archive).index,CPK_BASE)
+        with patch.object(source,"read",side_effect=AssertionError):
+            rows = list(indexed_data(source,archive,"dl01.cpk",0))
+            self.assertEqual([r["key"] for r in rows],["131072","131073"])
+            self.assertIn("4 → 18 B",rows[1]["fields"])
+            with self.assertRaises(ValueError):
+                indexed_data(source,archive,"dl01.cpk",1)
+        entry = child(archive,rows[1]["text"],CPK_BASE+1, 5, "a.acb", 9)
+        self.assertEqual(entry.index,BASE+(CPK_BASE+1)*1024+5)
+        with self.assertRaises(ValueError):
+            child(archive,"skill/main.cl3",CPK_BASE+1,5,"a.acb",9)
+
+    def test_cpk_placeholder_is_not_an_archive(self):
+        parent = SimpleNamespace(index=0,dlc=True,size=5)
+        source = SimpleNamespace(game=3,choose=lambda *args:parent,read=lambda _: b"dummy")
+        row, = indexed_data(source,"DLC/One.pac","dl01.cpk",0)
+        self.assertEqual(row["text"],"dummy")
+        source.read = lambda _: b"other"
+        with self.assertRaises(ValueError):
+            indexed_data(source,"DLC/One.pac","dl01.cpk",0)
 
     def test_old_sound_ids_and_separate_arc_range(self):
         self.assertEqual(token(17, 7), BASE + 17*1024+7)

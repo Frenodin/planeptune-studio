@@ -44,6 +44,10 @@ impl Table {
                 k = k.wrapping_mul(0x15);
             }
         }
+        Self::parse(b)
+    }
+
+    fn parse(b: Vec<u8>) -> R<Self> {
         let get = |p, n| field(&b, p, n).map(|x| x as usize);
         let start = get(8, 4)? + 8;
         let strings = get(12, 4)? + 8;
@@ -121,6 +125,96 @@ impl Table {
         field(&self.b, off + if *row { i * self.stride } else { 0 }, *n)
     }
 }
+pub(crate) struct PlainFile {
+    pub name: Vec<u8>,
+    pub offset: u64,
+    pub stored: u32,
+    pub size: u32,
+}
+
+/// Read a plain CRI directory from a bounded subrange. The DLC reader
+/// requires both tables to begin with the literal @UTF signature.
+pub(crate) fn plain_directory(
+    limit: u64,
+    mut range: impl FnMut(u64, usize) -> R<Vec<u8>>,
+) -> R<Vec<PlainFile>> {
+    let mut load = |offset: u64, tag: &[u8]| -> R<Table> {
+        valid(offset <= limit && limit - offset >= 16, "table offset")?;
+        let header = range(offset, 16)?;
+        valid(header.len() == 16 && &header[..4] == tag, "table header")?;
+        let n = u64::from_le_bytes(header[8..].try_into().unwrap());
+        valid(
+            (32..=4 << 20).contains(&n) && n <= limit - offset - 16,
+            "table length",
+        )?;
+        let bytes = range(offset + 16, n as usize)?;
+        valid(
+            bytes.len() == n as usize && bytes.starts_with(b"@UTF"),
+            "plain UTF table",
+        )?;
+        Table::parse(bytes)
+    };
+    let header = load(0, b"CPK ")?;
+    let content = header.val(0, "ContentOffset")?;
+    let n = header.val(0, "ContentSize")?;
+    let toc_pos = header.val(0, "TocOffset")?;
+    let base = content.min(toc_pos);
+    valid(
+        header.rows == 1
+            && base == 2048
+            && 16 + header.b.len() as u64 <= base
+            && content <= limit
+            && n <= limit - content
+            && (toc_pos < content || content + n <= toc_pos),
+        "DLC offsets",
+    )?;
+    let toc = load(toc_pos, b"TOC ")?;
+    let toc_size = 16 + toc.b.len() as u64;
+    valid(
+        (1..=65536).contains(&toc.rows)
+            && toc.rows as u64 == header.val(0, "Files")?
+            && toc_size == header.val(0, "TocSize")?
+            && (toc_pos > content || toc_size <= content - toc_pos),
+        "DLC directory",
+    )?;
+    let mut files = Vec::with_capacity(toc.rows);
+    let mut ranges = Vec::with_capacity(toc.rows);
+    for i in 0..toc.rows {
+        let offset = base
+            .checked_add(toc.val(i, "FileOffset")?)
+            .ok_or("CPK offset")?;
+        let stored = toc.val(i, "FileSize")?;
+        let size = toc.val(i, "ExtractSize")?;
+        valid(
+            offset >= content
+                && offset <= content + n
+                && stored <= content + n - offset
+                && (1..=64 << 20).contains(&stored)
+                && (1..=64 << 20).contains(&size),
+            "DLC file bounds",
+        )?;
+        let mut name = toc.string(toc.val(i, "DirName")?)?.to_vec();
+        if !name.is_empty() {
+            name.push(b'/');
+        }
+        name.extend(toc.string(toc.val(i, "FileName")?)?);
+        valid((1..=259).contains(&name.len()), "DLC file name")?;
+        ranges.push((offset, offset + stored));
+        files.push(PlainFile {
+            name,
+            offset,
+            stored: stored as u32,
+            size: size as u32,
+        });
+    }
+    ranges.sort_unstable();
+    valid(
+        !ranges.windows(2).any(|p| p[0].1 > p[1].0),
+        "overlapping DLC files",
+    )?;
+    Ok(files)
+}
+
 struct Bits<'a> {
     bytes: &'a [u8],
     p: usize,
@@ -135,7 +229,7 @@ impl Bits<'_> {
         Ok(v)
     }
 }
-fn expand(data: &[u8], size: usize) -> R<Vec<u8>> {
+pub(crate) fn expand(data: &[u8], size: usize) -> R<Vec<u8>> {
     if data.len() == size {
         return Ok(data.to_vec());
     }
@@ -265,6 +359,94 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> R<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn chunk(tag: &[u8], columns: &[(&str, u32)]) -> Vec<u8> {
+        let mut names = b"dir\0file.tid\0".to_vec();
+        let mut bytes = vec![0; 32];
+        bytes[..4].copy_from_slice(b"@UTF");
+        bytes[24..26].copy_from_slice(&(columns.len() as u16).to_be_bytes());
+        bytes[26..28].copy_from_slice(&(4 * columns.len() as u16).to_be_bytes());
+        bytes[28..32].copy_from_slice(&1u32.to_be_bytes());
+        for (k, _) in columns {
+            bytes.push(if k.ends_with("Name") { 0x5a } else { 0x54 });
+            bytes.extend_from_slice(&(names.len() as u32).to_be_bytes());
+            names.extend_from_slice(k.as_bytes());
+            names.push(0);
+        }
+        let start = bytes.len() as u32 - 8;
+        bytes[8..12].copy_from_slice(&start.to_be_bytes());
+        for (_, v) in columns {
+            bytes.extend_from_slice(&v.to_be_bytes());
+        }
+        let strings = bytes.len() as u32 - 8;
+        bytes[12..16].copy_from_slice(&strings.to_be_bytes());
+        bytes.extend(names);
+        let end = bytes.len() as u32 - 8;
+        bytes[16..20].copy_from_slice(&end.to_be_bytes());
+        bytes[4..8].copy_from_slice(&end.to_be_bytes());
+        let mut out = tag.to_vec();
+        out.extend_from_slice(&[0; 4]);
+        out.extend_from_slice(&(bytes.len() as u64).to_le_bytes());
+        out.extend(bytes);
+        out
+    }
+
+    fn dlc(toc_first: bool) -> Vec<u8> {
+        let (toc_pos, content) = if toc_first {
+            (2048u32, 4096u32)
+        } else {
+            (4096, 2048)
+        };
+        let toc = chunk(
+            b"TOC ",
+            &[
+                ("DirName", 0),
+                ("FileName", 4),
+                ("FileOffset", content - 2048),
+                ("FileSize", 8),
+                ("ExtractSize", 8),
+            ],
+        );
+        let mut out = chunk(
+            b"CPK ",
+            &[
+                ("ContentOffset", content),
+                ("ContentSize", 8),
+                ("TocOffset", toc_pos),
+                ("TocSize", toc.len() as u32),
+                ("Files", 1),
+            ],
+        );
+        out.resize(6144, 0);
+        out[toc_pos as usize..toc_pos as usize + toc.len()].copy_from_slice(&toc);
+        out
+    }
+
+    fn directory_in(b: &[u8]) -> R<Vec<PlainFile>> {
+        plain_directory(b.len() as u64, |p, n| {
+            Ok(b[p as usize..p as usize + n].to_vec())
+        })
+    }
+
+    #[test]
+    fn nested_dlc_requires_two_plain_tables_and_valid_ranges() {
+        for toc_first in [true, false] {
+            let data = dlc(toc_first);
+            let rows = directory_in(&data).unwrap();
+            assert_eq!(rows.len(), 1);
+            assert_eq!(rows[0].name, b"dir/file.tid");
+            assert_eq!(rows[0].offset, if toc_first { 4096 } else { 2048 });
+            for n in [0, 4, 8, 15, 20, 105, 2048, 4096] {
+                assert!(directory_in(&data[..n]).is_err());
+            }
+            let toc = if toc_first { 2048 } else { 4096 };
+            for at in [0, 16, toc, toc + 16, toc + 16 + 32 + 25 + 8] {
+                let mut invalid = data.clone();
+                invalid[at] ^= 0x80;
+                assert!(directory_in(&invalid).is_err());
+            }
+        }
+    }
     #[test]
     fn selections_are_ordered_and_bounded() {
         assert_eq!(selected_rows("13,8,2,13").unwrap(), vec![13, 8, 2, 13]);

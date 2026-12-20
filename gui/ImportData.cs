@@ -56,6 +56,8 @@ namespace Svs.ModManager {
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
             if(game==21)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|nodes|anm|lip|envelope|itom)$");
+            if((game==1 || game==3 || game==5) && row.Dlc &&
+                System.Text.RegularExpressions.Regex.IsMatch(path,@"^dl\d{2}\.cpk$"))return true;
             if(game==4 && System.Text.RegularExpressions.Regex.IsMatch(path,
                 @"^(?:contents\.arc|main\.(?:txt|inf)|system/database_en[0-9]{3}\.txt|model/chara2?/[^/]+/motion/(?:[^/]+/)*[^/]+\.bin|.+\.anm|.+\.mpb)$"))return true;
             if(!(game<=5 || game>=14 && game<=17))return false;

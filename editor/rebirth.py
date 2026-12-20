@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 APP_IDS = ("282900", "351710", "353270", "460120", "571530")
 ARC_BASE = 1 << 16
+CPK_BASE = 2*ARC_BASE
 
 
 @dataclass(frozen=True)
@@ -33,6 +34,7 @@ class Install:
         self.entries = defaultdict(list)
         self.tables = {}
         self.arc_members = {}
+        self.cpk_members = {}
         self.cpk = {}
         self.pac_only = set()
         base = "CONTENTS" if self.app=="460120" else "data"
@@ -47,11 +49,18 @@ class Install:
                 part = int(path.stem[-5:])
                 records = []
                 nested = []
+                cpk = []
                 for line in index_data.decode("utf8").splitlines():
                     i, name, stored, length, pos = line.split("\t")
                     r = Record(key, int(i), name, int(stored), int(length), int(pos))
                     self.entries[name.casefold()].append(r)
-                    if r.index >= ARC_BASE:
+                    if r.index >= CPK_BASE:
+                        if self.game not in (1,5) or not r.dlc or r.index != CPK_BASE+len(cpk):
+                            raise ValueError(f"Unexpected CPK index {r.index}")
+                        if r.index >= CPK_BASE+65536 or not r.name.partition("/")[0].endswith(".cpk"):
+                            raise ValueError(f"CPK member {r.index}")
+                        cpk.append(r)
+                    elif r.index >= ARC_BASE:
                         if self.game!=4 or not r.dlc or not ARC_BASE<r.index<2*ARC_BASE:
                             raise ValueError(f"Unexpected ARC index {r.index}")
                         nested.append(r)
@@ -59,6 +68,8 @@ class Install:
                         records.append(r)
                 if nested:
                     self.arc_members[key] = nested
+                if cpk:
+                    self.cpk_members[key] = cpk
                 with path.open("rb") as stream:
                     digest = sha256(stream.read(records[0].offset)).hexdigest()
                 self.tables[key] = dict(entries=len(records), headerAndTableSha256=digest, bytes=path.stat().st_size)
@@ -90,8 +101,9 @@ class Install:
         with ThreadPoolExecutor(max_workers=4) as pool:
             for start in range(0,len(paths),4):
                 batch=paths[start:start+4]
-                jobs=[pool.submit(self.run,"index-arc" if self.game==4 and
-                                  p.relative_to(self.root).parts[0].lower()=="dlc" else "index",p)
+                jobs=[pool.submit(self.run,"index-arc" if self.game in (1,4,5) and
+                                  p.relative_to(self.root).parts[0].lower() in
+                                  ("dlc","dlc_en","dlc_jp","dlc_cn") else "index",p)
                       for p in batch]
                 for path,job in zip(batch,jobs):
                     yield path,job.result()
