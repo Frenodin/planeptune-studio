@@ -160,6 +160,8 @@ def catalog(raw, source):
 
 
 def ninja_rows(raw, base, name, source):
+    from donor_ninja_fx import supported,bank
+    if supported(name):return bank(source,name.partition("/0#")[0]).rows(int(name[-1]))
     key = name.lower()
     if key.endswith(".ttb"):
         return TextTable(raw).records()

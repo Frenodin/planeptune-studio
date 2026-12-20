@@ -32,7 +32,7 @@ IMPORT_MODULES = (
     "donor_ue_core", "donor_ue_material", "donor_ue_mesh", "donor_ue_model",
     "donor_ue_preview", "donor_ue_texture", "donor_ue_world", "donor_slate",
     "donor_ue_collision", "donor_ue_locations", "donor_ue_terrain", "donor_ue_terrain_paint",
-    "donor_ninja_data", "donor_ninja_tables", "donor_ninja_ui", "donor_ninja_aux",
+    "donor_ninja_data", "donor_ninja_fx", "donor_ninja_tables", "donor_ninja_ui", "donor_ninja_aux",
     "donor_noire_data", "donor_noire_db", "donor_noire_script",
     "console_tid", "donor_ism_materials", "donor_ism_blend", "donor_cl3_image",
     "virtual_stars_index", "virtual_stars_material", "virtual_stars_gear", "virtual_stars_data",

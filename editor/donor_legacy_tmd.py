@@ -168,7 +168,7 @@ def _geometry(raw,w,ninja,n,faces):
     return dict(vertices=xyz,uv=uv,normals=norm)
 
 
-def _draws(raw,w,ninja):
+def _draws(raw,w,ninja,*,effect=False):
     n=w[39] if ninja else w[24]
     triangles=w[35] if ninja else w[23]
     total=w[34] if ninja else w[21]
@@ -193,7 +193,7 @@ def _draws(raw,w,ninja):
             check(j<len(mats),"TMD2 material")
             first,num=map(int,mats[j,4:6])
             # FxED's dynamic Mat passes expose an input but no LDS array.
-            if op==5 and first==0 and num==1 and w[10]==160 and not w[36] and not w[38]:
+            if first==0 and (op==5 and num==1 or effect) and w[10]==160 and not w[36] and not w[38]:
                 num=0
             check(not num or first+num<=len(slots),"TMD2 texture slots")
             valid=tuple(dict.fromkeys(int(q) for q in slots[first:first+num,2] if q!=65535))

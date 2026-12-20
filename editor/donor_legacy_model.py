@@ -41,11 +41,14 @@ def node_files(source):
                   stem.endswith("_mdl.cat/1") and arc.startswith("ui/")):continue
         entries.setdefault(arc,[]).append((i,int(offset)))
     result=set()
+    if source.game==10:from donor_ninja_fx import nested
     for arc,rows in entries.items():
         with source.path(arc).open("rb") as stream:
             for i,offset in rows:
                 stream.seek(offset)
-                if stream.read(4)==b"tmd0":result.add((arc,i))
+                head=stream.read(12)
+                if head[:4]==b"tmd0" or (source.game==10 and nested(_records(source)[i][1])
+                    and head[:8]==b"\1\0\0\0\1\0\0\0"):result.add((arc,i))
     return result
 
 
@@ -66,17 +69,31 @@ def image(source,archive,name,index,level=0,info=None):
     file,marker,slot=name.rpartition("@texture/")
     check(marker and re.fullmatch(r"[0-9]{1,5}\.dds",slot) and 0<=level<16,"image reference")
     _identity(source,archive,file,index)
+    if source.game==10:
+        from donor_ninja_fx import nested,bank
+        if nested(file):return bank(source,archive).images.read(int(slot[:-4]),level,info)
     return _module(source.game).image(source,archive,file,index,int(slot[:-4]),level,info)
 
 
-def slots(source,archive,name,index):
+def _scene(source,archive,name,index,render):
+    if source.game==10:
+        from donor_ninja_fx import nested,bank
+        matched=nested(name)
+        if matched:
+            base=name.partition("@model/")[0]
+            _identity(source,archive,base,index)
+            ordinal=int(matched[1]) if matched[1] else None
+            return bank(source,archive).model(base,index,render,ordinal)
     _identity(source,archive,name,index)
-    return _module(source.game).scene(source,archive,name,index,False)
+    return _module(source.game).scene(source,archive,name,index,render)
+
+
+def slots(source,archive,name,index):
+    return _scene(source,archive,name,index,False)
 
 
 def model(source,archive,name,index):
-    _identity(source,archive,name,index)
-    return _module(source.game).scene(source,archive,name,index,True)
+    return _scene(source,archive,name,index,True)
 
 
 def data_rows(source,archive,name,index):

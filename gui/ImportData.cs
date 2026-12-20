@@ -26,6 +26,7 @@ namespace Svs.ModManager {
                 kind=="GLOBAL"?L("Данные","Global data"):kind=="COLLECTION"?L("Связь","Reference"):
                 kind=="camera"?L("Камера","Camera"):kind=="node"?L("Узел","Node"):
                 kind=="CO3_ATLAS"?L("Атлас","Atlas"):kind=="CO3_FRAME"?L("Кадр","Frame"):kind=="CO3_POLYGON"?L("Полигон","Polygon"):
+                kind=="CAT_MODEL"?L("Модель TMD2","TMD2 model"):
                 kind=="PS3_MODEL"?L("Модель PSSG","PSSG model"):kind=="PS3_IMAGE"?L("Текстура PSSG","PSSG texture"):
                 kind=="PS3_MOTION"?L("Движение PSSG","PSSG motion"):kind=="empty"?L("Пустая сцена","Empty scene"):
                 kind=="material"?L("Материал","Material"):kind=="morph"?L("Мимика","Expression"):kind=="collider"?L("Коллизия","Collider"):kind;}}
@@ -83,7 +84,8 @@ namespace Svs.ModManager {
                 (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
                     path=="text/text.cat/9" || path.StartsWith("dlc/") && path.EndsWith("_cos_name.cat/9"))) ||
                 (game==9 && path=="bootstrap/text.cat/9");
-            if(game==10)return CanLocateMedia(game,row) || path.EndsWith(".acf") || path.EndsWith(".tch") || row.IsLegacyMap && path.EndsWith(".cat/0") || path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
+            if(game==10)return CanLocateMedia(game,row) ||
+                System.Text.RegularExpressions.Regex.IsMatch(path,@"^fxed/(?:ch\d\d|com)\.cat/0$") || path.EndsWith(".acf") || path.EndsWith(".tch") || row.IsLegacyMap && path.EndsWith(".cat/0") || path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return path.EndsWith(".ttf") || path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
@@ -136,7 +138,8 @@ namespace Svs.ModManager {
             Func<DataLine,bool> isGlyph=r=>r!=null && r.page.HasValue && (r.kind=="FFU" && KeyPath(row).EndsWith(".ffu") ||
                 game==13 && r.kind=="TTF" && KeyPath(row).EndsWith(".ttf") ||
                 game==14 && KeyPath(row).EndsWith(".co3") && (r.kind=="CO3_ATLAS" || r.kind=="CO3_FRAME" || r.kind=="CO3_POLYGON"));
-            Func<DataLine,bool> innerModel=r=>game==14 && r!=null && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION");
+            Func<DataLine,bool> innerModel=r=>r!=null && (game==14 && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION") ||
+                game==10 && r.kind=="CAT_MODEL");
             Func<DataLine,bool> isTexture=r=>isGlyph(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
                 KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
@@ -178,9 +181,9 @@ namespace Svs.ModManager {
                     selectedTrack=item.track.Value;
                     dialog.DialogResult=true;
                 }else if(innerModel(item)){
-                    var child=new Row{Name=row.Name+"@model/"+item.key+".pssg",Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
+                    var child=new Row{Name=row.Name+"@model/"+item.key+(game==10?".tmd2":".pssg"),Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
                     try{
-                        if(item.kind=="PS3_MODEL")OpenIndexedModel(dialog,game,child);
+                        if(item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL")OpenIndexedModel(dialog,game,child);
                         else using(var curves=new CurveInspector(this,child,game,dialog))curves.Show();
                     }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(isTexture(item))showTexture(item);
