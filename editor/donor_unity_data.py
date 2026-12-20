@@ -314,6 +314,16 @@ def _text_rows(obj, game, path):
             yield record(obj.path_id, "TextAsset", pos, name, text)
 
 
+def _address(obj):
+    # A global container lookup resolves all preload pointers, including
+    # references to other bundles. Stay on this object's serialized file.
+    container = obj.assets_file.container
+    address = container.path_dict.get(obj.path_id, "")
+    if address and address in container and container[address].file_id:
+        return ""
+    return address
+
+
 def _compact_scene(objects):
     """Retain every PathID in large scenes without creating one control per object."""
     groups = {}
@@ -328,7 +338,7 @@ def _compact_scene(objects):
         for i in range(0, len(items), 128):
             part = items[i:i+128]
             head = f"{cab}\nPathID   ·   offset   ·   bytes   ·   name"
-            data = [f"{o.path_id}  0x{o.byte_start:X}  {o.byte_size}  {o.peek_name() or o.container or ''}" for o in part]
+            data = [f"{o.path_id}  0x{o.byte_start:X}  {o.byte_size}  {o.peek_name() or _address(o)}" for o in part]
             yield record(part[0].path_id, typ, part[0].byte_start, f"{typ}  [{i} … {i+len(part)-1}]", head+"\n"+"\n".join(data))
     return detail
 
@@ -399,7 +409,7 @@ def _objects(source, objects, path, *, bundle=False):
     names = _Translations(source, objects)
     for obj in objects:
         typ = obj.type.name
-        address = obj.container or ""
+        address = _address(obj)
         address = aliases.get(address, address)
         link = address if bundle and address in getattr(source, "ids", {}) else None
         caption = obj.peek_name() or address or typ
@@ -484,4 +494,6 @@ def unity_rows(source, archive, name, index):
                 if kind == "colliderNodes":
                     yield from collider_rows(env)
                     return
+    from donor_unity_prefab_catalog import variant_rows
+    yield from variant_rows(source,env,index if source.game in (6,7) else key,index)
     yield from _objects(source, env.objects, name, bundle=True)

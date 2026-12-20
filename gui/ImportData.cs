@@ -26,6 +26,7 @@ namespace Svs.ModManager {
                 kind=="GLOBAL"?L("Данные","Global data"):kind=="COLLECTION"?L("Связь","Reference"):
                 kind=="camera"?L("Камера","Camera"):kind=="node"?L("Узел","Node"):
                 kind=="CO3_ATLAS"?L("Атлас","Atlas"):kind=="CO3_FRAME"?L("Кадр","Frame"):kind=="CO3_POLYGON"?L("Полигон","Polygon"):
+                kind=="PrefabVariant"?L("Вариант префаба","Prefab variant"):
                 kind=="CAT_MODEL"?L("Модель TMD2","TMD2 model"):
                 kind=="PS3_MODEL"?L("Модель PSSG","PSSG model"):kind=="PS3_IMAGE"?L("Текстура PSSG","PSSG texture"):
                 kind=="PS3_MOTION"?L("Движение PSSG","PSSG motion"):kind=="empty"?L("Пустая сцена","Empty scene"):
@@ -148,8 +149,10 @@ namespace Svs.ModManager {
             Func<DataLine,bool> isGlyph=r=>r!=null && r.page.HasValue && (r.kind=="FFU" && KeyPath(row).EndsWith(".ffu") ||
                 game==13 && r.kind=="TTF" && KeyPath(row).EndsWith(".ttf") ||
                 game==14 && KeyPath(row).EndsWith(".co3") && (r.kind=="CO3_ATLAS" || r.kind=="CO3_FRAME" || r.kind=="CO3_POLYGON"));
+            Func<DataLine,bool> isVariant=r=>r!=null && (game==6 || game==7 || game==18 || game==19) &&
+                r.kind=="PrefabVariant" && r.link!=null && r.link.StartsWith("unity/"+row.Index+"/prefab/",StringComparison.Ordinal);
             Func<DataLine,bool> innerModel=r=>r!=null && (game==14 && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION") ||
-                game==10 && r.kind=="CAT_MODEL");
+                game==10 && r.kind=="CAT_MODEL" || isVariant(r));
             Func<DataLine,bool> isMip=r=>r!=null && (game==12 || game==21) && r.kind=="SSKK_MIP";
             Func<DataLine,bool> isFxImage=r=>r!=null && (game==8 || game==9) && r.kind=="BR_IMAGE";
             Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || isFxImage(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
@@ -168,7 +171,7 @@ namespace Svs.ModManager {
             entries.SelectionChanged+=delegate{
                 var item=entries.SelectedItem as DataLine;
                 target=null;
-                if(item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item)){
+                if(item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item) && !innerModel(item)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
                     bool numbered=(game==8 || game==9 || game==12 || game==21) && item.link.IndexOf('#')>=0;
                     var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
@@ -185,7 +188,7 @@ namespace Svs.ModManager {
                     isGlyph(item)?L("Открыть страницу ","Open page ")+(item.page.Value+1):isTexture(item)?L("Открыть изображение","Open image"):target!=null?"→  "+target.Name:"";
                 caption.Text=item==null?"":item.TypeName+"  #"+item.key+(unityData?"":"   ·   "+item.Address);
                 body.Text=item==null?"":(!String.IsNullOrEmpty(item.text)?item.text+"\n\n":"")+
-                    (target==null && !isRegistry(item) && !isTexture(item) && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
+                    (target==null && !isRegistry(item) && !isTexture(item) && !innerModel(item) && !String.IsNullOrEmpty(item.link)?L("Нет однозначной связи · ","Unresolved link · ")+item.link+"\n":"")+item.fields;
                 if(item!=null && item.parent.HasValue){
                     var parent=records.FirstOrDefault(x=>x.key==item.parent.Value.ToString());
                     body.Text+="\n\n"+(parent==null?L("Корневой узел","Root node"):
@@ -202,9 +205,9 @@ namespace Svs.ModManager {
                     try{using(var view=new PackageInspector(this,row,game)){view.Show(dialog,item.link);}}
                     catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(innerModel(item)){
-                    var child=new Row{Name=row.Name+"@model/"+item.key+(game==10?".tmd2":".pssg"),Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
+                    var child=new Row{Name=isVariant(item)?item.link:row.Name+"@model/"+item.key+(game==10?".tmd2":".pssg"),Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
                     try{
-                        if(item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL")OpenIndexedModel(dialog,game,child);
+                        if(item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL" || isVariant(item))OpenIndexedModel(dialog,game,child);
                         else using(var curves=new CurveInspector(this,child,game,dialog))curves.Show();
                     }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(isTexture(item))showTexture(item);

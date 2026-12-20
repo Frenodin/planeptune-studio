@@ -19,10 +19,11 @@ def variants(source,archive,name,index):
 
 def _scene(source,archive,name,index,variant=None):
     catalog,root = select(source,archive,name,index,variant)
-    if getattr(catalog,"scene_root",None)!=object_key(root):
+    selection = object_key(root),catalog.nested
+    if getattr(catalog,"scene_root",None)!=selection:
         catalog.scene_root = None
         catalog.current = scene(catalog,root)
-        catalog.scene_root = object_key(root)
+        catalog.scene_root = selection
     nodes,draws = catalog.current
     return catalog,root,nodes,draws
 
@@ -52,7 +53,7 @@ def model(source,archive,name,index,*,include_rig=False,variant=None):
         for part,slot in zip(payload["parts"],materials.values()):
             part.update(sourcePart=slot.name,sourceMaps=slot.links(catalog,render=True))
     result.update(prefabName=root.peek_name(),nodeCount=len(nodes))
-    if any(not draw.node.active for draw in draws):
+    if any(not draw.node.active or not draw.renderer.m_Enabled for draw in draws):
         result["inactivePreview"] = True
     if any(draw.obj.type.name=="ParticleSystemRenderer" for draw in draws):
         result["particleMeshes"] = True
@@ -70,9 +71,17 @@ def armature(source,archive,name,index):
 
 
 def data_rows(source,archive,name,index):
+    from donor_unity_prefab_catalog import variant_link
     catalog,root,nodes,draws = _scene(source,archive,name,index)
+    link = variant_link(catalog,index,root) if not name.startswith("unity/") else None
+    if link and not draws:
+        catalog,root,nodes,draws = _scene(source,archive,link,index)
+        if not draws:
+            link = None
+    inactive = any(not d.node.active or not d.renderer.m_Enabled for d in draws)
     yield record(root.path_id,"PrefabVariant",root.byte_start,root.peek_name(),
-                 fields(dict(nodes=len(nodes),renderers=len(draws),cab=root.assets_file.name)))
+                 fields(dict(nodes=len(nodes),renderers=len(draws),cab=root.assets_file.name,
+                             inactivePreview=inactive)),link)
     for node in nodes:
         go = node.obj
         owner = catalog.link(go)

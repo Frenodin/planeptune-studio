@@ -116,7 +116,7 @@ def material(catalog,obj,label):
         extra = ("_BaseMap",) if catalog.source.game==19 else ()
         primary = next((name for name in extra+_DIFFUSE+("_Tex00","Tex00") if name in maps),"")
         colours = dict(obj.read().m_SavedProperties.m_Colors)
-        colour = next((colours[k] for k in ("_BaseColor","_Color","_EmissiveColor","_EmissionColor")
+        colour = next((colours[k] for k in ("_BaseColor","_Color","_EmissiveColor","_EmissionColor","_WaterColor")
                        if k in colours),None)
         palette = None
         if "_ColoringMask" in maps and all("_PartsColor"+str(i) in colours for i in range(4)):

@@ -20,6 +20,32 @@ class Node:
     active: bool
 
 
+def _ancestor_matrix(catalog,transform):
+    """Map the parent frame of a selected sub-object into the complete prefab."""
+    from model_preview import local_matrix
+    result = np.eye(4)
+    seen = {_identity(transform)}
+    while True:
+        parent = transform.read().m_Father
+        if not parent.path_id:
+            return result
+        transform = catalog.resolve(transform,parent)
+        require(transform is not None and transform.type.name in ("Transform","RectTransform")
+                and len(seen)<256 and _identity(transform) not in seen, "Unity ancestor chain")
+        seen.add(_identity(transform))
+        result = local_matrix(transform.read())@result
+        require(np.isfinite(result).all(),"Unity ancestor matrix")
+
+
+def _skeleton_parent(catalog,root):
+    # A model or one of its LODs may be an independent address inside the rig.
+    # Its mesh stays in the selected object's parent frame, just like static parts.
+    selected = _ancestor_matrix(catalog,catalog.selection_root)
+    armature = _ancestor_matrix(catalog,root)
+    require(abs(np.linalg.det(selected[:3,:3]))>1.e-15,"Unity sub-object scale")
+    return np.linalg.solve(selected,armature)
+
+
 def _original_slot(catalog,mesh,slot):
     """Some runtime overrides start blank. Only use an unambiguous original renderer."""
     asset = mesh.assets_file
@@ -85,7 +111,10 @@ class Draw:
     def armature(self,catalog,mesh):
         if self.obj.type.name=="SkinnedMeshRenderer" and mesh.m_BindPose:
             catalog.skins[_identity(self.mesh)] = self.obj
-            return hierarchy(catalog,self.mesh,mesh)
+            rig = hierarchy(catalog,self.mesh,mesh)
+            if rig is not None and _identity(rig.root) not in catalog.parents:
+                catalog.parents[_identity(rig.root)] = _skeleton_parent(catalog,rig.root)
+            return rig
         return None
 
 
@@ -130,17 +159,19 @@ def scene(catalog,root):
             require(owner is not None, "Unity prefab owner")
             walk(owner,world,path+"/",active,depth+1)
     walk(root,np.eye(4),"",True,0)
-    draws,hidden,particles = [],[],[]
+    catalog.selection_root = nodes[0].transform
+    nested = getattr(catalog,"nested",False)
+    draws,hidden,particles,disabled = [],[],[],[]
     for node in nodes:
         for kind in ("SkinnedMeshRenderer","MeshRenderer","ParticleSystemRenderer"):
             obj = node.components.get(kind)
             if obj is None or _identity(obj) in skipped:
                 continue
             renderer = obj.read()
-            if not renderer.m_Enabled:
+            if not renderer.m_Enabled and not nested:
                 continue
             particle = kind=="ParticleSystemRenderer"
-            if particle and (renderer.m_RenderMode!=4 or not node.active):
+            if particle and (renderer.m_RenderMode!=4 or not (node.active or nested)):
                 continue
             origin = node.components.get("MeshFilter") if kind=="MeshRenderer" else obj
             if origin is None:
@@ -148,13 +179,16 @@ def scene(catalog,root):
             pointer = origin.read().m_Mesh
             if not pointer.path_id:
                 continue
-            group = particles if particle else draws if node.active else hidden
+            dormant = not renderer.m_Enabled or (particle and not node.active)
+            group = disabled if dormant else particles if particle else draws if node.active else hidden
             group.append((node,obj,renderer,origin,pointer))
     # A transport assembled at runtime can have only inactive meshes. Particle
     # emitters with mesh mode expose an actual source model even without a mesh
     # renderer. Do not mix dormant or effect models into a visible prefab.
     selected = []
-    for node,obj,renderer,origin,pointer in draws or hidden or particles:
+    # Dormant emitters, colliders and attachment subtrees still have source
+    # meshes. Only expose them in isolation when there is no visible body.
+    for node,obj,renderer,origin,pointer in draws or hidden or particles or disabled:
         mesh = catalog.resolve(origin,pointer)
         require(mesh is not None and mesh.type.name=="Mesh", "Unity mesh dependency")
         selected.append(Draw(node,obj,renderer,mesh))

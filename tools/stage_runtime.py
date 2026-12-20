@@ -25,7 +25,7 @@ IMPORT_MODULES = (
     "gx_motion_channels", "gx_sequences", "gx_material_data", "gx_sskk", "gx_sskk_image", "donor_ue_motion", "donor_ue_timeline", "donor_ue_pose",
     "donor_unity_motion", "donor_unity_motion_storage", "donor_unity_motion_legacy",
     "donor_pose", "donor_unity_rig", "donor_unity_sample", "donor_unity_prefab", "donor_unity_prefab_catalog",
-    "donor_unity_prefab_geometry", "donor_unity_prefab_material",
+    "donor_unity_prefab_geometry", "donor_unity_prefab_material", "donor_unity_variant_sources",
     "unity_world_sources", "unity_world_geometry", "unity_world_layers", "unity_world_locator",
     "donor_unity_fields", "donor_unity_address", "donor_unity_metadata",
     "donor_unity_shader", "donor_unity_startup", "donor_unity_resources", "donor_unity_preview", "donor_unity_skin", "donor_unity_motion_names",
