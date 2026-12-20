@@ -87,7 +87,7 @@ def metadata(source):
         from noire_mdl import node_files
         return list(node_files(source))
     hints=[dict(kind="enemyId",id=i) for i in sorted(enemy_models(source))]
-    if source.game in (8,9):
+    if source.game in (8,9,10):
         from donor_legacy_world import map_files
         hints.extend(dict(kind="legacyMap",archive=a,id=i) for a,i in sorted(map_files(source)))
     if source.game in (8,9,10):

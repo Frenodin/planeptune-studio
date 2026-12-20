@@ -138,6 +138,9 @@ def other(source,archive,name,index):
     if game in (8,9,10):
         from donor_legacy_motion import _candidate, model as play
         if _candidate(game,name):return play(source,archive,name,index)
+    if game==10 and name.endswith(".tch"):
+        from donor_legacy_world import preview
+        return preview(source,archive,name,index)
     if game in (8,9,10,11,14):
         from donor_legacy_model import model
         return model(source,archive,name,index)

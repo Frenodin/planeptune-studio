@@ -221,6 +221,9 @@ def _layers(source,table):
 
 def _collect(source,table,stage,mission):
     objects,images,meta=cell(source,stage)
+    _,part=_STAGE.fullmatch(stage).groups()
+    meta["titleRu"]=f"{part} · Арена {stage[3:-4]}"
+    meta["titleEn"]=f"{part} · Arena {stage[3:-4]}"
     labels,chunks=_cat(source,stage)
     for k,i in labels:
         if k!=0:continue

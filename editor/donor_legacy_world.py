@@ -31,13 +31,22 @@ def _catalog(source):
 
 
 def map_files(source):
-    return set(_catalog(source).values())
+    table=_catalog(source)
+    if source.game==10:
+        return {key for name,key in table.items() if name not in _reader(10).TABLES}
+    return set(table.values())
 
 
 def cells(source,asset):
     table=_catalog(source)
     check(asset in table,"legacy map selection")
     return _reader(source.game).cells(source,table,asset)
+
+
+def preview(source,archive,name,index):
+    table=_catalog(source)
+    check(table.get(name)==(archive,index),"legacy map preview")
+    return _reader(source.game).preview(source,table,name)
 
 
 def data_rows(source,archive,name,index):

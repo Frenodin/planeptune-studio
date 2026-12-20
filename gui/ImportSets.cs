@@ -115,6 +115,10 @@ namespace Svs.ModManager {
                 }
                 if(legacyMaps.Contains(r.Index) && legacyMaps[r.Index].Any(x=>x.archive==r.Archive)){
                     r.Include(Group.Maps);r.IsLegacyMap=true;
+                    if(game==9 && KeyPath(r).EndsWith(".tch")){
+                        r.Kind=Group.Models;r.Include(Group.Tables);r.Icon="\uE707";
+                        r.Role=L("Коллизии карты · TCH","Map collision · TCH");
+                    }
                 }
                 if(movements.Contains(r.Index) && movements[r.Index].Any(x=>x.archive==r.Archive)){
                     r.HasCurves=true;

@@ -260,6 +260,8 @@ class Canvas:
         data=layout(int(self.arc[5:]),self.name+"#"+str(group))
         meta=dict(app=self.source.app,source=self.name+" · "+title,missing=[],skipped=[],
                   _noVisualCollision=True,uiRoot=group)
+        meta["titleRu"]=f"{group:04} · "+("Панель "+title if group else "Узлы сцены")
+        meta["titleEn"]=f"{group:04} · "+("Panel "+title if group else "Scene nodes")
         objects=[]
         images={}
         def register(key,raw):

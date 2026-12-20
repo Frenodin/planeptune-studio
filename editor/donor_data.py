@@ -85,6 +85,11 @@ def read(root, cli, game, archive, name, index):
     elif game in (8,9) and re.fullmatch(r"bg/.+\.cat/(?:9#\d+|11#0)",name):
         from donor_legacy_world import data_rows
         lines=data_rows(source,archive,name,index)
+    elif game==10 and (name.endswith(".tch") or re.fullmatch(
+            r"binary/(?:Placement/(?:Path/[^/]+\.bin|[^/]+\.cat/5#\d+)|FieldModelConnecter(?:Low)?\.bin|"
+            r"FieldModelInfo\.bin|Mission/MissionInfo\.bin|Game/(?:PlacementObject\.bin|FieldBarrier\.cat/0#\d+))",name)):
+        from donor_legacy_world import data_rows
+        lines=data_rows(source,archive,name,index)
     elif (game==14 and name.lower().split("#")[0].endswith(".pssg") or
           game==11 and name.lower().split("#")[0].endswith(".anm")):
         from donor_legacy_model import data_rows

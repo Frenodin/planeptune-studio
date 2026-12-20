@@ -118,7 +118,7 @@ namespace Svs.ModManager {
             };
             items.SelectionChanged+=delegate{sync();};refresh(0);
             add.Click+=delegate{
-                string key=cells.SelectedItem as string;if(key==null)return;
+                string key=cells.SelectedValue as string;if(key==null)return;
                 int i=collection.worlds.FindIndex(e=>String.Equals(e.path,path,StringComparison.OrdinalIgnoreCase)&&e.cell==key);
                 if(i<0){i=collection.worlds.Count;collection.worlds.Add(new WorldChoice{path=path,cell=key});}
                 refresh(i);
@@ -167,6 +167,8 @@ namespace Svs.ModManager {
             public int missing {get;set;}
             public int triangles {get;set;}
             public string[] cells {get;set;}
+            public string[] titlesRu {get;set;}
+            public string[] titlesEn {get;set;}
             public Imported[] logic {get;set;}
             public long[] maps {get;set;}
             public int unbound {get;set;}
@@ -864,7 +866,11 @@ namespace Svs.ModManager {
                     " · "+result.triangles+L(" треугольников"," triangles")+"\n"+ModDisplay.Size(result.size)+
                     L(" · Экономия на текстурах "," · Texture savings ")+ModDisplay.Size(result.reused)+
                     L("\nПропущено моделей ","\nSkipped models ")+result.skipped+L(" · Нет текстур "," · Missing textures ")+result.missing};
-                var listCells=new ListBox{ItemsSource=result.cells,MaxHeight=280,SelectedIndex=Math.Max(0,Array.IndexOf(result.cells,result.selected))};
+                string[] titles=EditorText.English?result.titlesEn:result.titlesRu;
+                var cellNames=result.cells.Select((key,i)=>new KeyValuePair<string,string>(key,
+                    titles!=null && i<titles.Length && !String.IsNullOrWhiteSpace(titles[i])?titles[i]:key)).ToArray();
+                var listCells=new ListBox{DisplayMemberPath="Value",SelectedValuePath="Key",
+                    ItemsSource=cellNames,MaxHeight=280,SelectedIndex=Math.Max(0,Array.IndexOf(result.cells,result.selected))};
                 var viewCell=new Button{Content=L("Открыть участок в 3D","View section in 3D"),Padding=new Thickness(8),Margin=new Thickness(0,10,0,0),IsDefault=true};
                 var layers=new ComboBox{Margin=new Thickness(0,10,0,0),MinHeight=30};
                 var navPanel=new StackPanel{Margin=new Thickness(0,8,0,0)};
@@ -944,7 +950,7 @@ namespace Svs.ModManager {
                 };
                 listCells.SelectionChanged+=delegate{layerList();};
                 layerList();
-                Action show=()=>{if(listCells.SelectedItem!=null)openWorld(dialog,path+"|"+listCells.SelectedItem+((ComboBoxItem)layers.SelectedItem).Tag);};
+                Action show=()=>{if(listCells.SelectedValue!=null)openWorld(dialog,path+"|"+listCells.SelectedValue+((ComboBoxItem)layers.SelectedItem).Tag);};
                 viewCell.Click+=delegate {show();};
                 listCells.MouseDoubleClick+=delegate {show();};
                 panel.Children.Add(summary);panel.Children.Add(listCells);panel.Children.Add(logicInfo);panel.Children.Add(layers);panel.Children.Add(navDetails);panel.Children.Add(viewCell);
@@ -953,7 +959,7 @@ namespace Svs.ModManager {
                     VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Text=L("Геометрия, NPC, враги, события и навигация. F6 у портала. F7 — вход или выход. Shift+F7 — следующий участок, Ctrl+Shift+F7 — предыдущий.",
                     "Geometry, NPCs, enemies, events and navigation. F6 near a portal. F7 enters or exits. Shift+F7 advances, Ctrl+Shift+F7 goes back.")};
                 exportWorld.Click+=async delegate{
-                    var selected=listCells.SelectedItem as string;
+                    var selected=listCells.SelectedValue as string;
                     if(selected==null)return;
                     panel.IsEnabled=false;
                     resultBox.Text=L("Сборка…","Building…");
@@ -1205,7 +1211,6 @@ namespace Svs.ModManager {
 
                         selectedGame==13?(row.UeKind=="World"?@"\.umap#\d+$":null):
                         selectedGame==12?@"^(?:001|008|009|055|056)/MODEL/MAP/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl)#\d+$":
-                        selectedGame==10?@"^mdl/tmd/bg\d+_\d+\.tmd2$":
                         selectedGame==11?@"^Model/Map/Battle/btmap\d+\.pck/[^/]+\.mdl#0$":
                         selectedGame==14?@"^3D/Dungeon/\d{4}/\d{4}/(?:Model\d+|Collision)\.PSSG(?:#\d+)?$":
                         selectedGame==18?@"/low_map_\d{4}_\d{3}_finalizescene_scenes_all\.bundle(?:#\d+)?$":

@@ -27,10 +27,10 @@ def location(source,asset):
     if source.game==12:
         from virtual_world import cells
         return cells(source,asset)
-    if source.game in (8,9):
+    if source.game in (8,9,10):
         from donor_legacy_world import cells
         return cells(source,asset)
-    if source.game in (10,11,14):
+    if source.game in (11,14):
         from classic_world import cells
         return cells(source,asset)
     if source.game in (6,7,18,19):
@@ -143,6 +143,8 @@ def describe(path):
         except (OSError,ValueError,TypeError,KeyError,zipfile.BadZipFile):
             nav.append({"side":"invalid"})
     return dict(logic=[dict(c["logic"],logicCount=c["logic"]["total"]) if "logic" in c else None for c in rows],nav=nav,ground=[r.get("ground","") for r in layers],camera=[r.get("camera","") for r in layers],
+                titlesRu=[str(c.get("titleRu") or c["id"])[:160] for c in rows],
+                titlesEn=[str(c.get("titleEn") or c["id"])[:160] for c in rows],
                 cells=[c["id"] for c in rows],size=path.stat().st_size,triangles=sum(c["triangles"] for c in rows),
                 skipped=sum(len(c["skipped"]) for c in rows),missing=sum(len(c["missing"]) for c in rows),
                 reused=doc["reusedBytes"],objects=sum(c["objects"] for c in rows))
