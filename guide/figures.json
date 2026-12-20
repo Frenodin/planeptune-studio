@@ -1509,6 +1509,12 @@
       "ru": "Выбор Верт #4 в поле прототипа меняет базового героя SvS. Новая запись сохраняет собственный ID #19.",
       "en": "Choosing Vert #4 in the prototype list changes the base SvS character. The new record keeps its own ID, #19.",
       "gif": true
+    },
+    {
+      "src": "hero-package-version",
+      "after": 6,
+      "ru": "Номер пакета можно оставить в режиме «Авто». Новый герой из Super Neptunia RPG имеет ID 35, а прототип Нептун — ID 1.",
+      "en": "Leave Mod version on Auto to test an edit. The new VIIR character has ID 36 and uses Neptune, ID 1, as its prototype."
     }
   ],
   "hero-rig": [
