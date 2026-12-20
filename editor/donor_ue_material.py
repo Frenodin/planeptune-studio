@@ -17,6 +17,7 @@ class Surface:
     maps: tuple = field(hash=False)
     outline: bool
     colour: tuple = ()
+    baked: bytes = field(default=b"",repr=False,compare=False)
 
 
 def _role(parameter, path):
@@ -154,6 +155,8 @@ def surface(source, path):
 
 def diffuse(source, material, limit=1024):
     """Cache only small rendered PNGs, never the source packages or full-resolution pixels."""
+    if material.baked:
+        return material.baked
     if not hasattr(source,"_ue_diffuse"):
         source._ue_diffuse = OrderedDict()
         source._ue_diffuse_size = 0

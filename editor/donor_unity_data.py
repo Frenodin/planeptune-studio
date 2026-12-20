@@ -441,6 +441,10 @@ def unity_rows(source, archive, name, index):
             env = _pc_bundle(source, index)
         else:
             require(source.links[index] and source.packs[source.links[index][0]].name == archive, "Asset identity")
+            if name.lower().endswith(".unity"):
+                from donor_unity_resources import scene_rows
+                yield from scene_rows(source,archive,name,index)
+                return
             yield from _objects(source, _asset(source, name), name)
             return
     else:

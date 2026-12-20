@@ -62,7 +62,7 @@ namespace Svs.ModManager {
             var modules=new HashSet<int>(links.Where(x=>x.kind=="processorId").Select(x=>x.id));
             var accessories=new HashSet<int>(links.Where(x=>x.kind=="accessoryId").Select(x=>x.id));
             var nodes=links.Where(x=>x.kind=="cameraNodes" || x.kind=="starsNodes" || x.kind=="effectNodes" ||
-                                   x.kind=="morphTable" || x.kind=="colliderNodes" || x.kind=="mapNodes")
+                                   x.kind=="morphTable" || x.kind=="colliderNodes" || x.kind=="mapNodes" || x.kind=="locatorData")
                 .ToLookup(x=>x.path,StringComparer.Ordinal);
             var markerPacks=new HashSet<string>(links.Where(x=>x.path!=null && (x.kind=="cameraNodes" || x.kind=="effectNodes"))
                 .Where(x=>x.path.IndexOf(".pck/",StringComparison.OrdinalIgnoreCase)>0)
@@ -150,12 +150,14 @@ namespace Svs.ModManager {
                     string kind=data.kind;
                     r.NodesOnly=true;
                     r.MorphTable=kind=="morphTable";
-                    r.Kind=kind=="colliderNodes" || kind=="mapNodes"?Group.Tables:Group.Animations;
+                    if(kind=="locatorData")r.Include(Group.Maps);
+                    r.Kind=kind=="colliderNodes" || kind=="mapNodes" || kind=="locatorData"?Group.Tables:Group.Animations;
                     r.Icon=kind=="cameraNodes" || kind=="starsNodes"?"\uE714":"\uE8A5";
                     r.Role=kind=="starsNodes"?L("Камера и эффекты","Camera and effects"):
                            kind=="cameraNodes"?L("Камера · узлы","Camera · nodes"):
                            kind=="mapNodes" && r.Bytes=="100"?L("Пустая сцена","Empty scene"):
                            kind=="mapNodes"?L("Узлы карты","Map nodes"):
+                           kind=="locatorData"?L("Узлы расстановки","Placement nodes"):
                            kind=="colliderNodes"?L("Узлы и коллизии","Nodes and colliders"):
                            r.MorphTable?L("Таблица мимики","Facial expressions"):L("Узлы эффекта","Effect nodes");
                     if(r.SubjectGroup==Group.Models)r.SubjectGroup=r.Kind;

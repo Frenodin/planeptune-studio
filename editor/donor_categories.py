@@ -113,6 +113,9 @@ def metadata(source):
     if source.game==14:
         from donor_pssg_channels import motion_files
         hints.extend(dict(kind="legacyMotion",archive=a,id=i) for a,i in sorted(motion_files(source)))
+    if source.game in (6,7,19):
+        from unity_world_locator import data_sources
+        hints.extend(data_sources(source))
     if source.game==19:
         from unlimited_switch import data_files
         hints.extend(data_files(source))

@@ -127,6 +127,14 @@ def bind_mechanisms(db,controls):
     return converted
 
 
+def locator_tag(locator):
+    active=next((k[5:-1] for k,v in locator.items() if k.startswith("type_") and v),None)
+    if active:return active
+    # Battle pins in Unlimited are empty marker records with names and transforms.
+    name=locator.get("name_","")
+    return "battle_pin" if re.fullmatch(r"MapLocator_BATTLE_PIN_\d+",name) else "unknown"
+
+
 def convert(game,db,dungeon,path,groups):
     mid=dungeon["id_"]
     native=game==18
@@ -151,7 +159,7 @@ def convert(game,db,dungeon,path,groups):
     gates=[]
     for group in groups:
         for r in group["locator_type_"]:
-            tag=next((k[5:-1] for k,v in r.items() if k.startswith("type_") and v),"unknown")
+            tag=locator_tag(r)
             opt=next(iter(r.get("type_"+tag+"_",[])),{})
             idx=r["number_"]
             q=r["quaternion_"]
@@ -174,12 +182,27 @@ def convert(game,db,dungeon,path,groups):
                 if groupset and len(groupset)==len(opt.get("enemy_set_",[])) and all("enemy_" in t and "ratio_" in t for t in groupset):
                     pins=list(field_creatures(r,name,dict(asset=path,bundle="",pathID=0)))
                     if pins:
+                        origin["pins"]=[{k:p[k] for k in ("variant","slot","sourceId","x","y","z")} for p in pins]
                         choice=pins[0]["variant"]
                         for pin in pins:
                             if pin["variant"]==choice:
                                 emit("enemy",pin["sourceId"],pin,f' · {choice}/{len(groupset)} · #{pin["sourceId"]}')
                         continue
                 emit("enemy")
+            elif tag=="bike_battle_enemy":
+                enemy=opt.get("enemy_id_",0)
+                emit("enemy",detail=f" · #{enemy}" if enemy else "")
+            elif tag in ("closed_enemy","correct_enemy"):
+                symbol=opt.get("symbol_enemy_",{})
+                battle=symbol.get("db_battle_number_")
+                emit("enemy",detail=f" · db_battle_number_ #{battle}" if battle else "")
+            elif tag=="npc_walker":
+                emit("npc")
+            elif tag=="lost_property":
+                item=opt.get("item_id_",0)
+                number=opt.get("amount_",0)
+                label=f" · #{item}" if item else f" · lost_property_type_ {opt.get('lost_property_type_',0)}"
+                emit("treasure",detail=label+(f" × {number}" if number else ""))
             elif tag=="treasure":
                 t=loot.get(idx,{})
                 origin["loot"]=t
@@ -206,8 +229,8 @@ def convert(game,db,dungeon,path,groups):
                 if anti and tag=="switch":gates.append((v,anti))
                 if tag=="switch" and r.get("gimmick_id_"):switches[r["gimmick_id_"]]=v["id"]
             else:
-                col=opt.get("collider_start_",{})
-                radius=col.get("radius_") or max(col.get("size_",{}).values(),default=2)/2
+                col=opt.get("collider_start_") or opt.get("collider_") or opt.get("collider_interact_") or {}
+                radius=col.get("radius_") or opt.get("radius_") or max(col.get("size_",{}).values(),default=2)/2
                 commands=[]
                 # Keep quest predicates and foreign scene references in the original layout.
                 links=origin["events"]
@@ -234,7 +257,7 @@ def mechanism_index(game,layout):
     cursor=0
     for i,source in enumerate(layout["records"]):
         locator=source["locator"]
-        tag=next((k[5:-1] for k,v in locator.items() if k.startswith("type_") and v),"unknown")
+        tag=locator_tag(locator)
         keys=source.get("entryKeys")
         if keys is None:
             keys=[]
@@ -253,8 +276,12 @@ def mechanism_index(game,layout):
         if ref:command+=f" · gimmick_id_ #{ref}"
         for field,value in link.items():
             if field.startswith("link_") and value:command+=f" · {field} #{value}"
-        for field in ("dungeon_id_","dungeon_in_point_","destination_warp_locator_","switch_type_","use_item_id_"):
+        for field in ("dungeon_id_","dungeon_in_point_","destination_warp_locator_","switch_type_","use_item_id_",
+                      "enemy_id_","lost_property_type_","item_id_","amount_","effect_id_","model_path_"):
             if field in opts:command+=f" · {field} {opts[field]}"
+        pins=source.get("pins",[])
+        if pins:
+            command+=" · "+"  ".join(f'{pin["variant"]}/{pin["slot"]+1} #{pin["sourceId"]}' for pin in pins)
         out.append(dict(index=i,tag=tag,number=locator.get("number_",0),name=locator.get("name_",""),
             command=command,keys=keys))
     return out
@@ -280,9 +307,19 @@ def attach(source,code,sections):
     db=source.world_tables
     for key,(objects,images,meta) in sections:
         layouts=[]
-        for d in db.get("DbDungeon",[]):
-            if (d.get("map_category_num_"),d.get("map_model_num_"))!=(int(code),int(key)):continue
-            path,obj=locator(source,code,key,d)
+        selected=meta.pop("_locator",None)
+        rows=selected["rows"] if selected else db.get("DbDungeon",[])
+        cache={}
+        for d in rows:
+            if not selected and (d.get("map_category_num_"),d.get("map_model_num_"))!=(int(code),int(key)):continue
+            ref=d.get("map_locator_num_",0)
+            if ref not in cache:
+                if selected and selected.get("asset"):
+                    path=selected["asset"]
+                    cache[ref]=path,tree(source,path,"Locator")
+                else:
+                    cache[ref]=locator(source,code,key,d)
+            path,obj=cache[ref]
             if obj and "map_locator_" in obj:
                 groups=obj["map_locator_"]["locator_type_list_"]
                 if any(g["locator_type_"] for g in groups):

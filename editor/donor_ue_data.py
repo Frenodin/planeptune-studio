@@ -489,6 +489,9 @@ def ue_rows(source, archive, name, index):
         yield from _locres(_payload(source, archive, name, index))
         return
     pkg = package(source, archive, name, index)
+    if name.partition("#")[0].endswith(".umap"):
+        from donor_ue_locations import summary_links
+        yield from summary_links(source,pkg,name.partition("#")[0],index)
     for obj in pkg.exports:
         if obj.kind == "DataTable":
             yield from _data_rows(source, pkg, obj)

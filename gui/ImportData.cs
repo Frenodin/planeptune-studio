@@ -43,7 +43,7 @@ namespace Svs.ModManager {
             if(row==null || sourceRows!=null)return false;
             if(row.NodesOnly || row.Picture && KeyPath(row).EndsWith(".ffu"))return true;
             string path=KeyPath(row);
-            if(game==6 || game==7)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|csv|bytes|json|playable|controller|overridecontroller|spriteatlas)$");
+            if(game==6 || game==7)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas)$");
             if(game==8 || game==9)return row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
                 path.EndsWith(".cat/5") || path.EndsWith(".cat/11") || path=="bootstrap/bootstrap.cat/9" ||
                 (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
@@ -150,7 +150,8 @@ namespace Svs.ModManager {
                     game==12 && r.text=="EYE"):null)??view.FirstOrDefault();
                 if(entries.SelectedItem!=null)entries.ScrollIntoView(entries.SelectedItem);
                 status.Text=view.Length+" / "+records.Length+"   ·   "+row.Id+"   ·   "+
-                    (unityData?L("В пакете нет геометрии · только чтение","This bundle has no mesh · read-only"):
+                    (row.NodesOnly && (game==6 || game==7 || game==19) && (KeyPath(row).EndsWith(".unity") || KeyPath(row).Contains("map_locator"))?L("Узлы расстановки · координаты и свойства сцены","Placement nodes · scene coordinates and properties"):
+                    unityData?L("В пакете нет геометрии · только чтение","This bundle has no mesh · read-only"):
                     row.NodesOnly && (game==6 || game==7)?L("Иерархия префаба · в файле нет геометрии","Prefab hierarchy · no mesh in this file"):
                     row.NodesOnly && game==12?L("Узлы камеры и эффектов · координаты и смещения в MDL","Camera and effect nodes · coordinates and offsets in the MDL"):
                     row.NodesOnly && game!=11?L("Узлы и материалы · в файле ISM2 нет геометрии","Nodes and materials · this ISM2 has no mesh"):

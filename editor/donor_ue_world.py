@@ -1,6 +1,8 @@
 """Read cooked UE4 level components and their placements in WPF metres."""
 from collections import defaultdict
 from dataclasses import dataclass, replace
+from itertools import chain
+from pathlib import PurePosixPath
 import re
 from struct import pack, unpack_from
 
@@ -178,6 +180,16 @@ class Level:
             yield (path,name,overrides),matrices,hidden
 
 
+def linked_level(source,pkg,path):
+    """Reuse a streaming level while assembling a single independent world cell."""
+    cache = getattr(pkg,"_streamed",None)
+    if cache is None:
+        return read_package(source,path)
+    if path not in cache:
+        cache[path] = read_package(source,path)
+    return cache[path]
+
+
 def _collect(source,pkg,*,number=0,foliage=False,start=0,stop=None):
     visible,hidden = defaultdict(list),defaultdict(list)
     def visit(level):
@@ -190,7 +202,7 @@ def _collect(source,pkg,*,number=0,foliage=False,start=0,stop=None):
             path = reference(source,value)
             require(path and path.endswith(".umap") and path not in visited, "Streaming level")
             visited.add(path)
-            sub = read_package(source,path)
+            sub = linked_level(source,pkg,path)
             require(not sub.levels, "Nested streaming level")
             visit(sub)
             del sub
@@ -226,10 +238,18 @@ def models(source,pkg,extra=None):
     if extra:
         groups = _collect(source,pkg,number=extra.number,foliage=extra.kind=="Foliage",
                           start=extra.start,stop=extra.start+PAGE)
-    else:
-        groups = _collect(source,pkg)
+        require(groups, "World without placed geometry")
+        yield from _models(source,groups)
+        return
+    from donor_ue_locations import context
+    from donor_ue_terrain import pages,sources
+    pkg = context(source,pkg)
+    groups = _collect(source,pkg)
     require(groups, "World without placed geometry")
-    return _models(source,groups)
+    yield from _models(source,groups)
+    for terrain,path in sources(source,pkg):
+        for _,_,_,item in pages(source,terrain,path,preview=True):
+            yield item
 
 
 def _section(source,path,items,*,foliage=False):
@@ -249,7 +269,9 @@ def _section(source,path,items,*,foliage=False):
             refs[slot] = key
         level = mesh.lods-1 if foliage else 0
         meta["lods"].append(level)
-        objects.append((name,dict(mesh.view,instances=matrices),refs))
+        view = mesh.view if matrices is None else dict(mesh.view,instances=matrices)
+        objects.append((name,view,refs))
+    require(sum(len(obj["vertices"]) for _,obj,_ in objects)<=2000000,"4GO section vertices")
     return objects,images,meta
 
 
@@ -275,25 +297,78 @@ def _pages(items):
         yield group
 
 
+def _terrain_solid(item):
+    # Every grid point is used and the diagonal split is regular in a
+    # non-singular transform. Preserve the exact float32 grid and indices.
+    view = item[1].view
+    return view["vertices"],view["parts"][0],np.eye(4,dtype="<f4")[None]
+
+
+def _area(source,area,path):
+    from donor_ue_collision import scene
+    from donor_ue_locations import logic
+    from donor_ue_terrain import pages,sources
+    pkg = read_package(source,path)
+    pkg._streamed = {}
+    groups = _collect(source,pkg)
+    require(groups, "World without placed geometry")
+    greenery = _collect(source,pkg,foliage=True)
+    layout = logic(source,pkg,path)
+    physics = scene(source,pkg)
+    terrains = list(sources(source,pkg,path))
+    require(len(terrains)<=1,"4GO landscape identity")
+    overview = []
+    for terrain,asset in terrains:
+        for _,_,_,item in pages(source,terrain,asset,preview=True):
+            overview.append(item)
+            solid = _terrain_solid(item)
+            for layer in physics.values():
+                layer.append(solid)
+    del pkg
+    main = _section(source,path,chain(_models(source,groups),overview))
+    title = f"{area} · {PurePosixPath(path).stem}"
+    main[2].update(area=area,sectionKind="area",page=0,landscapeOverview=bool(overview),
+                   titleRu=title+(" · Общий вид" if overview else ""),
+                   titleEn=title+(" · Overview" if overview else ""),
+                   _logic=layout,_colliders=physics)
+    yield area,main
+    del main,overview,groups,layout,physics
+    for terrain,asset in terrains:
+        for page,ranges,tiles,item in pages(source,terrain,asset):
+            section = _section(source,asset,[item])
+            solid = _terrain_solid(item)
+            section[2].update(area=area,sectionKind="landscape",page=page,tiles=tiles,
+                              titleRu=f"{area} · Рельеф {page} · {ranges}",
+                              titleEn=f"{area} · Terrain {page} · {ranges}",
+                              _colliders={"ground":[solid],"camera":[solid]})
+            yield f"{area}8{page:02d}",section
+            del section,solid,item
+    for page,items in enumerate(_pages(_models(source,greenery,lowest=True)),1):
+        require(page<800,"4GO foliage pages")
+        section = _section(source,path,items,foliage=True)
+        label = items[0][0]
+        # Actual foliage bodies are already part of the main area's channels.
+        section[2].update(area=area,sectionKind="foliage",page=page,_noVisualCollision=True,
+                          titleRu=f"{area} · Растительность {page} · {label}",
+                          titleEn=f"{area} · Foliage {page} · {label}")
+        yield f"{area}{page:03d}",section
+
+
 def _sections(source,areas):
     for area,path in areas:
-        pkg = read_package(source,path)
-        groups = _collect(source,pkg)
-        require(groups, "World without placed geometry")
-        greenery = _collect(source,pkg,foliage=True)
-        del pkg
-        yield area,_section(source,path,_models(source,groups))
-        for page,items in enumerate(_pages(_models(source,greenery,lowest=True)),1):
-            yield f"{area}{page:03d}",_section(source,path,items,foliage=True)
+        yield from _area(source,area,path)
 
 
 def cells(source,asset):
     """Whole map for .svsworld. Area IDs are stable, extra foliage cells retain absolute transforms."""
+    from donor_ue_locations import owner
     path = asset.split("#",1)[0]
     require(path.endswith(".umap") and path in source.rows, "4GO world")
     index = source.rows[path][0]
     require(asset in (path,f"{path}#{index}"), "4GO world selection")
     pattern = re.compile(r"bg/Maps/map(\d{2})_(\d{2})\.umap")
+    if path.startswith(("Placement/","bg/Maps/")):
+        path = owner(source,path) or path
     match = pattern.fullmatch(path)
     if not match:
         root = read_package(source,path)
@@ -308,6 +383,6 @@ def cells(source,asset):
     for key in sorted(source.rows):
         m = pattern.fullmatch(key)
         if m and m[1]==code:
-            areas.append((m[2],path if m[2]==chosen else key))
+            areas.append((m[2],path if m[2]==chosen else owner(source,key) or key))
     require(any(area==chosen for area,_ in areas), "4GO map section")
     return code,chosen,_sections(source,areas)

@@ -1207,15 +1207,16 @@ namespace Svs.ModManager {
                 if(row!=null && sourceRows==null){
                     string selectionPattern=selectedGame<=5 || (selectedGame>=15 && selectedGame<=17)?
                         @"^model/(?:dungeon/)?map/\d{4}/\d{3}/(model\d+|col_ground|col_camera)\.ism2(?:#\d+)?$":
-                        selectedGame==6 || selectedGame==7?@"/HIGH/Model/Map/\d{4}/\d{3}/Division/FinalizeScene\.unity$":
+                        (selectedGame==6 || selectedGame==7) && !row.NodesOnly?
+                        @"(?:/(?:HIGH|MIDDLE|LOW)/Model/Map/\d{4}/\d{3}/Division/FinalizeScene\.unity|/HIGH/Model/MapLocator/\d{8,9}/Locator/FinalizeScene\.unity|^map_(?:\d{4}_\d{3}__qual_(?:low|middle|high)|locator_\d{8,9}__qual_high)(?:__(?:patch|reg)_[a-z0-9]+)?_scenes_all\.bundle)$":
 
                         selectedGame==13?(row.UeKind=="World"?@"\.umap#\d+$":null):
                         selectedGame==12?@"^(?:001|008|009|055|056)/MODEL/MAP/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl)#\d+$":
                         selectedGame==14?@"^3D/Dungeon/\d{4}/\d{4}/(?:Model\d+|Collision)\.PSSG(?:#\d+)?$":
-                        selectedGame==18?@"/low_map_\d{4}_\d{3}_finalizescene_scenes_all\.bundle(?:#\d+)?$":
+                        selectedGame==18?@"/(?:high|low)_map_\d{4}_\d{3}_finalizescene_scenes_all\.bundle(?:#\d+)?$":
                         selectedGame==20?@"^(?:levels/\d{3}/[^/]+\.unity|data/scenes/\d{3}/[^/]+\.asset)$":
                         selectedGame==21?@"^0(?:57|58|61|62)/MODEL(?:_L)?/(?:MAP|ROOM)/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl[x]?)#\d+$":
-                        selectedGame==19?@"/map_\d{4}_\d{3}__qual_low_scenes_all\.bundle(?:#\d+)?$":null;
+                        selectedGame==19 && !row.NodesOnly?@"/map_(?:\d{4}_\d{3}|locator_scene_\d{8,9})__qual_(?:low|high)_scenes_all\.bundle(?:#\d+)?$":null;
                     locationRow=row.IsLegacyMap || selectionPattern!=null && System.Text.RegularExpressions.Regex.IsMatch(row.Name,selectionPattern,System.Text.RegularExpressions.RegexOptions.IgnoreCase);
                 }
                 B("Location").Visibility=locationRow?Visibility.Visible:Visibility.Collapsed;
