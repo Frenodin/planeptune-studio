@@ -83,6 +83,7 @@ def read(root, cli, game, archive, name, index):
     from donor_ffu import supported as is_font
     classic=game<=5 or game in (15,16,17)
     if classic:
+        from donor_ism_diagnostics import supported as is_mesh_data
         from donor_battle_parts import supported as is_effect
         from donor_auxiliary import matches as is_auxiliary
     if game==14:from donor_ps3_assets import supported as is_ps3_asset
@@ -165,10 +166,9 @@ def read(root, cli, game, archive, name, index):
     elif game in (6,7,8,9,10,11,13,18,19):
         from donor_structured import data_rows
         lines = data_rows(source, archive, name, index)
-    elif game in (1,2,3,16,17) and name.lower().split("#")[0].endswith(".ism2"):
-        from donor_model import ism_source
-        from donor_static import node_rows
-        lines = node_rows(ism_source(source, archive, name, index)[0])
+    elif classic and is_mesh_data(game,name):
+        from donor_ism_diagnostics import data_rows
+        lines=data_rows(source,archive,name,index)
     else:
         lines = indexed_data(source, archive, name, index)
     size = 0

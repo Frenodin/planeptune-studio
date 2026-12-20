@@ -41,7 +41,7 @@ IMPORT_MODULES = (
     "donor_ninja_assets", "donor_ninja_binary", "donor_ninja_physics", "donor_ninja_motion_data", "donor_ninja_shader",
     "donor_ninja_data", "donor_ninja_fx", "donor_ninja_tables", "donor_ninja_ui", "donor_ninja_aux",
     "donor_noire_data", "donor_noire_db", "donor_noire_script",
-    "console_tid", "donor_ism_materials", "donor_ism_blend", "donor_cl3_image",
+    "console_tid", "donor_ism_diagnostics", "donor_ism_materials", "donor_ism_blend", "donor_cl3_image",
     "virtual_stars_index", "virtual_stars_material", "virtual_stars_gear", "virtual_stars_data",
     "virtual_stars_layout",
     "super_rpg", "super_rpg_atlas", "super_rpg_audio", "super_rpg_data", "super_rpg_json",
