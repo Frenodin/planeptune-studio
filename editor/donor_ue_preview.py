@@ -1,13 +1,83 @@
-"""Read-only, on-demand viewer of 4 Goddesses Online UE4 PAK exports."""
+"""Read-only viewer of 4 Goddesses Online PAK and standalone UE4 exports."""
 from collections import Counter
 import json
+import os
 from pathlib import Path
+import stat
 import sys
 
 from donor_gbin import require
 from donor_structured import fields, record
-from donor_ue_core import TEXTURES, entries, kinds, leaf, select, virtual
+from donor_ue_core import TEXTURES, entries as _pak_entries, kinds, leaf, select as _pak_select, virtual
 from donor_ue_texture import Texture
+from four_go import ARCHIVE, CONTENT
+
+
+def _loose_package(source,archive,index):
+    """Resolve the catalog identity before opening a file. Never use a virtual object path as a filename."""
+    from donor_ue_data import Package
+    require(type(index) is int and index >= len(source.rows) and archive.startswith(CONTENT)
+            and archive.lower().endswith(".uasset") and not any(c in archive for c in "\0\t\r\n\\:#")
+            and all(part not in ("",".","..") for part in archive.split("/")), "4GO external archive")
+    if not hasattr(source,"_loose_data"):
+        source._loose_data = {i:(name,size) for i,name,a,size,*_ in source.index() if a==name}
+    require(index in source._loose_data,"4GO external index")
+    key,size = source._loose_data[index]
+    require(key==archive and 0 < size <= 32<<20, "4GO external identity")
+    path = source.root/key
+    require(path.resolve(strict=True)==path and path.is_relative_to(source.root/CONTENT),
+            "4GO external path")
+    with path.open("rb") as stream:
+        info = os.fstat(stream.fileno())
+        require(stat.S_ISREG(info.st_mode) and info.st_size==size, "4GO external size")
+        raw = stream.read(size+1)
+        require(len(raw)==size, "4GO external length")
+    pkg = Package(raw)
+    for obj in pkg.exports:
+        require(obj.kind and not obj.kind.startswith("#") and len(obj.kind)<=4096 and
+                not any(c in obj.kind for c in "\r\n\t"), "4GO external class")
+    return pkg
+
+
+def select(source,archive,name,index,allowed=None):
+    if archive==ARCHIVE:
+        return _pak_select(source,archive,name,index,allowed)
+    require(type(index) is int and index>=0, "4GO external index")
+    root = name==archive
+    parts = name.split("/")
+    if not root:
+        require(len(parts)==4 and parts[:2]==["ue4",str(index)] and 0<len(parts[2])<=5
+                and parts[2].isascii() and parts[2].isdigit(), "4GO external export")
+    # A --serve session keeps one immutable package for its #DATA and #LOCATE requests.
+    cached = getattr(source,"_ue_external",None)
+    if root or cached is None or cached[:2]!=(index,archive):
+        source._ue_external = None
+        cached = index,archive,_loose_package(source,archive,index)
+        source._ue_external = cached
+    pkg = cached[2]
+    if root:
+        if allowed is None:
+            return pkg,None,0
+        matches = [(i,obj) for i,obj in enumerate(pkg.exports,1) if obj.kind in allowed]
+        require(len(matches)==1, "Select a UE4 export")
+        number,obj = matches[0]
+    else:
+        number = int(parts[2])
+        require(1<=number<=len(pkg.exports), "4GO external export index")
+        obj = pkg.entry(number)
+        require(name==virtual(index,number,obj) and (allowed is None or obj.kind in allowed),
+                "4GO external object")
+    return pkg,obj,number
+
+
+def entries(source,archive,name,index):
+    if archive==ARCHIVE:
+        yield from _pak_entries(source,archive,name,index)
+        return
+    pkg,obj,_ = select(source,archive,name,index)
+    require(obj is None, "4GO catalog row")
+    for number,entry in enumerate(pkg.exports,1):
+        yield index,virtual(index,number,entry),archive,entry.size,entry.offset,0
 
 
 def image(source,archive,name,index,level=0,info=None,layer=0):
