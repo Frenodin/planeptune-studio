@@ -107,18 +107,22 @@ namespace Svs.ModManager {
                     else if(picture!=null){r.Kind=Group.Textures;r.Icon="\uEB9F";}
                     r.Role=String.Join(" · ",classes);
                 }
+                if(legacyMaps.Contains(r.Index) && legacyMaps[r.Index].Any(x=>x.archive==r.Archive)){
+                    r.Include(Group.Maps);r.IsLegacyMap=true;
+                    if(game==10 && (KeyPath(r).StartsWith("mapdata/mapgrid_") || KeyPath(r).EndsWith("_gridbase.bin"))){
+                        r.Kind=Group.Models;r.Include(Group.Tables);r.Icon="\uE707";
+                        r.Role=L("Сетка поля","Board grid");
+                    }
+                }
                 if(game==10 && KeyPath(r).EndsWith(".anm")){
                     r.Role=r.Bytes=="96"?L("Исходная поза · нет ключей","Bind pose · no keys"):
                         markerPacks.Contains(r.Archive)?L("Движение узлов · маркеры","Node motion · markers"):L("Анимация на модели","Animated model");
                     // Preserve the selected ANM instead of substituting the character's default kit.
                     continue;
                 }
-                if(legacyMaps.Contains(r.Index) && legacyMaps[r.Index].Any(x=>x.archive==r.Archive)){
-                    r.Include(Group.Maps);r.IsLegacyMap=true;
-                    if(game==9 && KeyPath(r).EndsWith(".tch")){
-                        r.Kind=Group.Models;r.Include(Group.Tables);r.Icon="\uE707";
-                        r.Role=L("Коллизии карты · TCH","Map collision · TCH");
-                    }
+                if(r.IsLegacyMap && game==9 && KeyPath(r).EndsWith(".tch")){
+                    r.Kind=Group.Models;r.Include(Group.Tables);r.Icon="\uE707";
+                    r.Role=L("Коллизии карты · TCH","Map collision · TCH");
                 }
                 if(movements.Contains(r.Index) && movements[r.Index].Any(x=>x.archive==r.Archive)){
                     r.HasCurves=true;

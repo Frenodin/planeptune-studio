@@ -94,6 +94,9 @@ def read(root, cli, game, archive, name, index):
           game==11 and name.lower().split("#")[0].endswith(".anm")):
         from donor_legacy_model import data_rows
         lines=data_rows(source,archive,name,index)
+    elif game==11 and name.startswith("Model/Map/") and name.partition("#")[0].endswith(".mdl"):
+        from donor_legacy_world import data_rows
+        lines=data_rows(source,archive,name,index)
     elif game == 11 and name.lower().split("#")[0].endswith(".mdl"):
         from noire_mdl import node_rows
         lines = node_rows(source, archive, name)

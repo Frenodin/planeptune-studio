@@ -179,7 +179,7 @@ def _markers(t):
     return v,bindings,images,(joints,weights)
 
 
-def scene(source,archive,name,index,render):
+def scene(source,archive,name,index,render,*,world=False):
     from donor_model import pack
     raw,t,model,model_id,animation=load(source,archive,name,index)
     if "Material" not in t:
@@ -218,6 +218,7 @@ def scene(source,archive,name,index,render):
             parts[slot]=part["parts"]["main"]+start
             binds[slot]=key
             start+=len(part["vertices"])
+        if world:return objects,images
         v={k:np.concatenate([obj[1][k]for obj in objects]) for k in ("vertices","normals","uv")}
         v["parts"]=parts
         result=pack([(model,v,binds)],images)
