@@ -72,7 +72,7 @@ def events(raw):
 
 
 def itom(raw):
-    """MotionPortrait control points. Following meshes and weights are separate."""
+    """MotionPortrait control points and optional surface directories."""
     require(len(raw) >= 128 and len(raw)%4 == 0 and raw[:4] in (b"ITOM", b"MOTI"), "ITOM")
     order = ">" if raw[:4] == b"MOTI" else "<"
     header = struct.unpack_from(order+"32I", raw)
@@ -95,3 +95,6 @@ def itom(raw):
             key = f"{group}.{i}"
             yield dict(key=key, kind="ITOM", offset=at, text=f"X  {x:.7g}   Y  {y:.7g}",
                        fields=f"ITOM {version}   ·   #{group}   ·   {i+1}/{n}\nX   {x}\nY   {y}")
+    if len(raw) > start + groups*260 + 4:
+        from donor_motion_portrait import data_rows
+        yield from data_rows(raw)

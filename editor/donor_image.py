@@ -6,6 +6,7 @@ import struct
 import sys
 from pathlib import Path
 from donor_ffu import supported as is_font
+from donor_motion_portrait import supported as is_portrait
 
 
 def source_for(root, cli, game):
@@ -23,6 +24,9 @@ def preview(root, cli, game, archive, name, index):
 def indexed_image(source, game, archive, name, index, level, info, layer=0):
     if source.game!=game or not 0<=level<16 or not 0<=layer<4096:
         raise ValueError("Image identity")
+    if is_portrait(game,name):
+        from donor_motion_portrait import image
+        return image(source,archive,name,index,level,info,layer)
     if is_font(game,name):
         from donor_ffu import image
         return image(source,archive,name,index,level,info,layer)
@@ -87,7 +91,7 @@ def thumbnail(img,pixels):
 
 
 def render(source, game, archive, name, index, pixels):
-    if game>5 or is_font(game,name):
+    if game>5 or is_font(game,name) or is_portrait(game,name):
         return thumbnail(indexed_image(source,game,archive,name,index,0,{}),pixels)
     entry = source.choose(name, archive)
     if source.game != game or entry.index != index or entry.size > (96 if game==3 else 64)*1024*1024:
@@ -151,7 +155,7 @@ def level_image(source,game,archive,name,index,level,layer=0):
     if (game<=5 or game in (15,16,17)) and "@image/" in name:
         from donor_cl3_image import indexed
         img=indexed(source,archive,name,index,level,meta,layer)
-    elif game>5 or is_font(game,name):
+    elif game>5 or is_font(game,name) or is_portrait(game,name):
         img=indexed_image(source,game,archive,name,index,level,meta,layer)
     elif game==4 and ".cl3#" in name and not layer:
         from donor_ism_materials import inner_image

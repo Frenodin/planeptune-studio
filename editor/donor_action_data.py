@@ -276,6 +276,9 @@ def action_rows(raw, base, name, source):
         yield from data_rows(raw,base,name,source)
     elif kind == "11":
         yield from _directory_rows(raw,base,group,source)
+    elif kind=="9" and re.fullmatch(r"adv/[^/]+/[^/]+\.cat",group):
+        from donor_motion_portrait import cat_rows
+        yield from cat_rows(raw,base,name)
     elif kind=="9" and group.startswith("sfx/"):
         from donor_cat_model import data_rows as effect
         yield from effect(raw,base,name,source)

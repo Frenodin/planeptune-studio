@@ -374,6 +374,16 @@ namespace Svs.ModManager {
                     Kind=Group.Textures;Picture=true;Include(Group.Tables);Include(Group.Animations);
                     Icon="\uEB9F";Role=L("Атлас и кадры CO3","CO3 atlas and frames");
                 }
+                bool adv=(game==7 || game==8) && path.StartsWith("adv/") &&
+                    System.Text.RegularExpressions.Regex.IsMatch(path,@"^adv/[^/]+/[^/]+\.cat/9$");
+                if(ext==".mpb" && (game<=4 || game==10 || game==13 || game==15 || game==16) ||
+                   game==20 && ext==".itom" || adv && Name.EndsWith("#0")){
+                    Kind=Group.Textures;Picture=true;Include(Group.Tables);Include(Group.Characters);
+                    Icon="\uEB9F";Role=L("Портрет · слои","Layered portrait");
+                }else if(game==7 && adv && !Name.EndsWith("#1")){
+                    Kind=Group.Animations;HasCurves=true;Include(Group.Tables);Include(Group.Characters);
+                    Icon="\uE768";Role=L("Движение портрета","Portrait motion");
+                }
                 if(ext==".ffu" && (game<5 || game==11 || game>=13 && game<=16 || game==20)){
                     Kind=Group.Textures;Picture=true;Include(Group.Tables);
                     Icon="\uE8D2";Role=L("Шрифт · FFU","Font · FFU");

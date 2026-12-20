@@ -83,7 +83,8 @@ namespace Svs.ModManager {
             if(game==6 || game==7)return row.Archive=="Unity" || row.Archive.EndsWith("/main.json",StringComparison.OrdinalIgnoreCase) ||
                 path=="data.unity3d" || path=="resources/unity default resources" || path=="resources/unity_builtin_extra" ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas|fbx|tif|bmp|mat|shader|shadergraph|compute)$");
-            if(game==8 || game==9)return CanLocateMedia(game,row) || path.EndsWith(".xai") || row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
+            if(game==8 || game==9)return CanLocateMedia(game,row) ||
+                path.StartsWith("adv/") && System.Text.RegularExpressions.Regex.IsMatch(path,@"^adv/[^/]+/[^/]+\.cat/9$") || path.EndsWith(".xai") || row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"(?:\.cat/(?:2|3|5|6|11)|^(?:lipsync/lipsync_mp(?:en)?|adv/lipsync_mp(?:_l)?)\.cat/9)$") ||
                 path.StartsWith("sfx/") && path.EndsWith(".cat/9") || path=="bootstrap/bootstrap.cat/9" ||
                 (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||

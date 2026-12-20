@@ -33,6 +33,8 @@ def motion_files(source):
     for i,(arc,key,size,offset) in _records(source).items():
         if source.game in (8,9) and (lip(key) or material(key)):
             if size>=40:hits.add((arc,i))
+        elif source.game==8 and re.fullmatch(r"adv/[^/]+/[^/]+\.cat/9#(?:[2-9]|\d{2,})",key):
+            if size>=128:hits.add((arc,i))
         elif size>=16 and (_candidate(source.game,key) or source.game in (8,9) and
                            key.startswith("sfx/") and ".cat/9#" in key and size<=8<<20):
             groups.setdefault(arc,[]).append((i,size,offset))
@@ -315,6 +317,9 @@ def describe(source,archive,name,index,member=None):
     if source.game in (8,9):
         import donor_cat_channels as cat
         if cat.lip(name) or cat.material(name):return cat.describe(source,archive,name,index,member)
+        if source.game==8 and re.fullmatch(r"adv/[^/]+/[^/]+\.cat/9#(?:[2-9]|\d{2,})",name):
+            from donor_sample_channels import describe as samples
+            return samples(cat._bytes(source,archive,name,index),"amb",member)
         if name.startswith("sfx/") and ".cat/9#" in name:
             from donor_cat_effects import describe as effect
             return effect(source,archive,name,index,member)
