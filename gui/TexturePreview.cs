@@ -22,6 +22,7 @@ namespace Svs.ModManager {
                 case "missing":label=en?"Missing texture reference":"Не найдена текстура по ссылке";break;
                 case "limit":label=en?"Preview size limit":"Превышен размер для просмотра";break;
                 case "read":label=en?"Cannot read texture":"Не удалось прочитать текстуру";break;
+                case "unassigned":label=en?"No material assigned in source":"В исходнике материал не назначен";break;
                 case "unresolved":label=en?"No texture matched":"Текстура не подобрана";break;
                 default:return message;
             }

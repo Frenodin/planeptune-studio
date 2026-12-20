@@ -61,6 +61,23 @@ def demo():
 
 
 class UnityPrefabCatalogTests(unittest.TestCase):
+    def test_unassigned_slot_reports_its_source_state(self):
+        import donor_unity_prefab as prefab
+        draw = NS(node=NS(path="a/b", active=False), renderer=NS(m_Enabled=True), obj=NS(type=NS(name="MeshRenderer")))
+        parts = {0:np.array([[0,1,2]])}
+        view = dict(vertices=np.eye(3), uv=np.zeros((3,2)), parts=parts)
+        slots = {0:Surface("frame [0]",None,{},"",None,None,"")}
+        root = NS(peek_name=lambda:"item")
+        with patch.object(prefab,"_scene",return_value=(NS(),root,[],[draw])), \
+             patch.object(prefab,"geometry",return_value=(view,slots,None)):
+            for active,expected in [(False,"unityInactiveSlot"),(True,"unityEmpty")]:
+                draw.node.active = active
+                result = prefab.model(None,None,None,None)
+                self.assertEqual(result["textureIssues"][0]["reason"],"unassigned")
+                self.assertEqual(result["materialNotes"],[expected])
+                self.assertEqual(result["meshes"][0]["parts"][0]["materialNote"],expected)
+                self.assertEqual(result["missingDiffuse"],1)
+
     def test_directory_uses_only_valid_ranges(self):
         cab = "CAB-"+"a"*32
         with TemporaryDirectory() as tmp:

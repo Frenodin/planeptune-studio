@@ -49,6 +49,7 @@ class Mesh:
     pose: object = None
     joints: object = None
     weights: object = None
+    colours: object = None
 
 
 def _view(xyz,normals,uv,parts):
@@ -127,14 +128,17 @@ def _static_lod(r, slots, lods):
     uv = raw[:,tangent:tangent+unit].copy().view("<f4" if fp else "<f2").astype("<f4")
     strip,width,amount = r.read("HII")
     require(strip == 1 and (width,amount) in ((0,0),(4,n)), "Static mesh colour")
+    colours = None
     if amount:
         require(r.read("II") == (4,n), "Static mesh colour size")
-        r.take(4*n)
+        # UE serializes FColor in BGRA order on this target. Keep the original
+        # values for mesh effects whose material uses vertex red and alpha.
+        colours = r.array("u1",4*n).reshape(n,4)
     wide,element,length = r.read("3I")
     size = 4 if wide else 2
     require(wide <= 1 and element == 1 and 0 < length <= 9000000*size and not length%(3*size), "Static mesh indices")
     indices = r.array("<u4" if wide else "<u2",length//size)
-    return Mesh(_view(xyz,normals,uv,_parts(sections,indices,n)),slots,lods,channels)
+    return Mesh(_view(xyz,normals,uv,_parts(sections,indices,n)),slots,lods,channels,colours=colours)
 
 
 def reference_pose(r):

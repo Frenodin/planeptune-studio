@@ -44,6 +44,7 @@ namespace Svs.ModManager
             public string[] missingParts {get;set;}
             public bool inactivePreview {get;set;}
             public bool particleMeshes {get;set;}
+            public string[] materialNotes {get;set;}
             public int missingDiffuse { get; set; }
             public int skippedTriangles { get; set; }
             public TextureIssue[] textureIssues {get;set;}
@@ -78,6 +79,7 @@ namespace Svs.ModManager
             public string indices { get; set; }
             public string texture { get; set; }
             public string material { get; set; }
+            public string materialNote { get; set; }
         }
 
         private readonly Window window;
@@ -339,11 +341,19 @@ namespace Svs.ModManager
                 if(preview.Scene.missingDiffuse>0)
                     status.Text+=(EditorText.English?" · Neutral materials without textures: ":" · Материалы без текстур показаны серым · ")+preview.Scene.missingDiffuse;
                 status.ToolTip = record.kind=="resource"?record.Name:asset=="@world.glb"?game:asset;
+                if(preview.Scene.materialNotes!=null){
+                    var notes=preview.Scene.materialNotes.Select(SurfaceNote).Where(x=>x!=null).Distinct().ToArray();
+                    if(notes.Length>0){
+                        status.ToolTip=status.ToolTip+"\n"+String.Join("\n",notes);
+                        if(preview.Scene.missingDiffuse==0)
+                            status.Text+=EditorText.English?" · Material details":" · Пояснения к материалам";
+                    }
+                }
                 if(preview.Scene.textureIssues!=null && preview.Scene.textureIssues.Length>0){
                     string[] lines=preview.Scene.textureIssues.Select(i=>TexturePreview.Describe(
                         i.reason+" · "+i.slot+" → "+i.name,EditorText.English)).ToArray();
                     status.ToolTip=status.ToolTip+"\n"+String.Join("\n",lines.Take(12));
-                    status.Text+=" · "+lines[0];
+                    if(preview.Scene.textureIssues[0].reason!="unassigned")status.Text+=" · "+lines[0];
                 }
                 if(preview.Scene.animation!=null && preview.Scene.animation.imported!=null)
                     status.Text=record.Name;

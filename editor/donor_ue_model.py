@@ -5,7 +5,8 @@ import numpy as np
 
 from donor_gbin import require
 from donor_ue_core import MESHES, MATERIALS, read_package, reference, select
-from donor_ue_material import Surface, diffuse, surface
+from donor_ue_bake import compatible, preview_view
+from donor_ue_material import Surface, diffuse, material_key, surface
 from donor_ue_mesh import decode
 
 
@@ -28,8 +29,12 @@ def material_slots(source, mesh, overrides=()):
     slots = {}
     for i in mesh.view["parts"]:
         value = overrides[i] if i<len(overrides) and overrides[i] not in ("None",None) else mesh.materials[i]
-        slots[i] = value if isinstance(value,Surface) else surface(source,reference(source,value))
-    return slots
+        if value in ("None",None):
+            from donor_ue_colour import engine_default
+            slots[i] = engine_default(source) or surface(source,None)
+        else:
+            slots[i] = value if isinstance(value,Surface) else surface(source,reference(source,value))
+    return compatible(mesh,slots)
 
 
 def slot_rows(mesh, materials):
@@ -44,12 +49,13 @@ def render(source, models, *, limit=1024, include_rig=False):
     for name,mesh,materials,_ in models:
         refs = {}
         for i,material in materials.items():
-            key = material.primary or ("rgba:"+repr(material.colour) if material.colour else material.label)
+            key = material_key(material)
             if key not in images:
                 images[key] = diffuse(source,material,limit)
             refs[i] = key
-        objects.append((name,mesh.view,refs))
+        objects.append((name,preview_view(mesh,materials),refs))
     result = pack(objects,images)
+    notes = {}
     for payload,(name,mesh,materials,instances) in zip(result["meshes"],models):
         payload["node"] = name
         if instances is not None:
@@ -62,6 +68,11 @@ def render(source, models, *, limit=1024, include_rig=False):
         for i,part in zip(mesh.view["parts"],payload["parts"]):
             material = materials[i]
             part.update(sourcePart=material.label,sourceMaps=list(material.maps),outline=material.outline)
+            if material.note:
+                part["materialNote"] = material.note
+                notes[material.note] = None
+    if notes:
+        result["materialNotes"] = list(notes)
     return result
 
 

@@ -18,6 +18,9 @@ class Surface:
     outline: bool
     colour: tuple = ()
     baked: bytes = field(default=b"",repr=False,compare=False)
+    recipe: str = ""
+    params: tuple = ()
+    note: str = ""
 
 
 def _role(parameter, path):
@@ -103,6 +106,7 @@ def _layer(source,path):
 def surface(source, path):
     if not path:
         return Surface("None","",(),False)
+    selected = path
     refs,colours,direct = {},{},set()
     seen = set()
     label = None
@@ -150,7 +154,17 @@ def surface(source, path):
     colour = next((v for k,v in colours.items() if k in direct or k.lower() in (
         "color","colour","bodycolor","basecolor","base color","colorbase","colobase","lightcolor",
         "diffuse","tint","emissivecolor")),())
-    return Surface(label,primary,tuple(maps),"outline" in label.lower(),colour)
+    result = Surface(label,primary,tuple(maps),"outline" in label.lower(),colour)
+    if not primary and not colour and len(seen)==1:
+        from donor_ue_colour import complete
+        return complete(source,selected,result)
+    return result
+
+
+def material_key(material):
+    if material.recipe:
+        return "ue4/"+material.recipe+"/"+material.label
+    return material.primary or ("rgba:"+repr(material.colour) if material.colour else material.label)
 
 
 def diffuse(source, material, limit=1024):
@@ -161,12 +175,15 @@ def diffuse(source, material, limit=1024):
         source._ue_diffuse = OrderedDict()
         source._ue_diffuse_size = 0
     cache = source._ue_diffuse
-    key = (material.primary,material.colour if not material.primary else (),limit)
+    key = (material.primary,material.colour if not material.primary else (),limit,material.recipe,material.params)
     if key in cache:
         cache.move_to_end(key)
         return cache[key]
     from classic_world import png
-    if material.primary:
+    if material.recipe:
+        from donor_ue_bake import preview
+        result = png(preview(source,material,limit),limit=limit)
+    elif material.primary:
         pkg = read_package(source,material.primary)
         textures = [obj for obj in pkg.exports if obj.kind in TEXTURES]
         require(len(textures)==1, "Diffuse texture export")

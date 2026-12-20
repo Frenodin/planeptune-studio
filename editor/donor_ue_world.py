@@ -254,14 +254,15 @@ def models(source,pkg,extra=None):
 
 def _section(source,path,items,*,foliage=False):
     from classic_world import cell
-    from donor_ue_material import diffuse
+    from donor_ue_bake import preview_view
+    from donor_ue_material import diffuse, material_key
     objects,images,meta = cell(source,path)
     meta["foliage"] = foliage
     meta["lods"] = []
     for name,mesh,materials,matrices in items:
         refs = {}
         for slot,mat in materials.items():
-            key = mat.primary or ("rgba:"+repr(mat.colour) if mat.colour else mat.label)
+            key = material_key(mat)
             if key not in images:
                 images[key] = diffuse(source,mat,512)
                 if images[key] is None:
@@ -269,7 +270,9 @@ def _section(source,path,items,*,foliage=False):
             refs[slot] = key
         level = mesh.lods-1 if foliage else 0
         meta["lods"].append(level)
-        view = mesh.view if matrices is None else dict(mesh.view,instances=matrices)
+        view = preview_view(mesh,materials)
+        if matrices is not None:
+            view = dict(view,instances=matrices)
         objects.append((name,view,refs))
     require(sum(len(obj["vertices"]) for _,obj,_ in objects)<=2000000,"4GO section vertices")
     return objects,images,meta

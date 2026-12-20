@@ -33,7 +33,7 @@ IMPORT_MODULES = (
     "unity_world_sources", "unity_world_geometry", "unity_world_layers", "unity_world_locator",
     "donor_unity_fields", "donor_unity_address", "donor_unity_metadata",
     "donor_unity_shader", "donor_unity_startup", "donor_unity_resources", "donor_unity_preview", "donor_unity_skin", "donor_unity_motion_names",
-    "donor_ue_core", "donor_ue_material", "donor_ue_mesh", "donor_ue_model",
+    "donor_ue_bake", "donor_ue_colour", "donor_ue_core", "donor_ue_material", "donor_ue_mesh", "donor_ue_model",
     "donor_ue_registry", "donor_ue_search", "donor_ue_resources", "donor_ue_shader",
     "donor_icu_names", "donor_icu_resources", "donor_icu_tables", "donor_icu_trie",
     "donor_ue_preview", "donor_ue_texture", "donor_ue_world", "donor_slate",

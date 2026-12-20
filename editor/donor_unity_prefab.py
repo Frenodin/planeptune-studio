@@ -46,12 +46,24 @@ def model(source,archive,name,index,*,include_rig=False,variant=None):
         objects.append((draw.node.path,view,refs))
         details.append((draw.node.path,materials,rig))
     result = pack(objects,images)
-    for payload,(path,materials,rig) in zip(result["meshes"],details):
+    notes = {}
+    unassigned = set()
+    for payload,(path,materials,rig),draw in zip(result["meshes"],details,draws):
         payload["node"] = path
         if rig:
             payload["sourceRig"] = rig
         for part,slot in zip(payload["parts"],materials.values()):
             part.update(sourcePart=slot.name,sourceMaps=slot.links(catalog,render=True))
+            if slot.material is None:
+                note = "unityEmpty" if draw.node.active and draw.renderer.m_Enabled else "unityInactiveSlot"
+                part["materialNote"] = note
+                notes[note] = None
+                unassigned.add(slot.name[:512])
+    if notes:
+        result["materialNotes"] = list(notes)
+        for issue in result["textureIssues"]:
+            if issue["name"] in unassigned and issue["reason"] == "unresolved":
+                issue["reason"] = "unassigned"
     result.update(prefabName=root.peek_name(),nodeCount=len(nodes))
     if any(not draw.node.active or not draw.renderer.m_Enabled for draw in draws):
         result["inactivePreview"] = True

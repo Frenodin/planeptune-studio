@@ -14,6 +14,25 @@ namespace Svs.ModManager {
             public Rect3D Bounds=Rect3D.Empty;
         }
 
+        private static string SurfaceNote(string key){
+            bool en=EditorText.English;
+            switch(key){
+                case "ueGrid":return en?"UE4 grid at close range. Its brightness stays fixed as you zoom.":"Сетка UE4 вблизи. Яркость сохраняется при изменении масштаба.";
+                case "ueDefault":return en?"Unassigned slot. The default grid comes from BaseEngine.ini.":"Свободный слот. Показана сетка по умолчанию из BaseEngine.ini.";
+                case "ueMask":return en?"Colour from the mask and material settings.":"Цвет рассчитан по маске и параметрам материала.";
+                case "ueGradient":return en?"The vertical UV coordinate controls the gradient.":"Градиент задан вертикальной координатой UV.";
+                case "ueConstant":return en?"The material stores a solid colour.":"Цвет задан числом в материале.";
+                case "ueEmission":return en?"Emission colour without scene lighting or opacity masking.":"Цвет свечения без освещения сцены и маски прозрачности.";
+                case "ueParticle":return en?"Static mesh. Particles control colour and opacity during playback.":"Показана неподвижная модель. Во время эффекта её цвет и прозрачность задают частицы.";
+                case "ueVertex":return en?"Vertex colours and opacity without animation or view angle fading.":"Цвета и прозрачность вершин без анимации и затухания при повороте камеры.";
+                case "ueFacing":return en?"This preview uses the colour from a fixed viewing angle.":"Цвет рассчитан для одного ракурса и сохраняется при повороте.";
+                case "ueHidden":return en?"The source material makes this surface fully transparent.":"Исходный материал полностью скрывает эту поверхность.";
+                case "unityInactiveSlot":return en?"This part is disabled in the prefab and has no assigned material. Grey shows its shape.":"В префабе эта часть отключена, материал не назначен. Серым показана её форма.";
+                case "unityEmpty":return en?"This part has no assigned material in the prefab. Grey shows its shape.":"В префабе для этой части не назначен материал. Серым показана её форма.";
+                default:return null;
+            }
+        }
+
         private Action<GeometryModel3D> inspectSource;
         private void PickSourceMaterial(Point point){
             if(inspectSource==null)return;
@@ -48,6 +67,7 @@ namespace Svs.ModManager {
                     blends.Add(part.blendParent,maps.Count);
                 }
                 var slot=SourcePartName(part.sourcePart??part.texture);
+                if(part.materialNote=="unityInactiveSlot" || part.materialNote=="unityEmpty")continue;
                 var group=part.sourceMaps;
                 if(group==null || group.Length==0){
                     string image;
@@ -71,6 +91,8 @@ namespace Svs.ModManager {
                     // The animation sampler replaces the geometry but preserves
                     // the source draw order, including multiple materials.
                     int i=animated==null ? -1 : animated.Children.IndexOf(piece);
+                    if(i<0)i=Array.FindIndex(full.Children.Cast<GeometryModel3D>().ToArray(),
+                        p=>Object.ReferenceEquals(p.Geometry,piece.Geometry));
                     if(i<0 || i>=full.Children.Count ||
                         !targets.TryGetValue((GeometryModel3D)full.Children[i],out selected))return;
                 }
@@ -174,7 +196,7 @@ namespace Svs.ModManager {
             var list=UI<StackPanel>("SourceRows");
             var warning=UI<TextBlock>("SourceMissing");
             var issues=(scene.missingParts??new string[0]).Concat((scene.textureIssues??new TextureIssue[0])
-                .Select(x=>x.slot+" → "+x.name)).Distinct().ToArray();
+                .Where(x=>x.reason!="unassigned").Select(x=>x.slot+" → "+x.name)).Distinct().ToArray();
             warning.Visibility=issues.Length==0?Visibility.Collapsed:Visibility.Visible;
             warning.Text=(en?"Missing parts or textures":"Недостающие части или текстуры")+"\n"+String.Join("\n",issues);
             if(parts.All(p=>p.portraitLayer>0)){
@@ -186,6 +208,17 @@ namespace Svs.ModManager {
             UI<TextBlock>("SourceHeading").Text=en?"Model parts":"Части модели";
             var reset=UI<Button>("SourceReset");
             reset.Content=en?"Show full set":"Показать весь комплект";
+            var hidden=new HashSet<GeometryModel3D>();
+            for(int i=0;i<parts.Length;i++)
+                if(parts[i].materialNote=="ueHidden")hidden.Add((GeometryModel3D)full.Children[i]);
+            CheckBox reveal=null;
+            if(hidden.Count>0){
+                string title=en?"Show hidden geometry in blue":"Показать скрытую геометрию синим";
+                reveal=new CheckBox{Content=new TextBlock{Text=title,TextWrapping=TextWrapping.Wrap},
+                    Margin=new Thickness(0,8,0,0),IsChecked=hidden.Count==parts.Length};
+                AutomationProperties.SetAutomationId(reveal,"PreviewHiddenSurface");
+                AutomationProperties.SetName(reveal,title);
+            }
             var groups=new List<SourceGroup>();
             Action update=()=>{
                 var visible=groups.Where(g=>g.Check.IsChecked==true).ToArray();
@@ -200,11 +233,19 @@ namespace Svs.ModManager {
                     bounds.Union(g.Bounds);
                 }
                 bool all=visible.Length==groups.Count;
-                if(!all){
+                bool showHidden=reveal!=null && reveal.IsChecked==true;
+                if(!all || showHidden){
                     var keep=new HashSet<GeometryModel3D>(visible.SelectMany(g=>g.Pieces));
-                    foreach(GeometryModel3D piece in full.Children)if(keep.Contains(piece))partial.Children.Add(piece);
+                    foreach(GeometryModel3D piece in full.Children)if(keep.Contains(piece)){
+                        if(showHidden && hidden.Contains(piece)){
+                            // A diagnostic draw, detached from the source model, cache and export.
+                            var material=new DiffuseMaterial(System.Windows.Media.Brushes.CornflowerBlue);
+                            partial.Children.Add(new GeometryModel3D(piece.Geometry,material){
+                                BackMaterial=material,Transform=piece.Transform});
+                        }else partial.Children.Add(piece);
+                    }
                 }
-                model.Content=all?full:partial;
+                model.Content=all && !showHidden?full:partial;
                 viewBounds=all || bounds.IsEmpty?full.Bounds:bounds;
                 floor.Content=Platform(viewBounds);
                 reset.IsEnabled=!all;
@@ -216,6 +257,8 @@ namespace Svs.ModManager {
                 var partKey=parts[group.First().index].sourcePart;
                 var check=new CheckBox{Content=new TextBlock{Text=group.Key,TextWrapping=TextWrapping.Wrap},
                     VerticalAlignment=VerticalAlignment.Center,IsChecked=partKey!="noire_backdrop" && partKey!="noire_surface",ToolTip=group.Key};
+                var hints=group.Select(x=>SurfaceNote(parts[x.index].materialNote)).Where(x=>x!=null).Distinct().ToArray();
+                if(hints.Length>0)check.ToolTip=group.Key+"\n"+String.Join("\n",hints);
                 var current=new SourceGroup{Check=check,Pieces=group.Select(x=>(GeometryModel3D)full.Children[x.index]).ToArray()};
                 groups.Add(current);
                 var solo=new Button{Content=en?"Solo":"Отдельно",Padding=new Thickness(6,3,6,3),FontSize=12,Margin=new Thickness(4,0,0,0)};
@@ -241,6 +284,20 @@ namespace Svs.ModManager {
             if(groups.Count==1){
                 list.Children.Clear();
                 list.Children.Add(new TextBlock{Text=(en?"Single mesh · ":"Единая модель · ")+groups[0].Check.ToolTip,TextWrapping=TextWrapping.Wrap});
+            }
+            if(groups.Count>1 && scene.materialNotes!=null){
+                foreach(string key in scene.materialNotes.Distinct()){
+                    var note=SurfaceNote(key);
+                    if(note==null)continue;
+                    var names=parts.Where(p=>p.materialNote==key).Select(p=>p.sourcePart).Distinct().Take(2).ToArray();
+                    if(names.Length==1)note=names[0]+"\n"+note;
+                    list.Children.Add(new TextBlock{Text=note,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,7,0,0)});
+                }
+            }
+            if(reveal!=null){
+                reveal.Click+=delegate{update();};
+                list.Children.Add(reveal);
+                if(reveal.IsChecked==true)update();
             }
             panel.Visibility=Visibility.Visible;
         }
