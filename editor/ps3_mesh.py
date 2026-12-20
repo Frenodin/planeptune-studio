@@ -12,7 +12,7 @@ TRANSFORM BOUNDINGBOX INVERSEBINDMATRIX KEYS ANIMATIONCHANNELDATABLOCK TEXTUREIM
 SHADERPROGRAMCODEBLOCK CONSTANTCHANNEL RENDERINTERFACEBOUND""".split())
 
 
-def tree(b):
+def tree(b,*,locations=None):
     check(b[:4]==b"PSSG" and be(b,4)+8==len(b),"PSSG")
     q=8
     def number():
@@ -51,12 +51,14 @@ def tree(b):
         until=pos+width
         check(until<=stop<=end,"PSSG bounds")
         values={}
+        value_at=None
         while pos<until:
             check(pos+8<=until,"attribute")
             k,n=struct.unpack_from(">II",b,pos)
             pos+=8
             check(pos+n<=until and n<=65536,"attribute size")
             raw=b[pos:pos+n]
+            if locations is not None and attrs[k]=="value":value_at=pos
             if n==4:value=int.from_bytes(raw,"big")
             elif n>4 and be(raw,0)==n-4:value=raw[4:].decode("ascii","replace")
             else:value=raw
@@ -70,6 +72,9 @@ def tree(b):
                 item,pos=read(pos,stop,depth+1)
                 children.append(item)
         node=(tag,values,data,children)
+        if locations is not None:
+            if tag=="ANIMATIONCHANNELDATABLOCK":locations[id(node)]=pos+12
+            elif tag=="CONSTANTCHANNEL" and value_at is not None:locations[id(node)]=value_at
         results[tag].append(node)
         return node,stop
     root,end=read(q,len(b),0)

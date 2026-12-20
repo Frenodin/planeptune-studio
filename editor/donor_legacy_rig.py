@@ -188,6 +188,12 @@ def _ninja(source,arc,name,clip,title):
             pool.sort(key=lambda q:not q.name.lower().endswith(title[-2:]+".tmd2"))
         target=_pick(pool,clip.ids,exact=True)
         if target:return [Part(target)]
+        # A weapon take can include the parent's unkeyed hand chain. Accept
+        # only an exact weapon suffix and never discard a keyed parent.
+        for q in pool:
+            start=clip.count-len(q.ids)
+            if (start>0 and q.ids==clip.ids[start:] and
+                not clip.tracks[:start,:,1].any()):return [Part(q)]
     # Weapon and prop clips can point outside the player's own model set.
     # Require the full ordered joint sequence when no local reference matches.
     if not hasattr(source,"_legacy_motion_targets"):

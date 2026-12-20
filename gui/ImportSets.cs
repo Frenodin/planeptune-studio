@@ -114,8 +114,10 @@ namespace Svs.ModManager {
                 }
                 if(movements.Contains(r.Index) && movements[r.Index].Any(x=>x.archive==r.Archive)){
                     r.HasCurves=true;
-                    r.Kind=Group.Animations;r.Icon="\uE768";
-                    r.Role=L("Дорожки движения","Motion tracks");
+                    if(game!=13){
+                        r.Kind=Group.Animations;r.Icon="\uE768";
+                        r.Role=L("Дорожки движения","Motion tracks");
+                    }
                     r.Include(Group.Animations);
                 }
                 if(models.Contains(r.Index) && models[r.Index].Any(x=>x.archive==r.Archive)){

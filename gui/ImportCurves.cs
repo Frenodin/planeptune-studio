@@ -23,7 +23,7 @@ namespace Svs.ModManager {
         bool CanReadCurves(Row row){
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
-            if(game>=8 && game<=10)return row.HasCurves;
+            if(game>=8 && game<=10 || game==14)return row.HasCurves;
             if(game==11)return KeyPath(row).EndsWith(".anm") && row.Bytes!="96";
             if(game==12 || game==21)return KeyPath(row).EndsWith(".mpk");
             if(game==13)return row.UeKind=="AnimSequence" || row.UeKind=="AnimMontage" || row.UeKind=="Skeleton";

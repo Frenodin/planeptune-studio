@@ -151,10 +151,10 @@ def _constants(model):
                 break
 
 
-def scene(source,archive,name,index,render):
+def scene(source,archive,name,index,render,*,asset=None):
     from donor_legacy_image import pssg
     from donor_model import pack
-    arc,key,model=_asset(source,archive,name)
+    arc,key,model=asset if asset is not None else _asset(source,archive,name)
     shaders={n[1]["id"]:[v[1]["texture"].removeprefix("#") for v in n[3] if "texture"in v[1]]
              for n in model["SHADERINSTANCE"]}
     blocks={n[1]["id"]:n for n in model["DATABLOCK"]}

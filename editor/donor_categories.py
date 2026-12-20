@@ -106,6 +106,9 @@ def metadata(source):
             if (index,kind) not in seen:
                 hints.append(dict(kind="ueExport",id=index,title=kind))
                 seen.add((index,kind))
+    if source.game==14:
+        from donor_pssg_channels import motion_files
+        hints.extend(dict(kind="legacyMotion",archive=a,id=i) for a,i in sorted(motion_files(source)))
     if source.game==19:
         from unlimited_switch import data_files
         hints.extend(data_files(source))
