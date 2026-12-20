@@ -97,6 +97,13 @@ def metadata(source):
         hints.extend(node_files(source))
     if source.game in (1,2,3,16,17):
         hints.extend(ism_node_files(source))
+    if source.game==13:
+        from donor_ue_core import kinds
+        seen=set()
+        for index,kind,_,_ in kinds(source):
+            if (index,kind) not in seen:
+                hints.append(dict(kind="ueExport",id=index,title=kind))
+                seen.add((index,kind))
     if source.game==19:
         from unlimited_switch import data_files
         hints.extend(data_files(source))

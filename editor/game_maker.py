@@ -150,6 +150,12 @@ class GameMaker:
             yield (i, name.removeprefix(PREFIX), p.name if p else "Unity", self.sizes[p.name] if p else "—",len(keys),0)
         for i,(p,dlc,title) in enumerate(self.extra,len(self.names)):
             yield (i,title,p.relative_to(self.root).as_posix(),p.stat().st_size,0,int(dlc))
+        # Keep all Addressables and DLC ordinals stable. The startup bundle
+        # also contains textures and sprites absent from catalog.json.
+        main = self.data/"data.unity3d"
+        if main.is_file():
+            path = self.path(main)
+            yield (len(self.names)+len(self.extra),path.name,path.name,path.stat().st_size,0,0)
 
     def summary(self):
         return dict(app=self.app,version=self.version,catalogSha256=self.digest,locations=self.locations,

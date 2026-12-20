@@ -13,6 +13,10 @@ def slots(view):
 def read(root, cli, game, archive, name, index):
     from donor_model import ism_layout
     from rebirth_build import open_donor
+    if game==13 or (game in (6,7,18,19) and name.startswith("unity/")):
+        if game==13:from donor_ue_preview import slots as indexed_slots
+        else:from donor_unity_preview import slots as indexed_slots
+        return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)
     if game in (8,9,10,11,14):
         from donor_legacy_model import slots as indexed_slots
         return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)

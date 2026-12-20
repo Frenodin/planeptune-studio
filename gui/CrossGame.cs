@@ -241,6 +241,7 @@ namespace Svs.ModManager {
         Person Player { get {return E<ComboBox>("Person").SelectedItem as Person;} }
         sealed partial class Row {
             public string Name { get; set; }
+            public string UeKind {get;set;}
             public string Archive { get; set; }
             public string Index { get; set; }
             public string Stored { get; set; }
@@ -287,7 +288,8 @@ namespace Svs.ModManager {
                 // Some processor slots are zero bytes. Some accessories have only an ISM2
                 // header, name table and empty node list (100 bytes), without a mesh section.
                 EmptyModel=model && (Bytes=="0" || ext==".ism2" && Bytes=="100");
-                Picture=surface || (game<5 || game==10 || game==11 || game>=19 || game>=13 && game<=16) && image;
+                Picture=surface || (game==5 || game==6) && (ext==".png" || ext==".bmp") ||
+                    game==17 && ext==".png" || (game<5 || game==10 || game==11 || game>=19 || game>=13 && game<=16) && image;
                 if(image || surface && !model || ext==".gxt" || ext==".tex" || path.Contains("/texture") || path.Contains("/tex/")){
                     Kind=Group.Textures;Icon="\uEB9F";
                     Role=path.Contains("icon")?L("Значок","Icon"):path.Contains("picture/chara") || path.Contains("portrait") || path.Contains("status_")?L("Портрет","Portrait"):L("Текстура","Texture");
@@ -799,6 +801,8 @@ namespace Svs.ModManager {
                 finally{converting=false;progress.IsIndeterminate=false;w.IsEnabled=true;}
             };
             SetupStreams();
+            B("Package").Content=L("Содержимое пакета","Browse package");
+            B("Package").Click+=delegate{ShowPackage();};
             B("Data").Content=L("Открыть данные","View data");
             B("Data").Click+=delegate{ShowData();};
             B("Cell").Content=L("Участок в 3D","Preview cell");
@@ -1115,8 +1119,20 @@ namespace Svs.ModManager {
                 B("Watch").Focus();
             };
             Action previewRow=delegate{
-                var button=B("Spine").Visibility==Visibility.Visible?B("Spine"):B("Curves").Visibility==Visibility.Visible?B("Curves"):B("Data").Visibility==Visibility.Visible?B("Data"):B("Cell").Visibility==Visibility.Visible?B("Cell"):B("Media").Visibility==Visibility.Visible?B("Play"):B("Clip").Visibility==Visibility.Visible?B("Clip"):modelButton.Visibility==Visibility.Visible?modelButton:B("Picture");
-                if(button.Visibility==Visibility.Visible && button.IsEnabled)button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,button));
+                var row=list.SelectedItem as Row;
+                if(row==null)return;
+                bool package=B("Package").Visibility==Visibility.Visible;
+                var button=B("Spine").Visibility==Visibility.Visible?B("Spine"):
+                    B("Curves").Visibility==Visibility.Visible?B("Curves"):
+                    package && row.Picture?B("Picture"):
+                    package && modelButton.Visibility==Visibility.Visible?modelButton:
+                    package && !row.NodesOnly?B("Package"):
+                    B("Data").Visibility==Visibility.Visible?B("Data"):
+                    B("Cell").Visibility==Visibility.Visible?B("Cell"):
+                    B("Media").Visibility==Visibility.Visible?B("Play"):
+                    B("Clip").Visibility==Visibility.Visible?B("Clip"):
+                    modelButton.Visibility==Visibility.Visible?modelButton:B("Picture");
+                if(button.IsVisible && button.IsEnabled)button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent,button));
             };
             list.MouseDoubleClick+=delegate(object sender,System.Windows.Input.MouseButtonEventArgs e){
                 if(e.ChangedButton!=System.Windows.Input.MouseButton.Left)return;
@@ -1160,7 +1176,7 @@ namespace Svs.ModManager {
                         @"^model/(?:dungeon/)?map/\d{4}/\d{3}/(model\d+|col_ground|col_camera)\.ism2(?:#\d+)?$":
                         selectedGame==6 || selectedGame==7?@"/HIGH/Model/Map/\d{4}/\d{3}/Division/FinalizeScene\.unity$":
                         selectedGame==8 || selectedGame==9?@"^bg/bg\d+_\d+\.cat/data#\d+$":
-                        selectedGame==13?@"^bg/Maps/map\d{2}_\d{2}\.umap#\d+$":
+                        selectedGame==13?(row.UeKind=="World"?@"\.umap#\d+$":null):
                         selectedGame==12?@"^(?:001|008|009|055|056)/MODEL/MAP/\d{4}/\d{3}/(?:collision\.cms|model\d+\.mdl)#\d+$":
                         selectedGame==10?@"^mdl/tmd/bg\d+_\d+\.tmd2$":
                         selectedGame==11?@"^Model/Map/Battle/btmap\d+\.pck/[^/]+\.mdl#0$":
@@ -1175,6 +1191,7 @@ namespace Svs.ModManager {
                 B("World").Visibility=row!=null && sourceRows==null && title.SelectedIndex<5 &&
                     System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"^model/(?:dungeon/)?map/\d{4}/\d{3}/(model\d+|col_ground|col_camera)\.ism2$",System.Text.RegularExpressions.RegexOptions.IgnoreCase)?
                     Visibility.Visible:Visibility.Collapsed;
+                B("Package").Visibility=CanOpenPackage(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Data").Visibility=CanReadData(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Data").Content=row!=null && row.MorphTable?L("Открыть мимику","View expressions"):
                     row!=null && row.NodesOnly?L("Открыть узлы","View nodes"):L("Открыть данные","View data");

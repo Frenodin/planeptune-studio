@@ -2,6 +2,7 @@
 from pathlib import Path
 import bisect
 import hashlib
+import re
 import struct
 import sys
 from stand import TOOLS
@@ -131,6 +132,12 @@ class Switch:
             for f in sorted((p/"Data/StreamingAssets").rglob("*")):
                 if not f.is_file():continue
                 check(f.resolve().is_relative_to(p),"RomFS path")
+                self.files[f.relative_to(p).as_posix()]=(0,f.stat().st_size)
+            # Keep all StreamingAssets ordinals when adding optional startup data.
+            for f in sorted((p/"Data").glob("*.assets")):
+                if not re.fullmatch(r"(?:globalgamemanagers|resources|sharedassets\d+)\.assets",f.name):
+                    continue
+                check(f.is_file() and f.resolve().is_relative_to(p),"RomFS path")
                 self.files[f.relative_to(p).as_posix()]=(0,f.stat().st_size)
             check(DIGESTS.keys()<=self.files.keys(),"RomFS base files")
             self.preload([DB])

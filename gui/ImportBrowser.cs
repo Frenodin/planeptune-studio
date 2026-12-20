@@ -290,6 +290,9 @@ namespace Svs.ModManager {
             else if(B("Curves").Visibility==Visibility.Visible)hint.Text=L("Двойной щелчок откроет график движения, кадры и ключи.","Double-click to inspect curves, frames and key values.");
             else if(row.MorphTable)hint.Text=L("Здесь хранятся названия и веса мимики. Откройте таблицу двойным щелчком.","This bundle contains expression names and weights. Double-click to view the table.");
             else if(row.NodesOnly)hint.Text=L("Двойной щелчок откроет узлы и их параметры.","Double-click to inspect the nodes and their properties.");
+            else if(B("Package").Visibility==Visibility.Visible)hint.Text=row.Kind==Group.Models?
+                L("Двойной щелчок откроет 3D. Внутри пакета можно выбрать отдельный объект.","Double-click for 3D. Browse the package to inspect individual objects."):
+                L("Откройте содержимое пакета, чтобы выбрать тип и найти объект по имени или ID.","Browse the package to choose a type and find an object by name or ID.");
             else if(B("Data").Visibility==Visibility.Visible)hint.Text=L("Поля и команды доступны только для чтения.","Read-only fields and commands.");
             else if(B("Cell").Visibility==Visibility.Visible)hint.Text=L("Обзор участка без экспорта. Отдельная сфера неба скрыта.","View geometry without exporting. Separate sky domes are hidden.");
             else if(row.Kind==Group.Models)hint.Text=row.EmptyModel?L("В файле нет геометрии.","No geometry in this file."):

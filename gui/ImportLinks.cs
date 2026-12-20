@@ -22,7 +22,8 @@ namespace Svs.ModManager {
         }
 
         async Task<MaterialSlot[]> ReadSlots(Row row,int game,CancellationToken cancel){
-            bool special=game==12 && !row.NodesOnly && KeyPath(row).EndsWith(".mdl") || (game>=8 && game<=11 || game==14) && row.Kind==Group.Models ||
+            bool special=game==13 && (row.Kind==Group.Models || row.UeKind=="Material" || row.UeKind=="MaterialInstanceConstant") ||
+                         game==12 && !row.NodesOnly && KeyPath(row).EndsWith(".mdl") || (game>=8 && game<=11 || game==14) && row.Kind==Group.Models ||
                          game==20 && IsSpine(row) || game==21 && (KeyPath(row).EndsWith(".mdl") || KeyPath(row).EndsWith(".mdlx"));
             if(!special && (!(game<=5 || game>=15 && game<=17) || !KeyPath(row).EndsWith(".ism2")) || row.EmptyModel)
                 return new MaterialSlot[0];
@@ -43,7 +44,7 @@ namespace Svs.ModManager {
                     var output=child.StandardOutput.ReadToEnd();
                     child.WaitForExit();cancel.ThrowIfCancellationRequested();
                     if(child.ExitCode!=0)throw new InvalidDataException(errors.Result.Trim().Split('\n').LastOrDefault());
-                    return new JavaScriptSerializer{MaxJsonLength=32*1024*1024}.Deserialize<T>(output);
+                    return new JavaScriptSerializer{MaxJsonLength=96*1024*1024}.Deserialize<T>(output);
                 }
             },cancel);
         }

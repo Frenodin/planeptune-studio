@@ -197,6 +197,9 @@ def single(view,images):
 
 def other(source,archive,name,index):
     game=source.game
+    if game in (6,7,18,19) and name.startswith("unity/"):
+        from donor_unity_preview import embedded_model
+        return embedded_model(source,archive,name,index)
     if game in (8,9,10,11,14):
         from donor_legacy_model import model
         return model(source,archive,name,index)
@@ -213,19 +216,7 @@ def other(source,archive,name,index):
         from virtual_preview import preview
         return preview(source,archive,name,index)
     if game==13:
-        from four_go_mesh import decode,Package,texture as read_texture
-        check(sep and source.rows[path][0]==int(number)==index,"UAsset ID")
-        _,_,_,_,sections,indices,p,uv,n,_,_=decode(source.read(path))
-        parts,images={},{}
-        for j,(mat,first,count,*_) in enumerate(sections):
-            if "outline" in mat:continue
-            parts[j]=indices[first:first+count].reshape(-1,3)
-            try:
-                labels=Package(source.read(mat)).names
-                tex=next(k[6:]+".uasset" for k in labels if k.startswith("/Game/") and k.endswith("_TEX")
-                         and not k.endswith(("_normal_TEX","_par_TEX","_emi_TEX","_outline_TEX")))
-                images[j]=png(read_texture(source.read(tex)))
-            except (StopIteration,KeyError,ValueError):pass
-        return single(dict(vertices=p,normals=n,uv=uv,parts=parts),images)
+        from donor_ue_preview import embedded_model
+        return embedded_model(source,archive,name,index)
     raise ValueError("Unsupported model")
 

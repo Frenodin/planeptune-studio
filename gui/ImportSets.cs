@@ -66,10 +66,25 @@ namespace Svs.ModManager {
             var markerPacks=new HashSet<string>(links.Where(x=>x.path!=null && (x.kind=="cameraNodes" || x.kind=="effectNodes"))
                 .Where(x=>x.path.IndexOf(".pck/",StringComparison.OrdinalIgnoreCase)>0)
                 .Select(x=>x.path.Substring(0,x.path.IndexOf(".pck/",StringComparison.OrdinalIgnoreCase)+4)),StringComparer.OrdinalIgnoreCase);
+            var exports=links.Where(x=>x.kind=="ueExport").ToLookup(x=>x.id.ToString(),x=>x.title,StringComparer.Ordinal);
             var models=links.Where(x=>x.kind=="tmdModel").ToLookup(x=>x.id.ToString(),StringComparer.Ordinal);
             var banks=links.Where(x=>x.kind=="imageBank").ToLookup(x=>x.path,StringComparer.Ordinal);
             var paths=links.Where(x=>x.path!=null && !nodes.Contains(x.path) && x.kind!="imageBank").ToLookup(x=>x.path,StringComparer.OrdinalIgnoreCase);
             foreach(var r in entries){
+                if(game==12 && exports.Contains(r.Index)){
+                    var classes=exports[r.Index].ToArray();
+                    string model=classes.FirstOrDefault(c=>c=="World" || c=="StaticMesh" || c=="SkeletalMesh");
+                    string picture=classes.FirstOrDefault(c=>c=="Texture2D" || c=="TextureCube" || c=="LightMapTexture2D" || c=="ShadowMapTexture2D");
+                    string anim=classes.FirstOrDefault(c=>c=="AnimSequence" || c=="AnimMontage");
+                    r.UeKind=model??anim??picture??classes[0];
+                    if(picture!=null && classes.Length==1)r.Picture=true;
+                    if(picture!=null)r.Include(Group.Textures);
+                    if(anim!=null || classes.Contains("Skeleton"))r.Include(Group.Animations);
+                    if(model!=null){r.Kind=Group.Models;r.Icon="\uE809";r.Include(Group.Models);}
+                    else if(anim!=null){r.Kind=Group.Animations;r.Icon="\uE768";}
+                    else if(picture!=null){r.Kind=Group.Textures;r.Icon="\uEB9F";}
+                    r.Role=String.Join(" · ",classes);
+                }
                 if(game==10 && KeyPath(r).EndsWith(".anm")){
                     r.Role=r.Bytes=="96"?L("Исходная поза · нет ключей","Bind pose · no keys"):
                         markerPacks.Contains(r.Archive)?L("Движение узлов · маркеры","Node motion · markers"):L("Анимация на модели","Animated model");

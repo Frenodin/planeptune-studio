@@ -61,6 +61,12 @@ def read(root, cli, game, archive, name, index):
     elif game == 12:
         from virtual_stars_data import data_rows
         lines = data_rows(source, archive, name, index)
+    elif game in (6,7,18,19) and name.startswith("unity/"):
+        from donor_unity_preview import data_rows
+        lines=data_rows(source,archive,name,index)
+    elif game==13 and name.startswith("ue4/"):
+        from donor_ue_preview import data_rows
+        lines=data_rows(source,archive,name,index)
     elif game in (6,7,8,9,10,11,13,18,19):
         from donor_structured import data_rows
         lines = data_rows(source, archive, name, index)

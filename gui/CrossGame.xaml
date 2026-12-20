@@ -148,6 +148,7 @@
                         </StackPanel>
                         <TextBlock x:Name="CrossPreviewHint" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,0,0,6"/>
                         <WrapPanel Margin="-6,0,0,8">
+                            <Button x:Name="CrossPackage" Margin="6,0,0,4" Visibility="Collapsed"/>
                             <Button x:Name="CrossData" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
                             <Button x:Name="CrossCell" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>
                             <Button x:Name="CrossSpine" Style="{StaticResource Primary}" Margin="6,0,0,4" Visibility="Collapsed"/>

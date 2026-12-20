@@ -176,6 +176,15 @@ class Unlimited:
         self.files={k:p for k,(p,i) in active.items()}
         self.layers={k:i for k,(p,i) in active.items()}
         check({DB,STR,ICONS}<=self.files.keys(),"Unlimited · RomFS")
+        # Optional player resources come after the complete Addressables
+        # catalog so every existing bundle keeps its original ordinal.
+        for path in sorted((self.root/"Data").glob("*.assets")):
+            if not re.fullmatch(r"(?:globalgamemanagers|resources|sharedassets\d+)\.assets",path.name):
+                continue
+            check(path.is_file() and path.resolve().is_relative_to(self.root),path.name)
+            key="Data/"+path.name
+            self.files[key]=path
+            self.layers[key]=100
         self.ids={name:i for i,name in enumerate(self.files)}
 
     def index(self):
