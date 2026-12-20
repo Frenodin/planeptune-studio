@@ -47,6 +47,10 @@ def indexed_image(source, game, archive, name, index, level, info, layer=0):
         from donor_inner_pssg import image
         if layer:raise ValueError("PSSG image layer")
         return image(source,archive,name,index,level,info)
+    if game==14:
+        from donor_ps3_assets import supported, image
+        if supported(name):
+            return image(source,archive,name,index,level,info,layer)
     if game==14 and name.partition("#")[0].lower().endswith(".co3"):
         from donor_co3 import image
         return image(source,archive,name,index,level,info,layer)

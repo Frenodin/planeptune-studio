@@ -35,6 +35,7 @@ namespace Svs.ModManager {
                 kind=="ISM2_MODEL"?L("Модель ISM2","ISM2 model"):
                 kind=="ISM2_MOTION"?L("Движение ISM2","ISM2 motion"):
                 kind=="NINJA_TMO"?L("Клип TMO2","TMO2 clip"):
+                kind=="MHF_EVENT"?L("Метка клипа","Clip marker"):kind=="MHF_MARK"?L("Метка без клипа","Unmatched marker"):
                 kind=="EXI_MODEL"?L("Объект эффекта","Effect object"):
                 kind=="CAT_MODEL"?L("Модель TMD2","TMD2 model"):
                 kind=="PS3_MODEL"?L("Модель PSSG","PSSG model"):kind=="PS3_IMAGE"?L("Текстура PSSG","PSSG texture"):
@@ -119,7 +120,9 @@ namespace Svs.ModManager {
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|msqp|mtsq|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return System.Text.RegularExpressions.Regex.IsMatch(path,
                 @"\.(?:ttf|uasset|umap|locres|res|brk|nrm|icu|cnv|cfu|ini|txt|uproject|uplugin|tps|vdf|bin|acb|awb|acf|usm)$");
-            if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3")))return true;
+            if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3") ||
+                path=="3d/unit/0024/model" || path=="3d/unit/0410/model.pssg.gz" || path.EndsWith(".dae") ||
+                path.EndsWith(".mhf") || path.EndsWith("/input.txt") || path.EndsWith(".bat") || path.EndsWith(".swatches")))return true;
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".assets") || path.EndsWith(".json") ||
                 game==18 && (SwitchStartup(path) || path.EndsWith(".ress") || path.EndsWith(".config") ||
                 path.EndsWith(".xml") || path.EndsWith(".dat") || path=="data/rawsettings" || path=="data/streamingassets/master_version");
@@ -195,14 +198,14 @@ namespace Svs.ModManager {
                 target=null;
                 if(item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item) && !innerModel(item)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
-                    bool numbered=(game==8 || game==9 || game==10 || game==11 || game==12 || game==21) && item.link.IndexOf('#')>=0;
+                    bool numbered=(game==8 || game==9 || game==10 || game==11 || game==12 || game==14 || game==21) && item.link.IndexOf('#')>=0;
                     var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
                         KeyPath(r)==targetKey && (r.Archive==row.Archive || !r.Dlc))
                         .OrderByDescending(r=>r.Archive==row.Archive).Take(2).ToArray();
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];
                 }
-                bool motion=item!=null && game==10 && item.kind=="NINJA_TMO";
+                bool motion=item!=null && (game==10 && item.kind=="NINJA_TMO" || game==14 && item.kind=="MHF_EVENT" && target!=null);
                 link.Visibility=motion || target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
                 link.Content=motion?L("Открыть дорожки","Open tracks"):
                     item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
@@ -225,8 +228,8 @@ namespace Svs.ModManager {
                 if(item!=null && item.track.HasValue){
                     selectedTrack=item.track.Value;
                     dialog.DialogResult=true;
-                }else if(game==10 && item!=null && item.kind=="NINJA_TMO"){
-                    try{using(var curves=new CurveInspector(this,row,game,dialog,item.key))curves.Show();}
+                }else if(item!=null && (game==10 && item.kind=="NINJA_TMO" || game==14 && item.kind=="MHF_EVENT" && target!=null)){
+                    try{using(var curves=new CurveInspector(this,game==14?target:row,game,dialog,item.key))curves.Show();}
                     catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(isRegistry(item)){
                     try{using(var view=new PackageInspector(this,row,game)){view.Show(dialog,item.link);}}

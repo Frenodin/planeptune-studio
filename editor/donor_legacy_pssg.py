@@ -7,11 +7,26 @@ from donor_legacy_model import check,link
 from ps3_mesh import tree
 
 
+def alternate(path):
+    return path.lower() in ("3d/unit/0024/model", "3d/unit/0410/model.pssg.gz")
+
+
+def payload(source, arc, path):
+    raw=source.read(arc,path)
+    if path.lower().endswith(".pssg.gz"):
+        from zlib import decompressobj
+        decoder=decompressobj(31)
+        raw=decoder.decompress(raw,(96<<20)+1)
+        check(decoder.eof and not decoder.unused_data and len(raw)<=96<<20,"Gzip PSSG length")
+    check(raw[:4]==b"PSSG","PSSG signature")
+    return raw
+
+
 def _asset(source,archive,name):
     arc,=(k for k,p in source.archives.items() if p.name==archive)
     key=name.rsplit("#",1)[0]
-    check(key.lower().endswith(".pssg"),"PSSG path")
-    return arc,key,tree(source.read(arc,key))
+    check(key.lower().endswith(".pssg") or alternate(key),"PSSG path")
+    return arc,key,tree(payload(source,arc,key))
 
 
 def image(source,archive,name,index,slot,level,info):

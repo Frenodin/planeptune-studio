@@ -6,6 +6,7 @@ import struct
 import numpy as np
 from donor_legacy_model import check,_identity
 from donor_legacy_motion import _channel
+from donor_legacy_pssg import alternate,payload
 from import_motion import packed
 from ps3_mesh import tree
 
@@ -19,7 +20,7 @@ _ANIMATED=re.compile(
 
 
 def candidate(name):
-    return bool(_ANIMATED.fullmatch(name))
+    return bool(_ANIMATED.fullmatch(name)) or alternate(name.partition("#")[0])
 
 
 def motion_files(source):
@@ -98,7 +99,7 @@ class Library:
         key=name.rsplit("#",1)[0]
         self.path=key
         self.offsets={}
-        data=source.read(arc,key)
+        data=payload(source,arc,key)
         nodes=tree(data,locations=self.offsets)
         self.asset=arc,key,nodes
         self.nodes=nodes
@@ -148,7 +149,8 @@ class Library:
 
 
 def _library(source,archive,name,index):
-    check(source.game==14 and name.rsplit("#",1)[0].lower().endswith(".pssg"),"PSSG source")
+    path=name.rsplit("#",1)[0]
+    check(source.game==14 and (path.lower().endswith(".pssg") or alternate(path)),"PSSG source")
     key=(archive,name,index)
     old,lib=getattr(source,"_pssg_motion",(None,None))
     if old!=key:

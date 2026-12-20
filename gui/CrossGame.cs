@@ -384,6 +384,23 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;HasCurves=true;Include(Group.Tables);Include(Group.Characters);
                     Icon="\uE768";Role=L("Движение портрета","Portrait motion");
                 }
+                if(game==13){
+                    if(path=="3d/unit/0024/model" || path=="3d/unit/0410/model.pssg.gz"){
+                        Kind=Group.Models;HasCurves=true;Picture=true;Include(Group.Tables);Include(Group.Animations);Include(Group.Textures);
+                        Icon="\uE809";Role=L("Модель PSSG","PSSG model");
+                    }else if(ext==".dae"){
+                        Kind=Group.Models;Include(Group.Accessories);Include(Group.Tables);
+                        Icon="\uE809";Role=L("Аксессуар · COLLADA","Accessory · COLLADA");
+                    }else if(ext==".mhf" || leaf=="input.txt"){
+                        Kind=Group.Animations;Include(Group.Tables);
+                        Icon="\uE768";Role=L("Метки движения","Motion markers");
+                    }else if(ext==".swatches"){
+                        Kind=Group.Textures;Picture=true;Include(Group.Tables);
+                        Icon="\uEB9F";Role=L("Образцы материалов Maya","Maya material swatches");
+                    }else if(ext==".bat"){
+                        Kind=Group.Scripts;Role=L("Текст командного файла","Batch file source");
+                    }
+                }
                 if(game==10 && ext==".exi"){
                     Kind=Group.Models;Picture=true;Include(Group.Effects);Include(Group.Tables);Include(Group.Textures);
                     Icon="\uE809";Role=L("Геометрия эффектов · EXI2","Effect geometry · EXI2");

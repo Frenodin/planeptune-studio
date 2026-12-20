@@ -141,6 +141,9 @@ def other(source,archive,name,index):
     if game==11 and name.partition("#")[0].lower().endswith(".exi"):
         from donor_noire_extra import model
         return model(source,archive,name,index)
+    if game==14 and name.partition("#")[0].lower().endswith(".dae"):
+        from donor_ps3_assets import model
+        return model(source,archive,name,index)
     if game==14 and "@model/" in name:
         from donor_inner_pssg import model
         return model(source,archive,name,index)

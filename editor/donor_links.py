@@ -26,6 +26,8 @@ def read(root, cli, game, archive, name, index):
     if game in (8,9,10,11,14):
         if game==11 and name.partition("#")[0].lower().endswith(".exi"):
             from donor_noire_extra import slots as indexed_slots
+        elif game==14 and name.partition("#")[0].lower().endswith(".dae"):
+            from donor_ps3_assets import slots as indexed_slots
         elif game==14 and "@model/" in name:
             from donor_inner_pssg import slots as indexed_slots
         else:
