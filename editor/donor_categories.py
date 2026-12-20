@@ -89,7 +89,9 @@ def metadata(source):
     hints=[dict(kind="enemyId",id=i) for i in sorted(enemy_models(source))]
     if source.game in (8,9,10):
         from donor_legacy_image import pictures
+        from donor_legacy_model import node_files
         hints.extend(pictures(source))
+        hints.extend(dict(kind="tmdModel",archive=archive,id=i) for archive,i in sorted(node_files(source)))
     if source.game==12:
         from virtual_nodes import node_files
         hints.extend(node_files(source))

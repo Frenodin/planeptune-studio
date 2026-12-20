@@ -13,7 +13,7 @@ def slots(view):
 def read(root, cli, game, archive, name, index):
     from donor_model import ism_layout
     from rebirth_build import open_donor
-    if game==14:
+    if game in (8,9,10,11,14):
         from donor_legacy_model import slots as indexed_slots
         return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)
     if game in (12,20,21):

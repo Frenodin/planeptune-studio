@@ -63,9 +63,23 @@ namespace Svs.ModManager {
             var nodes=links.Where(x=>x.kind=="cameraNodes" || x.kind=="starsNodes" || x.kind=="effectNodes" ||
                                    x.kind=="morphTable" || x.kind=="colliderNodes" || x.kind=="mapNodes")
                 .ToLookup(x=>x.path,StringComparer.Ordinal);
+            var markerPacks=new HashSet<string>(links.Where(x=>x.path!=null && (x.kind=="cameraNodes" || x.kind=="effectNodes"))
+                .Where(x=>x.path.IndexOf(".pck/",StringComparison.OrdinalIgnoreCase)>0)
+                .Select(x=>x.path.Substring(0,x.path.IndexOf(".pck/",StringComparison.OrdinalIgnoreCase)+4)),StringComparer.OrdinalIgnoreCase);
+            var models=links.Where(x=>x.kind=="tmdModel").ToLookup(x=>x.id.ToString(),StringComparer.Ordinal);
             var banks=links.Where(x=>x.kind=="imageBank").ToLookup(x=>x.path,StringComparer.Ordinal);
             var paths=links.Where(x=>x.path!=null && !nodes.Contains(x.path) && x.kind!="imageBank").ToLookup(x=>x.path,StringComparer.OrdinalIgnoreCase);
             foreach(var r in entries){
+                if(game==10 && KeyPath(r).EndsWith(".anm")){
+                    r.Role=r.Bytes=="96"?L("Исходная поза · нет ключей","Bind pose · no keys"):
+                        markerPacks.Contains(r.Archive)?L("Движение узлов · маркеры","Node motion · markers"):L("Анимация на модели","Animated model");
+                    // Preserve the selected ANM instead of substituting the character's default kit.
+                    continue;
+                }
+                if(models.Contains(r.Index) && models[r.Index].Any(x=>x.archive==r.Archive)){
+                    r.Kind=Group.Models;r.Icon="\uE809";
+                    r.Role=L("Модель","Model")+" · TMD0";
+                }
                 if(banks.Contains(r.Name) && banks[r.Name].Any(x=>x.archive==r.Archive)){
                     r.Picture=true;r.Kind=Group.Textures;r.Icon="\uEB9F";
                     r.Role=L("Текстуры","Textures")+" · "+(r.Name.EndsWith(".gxt",StringComparison.OrdinalIgnoreCase)?"GXT":"DDS");

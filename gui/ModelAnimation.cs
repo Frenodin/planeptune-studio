@@ -373,6 +373,7 @@ namespace Svs.ModManager
                     for (int i=0;i<surfaces.Length;i++) foreach (var part in surfaces[i]) {
                         if (pose[i].Points!=null) ((MeshGeometry3D)part.Geometry).Positions=pose[i].Points;
                         else part.Transform=pose[i].Transform;
+                        if (pose[i].Coordinates!=null) ((MeshGeometry3D)part.Geometry).TextureCoordinates=pose[i].Coordinates;
                     }
                     SetExpression(seconds);
                     if (model.Content!=animated && lookPose!=animated) {

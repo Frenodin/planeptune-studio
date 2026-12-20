@@ -7,6 +7,8 @@ using System.IO.Pipes;
 using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
+using System.Windows;
+using System.Windows.Media;
 using System.Windows.Media.Media3D;
 
 namespace Svs.ModManager
@@ -39,6 +41,10 @@ namespace Svs.ModManager
         public string joints {get;set;}
         public string weights {get;set;}
         public string points {get;set;}
+        public int uvTracks {get;set;}
+        public string uvPoints {get;set;}
+        public string uvIndices {get;set;}
+        public string uvOffsets {get;set;}
     }
 
     internal sealed class AnimationMount
@@ -71,6 +77,7 @@ namespace Svs.ModManager
     internal sealed class MeshPose
     {
         public Point3DCollection Points;
+        public PointCollection Coordinates;
         public MatrixTransform3D Transform;
     }
 
@@ -88,6 +95,8 @@ namespace Svs.ModManager
 
         private readonly float[] poseMatrices,vertices,weights;
         private readonly int[] offsets;
+        private readonly float[] uvPoints,uvOffsets;
+        private readonly int[] uvIndices;
         private readonly ImportClip imported;
 
         private static float[] ReadValues(string encoded,int size){
@@ -101,7 +110,8 @@ namespace Svs.ModManager
             imported=source.imported;
             int n=counts.Single();
             if(n<1 || n>250000 || !(imported.step>=.008f && imported.step<=1) ||
-                imported.frames<2 || imported.frames>3600 || imported.bones<2 || imported.bones>129)
+                imported.frames<2 || imported.frames>3600 || imported.bones<2 || imported.bones>264 ||
+                imported.frames*imported.bones>3600*129 || imported.uvTracks<0 || imported.uvTracks>257)
                 throw new InvalidDataException("Motion limits");
             vertices=ReadValues(imported.points,n*3);
             weights=ReadValues(imported.weights,n*4);
@@ -110,6 +120,14 @@ namespace Svs.ModManager
                 return (int)v*12;
             }).ToArray();
             poseMatrices=ReadValues(imported.matrices,imported.frames*imported.bones*12);
+            if(imported.uvTracks>0){
+                uvPoints=ReadValues(imported.uvPoints,n*2);
+                uvOffsets=ReadValues(imported.uvOffsets,imported.frames*imported.uvTracks*2);
+                uvIndices=ReadValues(imported.uvIndices,n).Select(v=>{
+                    if(!(v>=0 && v<imported.uvTracks) || (int)v!=v)throw new InvalidDataException("Motion UV index");
+                    return (int)v*2;
+                }).ToArray();
+            }
             Clips=new[]{new MotionClip{Name=source.controller,Seconds=imported.frames*imported.step,Rate=1/imported.step,Loop=true}};
         }
         private MeshPose[] SampleImported(double seconds){
@@ -131,7 +149,18 @@ namespace Svs.ModManager
                 pts.Add(new Point3D(px,py,pz));
             }
             pts.Freeze();
-            return new[]{new MeshPose{Points=pts}};
+            var pose=new MeshPose{Points=pts};
+            if(uvIndices!=null){
+                int first=frame*imported.uvTracks*2;
+                var uv=new PointCollection(uvIndices.Length);
+                for(int i=0;i<uvIndices.Length;i++){
+                    int at=first+uvIndices[i];
+                    uv.Add(new Point(uvPoints[2*i]+uvOffsets[at],uvPoints[2*i+1]+uvOffsets[at+1]));
+                }
+                uv.Freeze();
+                pose.Coordinates=uv;
+            }
+            return new[]{pose};
         }
 
         private AnimationSampler(string exe,int[] counts)

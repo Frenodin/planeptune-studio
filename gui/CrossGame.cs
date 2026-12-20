@@ -316,6 +316,10 @@ namespace Svs.ModManager {
                 }else {
                     Icon="\uE8A5";Role=L("Данные","Data")+(ext.Length>1 && ext.Length<12?" · "+ext.Substring(1).ToUpperInvariant():"");
                 }
+                if(game==10 && ext==".anm"){
+                    Kind=Group.Models;Icon="\uE768";Include(Group.Animations);
+                    Role=L("Анимация на модели","Animated model")+" · ANM";
+                }
                 if(model && (Kind==Group.Other || game>=19) && !EmptyModel)Kind=Group.Models;
                 if(game==19 && IsSpine(this)){
                     Include(Group.Animations);

@@ -67,7 +67,13 @@ namespace Svs.ModManager {
             if(maps.Count==0)return;
             inspectSource=piece=>{
                 int selected=0;
-                if(piece!=null && !targets.TryGetValue(piece,out selected))return;
+                if(piece!=null && !targets.TryGetValue(piece,out selected)){
+                    // The animation sampler replaces the geometry but preserves
+                    // the source draw order, including multiple materials.
+                    int i=animated==null ? -1 : animated.Children.IndexOf(piece);
+                    if(i<0 || i>=full.Children.Count ||
+                        !targets.TryGetValue((GeometryModel3D)full.Children[i],out selected))return;
+                }
                 UI<CheckBox>("Spin").IsChecked=false;
                 TexturePreview.Show(window,button.Content+" · "+UI<TextBlock>("ModelName").Text,
                     python,System.IO.Path.Combine(System.IO.Path.GetDirectoryName(script),"donor_image.py"),

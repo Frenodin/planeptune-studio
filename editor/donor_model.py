@@ -195,49 +195,11 @@ def single(view,images):
     return pack([("",view,{k:k for k in view["parts"]})],images)
 
 
-def tmd(source,path,archive,ordinal):
-    from action_u import directory,dds
-    if source.game==10:
-        from ninja_mesh import decode
-        from classic_world import ninja
-        check(path==archive,"TMD2 path")
-        data=source.read(path)
-        if struct.unpack_from("<I",data,40)[0]==160:
-            return pack(*ninja(source,path)[:2])
-        from ninja_textures import read_images
-        view=decode(data,preview=True)
-        if path.startswith("adv/mdl/tmd/M2_cha"):
-            from ninja_mesh import portrait_draws
-            slot,draws=portrait_draws(data,view,path.endswith(("_mouth.tmd2","_mouse.tmd2")))
-            images=read_images(source,path,[slot],optional=True,portrait=True)
-            view["parts"]={i:faces for i,(_,faces) in enumerate(draws)}
-            scene=pack([(path,view,dict.fromkeys(view["parts"],slot))],images)
-            for part,(group,_) in zip(scene["meshes"][0]["parts"],draws):
-                part["portraitLayer"]=group
-            return scene
-        return single(view,read_images(source,path,view["parts"],optional=True))
-    else:
-        from action_u_mesh import decode
-        from classic_world import cat
-        check(path.startswith(archive+"/") and archive.lower().endswith(".cat"),"CAT path")
-        raw=source.read(archive)
-        pieces={(kind,i):raw[p:p+n] for kind,i,p,n in directory(io.BytesIO(raw),len(raw)) if i==ordinal}
-        data=pieces[0,ordinal]
-        if path.startswith("bg/"):
-            objects,images,_=cat(source,archive)
-            return pack([obj for obj in objects if obj[0]==archive+"/"+str(ordinal)],images)
-        view=decode(data)
-        tex=pieces.get((1,ordinal),b"")
-    images={}
-    for k in view["parts"]:
-        if tex and k>=0:
-            try:images[k]=png(dds(tex,k))
-            except (ValueError,IndexError,struct.error):pass
-    return single(view,images)
-
-
 def other(source,archive,name,index):
     game=source.game
+    if game in (8,9,10,11,14):
+        from donor_legacy_model import model
+        return model(source,archive,name,index)
     if game==20:
         from super_rpg import preview
         return preview(source,archive,name,index)
@@ -246,25 +208,13 @@ def other(source,archive,name,index):
         return preview(source,archive,name,index)
     path,sep,number=name.rpartition("#")
     if not sep:path=name
-    ordinal=int(number) if sep else 0
     if game in (6,7,18,19):return unity(source,path,index)
-    if game in (8,9,10):return tmd(source,path,archive,ordinal)
-    if game==11:
-        from classic_world import battle
-        objects,images,_=battle(source,archive,selection=name)
-        scene=pack(objects,images)
-        if archive.lower().startswith("model/map/main/"):
-            from noire_mdl import map_layers
-            for mesh,layer in zip(scene["meshes"],map_layers(objects)):
-                for part in mesh["parts"]:
-                    part["sourcePart"]=layer
-        return scene
     if game==12:
         from virtual_preview import preview
         return preview(source,archive,name,index)
     if game==13:
         from four_go_mesh import decode,Package,texture as read_texture
-        check(source.rows[path][0]==ordinal==index,"UAsset ID")
+        check(sep and source.rows[path][0]==int(number)==index,"UAsset ID")
         _,_,_,_,sections,indices,p,uv,n,_,_=decode(source.read(path))
         parts,images={},{}
         for j,(mat,first,count,*_) in enumerate(sections):
@@ -277,8 +227,5 @@ def other(source,archive,name,index):
                 images[j]=png(read_texture(source.read(tex)))
             except (StopIteration,KeyError,ValueError):pass
         return single(dict(vertices=p,normals=n,uv=uv,parts=parts),images)
-    if game==14:
-        from donor_legacy_model import model
-        return model(source,archive,name,index)
     raise ValueError("Unsupported model")
 
