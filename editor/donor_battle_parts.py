@@ -373,15 +373,20 @@ def _bounds(corners):
     return min(corners[::2]), min(corners[1::2]), max(corners[::2]), max(corners[1::2])
 
 
+def _ti_tables(raw):
+    require(296 <= len(raw) <= 8 << 20 and re.fullmatch(rb"TI[LB](?:000[01]\0|\0{5})", raw[:8]), "TI")
+    order = ">" if raw[2] == ord("B") else "<"
+    files, nf, frames, n, blocks, nb = unpack_from(order+"6I", raw, 16)
+    require(0 < nf <= 128 and 0 < nb <= n <= 8192 and files == 296
+            and blocks == files+780*nf and frames == blocks+208*nb and frames+148*n <= len(raw),
+            "TI tables")
+    return order, files, nf, frames, n, blocks, nb
+
+
 class _Atlas:
     def __init__(self, part):
         raw = part.raw
-        require(296 <= len(raw) <= 8 << 20 and re.fullmatch(rb"TI[LB](?:000[01]\0|\0{5})", raw[:8]), "TI")
-        order = ">" if raw[2:3] == b"B" else "<"
-        files, nf, frames, n, blocks, nb = unpack_from(order+"6I", raw, 16)
-        require(0 < nf <= 128 and 0 < nb <= n <= 8192 and files == 296
-                and blocks == files+780*nf and frames == blocks+208*nb and frames+148*n <= len(raw),
-                "TI tables")
+        order, files, nf, frames, n, blocks, nb = _ti_tables(raw)
         self.sheets = []
         for pos in range(files, blocks, 780):
             path = label(raw[pos:pos+512])
@@ -466,8 +471,11 @@ class _Atlas:
     def rows(self):
         for i, (pos, leaf, ref) in enumerate(self.sheets):
             yield record(i, "TI_FILE", pos, leaf, f"{leaf}   →   {_location(ref)}", _link(ref))
+        # CWD references the authored ID. The rows can be reordered and
+        # sparse, for example VII's colosseum starts at ID 1.
         for i, (pos, name, first, n, size, number) in enumerate(self.blocks):
-            yield record(i, "TI_BLOCK", pos, name, f"#{i}   ·   ID {number}   ·   Sprite #{first} + {n}   ·   {size} B")
+            yield record(number, "TI_BLOCK", pos, name,
+                         f"TI_BLOCK #{number}   ·   [{i}]   ·   Sprite #{first} + {n}   ·   {size} B")
         for i, sprite in enumerate(self.sprites):
             _, leaf, ref = self.sheets[sprite.sheet]
             w, h = sprite.design
@@ -502,6 +510,20 @@ def image(source, archive, name, index, level, info, layer=0):
 
 _CWD = (("CW_OBJECT", 316), ("CW_KEY", 76), ("CW_FILE", 848), ("CW_CLIP", 256))
 _CHANNEL = {0: "XYZ", 1: "Rotation", 2: "Scale", 3: "RGB", 4: "Alpha", 8: "Event"}
+
+
+def _block_names(part, ref):
+    """Only inspect the named member in this CL3. Do not retain sheet pixels."""
+    child = part.files[ref.target]
+    require(child.name.lower().endswith(".ti"), "CWD TI member")
+    raw = memoryview(part.data)[child.offset:child.offset+child.length]
+    order, _, _, frames, _, blocks, _ = _ti_tables(raw)
+    result = {}
+    for pos in range(blocks, frames, 208):
+        number, = unpack_from(order+"I", raw, pos+64)
+        require(number not in result, "CWD TI block ID")
+        result[number] = label(bytes(raw[pos:pos+64]))
+    return result
 
 
 def _cwd(part):
@@ -567,6 +589,7 @@ def _cwd(part):
             details.append(f"{_CHANNEL.get(channel, channel)}   ·   CW_KEY #{head}   × {count}")
         result.append(record(i, "CW_OBJECT", pos, name, "\n".join(details)))
     require(len(seen) == len(keys), "CWD unclaimed key")
+    block_names = {}
     for i, (pos, key) in enumerate(zip(tables["CW_KEY"], keys)):
         tag, frame, length, payload, obj, nxt, prev = key
         title = f"{objects[obj]}   ·   {_CHANNEL.get(tag, tag)}   ·   {frame}"
@@ -599,6 +622,11 @@ def _cwd(part):
                     require(name.lower().endswith(kinds), "CWD file kind")
                     lines.append(f"CW_FILE #{file_id}   {name}   →   {_location(ref)}")
                     if name.lower().endswith(".ti"):
+                        if ref and isinstance(part, _Embedded):
+                            if ref.target not in block_names:
+                                block_names[ref.target] = _block_names(part, ref)
+                            block = block_names[ref.target].get(data[15])
+                            lines.append(block or tr("В TI нет блока с таким ID", "No such block ID in TI"))
                         lines.append(f"TI_BLOCK #{data[15]}")
         result.append(record(i, "CW_KEY", pos, title, "\n".join(lines), _link(ref)))
     require(end == len(raw), "CWD trailing bytes")

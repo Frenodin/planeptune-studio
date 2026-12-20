@@ -125,6 +125,20 @@ class BattleParts(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     image(src,a,n+"@image/0",54,0,{})
 
+    def test_cwd_uses_sparse_ti_ids_instead_of_row_numbers(self):
+        atlas, animation = ti(">"), cwd()
+        struct.pack_into(">I", atlas, 1076+64, 12)
+        struct.pack_into("<I", animation, 4096+68, 12)
+        raw = collection(("main.CWD", animation, [1]), ("effect.TI", atlas, []))
+        src, a, n = source(raw), "test.pac", "skill/item.cl3@data/"
+        rows = list(data_rows(src, a, n+"1.ti", 54))
+        self.assertEqual([r["key"] for r in rows if r["kind"]=="TI_BLOCK"], ["12"])
+        events = [r for r in data_rows(src, a, n+"0.cwd", 54) if r["kind"]=="CW_KEY"]
+        self.assertIn("Title\nTI_BLOCK #12", events[0]["fields"])
+        self.assertIn("TI_BLOCK #0", events[1]["fields"])
+        self.assertNotIn("Title", events[1]["fields"])
+        self.assertEqual(events[1]["link"], n+"1.ti")
+
     def test_ti_fractional_borders_and_nonrectangular_frame(self):
         data = ti()
         for k, (bottom, v) in enumerate(((438,438/512), (474,474.5/512))):
