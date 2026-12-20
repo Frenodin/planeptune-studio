@@ -287,6 +287,16 @@ def action_rows(raw, base, name, source):
     elif kind=="9" and group.startswith("sfx/"):
         from donor_cat_model import data_rows as effect
         yield from effect(raw,base,name,source)
+    elif (kind == "data" and group in ("shader/initLoad.cat", "bootstrap/shader.cat") or
+          kind == "9" and group in ("bootstrap/BsmnPxl.cat", "bootstrap/BsmnVtx.cat")):
+        from donor_action_shader import data_rows as shader
+        role = _roles(source, group)[slot] if kind == "9" else ""
+        yield from shader(raw, base, role, name, source)
+    elif (kind == "data" and group in ("steam/TouchUiRectData.cat", "touch/TouchUiRectData.cat") or
+          kind == "9" and group in ("font/main_font.cat", "bootstrap/main_font.cat", "ui/shop/shop_ui.cat")):
+        from donor_action_ui import data_rows as ui
+        role = _roles(source, group)[slot] if kind == "9" else ""
+        yield from ui(raw, base, role, name, source)
     elif kind == "5":
         table = "script/scenario/script_csv_table.cat"
         if group == table:
@@ -301,7 +311,13 @@ def action_rows(raw, base, name, source):
     else:
         require(kind == "9", "CAT entry")
         role = _roles(source,group)[slot]
-        if role in ("FLAG","EVENT","QUEST","QUEST_EV"):
+        from donor_action_parameters import supported, data_rows as parameters
+        if role in ("ATTACK", "COMMON_ATK", "ANIME", "AI"):
+            from donor_action_combat import data_rows as combat
+            yield from combat(raw, base, role, name, source)
+        elif supported(role,group):
+            yield from parameters(raw, base, role, name, source)
+        elif role in ("FLAG","EVENT","QUEST","QUEST_EV"):
             yield from _scenario(raw,base,source.game,role)
         elif group.lower() in ("text/text.cat","bootstrap/text.cat") or role.startswith("ADDTEXT"):
             for p,key,text in _pool(raw):

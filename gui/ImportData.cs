@@ -44,6 +44,7 @@ namespace Svs.ModManager {
                 kind=="ISM2_MODEL"?L("Модель ISM2","ISM2 model"):
                 kind=="ISM2_MOTION"?L("Движение ISM2","ISM2 motion"):
                 kind=="NINJA_TMO"?L("Клип TMO2","TMO2 clip"):
+                kind=="CAT_GLYPH"?L("Символ","Glyph"):kind=="CAT_TMO"?L("Движение","Motion"):
                 kind=="MHF_EVENT"?L("Метка клипа","Clip marker"):kind=="MHF_MARK"?L("Метка без клипа","Unmatched marker"):
                 kind=="EXI_MODEL"?L("Объект эффекта","Effect object"):
                 kind=="CAT_MODEL"?L("Модель TMD2","TMD2 model"):
@@ -118,12 +119,10 @@ namespace Svs.ModManager {
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:bundle|asset|prefab|unity|csv|bytes|json|playable|controller|overridecontroller|spriteatlas|fbx|tif|bmp|mat|shader|shadergraph|compute)$");
             if(game==8 && path.EndsWith(".gxt") && row.Bytes=="16")return true;
             if(game==8 || game==9)return CanLocateMedia(game,row) ||
-                path.StartsWith("adv/") && System.Text.RegularExpressions.Regex.IsMatch(path,@"^adv/[^/]+/[^/]+\.cat/9$") || path.EndsWith(".xai") || row.IsLegacyMap && path.EndsWith(".cat/9") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
-                System.Text.RegularExpressions.Regex.IsMatch(path,@"(?:\.cat/(?:2|3|5|6|11)|^(?:lipsync/lipsync_mp(?:en)?|adv/lipsync_mp(?:_l)?)\.cat/9)$") ||
-                path.StartsWith("sfx/") && path.EndsWith(".cat/9") || path=="bootstrap/bootstrap.cat/9" ||
-                (game==8 && (path=="script/scenario/scenario_table.cat/9" || path=="text/jimakudata.cat/data" ||
-                    path=="text/text.cat/9" || path.StartsWith("dlc/") && path.EndsWith("_cos_name.cat/9"))) ||
-                (game==9 && path=="bootstrap/text.cat/9");
+                path.EndsWith(".xai") || path.EndsWith(".fnm") || path.EndsWith(".ifo") ||
+                System.Text.RegularExpressions.Regex.IsMatch(path,@"\.cat/(?:2|3|5|6|9|11)$") ||
+                game==8 && (path=="text/jimakudata.cat/data" || path=="steam/touchuirectdata.cat/data" || path=="shader/initload.cat/data") ||
+                game==9 && (path=="touch/touchuirectdata.cat/data" || path=="bootstrap/shader.cat/data");
             if(game==10)return CanLocateMedia(game,row) ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,
                     @"\.(?:cat(?:/[01356])?|acf|tch|adf|ttb|tsc|bin|tadjpkg|tcmbpkg|tadjdbpkg|tmo2|tcm|btmv|tactpkg|tdemopkg|fbin|tshd|ttex)$");
@@ -232,14 +231,19 @@ namespace Svs.ModManager {
             Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || isFxImage(r) || r!=null && (r.kind=="TI_SPRITE" || r.kind=="THUMB") || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
                 KeyPath(row).EndsWith(".cl3") && System.Text.RegularExpressions.Regex.IsMatch(r.text,@"\.(?:tid|dds|png|bmp|jpe?g)$",
                     System.Text.RegularExpressions.RegexOptions.IgnoreCase|System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+            Func<DataLine,bool> linkedGlyph=r=>r!=null && target!=null && (game==8 || game==9) && r.kind=="CAT_GLYPH";
+            Func<DataLine,bool> hasTracks=r=>r!=null && (game==10 && r.kind=="NINJA_TMO" ||
+                target!=null && (game==14 && r.kind=="MHF_EVENT" || (game==8 || game==9) && r.kind=="CAT_TMO"));
             Action<DataLine> showTexture=r=>{
-                if(!isTexture(r) && (member==null || !member.Contains("@image/")))return;
-                var map=new TexturePreview.Map{path=isGlyph(r) || isMip(r) || r.kind=="THUMB"?row.Name:
+                if(!isTexture(r) && !linkedGlyph(r) && (member==null || !member.Contains("@image/")))return;
+                var source=linkedGlyph(r)?target:row;
+                var map=new TexturePreview.Map{path=linkedGlyph(r)?source.Name+"@glyph/"+r.key+".dds":
+                    isGlyph(r) || isMip(r) || r.kind=="THUMB"?row.Name:
                     member!=null && member.StartsWith(root+"@image/",StringComparison.Ordinal) && r.kind!="TI_SPRITE"?member:
                     isFxImage(r)?row.Name+"@texture/"+r.key+".dds":row.Name+"@image/"+r.key+(r.kind=="PS3_IMAGE"?".dds":""),initialPage=isGlyph(r)?r.page.Value:r.kind=="THUMB"?Int32.Parse(r.key):0,
-                    initialLevel=isMip(r)?Int32.Parse(r.key):0,archive=row.Archive,index=Int32.Parse(row.Index),game=game};
+                    initialLevel=isMip(r)?Int32.Parse(r.key):0,archive=source.Archive,index=Int32.Parse(source.Index),game=game};
                 try{
-                    TexturePreview.Show(dialog,r.text+" · "+row.Name,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"donor_image.py"),
+                    TexturePreview.Show(dialog,r.text+" · "+source.Name,pythonExe,Path.Combine(Path.GetDirectoryName(gmrScript),"donor_image.py"),
                         SourcePath(game),cli,new[]{map});
                 }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
             };
@@ -261,11 +265,12 @@ namespace Svs.ModManager {
                     if(matches.Length==1 || matches.Length==2 && matches[0].Archive==row.Archive && matches[1].Archive!=row.Archive)
                         target=matches[0];
                 }
-                bool motion=item!=null && (game==10 && item.kind=="NINJA_TMO" || game==14 && item.kind=="MHF_EVENT" && target!=null);
+                bool motion=hasTracks(item);
                 link.Visibility=cue || member!=null || motion || target!=null || isRegistry(item) || isTexture(item) || innerModel(item) || item!=null && item.track.HasValue?Visibility.Visible:Visibility.Collapsed;
                 link.Content=mesh?L("Открыть 3D","Open 3D"):image?L("Открыть изображение","Open image"):
                     member!=null?L("Открыть данные","Open data"):motion?L("Открыть дорожки","Open tracks"):
                     cue || item!=null && item.track.HasValue?L("Открыть в медиатеке","Show in media library"):
+                    linkedGlyph(item)?L("Открыть символ","Open glyph"):
                     isRegistry(item)?L("Открыть в реестре","Open in registry"):
                     innerModel(item)?(item.kind=="PS3_MOTION" || item.kind=="ISM2_MOTION"?L("Открыть дорожки","Open tracks"):L("Открыть 3D","Open 3D")):
                     isMip(item)?L("Открыть уровень ","Open mip ")+item.key:
@@ -288,8 +293,8 @@ namespace Svs.ModManager {
                 }else if(item!=null && item.track.HasValue){
                     selectedTrack=item.track.Value;
                     dialog.DialogResult=true;
-                }else if(item!=null && (game==10 && item.kind=="NINJA_TMO" || game==14 && item.kind=="MHF_EVENT" && target!=null)){
-                    try{using(var curves=new CurveInspector(this,game==14?target:row,game,dialog,item.key))curves.Show();}
+                }else if(hasTracks(item)){
+                    try{using(var curves=new CurveInspector(this,game==10?row:target,game,dialog,item.key))curves.Show();}
                     catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(isRegistry(item)){
                     try{using(var view=new PackageInspector(this,row,game)){view.Show(dialog,item.link);}}
@@ -301,7 +306,7 @@ namespace Svs.ModManager {
                         if(item.kind=="ISM2_MODEL" || item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL" || item.kind=="EXI_MODEL" || item.kind=="CMS_GROUP" || isVariant(item))OpenIndexedModel(dialog,game,child);
                         else using(var curves=new CurveInspector(this,child,game,dialog))curves.Show();
                     }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
-                }else if(isTexture(item) || member!=null && member.Contains("@image/"))showTexture(item);
+                }else if(isTexture(item) || linkedGlyph(item) || member!=null && member.Contains("@image/"))showTexture(item);
                 else if(member!=null)openEffect(member);
                 else if(target!=null)dialog.DialogResult=true;
             };
