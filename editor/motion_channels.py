@@ -83,6 +83,8 @@ def read(root,cli,game,archive,name,index,member=None):
         if game in (12,21):
             if name.partition("#")[0].lower().endswith((".msqp",".mtsq")):
                 from gx_sequences import describe as inspect
+            elif game==12 and name.partition("#")[0].lower().endswith(".bsp"):
+                from gx_bsp import describe as inspect
             else:
                 from gx_motion_channels import describe as inspect
         elif game in (8,9,10,11):from donor_legacy_motion import describe as inspect

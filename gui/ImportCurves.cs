@@ -29,6 +29,7 @@ namespace Svs.ModManager {
                game==21 && path.EndsWith(".envelope"))return true;
             if(game>=8 && game<=10 || game==14)return row.HasCurves;
             if(game==11)return KeyPath(row).EndsWith(".anm") && row.Bytes!="96";
+            if(game==12 && path.EndsWith(".bsp"))return true;
             if(game==12 || game==21)return path.EndsWith(".mpk") || path.EndsWith(".msqp") || path.EndsWith(".mtsq");
             if(game==13)return row.UeKind=="AnimSequence" || row.UeKind=="AnimMontage" || row.UeKind=="Skeleton";
             if(UnityGame(game) || game==20)return KeyPath(row).EndsWith(".anim");
@@ -74,6 +75,7 @@ namespace Svs.ModManager {
                         axis==5?L("Масштаб","Scale"):
                         axis==6?L("Кватернион","Quaternion"):
                         axis==7?L("Сферический поворот · ×π","Spherical rotation · ×π"):
+                        axis==13?L("Вес морфа","Morph weight"):
                         axis==12?L("Значение","Value"):L("Управление","Control")+" 0x"+offset.ToString("X");
                     return (track+1)+"   "+name+"  ·  "+label;
                 }

@@ -30,6 +30,9 @@ def indexed_image(source, game, archive, name, index, level, info, layer=0):
     if is_font(game,name):
         from donor_ffu import image
         return image(source,archive,name,index,level,info,layer)
+    if game in (4,21) and name.partition("#")[0].lower().endswith(".mpd"):
+        from donor_mpd import image
+        return image(source,archive,name,index,level,info,layer)
     if game in (6,7,18,19):
         from donor_unity_preview import image
         if layer:raise ValueError("Unity texture layer")
@@ -91,7 +94,7 @@ def thumbnail(img,pixels):
 
 
 def render(source, game, archive, name, index, pixels):
-    if game>5 or is_font(game,name) or is_portrait(game,name):
+    if game>5 or is_font(game,name) or is_portrait(game,name) or (game==4 and name.lower().endswith(".mpd")):
         return thumbnail(indexed_image(source,game,archive,name,index,0,{}),pixels)
     entry = source.choose(name, archive)
     if source.game != game or entry.index != index or entry.size > (96 if game==3 else 64)*1024*1024:
@@ -155,7 +158,7 @@ def level_image(source,game,archive,name,index,level,layer=0):
     if (game<=5 or game in (15,16,17)) and "@image/" in name:
         from donor_cl3_image import indexed
         img=indexed(source,archive,name,index,level,meta,layer)
-    elif game>5 or is_font(game,name) or is_portrait(game,name):
+    elif game>5 or is_font(game,name) or is_portrait(game,name) or (game==4 and name.lower().endswith(".mpd")):
         img=indexed_image(source,game,archive,name,index,level,meta,layer)
     elif game==4 and ".cl3#" in name and not layer:
         from donor_ism_materials import inner_image

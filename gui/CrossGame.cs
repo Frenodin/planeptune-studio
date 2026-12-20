@@ -384,6 +384,17 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;HasCurves=true;Include(Group.Tables);Include(Group.Characters);
                     Icon="\uE768";Role=L("Движение портрета","Portrait motion");
                 }
+                if((game==3 || game==20) && ext==".mpd"){
+                    Picture=true;Kind=Group.Textures;Include(Group.Maps);Include(Group.Tables);
+                    Icon="\uE707";Role=L("Карта маршрутов · MPD","Route map · MPD");
+                }
+                if(game==11 && ext==".bsp"){
+                    Kind=Group.Animations;Include(Group.Tables);HasCurves=true;
+                    Icon="\uE768";Role=L("Мимика · BSP","Facial motion · BSP");
+                }
+                if((game==11 || game==20) && (ext==".key" || ext==".olf")){
+                    Kind=Group.Tables;Role=L("Только запись каталога","Directory entry only");
+                }
                 if(ext==".ffu" && (game<5 || game==11 || game>=13 && game<=16 || game==20)){
                     Kind=Group.Textures;Picture=true;Include(Group.Tables);
                     Icon="\uE8D2";Role=L("Шрифт · FFU","Font · FFU");

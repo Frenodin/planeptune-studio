@@ -95,6 +95,9 @@ namespace Svs.ModManager {
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if((game==12 || game==21) && (path.EndsWith(".xwb") || path.EndsWith(".xsb") ||
                 path.EndsWith(".xgs") || path.EndsWith(".usm")))return true;
+            if((game==4 || game==21) && path.EndsWith(".mpd"))return true;
+            if((game==12 || game==21) && System.Text.RegularExpressions.Regex.IsMatch(path,
+                @"(?:\.(?:bls|bsp|rsc|rss|coj|mik|mip|hfp|psb|vsb|spk|olf|key)|-(?:318c2802|466fded3|9b2871cd|f320276c|365db194|49fc98bc|306b709c)\.(?:bin|raw))$"))return true;
             if((game==12 || game==21) && (GxMaterial(path) || path.EndsWith("-6c786150.raw")))return true;
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|msqp|mtsq|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return System.Text.RegularExpressions.Regex.IsMatch(path,

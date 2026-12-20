@@ -8,6 +8,9 @@ from donor_gbin import require
 def tables(raw, name):
     from viir_data import anm_rows, dlc_text
     name = name.lower()
+    if name.endswith(".mpd"):
+        from donor_mpd import Map
+        return Map(raw).rows()
     if name in ("main.inf", "main.txt"):
         return dlc_text(raw)
     if re.fullmatch(r"system/database_en[0-9]{3}\.txt", name):
