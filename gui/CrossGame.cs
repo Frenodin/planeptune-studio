@@ -194,6 +194,7 @@ namespace Svs.ModManager {
             public object[][] clips {get;set;}
             public object[][] extra {get;set;}
             public Dictionary<string,string> labels {get;set;}
+            public Dictionary<string,string> inferredRoles {get;set;}
             public bool video {get;set;}
             public Dictionary<string,string> waves {get;set;}
             public double seconds {get;set;}
@@ -754,9 +755,13 @@ namespace Svs.ModManager {
                         if(sounds.Length==0)throw new InvalidDataException(L("Медиа не найдены.","No media found."));
                         foreach(var clip in sounds){
                             clip.SubjectGroup=clip.Kind;
-                            string caption;
-                            if(clips.labels!=null && clips.labels.TryGetValue(clip.Archive+"#"+clip.Index,out caption))
+                            string caption,hint,key=clip.Archive+"#"+clip.Index;
+                            if(clips.labels!=null && clips.labels.TryGetValue(key,out caption))
                                 clip.ModelSearch=clip.ModelLabel=caption;
+                            if(g<=3 && clips.inferredRoles!=null && clips.inferredRoles.TryGetValue(key,out hint)){
+                                if(hint=="music")clip.Role=L("Музыка · по признакам","Music · inferred");
+                                if(hint=="voice")clip.Role=L("Озвучка · по признакам","Voice · inferred");
+                            }
                         }
                         sourceRows=rows;rows=sounds;
                         B("Banks").Content=L("Все файлы","All files");

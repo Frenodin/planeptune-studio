@@ -1,6 +1,7 @@
 """Resolve XACT and streamed CRI cue names by wave-bank identity, never by display order."""
 from collections import defaultdict
 from pathlib import Path
+import re
 import struct
 from donor_streams import check
 
@@ -105,3 +106,27 @@ def labels(root,rows):
             except (OSError,ValueError,IndexError,struct.error):
                 continue
     return {key:" · ".join(dict.fromkeys(names)) for key,names in titles.items() if names}
+
+
+def inferred_roles(game,rows,titles):
+    """Search hints for mixed Re;Birth banks. Leave authored cue names intact.
+
+    The XACT category is Default even for music. Re;Birth3 also has short
+    mono cues numbered 101 to 114. A numeric title alone is insufficient.
+    """
+    result = {}
+    if game not in (1,2,3):
+        return result
+    for archive,i,_,seconds,channels,_ in rows:
+        bank = archive.casefold()
+        if bank not in ("data/sound.xwb","data/sound_e.xwb"):
+            continue
+        key = f"{archive}#{i}"
+        title = titles.get(key,"")
+        if (bank=="data/sound.xwb" and channels==2 and seconds>=30 and
+                re.fullmatch(r"[0-9]{3}",title)):
+            result[key] = "music"
+        elif (channels==1 and seconds>0 and
+              re.fullmatch(r"[0-9]{7,8}(?:_[ab]|[a-g]?e?)?(?: [0-9]+)?",title)):
+            result[key] = "voice"
+    return result

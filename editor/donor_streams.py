@@ -36,6 +36,15 @@ class Entry:
             kind="video"
         elif any(k in tag for k in ("bgm","jingle","ost/","soundtrack")):
             kind="music"
+        elif ext==".acb" and (
+                self.archive.lower().endswith(".pac") and
+                (re.search(r"/model/chara/[^/]+/sound/",tag) or
+                 ".cl3/" in tag and ("/event/script/" in tag or "/model/" in tag))
+                or self.archive.lower().endswith(".dat") and
+                (".cl3/" in tag or "/cl3/" in tag)):
+            # A character's movement bank, or a scene effect such as
+            # bird_voice.acb, is not evidence of spoken dialogue.
+            kind="audio"
         elif (self.archive.lower()=="se" or any(k in tag for k in (
                 "/se/","/event/effect/","/battle/parts/","/battle/trans","/event/sound/",
                 "/event_sound_","/event_adv_sound_","/skill/","_se.acb"))):

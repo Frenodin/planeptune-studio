@@ -13,7 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from donor_embedded_media import BASE,header_rows,token,variable_rows
 from donor_media import adx_input,bank,transfer,xwb
 from donor_movie import adx_packets,arguments,describe,extension,prepare,selected
-from donor_sound_names import cues,labels,sound_waves
+from donor_sound_names import cues,inferred_roles,labels,sound_waves
 from donor_streams import Entry,switch_end
 from donor_switch_media import named
 from sound_banks import names,table,waves
@@ -130,6 +130,41 @@ class CollectionTests(unittest.TestCase):
 
 
 class SoundTableTests(unittest.TestCase):
+    def test_inferred_roles_need_cue_shape_and_wave_properties(self):
+        banks=("data/SOUND.xwb","data/SOUND_E.xwb","data/SOUND_S.xwb","data/Other.xwb")
+        rows=[]
+        titles={}
+        expected={}
+        for i,(bank,seconds,channels,title,role) in enumerate((
+                (0,84,2,"001","music"),(0,30,2,"037","music"),
+                (0,1.3,1,"101",None),(0,14,2,"103",None),
+                (0,64,2,"02003",None),(0,121,2,"",None),
+                (0,1.9,1,"00010101","voice"),(0,2.1,1,"0002001","voice"),
+                (1,1.6,1,"00010102be 1","voice"),(1,1.8,1,"0000001_a","voice"),
+                (0,2.7,1,"00010102 · 00010109",None),(0,4,2,"00010102",None),
+                (1,90,2,"001",None),(2,1.6,1,"00010101",None),(3,50,2,"010",None))):
+            arc=banks[bank]
+            key=arc+"#"+str(i)
+            rows.append([arc,i,2048,seconds,channels,48000])
+            if title:titles[key]=title
+            if role:expected[key]=role
+        copy=dict(titles)
+        for g in (1,2,3):self.assertEqual(inferred_roles(g,rows,titles),expected)
+        for g in (4,5,12,21):self.assertEqual(inferred_roles(g,rows,titles),{})
+        self.assertEqual(titles,copy)
+
+    def test_effect_paths_do_not_promote_character_names_to_voice(self):
+        for archive,name,expected in (
+                ("data/GAME00000.pac","model/chara/001/sound/001.acb","audio"),
+                ("game.pac","event/script/015/main.cl3/004/CueSheet_0.acb","audio"),
+                ("game.pac","model/map/0900/main.cl3/013/bird_voice.acb","audio"),
+                ("masterWin64/GxArchivedFile001.dat","12.CL3/005/OverFlowChara.acb","audio"),
+                ("masterWin64/GxArchivedFile052.dat","052/CL3/00014/004/ZNP_sy_Character_Change.acb","audio"),
+                ("data/GAME00000.pac","voice/battle/0001.hca","voice"),
+                ("VOICE.xwb","VOICE #0","voice"),
+                ("archive","model/chara/001/sound/001.acb","voice")):
+            self.assertEqual(Entry(archive,name,5,8,None).record(),[archive,5,8,name,expected])
+
     def test_header_stride_repair_limited_to_known_versions(self):
         for cols,missing in ((64,8),(96,24)):
             fields={f"f{i}":i for i in range(cols)}

@@ -156,9 +156,11 @@ def original(root,cli,game,archive,name,index,dest,track):
         raise ValueError("AppID")
     if archive=="@banks":
         from donor_embedded_media import pac_entries
-        from donor_sound_names import labels
+        from donor_sound_names import inferred_roles,labels
         rows=list(tracks(root,game))
-        return dict(clips=rows,labels=labels(root,rows),extra=[r.record() for r in pac_entries(Install(cli,root))])
+        titles=labels(root,rows)
+        return dict(clips=rows,labels=titles,inferredRoles=inferred_roles(game,rows,titles),
+                    extra=[r.record() for r in pac_entries(Install(cli,root))])
     label=APP_IDS[game-1]+"-"+Path(name).stem+"-"+str(index)
     if archive.lower().endswith(".xwb"):
         raw=xwb(dict(banks(root,game))[archive],index)
