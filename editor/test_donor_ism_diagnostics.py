@@ -15,11 +15,12 @@ from test_motion_channels import fixture
 def mesh(count, *, damaged=False, wide=False):
     """Reuse the real effect layout with a longer source index buffer."""
     raw = bytearray(triangle())
-    words, children, sections = _layout(raw, False)
+    _, children, sections = _layout(raw, False)
     geom, group = children(children(sections[11])[0])
     if damaged:
         # A skinned mesh with one bad vertex. The second face remains valid.
-        struct.pack_into("<2I", raw, 56, 50, sections[46])
+        struct.pack_into("<2I", raw, 56, 50, len(raw))
+        raw.extend(struct.pack("<3I", 50, 12, 0))
         base = len(raw)
         for i in range(101):
             x = i % 8
@@ -40,6 +41,24 @@ def mesh(count, *, damaged=False, wide=False):
 
 
 class Inspector(unittest.TestCase):
+    def test_compact_sampler_must_point_into_the_same_material(self):
+        for valid in (True,False):
+            raw = bytearray(triangle())
+            _, children, sections = _layout(raw,False)
+            material = children(sections[97])[0]
+            surface = children(children(material)[0])[0]
+            param = children(children(children(sections[98])[0])[0])[0]
+            field = len(raw)
+            raw.extend(struct.pack("<4I",106,16,0,2))
+            struct.pack_into("<I",raw,material+28,len(raw))
+            raw.extend(struct.pack("<5I",108,12,2,surface,field))
+            struct.pack_into("<6I",raw,param,3,2,2,field if valid else surface,2,8)
+            struct.pack_into("<I",raw,16,len(raw))
+            rows = data_rows(pac(**{"x/item.ism2":bytes(raw)}),"x.pac","x/item.ism2",0)
+            image, = [r for r in rows if r["kind"]=="ISM2_MAP"]
+            self.assertEqual(image["offset"],param if valid else material)
+            self.assertEqual("albedo" in image["fields"],valid)
+
     def test_pac_and_missing_map(self):
         shape, image = "x/item.ism2", "x/texture/paint.tid"
         raw = triangle()
@@ -107,6 +126,18 @@ class Inspector(unittest.TestCase):
         rows = data_rows(s, "test.pac", "skill/item.cl3@data/0.ism2", 54)
         image, = [x for x in rows if x["kind"]=="ISM2_MAP"]
         self.assertNotIn("link", image)
+        self.assertIn("albedo", image["fields"])
+
+    def test_texture_bundle_alone_does_not_confirm_a_map(self):
+        for name in ("other.tid","paint.tid"):
+            raw = collection((name, tid(), []))
+            s = pac(**{"x/item.ism2":triangle(),"x/texture/001.cl3":raw})
+            rows = data_rows(s,"x.pac","x/item.ism2",0)
+            image, = [x for x in rows if x["kind"]=="ISM2_MAP"]
+            if name=="paint.tid":
+                self.assertEqual(image["link"], "x/texture/001.cl3#paint.tid")
+            else:
+                self.assertNotIn("link",image)
 
     def test_cpk_path_keeps_both_ordinals(self):
         shape, image = "MODEL/ITEM.ism2", "MODEL/TEXTURE/paint.tid"
@@ -134,6 +165,45 @@ class Inspector(unittest.TestCase):
         page = data_rows(s,"x.pac","x/item.ism2@faces/0.0",0)
         self.assertEqual(page[0], skipped)
         self.assertTrue(page[1]["text"].endswith("1 2 3"))
+
+    def test_small_mesh_lists_a_skipped_triangle_only_once(self):
+        raw, _ = mesh(2,damaged=True)
+        rows = data_rows(pac(**{"x/item.ism2":raw}),"x.pac","x/item.ism2",0)
+        skipped, = [r for r in rows if r["kind"]=="ISM2_SKIPPED"]
+        self.assertEqual(skipped["key"],"0")
+        kept, = [r for r in rows if r["kind"]=="ISM2_FACE"]
+        self.assertEqual(kept["key"],"1")
+
+    def test_reflected_face_and_missing_face_in_one_stream(self):
+        data, indices = mesh(20,damaged=True)
+        raw = bytearray(data)
+        _, children, sections = _layout(raw,False)
+        geom, _ = children(children(sections[11])[0])
+        base = len(raw)
+        # Vertex 0 has exactly one reflected UV twin and four verified
+        # neighbors. Vertex 10 has no twin and belongs to just one face.
+        xy = [(1,0), (-1,0), (1,1), (2,0), (1,-1), (0,0),
+              (-1,1), (-2,0), (-1,-1), (0,0)]
+        for i in range(210):
+            x,y = xy[i] if i<len(xy) else (i,i)
+            point = [float("nan")]*3 if i in (0,10) else [x,y,0]
+            raw.extend(struct.pack("<3f8e4x", *point, 0,0,1, abs(x), 1,0,0,y))
+        struct.pack_into("<I",raw,geom+16,210)
+        for stream in children(geom):
+            struct.pack_into("<I",raw,stream+20,base)
+        faces = [(center,start+j,start+(j+1)%4) for center,start in ((0,2),(1,6)) for j in range(4)]
+        faces += [(10,11,12)]+[(11,12,13)]*11
+        for j,face in enumerate(faces):
+            struct.pack_into("<3H",raw,indices+6*j,*face)
+        struct.pack_into("<I",raw,16,len(raw))
+        s = pac(**{"x/item.ism2":bytes(raw)})
+        rows = data_rows(s,"x.pac","x/item.ism2",0)
+        skipped, = [r for r in rows if r["kind"]=="ISM2_SKIPPED"]
+        self.assertEqual(skipped["key"],"8")
+        page = data_rows(s,"x.pac","x/item.ism2@faces/0.0",0)
+        self.assertEqual(page[0]["kind"],"ISM2_FACE")
+        self.assertIn("XYZ   NaN NaN NaN",page[0]["fields"])
+        self.assertEqual(page[8],skipped)
 
     def test_empty_scene_and_address_validation(self):
         raw = bytearray(100)

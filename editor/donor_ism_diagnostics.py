@@ -192,6 +192,17 @@ def _channels(raw, big, names):
         tag, key, _, _, file = nums(node,5)
         if tag==45 and max(key,file)<len(names):
             images[names[key]] = names[file].lower()
+    compact = {}
+
+    def sampler_fields(slot):
+        # A two-word sampler in earlier files carries a direct pointer to
+        # the material's 106 field. Never follow it outside that material.
+        if slot not in compact:
+            compact[slot] = {field:nums(field+12)[0]
+                             for group in children(positions[slot]) if nums(group)[0]==108
+                             for field in children(group) if nums(field)[0]==106}
+        return compact[slot]
+
     count = 0
     for effect in children(sections[98]):
         if nums(effect)[0] != 99:
@@ -203,8 +214,8 @@ def _channels(raw, big, names):
             if nums(channel)[0] != 101:
                 continue
             for param in children(channel):
-                tag, kind, n, _ = nums(param,4)
-                if kind & 65535 != 2 or not (4<=n<=64 and n%4==0):
+                tag, kind, n, target = nums(param,4)
+                if kind & 65535 != 2 or not (n==2 or 4<=n<=64 and n%4==0):
                     continue
                 for index in nums(param+16,n)[::4]:
                     if index >= len(names):
@@ -213,6 +224,9 @@ def _channels(raw, big, names):
                     filename = images.get(sampler)
                     if filename:
                         for slot in slots:
+                            if n==2 and (not names[index].endswith("-sampler") or
+                                         sampler_fields(slot).get(target)!=index):
+                                continue
                             count += 1
                             require(count <= 8192, "ISM2 channel count")
                             result[slot,filename].append((tag & 65535, sampler, param))
@@ -251,18 +265,24 @@ def _direct_maps(source, archive, view, path, paths, read):
     folder = path.rpartition("/")[0]+"/"
     roots,bundle = _directories(game,path,folder,paths,None,view,read)
     aliases = _verified_aliases(game,path,view,paths,read)
-    link = _provenance(source,archive,paths,True)
+    resolve = _provenance(source,archive,paths,True)
     local = {bundle+"#"+k for k in _members(read(bundle))} if bundle else set()
 
     def exists(key):
         return key in local or key in paths
+
+    def link(key, role, original=None):
+        # A valid CL3 parent alone cannot prove that a named member exists.
+        if not exists(key):
+            return dict(path=key,role="missing",original=original)
+        return resolve(key,role,original)
 
     def maps(slot):
         key = _choose(view,slot,roots,exists,aliases)
         refs = view.get("surfaces",{}).get(slot,())
         if exists(key):
             return _maps(link,key,refs,exists,aliases)
-        face = slot.strip("_")=="face" or key.rsplit("/",1)[-1]=="face_c.tid"
+        face = slot.strip("_")=="face" or key.rsplit("#",1)[-1].rsplit("/",1)[-1]=="face_c.tid"
         if face and folder+"face.anm" in paths:
             prefix = folder+"face/001/" if game==4 else roots[0]
             layers = dict.fromkeys(_anm_names(read(folder+"face.anm")))
