@@ -47,6 +47,12 @@
       "ru": "Примерка смарт-винтовки и синих ушей сервала на Юни в обычной форме.",
       "en": "Trying Smart Rifle and the blue serval ears on Uni in her normal form.",
       "gif": true
+    },
+    {
+      "src": "uni-ears",
+      "after": 3,
+      "ru": "Уши сервала #400018 на основной модели Юни. При увеличении видна граница между чёлкой и аксессуаром.",
+      "en": "Serval ears #400018 on Uni’s normal form. Zoom in to check the edge between her fringe and the accessory."
     }
   ],
   "hero-skills": [

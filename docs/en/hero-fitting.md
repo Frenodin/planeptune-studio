@@ -20,6 +20,12 @@ Under Costume, compare **Standard HDD parts** and **Base HDD model**. The first 
 
 To check whether the weapon clips through the model, play an [animation](hero-motion.md), pause at a useful pose and compare it with **No weapon**. For the accessory, compare **No accessory**, **From costume** or **HDD default**. The last option leaves the normal costume’s accessory off the HDD form.
 
+## Check Uni’s hair and accessory
+
+Rotate the model to the side and switch between **From costume** and the blue serval ears. The accessory changes, while both ponytails and the fringe keep their colour. For a second check, try costume #300602. The header should change to `C0650_001`. Switch to HDD and check for `C0610_001`. The **Character form** selector still names the base form when you change only the outfit.
+
+If you see gaps in the fringe with the default outfit, use a build containing the [hair preview fix](https://github.com/Frenodin/planeptune-studio/commit/04dba3a) and reopen the model. Studio refreshes the old preview automatically. The original texture uses its alpha channel as a mask. Keep that channel intact when editing the source.
+
 ## If an item is missing
 
 The fitting panel opens from a built-in hero’s 3D viewer. It lists weapons, costumes and accessories with resolved models that belong to this character or are available to everyone. Stat-only armor and incompatible items belonging to other heroes are excluded. Clear the search and check the tab, owner and model on the [item card](hero-items.md).
