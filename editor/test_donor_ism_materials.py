@@ -3,6 +3,7 @@ import io
 import struct
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 import numpy as np
 from PIL import Image
 import donor_ism_materials as mats
@@ -29,6 +30,62 @@ def bundle(leaf="acce_c.dds.tid"):
 
 
 class IsmMaterialTests(unittest.TestCase):
+    def test_adjacent_panels_never_replace_a_missing_colour(self):
+        root="model/map/0900/003/"
+        path=root+"model03.ism2"
+        mesh=root+"model05.ism2"
+        image="model/map/texture/m09_display_03_c.tid"
+        src=SimpleNamespace(game=4)
+        src.entries={key:[SimpleNamespace(name=key,archive="mine",size=500,index=i,dlc=False)]
+                     for i,key in enumerate((path,mesh,image))}
+        def choose(key,archive):
+            entry,=[e for e in src.entries[key] if e.archive==archive]
+            return entry
+        src.choose=choose
+        pixels=tid()
+        def read_many(entries):
+            yield entries[0],b"front"
+            yield entries[1],pixels
+        src.read_many=read_many
+        def panels(slot,leaf,z):
+            quad=np.array([[0,0],[4,0],[0,2],[0,2],[4,0],[4,2]])
+            xyz=np.column_stack([np.tile(quad,(2,1)),np.repeat([-z,z],6)])
+            return dict(parts={slot:np.arange(12).reshape(4,3)},vertices=xyz,
+                        normals=np.repeat([[0,0,1],[0,0,-1]],6,axis=0),
+                        diffuseSamplers={slot:[leaf]})
+        rear=panels("m09_screen","screen.dds",3.)
+        front=panels("m09_display_03","m09_display_03_c.dds",2.95)
+        initial=rear["vertices"].copy()
+        def inspect():
+            with patch("donor_static.rigid",return_value=front):
+                bindings,images,issues,links=mats.resolve(src,"mine",path,0,rear,
+                            src.entries,None,path,root)
+            self.assertTrue(bindings["m09_screen"].endswith("/screen.tid"))
+            self.assertFalse(images)
+            self.assertEqual(issues[0]["reason"],"missing")
+            np.testing.assert_array_equal(initial,rear["vertices"])
+            return links.get("m09_screen",[])
+        target,=inspect()
+        self.assertEqual((target["archive"],target["index"],target["path"],target["role"]),
+                         ("mine",2,image,"overlay"))
+        for z in (3.,3.02,2.4):
+            front=panels("m09_display_03","m09_display_03_c.dds",z)
+            self.assertFalse(inspect())
+        front=panels("m09_display_03","other.dds",2.95)
+        self.assertFalse(inspect())
+        front=panels("m09_display_03","m09_display_03_c.dds",2.95)
+        front["vertices"][6:,0]+=.5
+        self.assertFalse(inspect())
+        front["vertices"][6:,0]-=.5
+        front["normals"][0,2]=-1
+        self.assertFalse(inspect())
+        front["normals"][0,2]=1
+        pixels=tid()[:-1]+b"\x00"
+        self.assertFalse(inspect())
+        pixels=tid()
+        src.entries[image][0].archive="other"
+        self.assertFalse(inspect())
+
     def test_blend_partition_does_not_change_source_faces(self):
         from donor_ism_blend import partition
         faces=np.arange(12,dtype="i4").reshape(4,3)

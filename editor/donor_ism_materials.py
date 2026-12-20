@@ -135,6 +135,57 @@ def _bridge(view,paths,read):
     return {}
 
 
+def _panels(view,slot,leaf):
+    """Two rectangular panels facing each other along Z, in source draw order."""
+    if view.get("diffuseSamplers",{}).get(slot)!=[leaf]:return
+    faces=view["parts"][slot]
+    if faces.shape!=(4,3):return
+    xyz=view["vertices"][faces].reshape(2,6,3)
+    n=view["normals"][faces].reshape(2,6,3)
+    if not np.allclose(n,np.array([[[0,0,1]],[[0,0,-1]]]),atol=1.e-4):return
+    for plane in xyz:
+        if np.ptp(plane[:,2])>1.e-4:return
+        x,y=plane[:,:2].T
+        if (len(np.unique(x))!=2 or len(np.unique(y))!=2 or
+                len(np.unique(plane[:,:2],axis=0))!=4 or min(np.ptp(x),np.ptp(y))<1):
+            return
+        # A pair of triangles must cover the rectangle, sharing its diagonal.
+        corners=set(map(tuple,plane[:3,:2])) & set(map(tuple,plane[3:,:2]))
+        if len(corners)!=2 or not np.all(np.ptp(list(corners),axis=0)>0):return
+    return xyz
+
+
+def _screen_overlay(source,archive,view,link):
+    """Offer the actual foreground texture without binding it to screen.dds.
+
+    The front panels in the adjacent VII model have their own UVs. Check both
+    planes, the direction of their offsets, the material and an opaque image
+    from the same PAC before showing this optional inspection link.
+    """
+    from donor_static import rigid
+    mesh="model/map/0900/003/model05.ism2"
+    image="model/map/texture/m09_display_03_c.tid"
+    leaf="m09_display_03_c.dds"
+    try:
+        rear=_panels(view,"m09_screen","screen.dds")
+        if rear is None:return
+        entries=[source.choose(k,archive) for k in (mesh,image)]
+        if any(not 0<r.size<=4<<20 for r in entries):return
+        raw,texture=(b for _,b in source.read_many(entries))
+        front=_panels(rigid(raw,bind_pose=True),"m09_display_03",leaf)
+        if front is None:return
+        offset=front-rear
+        depth=offset[:,:,2]*np.array([[1],[-1]])
+        if (np.max(abs(offset[:,:,:2]))>.01 or np.min(depth)<=0 or
+                np.max(depth)>.1 or np.max(np.ptp(offset,axis=1))>1.e-4):return
+        if _decode(texture,4).convert("RGBA").getextrema()[3]!=(255,255):return
+        target=link(image,"overlay","model05.ism2 · m09_display_03 · "+leaf)
+        if target.get("archive")==archive and target.get("index")==entries[1].index:
+            return target
+    except _ERRORS:
+        return
+
+
 def _directories(game,path,folder,paths,variant,view,read):
     if "/map/" in path:return _map_roots(game,folder),None
     if folder.endswith("motion/"):folder=folder[:-7]
@@ -347,6 +398,10 @@ def resolve(source,archive,name,index,view,paths,read,path,folder,variant=None,o
         bindings[slot]=key
         if not exists(key):
             issues.append(issue("missing",slot,key))
+            if (game==4 and path=="model/map/0900/003/model03.ism2" and
+                    slot=="m09_screen" and variant is None and override is None):
+                front=_screen_overlay(source,archive,view,link)
+                if front:links[slot]=[front]
             continue
         refs=view.get("surfaces",{}).get(slot,())
         links[slot]=_maps(link,key,refs,exists,aliases)

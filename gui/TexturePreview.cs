@@ -40,6 +40,7 @@ namespace Svs.ModManager {
                 string use=role=="colour"?(en?"Base colour":"Основной цвет"):
                     role=="ramp"?(en?"Shading ramp · same folder":"Градации тени · та же папка"):
                     role=="reference"?(en?"Material reference":"Ссылка материала"):
+                    role=="overlay"?(en?"Overlay on adjacent model":"Накладка соседней модели"):
                     role=="missing"?(en?"Missing file":"Файл отсутствует"):
                     role=="render"?(en?"Rendered texture":"Текстура из просмотра"):"";
                 return (slot==null?"":slot+"  ·  ")+(use.Length==0?"":use+"  ·  ")+Path.GetFileName(path);
