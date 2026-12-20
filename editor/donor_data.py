@@ -124,6 +124,9 @@ def read(root, cli, game, archive, name, index):
     elif game in (6,7,18,19) and name.startswith("unity/"):
         from donor_unity_preview import data_rows
         lines=data_rows(source,archive,name,index)
+    elif game==13 and name.partition("#")[0].lower().endswith(".ttf"):
+        from donor_slate import face
+        lines=face(source,archive,name,index).rows()
     elif game==13 and name.startswith("ue4/"):
         from donor_ue_preview import data_rows
         lines=data_rows(source,archive,name,index)

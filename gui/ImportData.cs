@@ -33,6 +33,27 @@ namespace Svs.ModManager {
             public bool Match(string q){
                 if(q.Length==0)return true;
                 if(q.StartsWith("#"))return key==q.Substring(1);
+                if(kind=="TTF" && fields!=null && (q.StartsWith("U+",StringComparison.OrdinalIgnoreCase) || q.Length==1 || q.Length==2 && Char.IsSurrogatePair(q,0))){
+                    int code;
+                    if(q.StartsWith("U+",StringComparison.OrdinalIgnoreCase)){
+                        if(!Int32.TryParse(q.Substring(2),System.Globalization.NumberStyles.AllowHexSpecifier,System.Globalization.CultureInfo.InvariantCulture,out code))
+                            return false;
+                    }else{
+                        if(Char.IsSurrogate(q[0]) && q.Length==1)return false;
+                        code=Char.ConvertToUtf32(q,0);
+                    }
+                    // Range aliases (notably LastResort) all use the same glyph.
+                    var tokens=fields.Substring(fields.LastIndexOf('\n')+1).Split(' ');
+                    foreach(var token in tokens){
+                        int first,last;
+                        var pair=token.Split('…');
+                        if(pair[0].Length<3 || !Int32.TryParse(pair[0].Substring(2),System.Globalization.NumberStyles.AllowHexSpecifier,null,out first))continue;
+                        last=first;
+                        if(pair.Length>1 && pair[1].Length>=3)Int32.TryParse(pair[1].Substring(2),System.Globalization.NumberStyles.AllowHexSpecifier,null,out last);
+                        if(code>=first && code<=last)return true;
+                    }
+                    return false;
+                }
                 return key.Contains(q) || Address.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0 ||
                     (text!=null && text.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0) ||
                     (fields!=null && fields.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0) ||
@@ -61,7 +82,7 @@ namespace Svs.ModManager {
             if(game==10)return CanLocateMedia(game,row) || path.EndsWith(".acf") || path.EndsWith(".tch") || row.IsLegacyMap && path.EndsWith(".cat/0") || path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|csh|csd|txt|xml|tip|tik)$");
-            if(game==13)return path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
+            if(game==13)return path.EndsWith(".ttf") || path.EndsWith(".uasset") || path.EndsWith(".umap") || path.EndsWith(".locres");
             if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3")))return true;
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".json");
             if(game==20)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:asset|anim|mat|skel|json|txt|unity|mesh)$");
@@ -98,6 +119,7 @@ namespace Svs.ModManager {
             var link=(Button)dialog.FindName("DataLink");
             var cols=((GridView)entries.View).Columns;
             cols[1].Header=L("Тип","Type");cols[2].Header=L("Смещение","Offset");cols[3].Header=L("Текст","Text");
+            if(KeyPath(row).EndsWith(".ttf"))((Label)dialog.FindName("DataHint")).Content=L("Символ, U+0041 или #ID","Character, U+0041 or #ID");
             if(row.NodesOnly)cols[3].Header=L("Имя","Name");
             if(unityData){cols.RemoveAt(2);cols[2].Width=316;}
             System.Windows.Automation.AutomationProperties.SetName(kind,L("Тип записи","Record type"));
@@ -105,6 +127,7 @@ namespace Svs.ModManager {
             Row target=null;
             int game=title.SelectedIndex+1;
             Func<DataLine,bool> isGlyph=r=>r!=null && r.page.HasValue && (r.kind=="FFU" && KeyPath(row).EndsWith(".ffu") ||
+                game==13 && r.kind=="TTF" && KeyPath(row).EndsWith(".ttf") ||
                 game==14 && KeyPath(row).EndsWith(".co3") && (r.kind=="CO3_ATLAS" || r.kind=="CO3_FRAME" || r.kind=="CO3_POLYGON"));
             Func<DataLine,bool> innerModel=r=>game==14 && r!=null && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION");
             Func<DataLine,bool> isTexture=r=>isGlyph(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&

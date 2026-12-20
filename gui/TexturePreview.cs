@@ -289,7 +289,7 @@ namespace Svs.ModManager {
                                 if(data.faces==6){
                                     foreach(var axis in new[]{"+X","−X","+Y","−Y","+Z","−Z"})layer.Items.Add(axis);
                                 }else{
-                                    bool font=(data.codec??"").StartsWith("FFU ",StringComparison.Ordinal);
+                                    bool font=(data.codec??"").StartsWith("FFU ",StringComparison.Ordinal) || (data.codec??"").StartsWith("TTF ",StringComparison.Ordinal);
                                     string label=font?(en?"Page ":"Страница "):(en?"Image ":"Кадр ");
                                     for(int i=1;i<=data.layers;i++)layer.Items.Add(label+i);
                                 }

@@ -29,7 +29,7 @@ IMPORT_MODULES = (
     "unity_world_sources", "unity_world_geometry", "unity_world_layers", "unity_world_locator",
     "donor_unity_resources", "donor_unity_preview", "donor_unity_skin", "donor_unity_motion_names",
     "donor_ue_core", "donor_ue_material", "donor_ue_mesh", "donor_ue_model",
-    "donor_ue_preview", "donor_ue_texture", "donor_ue_world",
+    "donor_ue_preview", "donor_ue_texture", "donor_ue_world", "donor_slate",
     "donor_ue_collision", "donor_ue_locations", "donor_ue_terrain", "donor_ue_terrain_paint",
     "donor_ninja_data", "donor_ninja_tables", "donor_ninja_ui", "donor_ninja_aux",
     "donor_noire_data", "donor_noire_db", "donor_noire_script",

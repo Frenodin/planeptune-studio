@@ -30,6 +30,9 @@ def indexed_image(source, game, archive, name, index, level, info, layer=0):
         from donor_unity_preview import image
         if layer:raise ValueError("Unity texture layer")
         return image(source,archive,name,index,level,info)
+    if game==13 and name.partition("#")[0].lower().endswith((".png",".ttf")) and not name.startswith("ue4/"):
+        from donor_slate import image
+        return image(source,archive,name,index,level,info,layer)
     if game==13:
         from donor_ue_preview import image
         return image(source,archive,name,index,level,info,layer)
