@@ -10,8 +10,9 @@ STEP = 1024
 AUDIO = (".acb",".hca",".adx",".wav",".ogg",".mp3")
 
 
-def token(parent,member):
-    check(0<=parent<65536 and 0<=member<STEP,"Embedded media index")
+def token(parent,member,*,arc=False):
+    valid=65536<parent<131072 if arc else 0<=parent<65536
+    check(valid and 0<=member<STEP,"Embedded media index")
     return BASE+parent*STEP+member
 
 
@@ -19,7 +20,8 @@ def child(archive,name,parent,member,filename,length,offset=0):
     path = filename.replace("\\","/").rsplit("/",1)[-1]
     check(path and path.isprintable() and path not in (".",".."),"Audio member name")
     title = f"{name}/{member:03}/{path}"
-    return Entry(archive,title,token(parent,member),length,None,offset,"embedded")
+    arc=parent>65536 and archive.lower().startswith("dlc/") and archive.lower().endswith(".pac")
+    return Entry(archive,title,token(parent,member,arc=arc),length,None,offset,"embedded")
 
 
 def pac_entries(source):
@@ -143,7 +145,8 @@ def disc_entries(source):
 
 def selected(source,archive,name,index):
     from donor_cl3 import directory
-    check(BASE<=index<BASE+65536*STEP,"Embedded media ID")
+    limit=131072 if source.game==4 and archive.lower().startswith("dlc/") else 65536
+    check(BASE<=index<BASE+limit*STEP,"Embedded media ID")
     parent,sub = divmod(index-BASE,STEP)
     game = source.game
     if game<=5:

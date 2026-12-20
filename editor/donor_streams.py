@@ -38,7 +38,7 @@ class Entry:
             kind="music"
         elif ext==".acb" and (
                 self.archive.lower().endswith(".pac") and
-                (re.search(r"/model/chara/[^/]+/sound/",tag) or
+                (re.search(r"/model/chara2?/[^/]+/sound/",tag) or
                  ".cl3/" in tag and ("/event/script/" in tag or "/model/" in tag))
                 or self.archive.lower().endswith(".dat") and
                 (".cl3/" in tag or "/cl3/" in tag)):

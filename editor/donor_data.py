@@ -20,8 +20,22 @@ def decode(raw, path, game, *, related=None, paths=None, archive=""):
 
 def indexed_data(source, archive, name, index):
     from donor_model import ism_source
+    if source.game==4 and name.lower()=="contents.arc":
+        from rebirth import ARC_BASE
+        parent=source.choose(name,archive)
+        require(parent.index==index and archive in source.arc_members,"VII DLC archive")
+        # Offsets and sizes refer to the uncompressed ARC. No member data
+        # is needed to list the directory, even for the largest DLCs.
+        return (dict(key=str(r.index),kind="ARC2",offset=r.offset,text=r.name,
+                     fields=f"#{r.index}   ·   node {r.index-ARC_BASE}   ·   0x{r.offset:X}   ·   {r.size} B")
+                for r in source.arc_members[archive])
     raw, paths, local = ism_source(source, archive, name, index)
     game = source.game
+    if game == 4:
+        from donor_data_vii import tables
+        selected = tables(raw, name)
+        if selected is not None:
+            return selected
     if game >= 14 and re.search(r"(?:motionportrait|skill)\d*\.gbin#", name, re.I):
         paths = paths.keys() | {key.lower() for key in source.table("GAME2" if game == 17 else "game")}
 

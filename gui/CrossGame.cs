@@ -1367,7 +1367,8 @@ namespace Svs.ModManager {
                 string path=files[i],key=path.Substring(folder.Length).TrimStart('\\','/').Replace('\\','/');
                 bool dlc=key.StartsWith(game==4?"DLC_":"DLC/",StringComparison.OrdinalIgnoreCase);
 
-                var start=new ProcessStartInfo(cli,"dw-pack index "+StatusScreen.Argument(path)){
+                bool nested=game==3 && dlc;
+                var start=new ProcessStartInfo(cli,(nested?"dw-pack index-arc ":"dw-pack index ")+StatusScreen.Argument(path)){
                     UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true,
                     StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8
                 };
@@ -1379,7 +1380,9 @@ namespace Svs.ModManager {
                         token.ThrowIfCancellationRequested();
                         string[] v=line.Split('\t');
                         if(v.Length!=5)throw new InvalidDataException(key);
-                        result.Add(new Row{Archive=key,Index=v[0],Name=v[1],Stored=v[2],Bytes=v[3],Offset=v[4],Dlc=dlc,
+                        int ordinal;
+                        bool inside=nested && Int32.TryParse(v[0],out ordinal) && ordinal>=65536;
+                        result.Add(new Row{Archive=key,Index=v[0],Name=v[1],Stored=v[2],Bytes=v[3],Offset=inside?"ARC · "+v[4]:v[4],Dlc=dlc,
                             Hero=game==4?ShgHero(key,v[1]):null,Id=apps[game]+"/"+key+"#"+v[0]});
                     }
                     p.WaitForExit();token.ThrowIfCancellationRequested();

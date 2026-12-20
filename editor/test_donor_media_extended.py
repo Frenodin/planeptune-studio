@@ -156,6 +156,7 @@ class SoundTableTests(unittest.TestCase):
     def test_effect_paths_do_not_promote_character_names_to_voice(self):
         for archive,name,expected in (
                 ("data/GAME00000.pac","model/chara/001/sound/001.acb","audio"),
+                ("DLC/dlc.pac","model/chara2/007/sound/0800.acb","audio"),
                 ("game.pac","event/script/015/main.cl3/004/CueSheet_0.acb","audio"),
                 ("game.pac","model/map/0900/main.cl3/013/bird_voice.acb","audio"),
                 ("masterWin64/GxArchivedFile001.dat","12.CL3/005/OverFlowChara.acb","audio"),

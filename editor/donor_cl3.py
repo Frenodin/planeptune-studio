@@ -99,8 +99,8 @@ def entry_point(files, path, game):
         candidates.extend([code+"_main.dat", code+"main.dat"])
         if name.startswith("skill/"):
             candidates.append("99999_main.dat")
-            # These two VII skills reuse a differently numbered entry point.
-            alias = {"50304":"50303", "65105":"05105"}.get(code)
+            # Two base VII skills and two DLC skills use other entry numbers.
+            alias = {"50304":"50303", "65105":"05105", "41012":"00001", "45107":"00001"}.get(code)
             if alias:
                 candidates.append(alias+"_main.dat")
     matches = [i for i,f in enumerate(files) if f.name.lower() in candidates or

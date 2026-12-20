@@ -171,7 +171,8 @@ def dlc_text(raw):
 
 def data_rows(source,archive,name,index):
     from donor_data import decode
-    readers = dict(csh=csh_rows,lip=lip_rows,envelope=envelope_rows,anm=anm_rows,mdl=controls,mdlx=controls)
+    from donor_data_vii import itom
+    readers = dict(csh=csh_rows,lip=lip_rows,envelope=envelope_rows,anm=anm_rows,mdl=controls,mdlx=controls,itom=itom)
     i,j,k = source.resolve(archive,name,index,(*readers,"gbin","gstr","cl3","mpk"))
     check(k is None,"data identity")
     kind = source.entry(i,j)[1][2]

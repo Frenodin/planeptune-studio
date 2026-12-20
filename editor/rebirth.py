@@ -7,6 +7,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 APP_IDS = ("282900", "351710", "353270", "460120", "571530")
+ARC_BASE = 1 << 16
 
 
 @dataclass(frozen=True)
@@ -31,6 +32,7 @@ class Install:
         self.game = APP_IDS.index(self.app) + 1
         self.entries = defaultdict(list)
         self.tables = {}
+        self.arc_members = {}
         self.cpk = {}
         self.pac_only = set()
         base = "CONTENTS" if self.app=="460120" else "data"
@@ -44,11 +46,19 @@ class Install:
                     raise ValueError(key)
                 part = int(path.stem[-5:])
                 records = []
+                nested = []
                 for line in index_data.decode("utf8").splitlines():
                     i, name, stored, length, pos = line.split("\t")
                     r = Record(key, int(i), name, int(stored), int(length), int(pos))
                     self.entries[name.casefold()].append(r)
-                    records.append(r)
+                    if r.index >= ARC_BASE:
+                        if self.game!=4 or not r.dlc or not ARC_BASE<r.index<2*ARC_BASE:
+                            raise ValueError(f"Unexpected ARC index {r.index}")
+                        nested.append(r)
+                    else:
+                        records.append(r)
+                if nested:
+                    self.arc_members[key] = nested
                 with path.open("rb") as stream:
                     digest = sha256(stream.read(records[0].offset)).hexdigest()
                 self.tables[key] = dict(entries=len(records), headerAndTableSha256=digest, bytes=path.stat().st_size)
@@ -80,7 +90,9 @@ class Install:
         with ThreadPoolExecutor(max_workers=4) as pool:
             for start in range(0,len(paths),4):
                 batch=paths[start:start+4]
-                jobs=[pool.submit(self.run,"index",p) for p in batch]
+                jobs=[pool.submit(self.run,"index-arc" if self.game==4 and
+                                  p.relative_to(self.root).parts[0].lower()=="dlc" else "index",p)
+                      for p in batch]
                 for path,job in zip(batch,jobs):
                     yield path,job.result()
 

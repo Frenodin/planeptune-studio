@@ -7,12 +7,14 @@ use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::path::Path;
 
-pub const USAGE: &str = "svs-mod-manager dw-pack list|index|verify ARCHIVE.pac\nsvs-mod-manager dw-pack entry|read ARCHIVE.pac INDEX\nsvs-mod-manager dw-pack read-many|cl3-index ARCHIVE.pac TABLE_SHA256 INDEX,INDEX,...\nsvs-mod-manager dw-pack stream ARCHIVE.pac TABLE_SHA256 INDEX\nsvs-mod-manager dw-pack cpk INDEX.cpk";
+mod arc;
+
+pub const USAGE: &str = "svs-mod-manager dw-pack list|index|index-arc|verify ARCHIVE.pac\nsvs-mod-manager dw-pack entry|read ARCHIVE.pac INDEX\nsvs-mod-manager dw-pack read-many|cl3-index ARCHIVE.pac TABLE_SHA256 INDEX,INDEX,...\nsvs-mod-manager dw-pack stream ARCHIVE.pac TABLE_SHA256 INDEX\nsvs-mod-manager dw-pack cpk INDEX.cpk";
 const HEADER: usize = 20;
 const ROW: usize = 288;
 const CHUNK: u32 = 131072;
 
-#[derive(Debug, Serialize)]
+#[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct Entry {
     index: usize,
@@ -283,6 +285,11 @@ fn decoded(input: &mut impl Read, entry: &Entry) -> io::Result<Vec<u8>> {
     }
     let mut result = Vec::with_capacity(entry.declared as usize);
     decode_into(input, entry, &mut result)?;
+    validate_payload(entry, &result)?;
+    Ok(result)
+}
+
+fn validate_payload(entry: &Entry, result: &[u8]) -> io::Result<()> {
     if !result.is_empty() {
         let signature: &[u8] = match entry.name.to_ascii_lowercase().rsplit('.').next() {
             Some("ism2") => b"ISM2",
@@ -295,7 +302,7 @@ fn decoded(input: &mut impl Read, entry: &Entry) -> io::Result<Vec<u8>> {
             return Err(io::Error::other("unexpected decoded signature"));
         }
     }
-    Ok(result)
+    Ok(())
 }
 
 fn decode_into(input: &mut impl Read, entry: &Entry, dest: &mut impl Write) -> io::Result<()> {
@@ -504,13 +511,26 @@ fn batch(
     if dir.header_and_table_sha256 != digest {
         return Err("DW_PACK directory changed".into());
     }
+    let mut indices = Vec::new();
+    for token in selection.split(',') {
+        let id = token.parse::<usize>().map_err(|_| "invalid batch index")?;
+        if indices.len() >= 2048 {
+            return Err("DW_PACK batch exceeds limit".into());
+        }
+        indices.push(id);
+    }
+    let arc = if indices.iter().any(|&i| i >= arc::BASE) {
+        Some(arc::Contents::open(file, dir)?)
+    } else {
+        None
+    };
     let mut rows = Vec::new();
     let mut bytes = 0u64;
-    for token in selection.split(',') {
-        let entry = token
-            .parse::<usize>()
-            .ok()
-            .and_then(|i| dir.entries.get(i))
+    for i in indices {
+        let entry = dir
+            .entries
+            .get(i)
+            .or_else(|| arc.as_ref()?.get(i))
             .ok_or("invalid batch index")?;
         if directories && !entry.name.to_ascii_lowercase().ends_with(".cl3") {
             return Err("expected CL3 batch".into());
@@ -518,18 +538,24 @@ fn batch(
         if !directories {
             bytes += u64::from(entry.declared);
         }
-        if rows.len() >= 2048 || bytes > 64 << 20 {
+        if bytes > 64 << 20 {
             return Err("DW_PACK batch exceeds limit".into());
         }
         rows.push(entry);
     }
     for entry in rows {
-        file.seek(SeekFrom::Start(entry.offset))
-            .map_err(|e| e.to_string())?;
-        let data = if directories {
-            cl3_prefix(file, entry)
+        let data = if entry.index >= arc::BASE {
+            arc.as_ref()
+                .ok_or("missing ARC directory")?
+                .read(file, entry, directories)
         } else {
-            decoded(file, entry)
+            file.seek(SeekFrom::Start(entry.offset))
+                .map_err(|e| e.to_string())?;
+            if directories {
+                cl3_prefix(file, entry)
+            } else {
+                decoded(file, entry)
+            }
         }
         .map_err(|e| format!("#{} {}: {e}", entry.index, entry.name))?;
         if directories {
@@ -571,6 +597,7 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
                     | "stream"
                     | "cpk"
                     | "index"
+                    | "index-arc"
                     | "list"
                     | "verify"
                     | "entry"
@@ -615,8 +642,17 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
             send,
         );
     }
-    if action == "index" {
+    if action == "index" || action == "index-arc" {
         use std::io::Write;
+        if action == "index-arc"
+            && dir
+                .entries
+                .iter()
+                .any(|r| r.name.eq_ignore_ascii_case("contents.arc"))
+        {
+            let contents = arc::Contents::open(&mut file, &dir)?;
+            dir.entries.extend(contents.entries);
+        }
         let mut writer = io::BufWriter::new(io::stdout().lock());
         for e in &dir.entries {
             writeln!(
@@ -630,6 +666,19 @@ pub fn run(mut args: impl Iterator<Item = OsString>) -> Result<(), String> {
     }
     let mut buf = vec![0; 256 * 1024];
     if let Some(i) = index {
+        if i >= arc::BASE {
+            let contents = arc::Contents::open(&mut file, &dir)?;
+            let entry = contents.get(i).ok_or("index outside ARC directory")?;
+            let data = contents
+                .read(&mut file, entry, false)
+                .map_err(|e| e.to_string())?;
+            if action == "read" {
+                return send(&data);
+            }
+            let mut entry = entry.clone();
+            entry.stored_sha256 = Some(format!("{:x}", Sha256::digest(data)));
+            return crate::emit(&entry);
+        }
         let entry = dir.entries.get_mut(i).ok_or("index outside directory")?;
         file.seek(SeekFrom::Start(entry.offset))
             .map_err(|e| e.to_string())?;
