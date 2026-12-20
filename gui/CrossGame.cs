@@ -1252,7 +1252,7 @@ namespace Svs.ModManager {
                 B("MediaPath").Visibility=Visibility.Collapsed;
                 B("ToMedia").Visibility=sourceRows==null && CanLocateMedia(title.SelectedIndex+1,row)?Visibility.Visible:Visibility.Collapsed;
                 B("Media").Visibility=row!=null && (sourceRows!=null || (title.SelectedIndex<5 || title.SelectedIndex==19) &&
-                    System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"\.(acb|hca|adx|at9|wav|ogg|usm|mp4|wmv|bik|bk2)$",System.Text.RegularExpressions.RegexOptions.IgnoreCase))?
+                    System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"\.(acb|hca|adx|at9|wav|aif|ogg|usm|mp4|wmv|bik|bk2)$",System.Text.RegularExpressions.RegexOptions.IgnoreCase))?
                     Visibility.Visible:Visibility.Collapsed;
                 SelectStream(row);
                 int selectedGame=title.SelectedIndex+1;

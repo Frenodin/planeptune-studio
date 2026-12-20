@@ -93,6 +93,10 @@ def read(root, cli, game, archive, name, index):
         from donor_legacy_data import indexed
         from donor_legacy_tables import tables
         lines=tables(indexed(source,archive,name,index)[0],name,game)
+    elif (game in (12,21) and name.lower().endswith((".usm",".xwb",".xsb",".xgs")) or
+          game==13 and name.lower().endswith((".acb",".awb",".acf",".usm"))):
+        from donor_loose_media import data_rows
+        lines=data_rows(source,archive,name,index)
     elif game in (20,21):
         if game == 20:from super_rpg import data_rows
         else:from viir_data import data_rows

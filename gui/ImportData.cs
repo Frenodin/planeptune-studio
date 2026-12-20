@@ -91,10 +91,12 @@ namespace Svs.ModManager {
             if(game==10)return CanLocateMedia(game,row) ||
                 System.Text.RegularExpressions.Regex.IsMatch(path,@"^fxed/(?:ch\d\d|com)\.cat/0$") || path.EndsWith(".acf") || path.EndsWith(".tch") || row.IsLegacyMap && path.EndsWith(".cat/0") || path.EndsWith(".cat/5") || path.EndsWith(".adf") || path.EndsWith(".ttb") || path.EndsWith(".tsc") || path.EndsWith(".bin");
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
+            if((game==12 || game==21) && (path.EndsWith(".xwb") || path.EndsWith(".xsb") ||
+                path.EndsWith(".xgs") || path.EndsWith(".usm")))return true;
             if((game==12 || game==21) && (GxMaterial(path) || path.EndsWith("-6c786150.raw")))return true;
             if(game==12)return System.Text.RegularExpressions.Regex.IsMatch(path,@"\.(?:cl3|gbin|gstr|mpk|msqp|mtsq|csh|csd|txt|xml|tip|tik)$");
             if(game==13)return System.Text.RegularExpressions.Regex.IsMatch(path,
-                @"\.(?:ttf|uasset|umap|locres|res|brk|nrm|icu|cnv|cfu|ini|txt|uproject|uplugin|tps|vdf|bin)$");
+                @"\.(?:ttf|uasset|umap|locres|res|brk|nrm|icu|cnv|cfu|ini|txt|uproject|uplugin|tps|vdf|bin|acb|awb|acf|usm)$");
             if(game==14 && (row.IsLegacyMap || path.EndsWith(".pssg") || path.EndsWith(".co3")))return true;
             if(game==18 || game==19)return path.EndsWith(".bundle") || path.EndsWith(".assets") || path.EndsWith(".json") ||
                 game==18 && (SwitchStartup(path) || path.EndsWith(".ress") || path.EndsWith(".config") ||

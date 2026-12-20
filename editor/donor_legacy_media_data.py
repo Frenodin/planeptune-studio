@@ -33,22 +33,29 @@ def _xact(source,path,name):
     _sdk()
     from donor_media import bank
     from donor_sound_names import cues
-    cuefile=name if name.endswith(".wsb") else _other(source,name,".wsb")
-    tracks=name if name.endswith(".wwb") else _other(source,name,".wwb") or name
+    external=name.lower().endswith((".xwb",".xsb"))
+    cues_ext,waves_ext=(".xsb",".xwb") if external else (".wsb",".wwb")
+    cuefile=name if name.lower().endswith(cues_ext) else _other(source,name,cues_ext)
+    tracks=name if name.lower().endswith(waves_ext) else _other(source,name,waves_ext) or name
+    require(not external or tracks.lower().endswith(".xwb"),"XWB companion")
     labels=defaultdict(list)
     if cuefile:
         sheet=source.path(cuefile)
         require(sheet.stat().st_size<=16<<20,"WSB size")
         blob=sheet.read_bytes()
-        p,size,data,amount=read("<4I",blob)
-        require(p==16 and size>=138 and p+size<=len(blob),"WSB segment")
+        if external:
+            p,size,data,amount=0,len(blob),0,0
+            require(size>=138 and blob[:4]==b"SDBK","XSB segment")
+        else:
+            p,size,data,amount=read("<4I",blob)
+            require(p==16 and size>=138 and p+size<=len(blob),"WSB segment")
         a,b,_,capacity,owners,sounds=read("<4HBH",blob,p+19)
         key=blob[p+74:p+138].split(b"\0",1)[0].decode("cp932")
         for owner,number,title in cues(blob):
             if owner==PurePosixPath(tracks).stem.lower():
                 labels[number].append(title)
         if name==cuefile:
-            yield _row("SDBK","WSB",key,p,dict(simple=a,complex=b,capacity=capacity,sounds=sounds,
+            yield _row("SDBK","XSB" if external else "WSB",key,p,dict(simple=a,complex=b,capacity=capacity,sounds=sounds,
                        waveBanks=owners,cueBytes=size,waveOffset=data,waveBytes=amount),
                        tracks if tracks!=name else None)
     if name==tracks:wavefile=path
@@ -72,10 +79,12 @@ def _xact(source,path,name):
         begin,span=read("<II",table,24*i+16)
         title=" · ".join(labels[i]) or f"#{i}"
         caption=f"{title} · {samples/rate:.3f} s · {rate} Hz"
-        yield _row(i,("PCM","XMA","ADPCM","WMA")[codec],caption,pos,
+        row=_row(i,("PCM","XMA","ADPCM","WMA")[codec],caption,pos,
                    dict(archive=tracks,index=i,cues=labels[i],samples=samples,channels=ch,sampleRate=rate,
                         loopStart=begin,loopLength=span,bytes=n,format=f"0x{fmt:08X}"),
                    tracks if name!=tracks else None)
+        if name==tracks:row["track"]=i
+        yield row
 
 
 def _xai(raw):
