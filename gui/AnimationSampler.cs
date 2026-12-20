@@ -36,6 +36,7 @@ namespace Svs.ModManager
         public int fxTime {get;set;}
         public int frames {get;set;}
         public int bones {get;set;}
+        public int influences {get;set;}
         public float step {get;set;}
         public string matrices {get;set;}
         public string joints {get;set;}
@@ -95,6 +96,7 @@ namespace Svs.ModManager
 
         private readonly float[] poseMatrices,vertices,weights;
         private readonly int[] offsets;
+        private readonly int influences;
         private readonly float[] uvPoints,uvOffsets;
         private readonly int[] uvIndices;
         private readonly ImportClip imported;
@@ -109,13 +111,15 @@ namespace Svs.ModManager
         private AnimationSampler(AnimationSource source,int[] counts){
             imported=source.imported;
             int n=counts.Single();
+            influences=imported.influences==0 ? 4 : imported.influences;
             if(n<1 || n>250000 || !(imported.step>=.008f && imported.step<=1) ||
-                imported.frames<2 || imported.frames>3600 || imported.bones<2 || imported.bones>264 ||
+                imported.frames<2 || imported.frames>3600 || imported.bones<2 || imported.bones>1024 ||
+                (influences!=4 && influences!=8) ||
                 imported.frames*imported.bones>3600*129 || imported.uvTracks<0 || imported.uvTracks>257)
                 throw new InvalidDataException("Motion limits");
             vertices=ReadValues(imported.points,n*3);
-            weights=ReadValues(imported.weights,n*4);
-            offsets=ReadValues(imported.joints,n*4).Select(v=>{
+            weights=ReadValues(imported.weights,n*influences);
+            offsets=ReadValues(imported.joints,n*influences).Select(v=>{
                 if(!(v>=0 && v<imported.bones) || (int)v!=v)throw new InvalidDataException("Motion joint");
                 return (int)v*12;
             }).ToArray();
@@ -135,10 +139,10 @@ namespace Svs.ModManager
             int frame=Math.Max(0,Math.Min(imported.frames-1,(int)Math.Floor(seconds/imported.step+1e-6)));
             int start=frame*imported.bones*12;
             var pts=new Point3DCollection(vertices.Length/3);
-            for(int i=0,v=0;i<vertices.Length;i+=3,v+=4){
+            for(int i=0,v=0;i<vertices.Length;i+=3,v+=influences){
                 float x=vertices[i],y=vertices[i+1],z=vertices[i+2];
                 double px=0,py=0,pz=0;
-                for(int k=v;k<v+4;k++){
+                for(int k=v;k<v+influences;k++){
                     float w=weights[k];
                     if(w==0)continue;
                     int j=start+offsets[k];

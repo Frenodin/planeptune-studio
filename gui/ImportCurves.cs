@@ -16,9 +16,15 @@ using System.Windows.Threading;
 
 namespace Svs.ModManager {
     internal sealed partial class CrossGame {
+        sealed partial class Row {
+            public bool HasCurves {get;set;}
+        }
+
         bool CanReadCurves(Row row){
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
+            if(game>=8 && game<=10)return row.HasCurves;
+            if(game==11)return KeyPath(row).EndsWith(".anm") && row.Bytes!="96";
             if(game==12 || game==21)return KeyPath(row).EndsWith(".mpk");
             if(game==13)return row.UeKind=="AnimSequence" || row.UeKind=="AnimMontage" || row.UeKind=="Skeleton";
             if(UnityGame(game) || game==20)return KeyPath(row).EndsWith(".anim");
@@ -31,6 +37,7 @@ namespace Svs.ModManager {
             public string member {get;set;}
             public string coordinates {get;set;}
             public string skeleton {get;set;}
+            public string model {get;set;}
             public bool reference {get;set;}
             public int firstFrame {get;set;}
             public int sourceFrames {get;set;}
@@ -114,6 +121,13 @@ namespace Svs.ModManager {
                 dialog.MaxHeight=SystemParameters.WorkArea.Height;
                 dialog.Title=Text("Heading").Text=L("Дорожки движения","Motion tracks")+" · "+row.Name;
                 Find<Button>("Back").Content=L("← Назад","← Back");
+                Find<Button>("ShowOnModel").Content=L("На модели","On model");
+                Find<Button>("ShowOnModel").Click+=delegate{
+                    if(data==null || String.IsNullOrEmpty(data.model))return;
+                    Stop();
+                    var item=new Row{Name=data.model,Archive=source.Archive,Index=source.Index,Role=source.Role};
+                    owner.OpenIndexedModel(dialog,game,item);
+                };
                 Find<Label>("ClipLabel").Content=L("Клип","Clip");
                 Find<Label>("FindLabel").Content=L("Поиск","Search");
                 Find<Expander>("Details").Header=L("Ключи и контрольные точки","Keys and control points");
@@ -161,6 +175,7 @@ namespace Svs.ModManager {
                 var token=cancel.Token;
                 Stop();updating=true;members.IsEnabled=false;
                 data=null;channels.ItemsSource=null;Select();
+                Find<Button>("ShowOnModel").Visibility=Visibility.Collapsed;
                 Text("Summary").Text="";
                 Text("Status").Text=L("Чтение дорожек…","Reading tracks…");
                 try{
@@ -173,6 +188,7 @@ namespace Svs.ModManager {
                         (next.channels.Length>0 && (next.step<=0 || next.frames==0)))
                         throw new System.IO.InvalidDataException(L("Повреждённые каналы","Invalid channels"));
                     data=next;
+                    if(!String.IsNullOrEmpty(data.model))Find<Button>("ShowOnModel").Visibility=Visibility.Visible;
                     if(name==null)members.ItemsSource=data.members;
                     members.SelectedItem=data.member;
                     frame.Maximum=Math.Max(data.frames-1,0);frame.Value=0;

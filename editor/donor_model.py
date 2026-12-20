@@ -200,6 +200,9 @@ def other(source,archive,name,index):
     if game in (6,7,18,19) and name.startswith("unity/"):
         from donor_unity_preview import embedded_model
         return embedded_model(source,archive,name,index)
+    if game in (8,9,10):
+        from donor_legacy_motion import _candidate, model as play
+        if _candidate(game,name):return play(source,archive,name,index)
     if game in (8,9,10,11,14):
         from donor_legacy_model import model
         return model(source,archive,name,index)
