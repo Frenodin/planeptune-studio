@@ -9,7 +9,13 @@ const version='0.1 Beta.1'
 const langs=['ru','en']
 const read=file=>fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')
 const json=name=>JSON.parse(read(path.join(guide,name)))
-const write=(file,body)=>{const target=path.join(root,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,body.trim()+'\n')}
+function writeBytes(target,bytes){
+ if(fs.existsSync(target) && fs.readFileSync(target).equals(bytes))return
+ fs.mkdirSync(path.dirname(target),{recursive:true})
+ fs.writeFileSync(target,bytes)
+}
+const write=(file,body)=>writeBytes(path.join(root,file),Buffer.from(body.trim()+'\n'))
+const copy=(source,target)=>writeBytes(target,fs.readFileSync(source))
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const plain=s=>s.replace(/<[^>]+>/g,' ').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&gt;','>').replaceAll('&lt;','<').replaceAll('&amp;','&').replace(/\s+/g,' ').replace(/\s+([,.)])/g,'$1').trim()
 function svg(name,size=18){
@@ -49,11 +55,11 @@ function measure(file){
 }
 const sharedFiles=['guide.js','guide.css','Lucide-LICENSE.txt','Planeptune.png']
 fs.mkdirSync(path.join(root,'wiki'),{recursive:true})
-for(const file of sharedFiles)fs.copyFileSync(path.join(guide,file),path.join(root,'wiki',file))
+for(const file of sharedFiles)copy(path.join(guide,file),path.join(root,'wiki',file))
 const sampleFiles=['stock.csv','early-hp.svsext.json','scout.lua','scout-runtime.lua','SVS-demo-graphics.csv','radio.json','build_radio.py','HpMargin.cs','uni-polaris.svslook.json','Combat.svsforms.json','rig_demo.py','main.lua','script.json']
 fs.mkdirSync(path.join(root,'wiki/examples'),{recursive:true})
 if(path.resolve(guide,'examples')!==path.resolve(root,'wiki/examples')){
- for(const file of sampleFiles)fs.copyFileSync(path.join(guide,'examples',file),path.join(root,'wiki/examples',file))
+ for(const file of sampleFiles)copy(path.join(guide,'examples',file),path.join(root,'wiki/examples',file))
 }
 const layout=require('./layout.cjs')
 // Load matching presentation files when a browser has an earlier release cached.

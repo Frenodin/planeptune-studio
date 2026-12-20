@@ -18,11 +18,46 @@ The path check looks for the code in `PARAM.SFO` and the archive `USRDIR/content
 |---|---|---:|---|
 | Base | `3D/Unit/0007/Model.PSSG#1654` | 59 | `42` · 20 · 24 |
 
-## Find 28 sections and a voice line
+## Maps, motion and graphics in CPK archives
 
-Open `3D/Dungeon/0100/0001/Model01.PSSG#209` and click [Whole map](import-maps.md). The sample project has 25 consecutive sections `0001`–`0025` plus `0101`, `0102` and `0200`.
+In the [browser](import-browser.md), pick the archive under **Sources**. Numbers can repeat across CPK files. Check the archive and the full path.
+
+### Find 28 rooms, a room variant and a voice line
+
+1. In `object.cpk`, open `3D/Dungeon/0100/0001/Model01.PSSG#209` and click [Whole map](import-maps.md). The tested copy has 28 rooms numbered `0001` through `0025`, plus `0101`, `0102` and `0200`.
+2. In room `0001`, select **Map objects** and click **View section in 3D**. Compare the result with **World collision**. The boundaries come from `3D/Dungeon/0100/0001/Collision.PSSG#208`.
+3. Compare `0005` and the extra section `10005`. These are two versions of one room, so the list contains 29 rows. The second version uses the geometry from `newModel01.PSSG#228`. Both `newModel02.PSSG#229` and `newModel03.PSSG#230` contain indices without vertex coordinates. Click **View data** to inspect them.
 
 In [Audio and video](import-media.md), find `radio/20010101.ahx`. Listen and check the imported extension. AHX stays in its original format. For a movie container example, find `logo_if.sfd`.
+
+### Follow a marker to a character motion
+
+1. Select `obj_chara.cpk`. Enter `3D/Unit/0002/input.mhf#1573` and click **View data**.
+2. Select the **Clip marker** type. Enter `#35` in the table search and select the row marked `13 f`. The number 35 identifies the clip and 13 gives the event frame.
+3. Click **Open tracks**. This opens clip `35` from `3D/Unit/0002/model.PSSG#1575` with 307 channels. Select a channel, click the graph and choose **On model**.
+4. For comparison, open **Motion tracks** on `3D/Unit/0001/Model.PSSG#1559`. The **Clip** list has 65 entries. In `00`, the body moves and the eye and mouth positions shift on the texture.
+
+In these tables, 564 markers link to clips. Another 119 rows of type **Unmatched marker** retain the event time and parameters. If the heading shows `≠`, follow the arrow to compare both versions. In `3D/Unit/0026/input.mhf#1693`, the event is on frame 30 of clip `05`. In `input.txt#1694` it is on frame 1 of clip `04`.
+
+### Find the original texture for an accessory
+
+1. In `obj_chara.cpk`, select `3D/Attachment/1003_31/Hip/Model01.dae#1228` and click **View in 3D**. Studio reads the accessory directly from the DAE. Its two surfaces have 108 and 692 triangles.
+2. Return to the file and click **View data**. In the `DAE_IMAGE` row named `hip_sh_c`, check the `file` and `texture` fields. Follow the arrow to `3D/Attachment/1003_31/Hip/Tex001.PSSG#1234` and click **Image**.
+3. Try two more names in `obj_chara.cpk`. The extensionless file `3D/Unit/0024/model#1685` has eight clips. The file `3D/Unit/0410/model.PSSG.gz#2035` offers `00` and `48`. Click **Motion tracks** for either file.
+
+### Open an embedded model, image or dungeon guide
+
+When switching archives, select the new archive under **Sources** first. For embedded files, use the search box in the [data viewer](import-data.md).
+
+| Archive and path | What to select |
+|---|---|
+| `object.cpk` · `3D/Battle/0200/Object/main.DAT#43` | Click **View data**, select **PSSG model**, find `#96` and click **Open 3D**. This is `MAP_OBJECT_A`. To inspect its texture, find **PSSG texture** with ID `#96.0` and click **Open image**. |
+| `dungeon.cpk` · `Script/Battle/001/main.CL3#0` | In the data viewer, select **PSSG texture**, find `#1.0` and open the `Slash2D.PP2D` image. Script commands are read-only. |
+| `event.cpk` · `mp/000100/face.mpb#243` | Click **Image**. **Image 1** shows the 700 × 700 portrait. **Image 2** shows the 1,024 × 1,024 sheet of parts. Subsequent images show individual pieces. |
+| `object.cpk` · `3D/World/0002/.mayaSwatches/model_ty.mb.swatches#1842` | In the **Image** window, switch between four 128 × 128 material samples. |
+| `object.cpk` · `3D/Dungeon/Guide/0001/Tex.PSSG#1707` | Click **Whole map** to inspect the dungeon guide. |
+
+For the world map, select `3D/World/0001/Locator.PSSG#1838` in `object.cpk` and click **Whole map**. Section `999` assembles areas in the inferred order of markers A, B and so on. Check each area against its individual model in the original coordinates.
 
 ## Heroes and forms
 
