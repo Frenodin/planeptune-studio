@@ -21,7 +21,7 @@ In [settings](import-start.md), select the folder with `Steam_appid.txt` contain
 ## Check related data
 
 - Find Blue Sonic in the [skill table](import-data.md) and compare the row number with `skill/06107/main.cl3`. A command in the archive does not add a skill to the new character.
-- For [Uni’s audio tracks](import-media.md), open `model/chara/051/sound/004.acb` in the regular list. For music and other long recordings, switch to **Sound banks**.
+- For [Uni’s audio tracks](import-media.md), open `model/chara/051/sound/004.acb` in the regular list. For music and other long recordings, switch to **Audio and video**.
 - For a [map](import-maps.md), use `model/dungeon/map/0200/001/col_ground.ism2`. It has four sections, `001`, `002`, `004` and `005`.
 
 ## Heroes and forms

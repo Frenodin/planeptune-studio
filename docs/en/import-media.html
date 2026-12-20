@@ -33,30 +33,54 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg><span>Troubleshooting</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="errors.html">Startup errors</a><a href="recovery.html">Backup &amp; recovery</a><a href="reports.html">Logs &amp; issue reports</a></details>
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Reference</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Files &amp; formats</a><a href="limits.html">Beta limitations</a><a href="glossary.html">Glossary</a><a href="commands.html">Manager command line</a><a href="cli-library.html">Profiles and order</a><a href="cli-import.html">Import and queue</a><a href="cli-settings.html">Trust, settings and conflicts</a><a href="cli-updates.html">File updates and .svsdelta</a><a href="cli-exchange.html">Snapshots, lists and export</a><a href="cli-saves.html">Saves and dependencies</a><a href="cli-stand.html">Stand, rollback and diagnosis</a><a href="cli-storage.html">Cleanup and relocation</a><a href="cli-legacy.html">Plans and file-based profiles</a><a href="cli-archives.html">Game archives</a><a href="cli-services.html">Service commands</a></details>
 <div class="drawer-bottom">Planeptune Studio <a class="version" href="https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1" target="_blank" rel="noopener noreferrer">0.1 Beta.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></nav></dialog><div class="frame"><main id="content"><div class="crumb"><a href="index.html">Guide</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s12">Cross-game import</a></div><article><h1>Audio, voices and video from other games</h1>
-<p>Use the importer to audition a track, preview a movie and save the selected resource in <code>Imports/Media</code> under the projects folder. To use it in SvS, assign the file to a hero event or replace a specific entry in the game editor.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Set up playback</a><a href="#s2">Pick one track out of three</a><a href="#s3">Movies and special formats</a><a href="#s4">Assign the result in SvS</a></details>
+<p>Use the importer to audition a track, preview a movie and save the selected resource in <code>Imports/Media</code> under the projects folder. To use it in SvS, assign the file to a hero event or replace a specific entry in the game editor.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>On this page<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Set up playback</a><a href="#s2">Pick one track out of three</a><a href="#s3">Choose the soundtrack for a movie</a><a href="#s4">Distinguish files that share a name</a><a href="#s5">Movies and special formats</a><a href="#s6">Media checks by edition</a><a href="#s7">Assign the result in SvS</a></details>
 <h2 id="s1"><a href="#s1">Set up playback</a></h2>
 <p>In <strong>Settings → General → Folders → FFmpeg and FFprobe folder</strong>, select a local folder containing both <code>ffmpeg.exe</code> and <code>ffprobe.exe</code>. Verify the path and apply your changes. Restart the manager if an already open editor cannot see the tools. Bink 2 has an additional requirement below.</p>
-<div class="twrap" tabindex="0"><table>
+<p>In builds from <code>main</code>, <strong>Audio and video</strong> opens the media list for all 21 editions. Older builds called it <strong>Sound banks</strong> for Re;Birth, VII and Sega Hard Girls. Click once and wait for the bank tree on the left. Choose <strong>All files</strong> to return to the file list.</p>
+<ol>
+<li>Search for a cue name, a filename or an address with a number. The tested copies have 217,790 entries labelled by XACT banks and ACB cue sheets. When no name is available, check the path, number and duration.</li>
+<li>Select a row. Look for <strong>Preview</strong> and the volume slider on the right. A bank with several tracks offers a list once Studio has read it. Turn the volume down before auditioning a sound effect.</li>
+<li>Check the language folder and listen to a sample. Studio infers the language from the path. Some voice lines have only a general audio label.</li>
+</ol>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col">Edition</th>
-<th scope="col">Where to select a file</th>
+<th scope="col">What to listen for</th>
+<th scope="col">Where to search</th>
+<th scope="col">What to check</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Re;Birth1–3, VII and Sega Hard Girls</td>
-<td><strong>Sound banks</strong> for XWB entries. The regular file list offers individual ACB, HCA, ADX, WAV, OGG, USM, MP4, WMV, BIK and BK2 entries when present in the archives</td>
+<td><span class="field" aria-hidden="true">What to listen for</span><span class="cell">A short battle line</span></td>
+<td><span class="field" aria-hidden="true">Where to search</span><span class="cell">Re;Birth1, <code>voice/battle/00020101.hca</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">Playback lasts 1.6 seconds</span></td>
 </tr>
 <tr>
-<td>Other 14 sources</td>
-<td><strong>Audio and video</strong> for game archives and loose media</td>
+<td><span class="field" aria-hidden="true">What to listen for</span><span class="cell">DLC jingles</span></td>
+<td><span class="field" aria-hidden="true">Where to search</span><span class="cell">Re;Birth3, <code>jingle/00004.at9</code> and <code>jingle/02005.at9</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">Two ATRAC9 tracks, about 40 and 60 seconds long</span></td>
 </tr>
 <tr>
-<td>Return to models or tables</td>
-<td>In media mode, click <strong>All files</strong></td>
+<td><span class="field" aria-hidden="true">What to listen for</span><span class="cell">Menu sounds</span></td>
+<td><span class="field" aria-hidden="true">Where to search</span><span class="cell"><code>sys_auto_skip</code> in Action Unleashed and <code>CANCEL</code> in MegaTagmension</span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">Both games have a <code>se_common.wsb</code> bank. Check the game and cue name</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">What to listen for</span><span class="cell">English voice line</span></td>
+<td><span class="field" aria-hidden="true">Where to search</span><span class="cell">Hyperdevotion Noire, <code>Voice/en/001_000_001.snd</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">Check the <code>en</code> folder and click <strong>Preview</strong></span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">What to listen for</span><span class="cell">Audio inside an effect</span></td>
+<td><span class="field" aria-hidden="true">Where to search</span><span class="cell">Neptunia (2010), <code>effect/Main/00041001/main.CL3/000/SE0.ahx</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell">The player uses a temporary WAV</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">What to listen for</span><span class="cell">Music from VIIR</span></td>
+<td><span class="field" aria-hidden="true">Where to search</span><span class="cell"><code>finalizedWin64/SOUND/BGM00.xwb#0</code></span></td>
+<td><span class="field" aria-hidden="true">What to check</span><span class="cell"><code>#0</code> belongs to that particular bank</span></td>
 </tr>
 </tbody></table></div>
-<p>XWB rows show the track number, duration, channels and sample rate. The bank name or path determines the role. A spoken line may appear in the general <strong>Audio</strong> category. The language label comes from individual path components. <strong>Language unknown</strong> means Studio found no matching label.</p>
 <h2 id="s2"><a href="#s2">Pick one track out of three</a></h2>
 <ol>
 <li>In <a href="import-rebirth2.html">Re;Birth2</a>, use the regular file list and enter <code>351710/data/GAME200000.pac#2744</code>. Verify <code>model/chara/051/sound/004.acb</code>.</li>
@@ -65,18 +89,239 @@
 <li>Return to <code>#1</code> and click <strong>Import media</strong>. If you skip the preview, choose a number in <strong>Audio track</strong>. Studio saves only the selected entry.</li>
 <li>Click <strong>Copy path</strong>. Open the file&#39;s folder and check its extension. Audio usually becomes 16-bit PCM WAV at 48 kHz. If the track is HCA, Studio also saves the <code>.hca</code> alongside it.</li>
 </ol>
-<p>For a longer test, click <strong>Sound banks</strong>, enter <code>351710/data/SOUND.xwb#1</code> and check for 163.59 seconds, two channels and 48,000 Hz. Seek near the end and press <strong>Stop</strong>. There is no need to save a file for this test.</p>
-<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Several archives contain entry 2744. The selection is model/chara/051/sound/004.acb."><img width="1080" height="840" loading="lazy" decoding="async" src="../wiki/media/en/acb.png" alt="Several archives contain entry 2744. The selection is model/chara/051/sound/004.acb."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Several archives contain entry 2744. The selection is model/chara/051/sound/004.acb.</span></figcaption></figure><h2 id="s3"><a href="#s3">Movies and special formats</a></h2>
-<p>Preview uses a temporary file. Studio prepares an MP4 for its player. <strong>Import media</strong> retains the original video in its container. In the tested Re;Birth2 copy, for example, <code>logo/if_logo_vita.usm</code> starts with <code>KB2</code> and saves as <code>.bk2</code>. For Bink 2 playback, Studio looks for a compatible local <code>bink2w64.dll</code> version 2.7f or 2.7i in the game root or <code>resource/bin</code>. Studio verifies the library and does not ship it.</p>
+<p>For a longer test, click <strong>Audio and video</strong>, enter <code>351710/data/SOUND.xwb#1</code> and check for 163.59 seconds, two channels and 48,000 Hz. Seek near the end and press <strong>Stop</strong>. There is no need to save a file for this test.</p>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Several archives contain entry 2744. The selection is model/chara/051/sound/004.acb."><img width="1080" height="840" loading="lazy" decoding="async" src="../wiki/media/en/acb.png" alt="Several archives contain entry 2744. The selection is model/chara/051/sound/004.acb."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Several archives contain entry 2744. The selection is model/chara/051/sound/004.acb.</span></figcaption></figure><h2 id="s3"><a href="#s3">Choose the soundtrack for a movie</a></h2>
+<p>In <strong>Riders VS Dogoos</strong>, click <strong>Audio and video</strong>. Search for <code>MOVIE_000.CPK#10</code> and check that the path ends in <code>Movie~/EN/ED/00001/00001.usm</code>. This video contains the closing credits. Click <strong>Preview</strong> and wait for the menu on the right. One movie and two soundtracks give you six choices.</p>
+<div class="twrap" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Selection</th>
+<th scope="col">What <strong>Import media</strong> saves</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Original · default audio</strong></td>
+<td>Original container with all streams. The player starts on the first track</td>
+</tr>
+<tr>
+<td><strong>Video</strong> and number 1 or 2</td>
+<td>MP4 with the selected soundtrack</td>
+</tr>
+<tr>
+<td><strong>Video without audio</strong></td>
+<td>Silent MP4</td>
+</tr>
+<tr>
+<td><strong>Audio only</strong> and number 1 or 2</td>
+<td>WAV with the selected soundtrack</td>
+</tr>
+</tbody></table></div>
+<p>Choose <strong>Audio only · 2</strong>, click <strong>Preview</strong> again and seek halfway through. The track lasts about 29 seconds. If you want the music, import it in this mode. If you want the original movie, switch back to <strong>Original</strong> first. Silent movies have no soundtrack selector.</p>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Enlarge · Movie 10 with its second soundtrack selected for audio-only import. Check the path at the bottom."><img width="1344" height="781" loading="lazy" decoding="async" src="../wiki/media/en/riders-track.png" alt="Movie 10 with its second soundtrack selected for audio-only import. Check the path at the bottom."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Movie 10 with its second soundtrack selected for audio-only import. Check the path at the bottom.</span></figcaption></figure><h2 id="s4"><a href="#s4">Distinguish files that share a name</a></h2>
+<p>In <strong>Sega Hard Girls</strong>, search for <code>dl01.cpk/voice/event/90020001.at9</code>. Each of <code>DLC_EN</code>, <code>DLC_JP</code> and <code>DLC_CN</code> contains a pack with 88 entries. Check the complete address. In Re;Birth1, 1,949 audio entries in CPK containers are byte-for-byte copies of files in the outer PACs. Each copy keeps its own ID.</p>
+<p>In <strong>VII</strong>, look for <code>skill/53001/main.cl3/014/Fullauto.acb</code> in <code>DLC/DLC000000000000300000.pac#603984910</code>. Searching by the outer extension alone can miss banks like this one. The VII add-ons contain 940 separate banks and another 500 inside CL3 files, with 2,991 playable tracks between them.</p>
+<h2 id="s5"><a href="#s5">Movies and special formats</a></h2>
+<p><strong>Preview</strong> plays a temporary copy. Studio picks the saved extension from the actual file format. In the tested Re;Birth2 copy, for example, <code>logo/if_logo_vita.usm</code> starts with <code>KB2</code> and saves as <code>.bk2</code>. For Bink 2 playback, Studio looks for a compatible local <code>bink2w64.dll</code> version 2.7f or 2.7i in the game root or <code>resource/bin</code>. Studio verifies the library and does not ship it.</p>
 <p>In <a href="import-ps3.html">the first Neptunia on PS3</a>, an AHX track saves as <code>.ahx</code>. Studio creates a temporary WAV for playback. Hyperdevotion Noire can use <code>.movie</code> for WMV. If the indexed and saved extensions differ, use the saved file&#39;s format.</p>
 <p>XWB tracks have a 128 MiB limit. For PAC entries, Studio checks the entry number and a 512 MiB limit. Other sources allow audio entries up to 128 MiB and video up to 4 GiB. Additional limits may apply to compressed entries.</p>
-<h2 id="s4"><a href="#s4">Assign the result in SvS</a></h2>
+<h2 id="s6"><a href="#s6">Media checks by edition</a></h2>
+<p>The full decode check covers all audio and video in the tested copies. Every audio track played through the decoder to its end, and every video frame decoded. Additional interface checks opened 209 audio examples and 42 movies. Check the target file&#39;s format separately before replacing it in SvS.</p>
+<p><strong>Tracks</strong> counts sounds within banks. <strong>Movie audio</strong> counts only soundtracks inside movies. Of the movies, 570 are silent, 2,078 have one track and one has two. <strong>Frames</strong> helps distinguish short bumpers from longer videos. The counts include separate copies in different archives and language folders.</p>
+<div class="twrap compact wide" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Edition</th>
+<th scope="col">Media entries</th>
+<th scope="col">Tracks</th>
+<th scope="col">Movies</th>
+<th scope="col">Movie audio</th>
+<th scope="col">Frames</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-rebirth1.html">PC · Re;Birth1</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">33,780</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">60,529</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">8</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">8</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">11,897</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-rebirth2.html">PC · Re;Birth2</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">32,773</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">50,821</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">16</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">16</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">27,296</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-rebirth3.html">PC · Re;Birth3</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">45,105</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">70,057</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">10</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">10</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">19,705</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-vii.html">PC · Megadimension VII</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">45,378</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">63,394</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">55</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">29</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">41,032</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-shg.html">PC · Sega Hard Girls</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">18,575</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">27,356</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">26</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">25</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">61,434</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-game-maker.html">PC · Game Maker R:Evolution</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">15,370</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">15,636</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">34,372</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-riders.html">PC · Riders VS Dogoos</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">2,491</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">2,569</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">12</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">12</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">15,363</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-action-u.html">PC · Action Unleashed</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">12,579</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">12,575</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">6,888</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-megatag.html">PC · MegaTagmension</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">20,848</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">20,843</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">5</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">7,153</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-ninja-wars.html">PC · Ninja Wars</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">2,699</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">4,729</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">8</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">8</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">28,576</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-noire.html">PC · Hyperdevotion Noire</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">13,074</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">13,068</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">6</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">6</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">13,714</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-virtual-stars.html">PC · Virtual Stars</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">13,663</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">12,353</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">1,857</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">1,849</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">841,744</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-4go.html">PC · 4 Goddesses Online</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">10,249</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">14,198</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">34,300</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-ps3.html">PS3 · Neptunia (2010)</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">15,749</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">15,734</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">15</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">12,843</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-mk2.html">PS3 · mk2</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">18,095</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">21,357</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">13</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">5</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">9,341</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-victory.html">PS3 · Victory</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">25,715</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">35,037</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">15</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">9</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">27,221</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-reverse.html">PS5 · ReVerse</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">30,486</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">74,127</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">12</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">9,875</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-switch.html">Switch · Sisters VS Sisters</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">19,198</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">19,462</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">17,460</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-unlimited.html">Switch · Unlimited</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">15,293</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">15,157</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">470</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">69,113</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-super-rpg.html">PC · Super Neptunia RPG</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">15,456</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">15,439</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">17</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">13</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">33,161</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><a href="import-viir.html">PC · Megadimension VIIR</a></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell">42,635</span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell">58,205</span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell">74</span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell">39</span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell">125,218</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Edition</span><span class="cell"><strong>Total</strong></span></td>
+<td><span class="field" aria-hidden="true">Media entries</span><span class="cell"><strong>449,211</strong></span></td>
+<td><span class="field" aria-hidden="true">Tracks</span><span class="cell"><strong>622,646</strong></span></td>
+<td><span class="field" aria-hidden="true">Movies</span><span class="cell"><strong>2,649</strong></span></td>
+<td><span class="field" aria-hidden="true">Movie audio</span><span class="cell"><strong>2,080</strong></span></td>
+<td><span class="field" aria-hidden="true">Frames</span><span class="cell"><strong>1,447,706</strong></span></td>
+</tr>
+</tbody></table></div>
+<h2 id="s7"><a href="#s7">Assign the result in SvS</a></h2>
 <ul>
 <li>For a voice line up to 30 seconds, open <strong>Portraits and voice</strong> in the hero project. Choose a form, <strong>Voice</strong> and an event. Select a 16-bit PCM WAV, click <strong>Assign</strong> and <strong>Play</strong>, then save the hero. See <a href="import-motion.html">lip sync</a> for mouth animation.</li>
 <li>For music or a sound effect, open <strong>Game editor → Music, sound and video</strong>. Choose the destination entry and, for an effect, the track. <strong>Replace</strong> accepts CRI HCA up to 32 MiB. An ordinary WAV from XWB cannot be assigned directly here.</li>
 <li>For a movie, select the target in <strong>Movies</strong> and click <strong>Replace</strong>. Studio copies compatible USM files directly. Conversion from MP4, MKV and other supported formats has limits of 10 minutes and 1 GB, with 30 fps and stereo output. Compare with <strong>Original</strong>. Use <strong>Reset override</strong> to remove an assignment.</li>
 </ul>
 <p><strong>Export media .svsmod</strong> packages your overrides. Check the contents before installing. Importing individual files does not unlock the <a href="import-gallery.html">gallery</a> in the game.</p>
-</article><div class="pager"><a href="import-maps.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><div><small>Previous</small>Importing maps</div></a><a href="import-issues.html"><div><small>Next</small>Import troubleshooting</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><footer><span>Planeptune Studio <a class="version" href="https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1" target="_blank" rel="noopener noreferrer">0.1 Beta.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></span><a href="import-media.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Save Markdown</a></footer></main><aside aria-label="On this page"><div class="toc"><div class="aside-title">On this page</div><a href="#s1">Set up playback</a><a href="#s2">Pick one track out of three</a><a href="#s3">Movies and special formats</a><a href="#s4">Assign the result in SvS</a></div><div class="extras"><a href="import-media.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Save Markdown</a><a href="contents.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg> All articles</a></div></aside></div>
+</article><div class="pager"><a href="import-maps.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><div><small>Previous</small>Importing maps</div></a><a href="import-issues.html"><div><small>Next</small>Import troubleshooting</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><footer><span>Planeptune Studio <a class="version" href="https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1" target="_blank" rel="noopener noreferrer">0.1 Beta.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></span><a href="import-media.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Save Markdown</a></footer></main><aside aria-label="On this page"><div class="toc"><div class="aside-title">On this page</div><a href="#s1">Set up playback</a><a href="#s2">Pick one track out of three</a><a href="#s3">Choose the soundtrack for a movie</a><a href="#s4">Distinguish files that share a name</a><a href="#s5">Movies and special formats</a><a href="#s6">Media checks by edition</a><a href="#s7">Assign the result in SvS</a></div><div class="extras"><a href="import-media.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Save Markdown</a><a href="contents.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg> All articles</a></div></aside></div>
 <dialog id="find" data-index="search.js" aria-label="Search the wiki"><div class="query"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" spellcheck="false" aria-label="Search the wiki" autocomplete="off" placeholder="Try #6043 or enemy.spawn"><button class="mini close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="results"></div><span class="sr" id="matches" role="status"></span><div class="helpkeys"><span>↑ ↓ &nbsp;Select</span><span>Enter &nbsp;Open</span><span>Esc &nbsp;Close</span></div></dialog>
 <dialog id="zoom" aria-label="Image"><div class="viewer"><div><span id="caption"></span><button class="mini scale" aria-label="Enlarge" title="Enlarge" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><button aria-label="Close" class="mini close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><img id="shot" alt=""></div></dialog></body></html>

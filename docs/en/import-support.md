@@ -4,33 +4,33 @@ The `main` build opens 21 editions. Version `v0.1-beta.1` covers the 19 sources 
 
 ## How to read the numbers
 
-- **Files** and **Media** count two different lists in the tested copies. They contain 864,016 and 385,810 rows respectively. The lists overlap. A row can represent an archive, a container or an individual track. DLC and release differences affect the totals.
+- **Files** and **Media** count two different lists in the tested copies. They contain 872,537 and 449,211 rows respectively. The lists overlap. A row can represent an archive, a container or an individual track. DLC and release differences affect the totals.
 - **Heroes / forms** counts the source profiles and form models available to the wizard in the tested data. The 272 profiles correspond to 437 forms. The same character in different games counts separately. VII and VIIR each include four NEXT forms.
 - **In SvS** shows which models from one sample project per original source (19 in total) were exported and previously verified in SvS on PC, build `11797782`. The sample was Noire for Unlimited and Neptune for the other games. These checks cover 37 models. The other examples on the game pages are exercises to try in the editor.
 
 | Edition | Main format | Files | Media | Heroes / forms | In SvS |
 |---|---|---:|---:|---:|---|
-| [PC · Re;Birth1](import-rebirth1.md) | PAC · ISM2 | 40486 | 19362 | 16 / 24 | Base + HDD |
-| [PC · Re;Birth2](import-rebirth2.md) | PAC · ISM2 | 55674 | 24329 | 22 / 30 | Base + HDD |
-| [PC · Re;Birth3](import-rebirth3.md) | PAC · ISM2 | 65891 | 33109 | 10 / 20 | Base + HDD |
-| [PC · Megadimension VII](import-vii.md) | PAC · ISM2 | 46207 | 35032 | 16 / 29 | Base + HDD + NEXT |
+| [PC · Re;Birth1](import-rebirth1.md) | PAC · ISM2 | 43937 | 33780 | 16 / 24 | Base + HDD |
+| [PC · Re;Birth2](import-rebirth2.md) | PAC · ISM2 | 55674 | 32773 | 22 / 30 | Base + HDD |
+| [PC · Re;Birth3](import-rebirth3.md) | PAC · ISM2 | 65891 | 45105 | 10 / 20 | Base + HDD |
+| [PC · Megadimension VII](import-vii.md) | PAC · ISM2 | 50708 | 45378 | 16 / 29 | Base + HDD + NEXT |
 | [PC · Megadimension VIIR](import-viir.md) | GxArchivedFile · MDLX | 192975 | 42635 | 16 / 33 | Checked in Studio |
 | [PC · Super Neptunia RPG](import-super-rpg.md) | Unity · Spine | 28472 | 15456 | 8 / 12 | Checked in Studio |
-| [PC · Sega Hard Girls](import-shg.md) | PAC · ISM2 | 34923 | 14100 | 10 / 14 | Base + HDD |
-| [PC · Game Maker R:Evolution](import-game-maker.md) | Unity · PC | 20678 | 15370 | 12 / 24 | Base + HDD |
-| [PC · Riders VS Dogoos](import-riders.md) | Unity · PC | 5556 | 2491 | 6 / 6 | Base |
-| [PC · Action Unleashed](import-action-u.md) | CAT · TMD0 | 10830 | 12551 | 10 / 20 | Base + HDD |
-| [PC · MegaTagmension](import-megatag.md) | CAT · TMD0 | 15286 | 20801 | 14 / 28 | Base + HDD |
+| [PC · Sega Hard Girls](import-shg.md) | PAC · ISM2 | 35481 | 18575 | 10 / 14 | Base + HDD |
+| [PC · Game Maker R:Evolution](import-game-maker.md) | Unity · PC | 20681 | 15370 | 12 / 24 | Base + HDD |
+| [PC · Riders VS Dogoos](import-riders.md) | Unity · PC | 5558 | 2491 | 6 / 6 | Base |
+| [PC · Action Unleashed](import-action-u.md) | CAT · TMD0 | 10830 | 12579 | 10 / 20 | Base + HDD |
+| [PC · MegaTagmension](import-megatag.md) | CAT · TMD0 | 15286 | 20848 | 14 / 28 | Base + HDD |
 | [PC · Ninja Wars](import-ninja-wars.md) | TMD2 | 25364 | 2699 | 10 / 10 | HDD |
-| [PC · Hyperdevotion Noire](import-noire.md) | PCK · MDL | 38306 | 13045 | 24 / 28 | Base + HDD |
-| [PC · Virtual Stars](import-virtual-stars.md) | DAT · MDL | 40425 | 13293 | 10 / 14 | Base + HDD |
+| [PC · Hyperdevotion Noire](import-noire.md) | PCK · MDL | 38306 | 13074 | 24 / 28 | Base + HDD |
+| [PC · Virtual Stars](import-virtual-stars.md) | DAT · MDL | 40425 | 13663 | 10 / 14 | Base + HDD |
 | [PC · 4 Goddesses Online](import-4go.md) | PAK · UAsset | 40815 | 10249 | 8 / 12 | Base + HDD |
-| [PS3 · Neptunia (2010)](import-ps3.md) | CPK · PSSG | 29315 | 13299 | 8 / 12 | Base + HDD |
-| [PS3 · mk2](import-mk2.md) | CPK · ISM2 | 47294 | 16442 | 13 / 21 | Base + HDD |
-| [PS3 · Victory](import-victory.md) | CPK · ISM2 | 54069 | 22036 | 10 / 20 | Base + HDD |
-| [PS5 · ReVerse](import-reverse.md) | CPK · ISM2 | 63135 | 25575 | 25 / 35 | Base + HDD |
-| [Switch · Sisters VS Sisters](import-switch.md) | Unity · RomFS | 2477 | 18752 | 12 / 21 | Base + HDD |
-| [Switch · Unlimited](import-unlimited.md) | Unity · RomFS | 5838 | 15184 | 12 / 24 | Base + HDD |
+| [PS3 · Neptunia (2010)](import-ps3.md) | CPK · PSSG | 29315 | 15749 | 8 / 12 | Base + HDD |
+| [PS3 · mk2](import-mk2.md) | CPK · ISM2 | 47294 | 18095 | 13 / 21 | Base + HDD |
+| [PS3 · Victory](import-victory.md) | CPK · ISM2 | 54069 | 25715 | 10 / 20 | Base + HDD |
+| [PS5 · ReVerse](import-reverse.md) | CPK · ISM2 | 63135 | 30486 | 25 / 35 | Base + HDD |
+| [Switch · Sisters VS Sisters](import-switch.md) | Unity · RomFS | 2477 | 19198 | 12 / 21 | Base + HDD |
+| [Switch · Unlimited](import-unlimited.md) | Unity · RomFS | 5844 | 15293 | 12 / 24 | Base + HDD |
 
 ## Which action is available
 

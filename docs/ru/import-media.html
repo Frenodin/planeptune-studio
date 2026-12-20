@@ -33,30 +33,54 @@
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg><span>Диагностика</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="errors.html">Ошибки запуска</a><a href="recovery.html">Копии и восстановление</a><a href="reports.html">Журналы и обращения</a></details>
 <details><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg><span>Справочник</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><a href="layout.html">Файлы и форматы</a><a href="limits.html">Границы бета-версии</a><a href="glossary.html">Словарь</a><a href="commands.html">Командная строка менеджера</a><a href="cli-library.html">Профили и порядок</a><a href="cli-import.html">Импорт и очередь</a><a href="cli-settings.html">Доверие, настройки, конфликты</a><a href="cli-updates.html">Замена файла и .svsdelta</a><a href="cli-exchange.html">Снимки, списки и экспорт</a><a href="cli-saves.html">Сохранения и зависимости</a><a href="cli-stand.html">Стенд, откат и диагностика</a><a href="cli-storage.html">Очистка и перенос</a><a href="cli-legacy.html">Планы и файловые профили</a><a href="cli-archives.html">Игровые архивы</a><a href="cli-services.html">Служебные команды</a></details>
 <div class="drawer-bottom">Planeptune Studio <a class="version" href="https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1" target="_blank" rel="noopener noreferrer">0.1 Beta.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></nav></dialog><div class="frame"><main id="content"><div class="crumb"><a href="index.html">Руководство</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a class="section" href="contents.html#s12">Межигровой импорт</a></div><article><h1>Звук, голоса и видео из других игр</h1>
-<p>В окне импорта можно прослушать одну дорожку, осмотреть ролик и сохранить выбранный ресурс в <code>Imports/Media</code> внутри папки проектов. Для применения в SvS затем назначьте файл событию героя или замените конкретную запись в редакторе игры.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Подготовить просмотр</a><a href="#s2">Выбрать одну дорожку из трёх</a><a href="#s3">Видеоролики и особые форматы</a><a href="#s4">Назначить результат в SvS</a></details>
+<p>В окне импорта можно прослушать одну дорожку, осмотреть ролик и сохранить выбранный ресурс в <code>Imports/Media</code> внутри папки проектов. Для применения в SvS затем назначьте файл событию героя или замените конкретную запись в редакторе игры.</p><details class="jump"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>На этой странице<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a href="#s1">Подготовить просмотр</a><a href="#s2">Выбрать одну дорожку из трёх</a><a href="#s3">Как выбрать звук у ролика</a><a href="#s4">Если одинаковых имён несколько</a><a href="#s5">Видеоролики и особые форматы</a><a href="#s6">Проверка медиатеки по изданиям</a><a href="#s7">Назначить результат в SvS</a></details>
 <h2 id="s1"><a href="#s1">Подготовить просмотр</a></h2>
 <p>В <strong>Настройки → Общие → Пути → Папка FFmpeg и FFprobe</strong> укажите локальную папку, где вместе лежат <code>ffmpeg.exe</code> и <code>ffprobe.exe</code>. Проверьте путь и примените изменения. Если уже открытый редактор не видит инструменты, перезапустите менеджер. Для Bink 2 есть дополнительное условие ниже.</p>
-<div class="twrap" tabindex="0"><table>
+<p>В сборке из <code>main</code> кнопка <strong>Звук и видео</strong> работает одинаково во всех 21 изданиях. В старой версии для Re;Birth, VII и Sega Hard Girls она называлась <strong>Звуковые банки</strong>. Нажмите её один раз и дождитесь появления списка банков слева. Для возврата к остальным ресурсам выберите <strong>Все файлы</strong>.</p>
+<ol>
+<li>Введите название звука, имя файла или адрес с номером. В проверенных копиях у 217 790 записей есть названия из банков XACT и ACB. Если названия нет, ориентируйтесь по пути, номеру и длительности.</li>
+<li>Выберите строку. Справа появятся <strong>Просмотр</strong> и регулятор громкости. У банка с несколькими дорожками после чтения появится список. Уменьшите громкость перед первым прослушиванием эффекта.</li>
+<li>Проверьте язык по папке и на слух. Метка языка строится по пути, поэтому у некоторых реплик вместо языка будет указан общий тип звука.</li>
+</ol>
+<div class="twrap compact" tabindex="0"><table>
 <thead>
 <tr>
-<th scope="col">Издание</th>
-<th scope="col">Где выбрать файл</th>
+<th scope="col">Что хочется услышать</th>
+<th scope="col">Где искать</th>
+<th scope="col">Что проверить</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Re;Birth1–3, VII и Sega Hard Girls</td>
-<td><strong>Звуковые банки</strong> для записей XWB. В основном списке файлов доступны отдельные ACB, HCA, ADX, WAV, OGG, USM, MP4, WMV, BIK и BK2, если они есть в архивах</td>
+<td><span class="field" aria-hidden="true">Что хочется услышать</span><span class="cell">Короткая боевая реплика</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell">Re;Birth1, <code>voice/battle/00020101.hca</code></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Воспроизведение занимает 1,6 с</span></td>
 </tr>
 <tr>
-<td>Остальные 14 источников</td>
-<td><strong>Звук и видео</strong> для игровых архивов и самостоятельных медиаресурсов</td>
+<td><span class="field" aria-hidden="true">Что хочется услышать</span><span class="cell">Музыкальная заставка из дополнения</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell">Re;Birth3, <code>jingle/00004.at9</code> и <code>jingle/02005.at9</code></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Две дорожки ATRAC9 разной длины, около 40 и 60 с</span></td>
 </tr>
 <tr>
-<td>Вернуться к моделям или таблицам</td>
-<td>В режиме медиа нажмите <strong>Все файлы</strong></td>
+<td><span class="field" aria-hidden="true">Что хочется услышать</span><span class="cell">Подтверждение или отмена</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell">Action Unleashed, <code>sys_auto_skip</code> и MegaTagmension, <code>CANCEL</code></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Это записи в разных банках <code>se_common.wsb</code>. Сверяйте игру и имя сигнала</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Что хочется услышать</span><span class="cell">Реплика на английском</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell">Hyperdevotion Noire, <code>Voice/en/001_000_001.snd</code></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Проверьте компонент <code>en</code> и нажмите <strong>Просмотр</strong></span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Что хочется услышать</span><span class="cell">Звук внутри эффекта</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell">Neptunia (2010), <code>effect/Main/00041001/main.CL3/000/SE0.ahx</code></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Для прослушивания создаётся временный WAV</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Что хочется услышать</span><span class="cell">Музыка из VIIR</span></td>
+<td><span class="field" aria-hidden="true">Где искать</span><span class="cell"><code>finalizedWin64/SOUND/BGM00.xwb#0</code></span></td>
+<td><span class="field" aria-hidden="true">Что проверить</span><span class="cell">Номер <code>#0</code> относится к конкретному банку</span></td>
 </tr>
 </tbody></table></div>
-<p>В списке банков XWB рядом с номером указаны длительность, число каналов и частота. Назначение определяется по имени банка или пути. Реплика может попасть в общую группу <strong>Звук</strong>. Метка языка строится из отдельных частей пути. <strong>Язык не указан</strong> означает, что Studio не нашла подходящей метки.</p>
 <h2 id="s2"><a href="#s2">Выбрать одну дорожку из трёх</a></h2>
 <ol>
 <li>В <a href="import-rebirth2.html">Re;Birth2</a> откройте обычный каталог и введите <code>351710/data/GAME200000.pac#2744</code>. Проверьте <code>model/chara/051/sound/004.acb</code>.</li>
@@ -65,18 +89,239 @@
 <li>Вернитесь к <code>#1</code> и нажмите <strong>Импорт медиа</strong>. При импорте без предварительного просмотра выберите номер в окне <strong>Звуковая дорожка</strong>. Сохраняется одна выбранная запись.</li>
 <li>Нажмите <strong>Копировать путь</strong>. Откройте папку файла и проверьте расширение. Для звука обычно получается WAV PCM 16 бит, 48 кГц. Если исходная дорожка HCA, рядом сохраняется и <code>.hca</code>.</li>
 </ol>
-<p>Для проверки длинного трека нажмите <strong>Звуковые банки</strong>, введите <code>351710/data/SOUND.xwb#1</code> и проверьте 163,59 секунды, два канала, 48 000 Гц. Перемотайте к концу и нажмите <strong>Стоп</strong>. Для самой проверки сохранять файл не требуется.</p>
-<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Одинаковый номер 2744 в разных архивах. Выбран model/chara/051/sound/004.acb."><img width="1080" height="840" loading="lazy" decoding="async" src="../wiki/media/ru/acb.png" alt="Одинаковый номер 2744 в разных архивах. Выбран model/chara/051/sound/004.acb."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Одинаковый номер 2744 в разных архивах. Выбран model/chara/051/sound/004.acb.</span></figcaption></figure><h2 id="s3"><a href="#s3">Видеоролики и особые форматы</a></h2>
-<p>Просмотр использует временный файл. Видео подготавливается для проигрывателя в MP4. <strong>Импорт медиа</strong> сохраняет исходный видеопоток в его контейнере. Например, <code>logo/if_logo_vita.usm</code> в проверенной Re;Birth2 начинается с <code>KB2</code> и сохраняется как <code>.bk2</code>. Для просмотра Bink 2 Studio ищет совместимую локальную <code>bink2w64.dll</code> версии 2.7f или 2.7i в корне игры либо <code>resource/bin</code>. Библиотека проверяется и в комплект Studio не входит.</p>
+<p>Для проверки длинного трека нажмите <strong>Звук и видео</strong>, введите <code>351710/data/SOUND.xwb#1</code> и проверьте 163,59 секунды, два канала, 48 000 Гц. Перемотайте к концу и нажмите <strong>Стоп</strong>. Для самой проверки сохранять файл не требуется.</p>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · Одинаковый номер 2744 в разных архивах. Выбран model/chara/051/sound/004.acb."><img width="1080" height="840" loading="lazy" decoding="async" src="../wiki/media/ru/acb.png" alt="Одинаковый номер 2744 в разных архивах. Выбран model/chara/051/sound/004.acb."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>Одинаковый номер 2744 в разных архивах. Выбран model/chara/051/sound/004.acb.</span></figcaption></figure><h2 id="s3"><a href="#s3">Как выбрать звук у ролика</a></h2>
+<p>В <strong>Riders VS Dogoos</strong> откройте <strong>Звук и видео</strong>. Найдите <code>MOVIE_000.CPK#10</code> и убедитесь, что путь заканчивается на <code>Movie~/EN/ED/00001/00001.usm</code>. Видео содержит финальные титры. Нажмите <strong>Просмотр</strong> и дождитесь списка справа. Шесть вариантов получаются из одного видео и двух звуковых дорожек.</p>
+<div class="twrap" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Выбор справа</th>
+<th scope="col">Что сохранит кнопка <strong>Импорт медиа</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Оригинал · основная дорожка</strong></td>
+<td>Исходный контейнер со всеми потоками. Проигрыватель по умолчанию использует первую дорожку</td>
+</tr>
+<tr>
+<td><strong>Видео</strong> и номер 1 или 2</td>
+<td>MP4 с выбранным звуком</td>
+</tr>
+<tr>
+<td><strong>Видео без звука</strong></td>
+<td>MP4 без аудио</td>
+</tr>
+<tr>
+<td><strong>Только звук</strong> и номер 1 или 2</td>
+<td>WAV с выбранным звуком</td>
+</tr>
+</tbody></table></div>
+<p>Для проверки выберите <strong>Только звук · 2</strong>, снова нажмите <strong>Просмотр</strong> и перемотайте к середине. Продолжительность дорожки около 29 секунд. Если нужна музыка, сохраните её в этом режиме. Если нужен сам ролик, перед импортом верните <strong>Оригинал</strong>. Для видео без аудиопотоков выбора дорожек нет.</p>
+<figure class="screen"><button type="button" class="enlarge" aria-label="Увеличить · У ролика №10 выбрана вторая дорожка без картинки. Проверьте путь внизу перед импортом."><img width="1344" height="781" loading="lazy" decoding="async" src="../wiki/media/ru/riders-track.png" alt="У ролика №10 выбрана вторая дорожка без картинки. Проверьте путь внизу перед импортом."><span class="max"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><figcaption><span>У ролика №10 выбрана вторая дорожка без картинки. Проверьте путь внизу перед импортом.</span></figcaption></figure><h2 id="s4"><a href="#s4">Если одинаковых имён несколько</a></h2>
+<p>В <strong>Sega Hard Girls</strong> введите <code>dl01.cpk/voice/event/90020001.at9</code>. В каждой из папок <code>DLC_EN</code>, <code>DLC_JP</code> и <code>DLC_CN</code> есть свой пакет с 88 записями. Выбирайте по полному адресу. У Re;Birth1 1 949 звуковых записей внутри CPK побайтно совпадают с версиями во внешних PAC. У каждой копии собственный ID.</p>
+<p>В <strong>VII</strong> найдите <code>skill/53001/main.cl3/014/Fullauto.acb</code> в <code>DLC/DLC000000000000300000.pac#603984910</code>. Поиск по расширению внешнего архива легко пропустит такой банк. В дополнениях VII проверены 940 отдельных банков и ещё 500 внутри CL3, всего 2 991 звуковая дорожка.</p>
+<h2 id="s5"><a href="#s5">Видеоролики и особые форматы</a></h2>
+<p>Режим <strong>Просмотр</strong> использует временную копию. Расширение оригинала Studio выбирает по фактическому формату. Например, <code>logo/if_logo_vita.usm</code> в проверенной Re;Birth2 начинается с <code>KB2</code> и сохраняется как <code>.bk2</code>. Для просмотра Bink 2 Studio ищет совместимую локальную <code>bink2w64.dll</code> версии 2.7f или 2.7i в корне игры либо <code>resource/bin</code>. Библиотека проверяется и в комплект Studio не входит.</p>
 <p>В <a href="import-ps3.html">первой Neptunia на PS3</a> дорожка AHX сохраняется как <code>.ahx</code>. Для прослушивания Studio создаёт временный WAV. У Hyperdevotion Noire расширение <code>.movie</code> может обозначать WMV. Когда расширение из индекса и сохранённого файла различаются, ориентируйтесь на результат импорта.</p>
 <p>Для XWB одна дорожка ограничена 128 МиБ. Для файлов из PAC проверяются номер записи и предел 512 МиБ. У остальных источников действует ограничение 128 МиБ на аудиозапись и до 4 ГиБ на видео. Для сжатых записей бывают дополнительные ограничения.</p>
-<h2 id="s4"><a href="#s4">Назначить результат в SvS</a></h2>
+<h2 id="s6"><a href="#s6">Проверка медиатеки по изданиям</a></h2>
+<p>Проверка полная для декодирования аудио и видео в указанных копиях. Все звуковые дорожки прочитаны до конца, каждый кадр роликов декодирован. В интерфейсе дополнительно открыты 209 звуковых примеров и 42 ролика. Результат относится к чтению в редакторе. Для замены в SvS сверяйте формат целевой записи.</p>
+<p>В колонке <strong>Дорожки</strong> отдельно считаются звуки внутри банков. В <strong>Звук в видео</strong> входят только аудиопотоки роликов. Среди них 570 роликов без звука, 2 078 с одной дорожкой и один с двумя. <strong>Кадры</strong> помогают отличить короткие заставки от длинных видео. Копии в разных архивах и языковых папках учитываются по отдельности.</p>
+<div class="twrap compact wide" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Издание</th>
+<th scope="col">Строк медиатеки</th>
+<th scope="col">Дорожки</th>
+<th scope="col">Ролики</th>
+<th scope="col">Звук в видео</th>
+<th scope="col">Кадры</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-rebirth1.html">PC · Re;Birth1</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">33 780</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">60 529</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">8</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">8</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">11 897</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-rebirth2.html">PC · Re;Birth2</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">32 773</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">50 821</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">16</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">16</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">27 296</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-rebirth3.html">PC · Re;Birth3</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">45 105</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">70 057</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">10</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">10</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">19 705</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-vii.html">PC · Megadimension VII</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">45 378</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">63 394</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">55</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">29</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">41 032</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-shg.html">PC · Sega Hard Girls</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">18 575</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">27 356</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">26</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">25</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">61 434</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-game-maker.html">PC · Game Maker R:Evolution</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">15 370</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">15 636</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">34 372</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-riders.html">PC · Riders VS Dogoos</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">2 491</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">2 569</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">12</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">12</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">15 363</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-action-u.html">PC · Action Unleashed</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">12 579</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">12 575</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">6 888</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-megatag.html">PC · MegaTagmension</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">20 848</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">20 843</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">5</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">7 153</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-ninja-wars.html">PC · Ninja Wars</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">2 699</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">4 729</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">8</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">8</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">28 576</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-noire.html">PC · Hyperdevotion Noire</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">13 074</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">13 068</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">6</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">6</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">13 714</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-virtual-stars.html">PC · Virtual Stars</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">13 663</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">12 353</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">1 857</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">1 849</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">841 744</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-4go.html">PC · 4 Goddesses Online</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">10 249</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">14 198</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">34 300</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-ps3.html">PS3 · Neptunia (2010)</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">15 749</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">15 734</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">15</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">12 843</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-mk2.html">PS3 · mk2</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">18 095</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">21 357</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">13</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">5</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">9 341</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-victory.html">PS3 · Victory</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">25 715</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">35 037</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">15</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">9</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">27 221</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-reverse.html">PS5 · ReVerse</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">30 486</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">74 127</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">12</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">11</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">9 875</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-switch.html">Switch · Sisters VS Sisters</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">19 198</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">19 462</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">4</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">17 460</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-unlimited.html">Switch · Unlimited</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">15 293</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">15 157</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">470</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">2</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">69 113</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-super-rpg.html">PC · Super Neptunia RPG</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">15 456</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">15 439</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">17</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">13</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">33 161</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><a href="import-viir.html">PC · Megadimension VIIR</a></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell">42 635</span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell">58 205</span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell">74</span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell">39</span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell">125 218</span></td>
+</tr>
+<tr>
+<td><span class="field" aria-hidden="true">Издание</span><span class="cell"><strong>Всего</strong></span></td>
+<td><span class="field" aria-hidden="true">Строк медиатеки</span><span class="cell"><strong>449 211</strong></span></td>
+<td><span class="field" aria-hidden="true">Дорожки</span><span class="cell"><strong>622 646</strong></span></td>
+<td><span class="field" aria-hidden="true">Ролики</span><span class="cell"><strong>2 649</strong></span></td>
+<td><span class="field" aria-hidden="true">Звук в видео</span><span class="cell"><strong>2 080</strong></span></td>
+<td><span class="field" aria-hidden="true">Кадры</span><span class="cell"><strong>1 447 706</strong></span></td>
+</tr>
+</tbody></table></div>
+<h2 id="s7"><a href="#s7">Назначить результат в SvS</a></h2>
 <ul>
 <li>Для реплики до 30 секунд откройте <strong>Портреты и голос</strong> в проекте героя. Выберите форму, <strong>Голос</strong> и событие, укажите WAV PCM 16 бит, нажмите <strong>Назначить</strong> и <strong>Прослушать</strong>. Сохраните героя. Для настройки рта см. <a href="import-motion.html">синхронизацию губ</a>.</li>
 <li>Для музыки и звукового эффекта откройте <strong>Редактор игры → Музыка, звуки и видео</strong>. Выберите целевую запись, для эффекта также дорожку. <strong>Заменить</strong> принимает CRI HCA до 32 МиБ. Обычный WAV из XWB в этом окне напрямую не подходит.</li>
 <li>Для видео выберите целевую запись в <strong>Видео</strong> и нажмите <strong>Заменить</strong>. Совместимый USM копируется напрямую. Для преобразования MP4, MKV и других поддерживаемых форматов применяются ограничения до 10 минут и 1 ГБ, 30 кадров/с, стерео. Сравните с <strong>Оригиналом</strong>. Ненужное назначение убирает <strong>Сбросить замену</strong>.</li>
 </ul>
 <p><strong>Экспорт медиа .svsmod</strong> собирает заданные замены. Проверьте состав перед установкой. Импорт отдельных файлов не открывает <a href="import-gallery.html">галерею</a> в игре.</p>
-</article><div class="pager"><a href="import-maps.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><div><small>Назад</small>Импорт локаций</div></a><a href="import-issues.html"><div><small>Далее</small>Диагностика импорта</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><footer><span>Planeptune Studio <a class="version" href="https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1" target="_blank" rel="noopener noreferrer">0.1 Beta.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></span><a href="import-media.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Скачать Markdown</a></footer></main><aside aria-label="На этой странице"><div class="toc"><div class="aside-title">На этой странице</div><a href="#s1">Подготовить просмотр</a><a href="#s2">Выбрать одну дорожку из трёх</a><a href="#s3">Видеоролики и особые форматы</a><a href="#s4">Назначить результат в SvS</a></div><div class="extras"><a href="import-media.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Скачать Markdown</a><a href="contents.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg> Все статьи</a></div></aside></div>
+</article><div class="pager"><a href="import-maps.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><div><small>Назад</small>Импорт локаций</div></a><a href="import-issues.html"><div><small>Далее</small>Диагностика импорта</div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div><footer><span>Planeptune Studio <a class="version" href="https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1" target="_blank" rel="noopener noreferrer">0.1 Beta.1 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></span><a href="import-media.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Скачать Markdown</a></footer></main><aside aria-label="На этой странице"><div class="toc"><div class="aside-title">На этой странице</div><a href="#s1">Подготовить просмотр</a><a href="#s2">Выбрать одну дорожку из трёх</a><a href="#s3">Как выбрать звук у ролика</a><a href="#s4">Если одинаковых имён несколько</a><a href="#s5">Видеоролики и особые форматы</a><a href="#s6">Проверка медиатеки по изданиям</a><a href="#s7">Назначить результат в SvS</a></div><div class="extras"><a href="import-media.md" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> Скачать Markdown</a><a href="contents.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg> Все статьи</a></div></aside></div>
 <dialog id="find" data-index="search.js" aria-label="Поиск по Wiki"><div class="query"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input type="search" spellcheck="false" aria-label="Поиск по Wiki" autocomplete="off" placeholder="Например, #6043 или enemy.spawn"><button class="mini close" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div id="results"></div><span class="sr" id="matches" role="status"></span><div class="helpkeys"><span>↑ ↓ &nbsp;Выбрать</span><span>Enter &nbsp;Открыть</span><span>Esc &nbsp;Закрыть</span></div></dialog>
 <dialog id="zoom" aria-label="Изображение"><div class="viewer"><div><span id="caption"></span><button class="mini scale" aria-label="Увеличить" title="Увеличить" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><button aria-label="Закрыть" class="mini close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><img id="shot" alt=""></div></dialog></body></html>

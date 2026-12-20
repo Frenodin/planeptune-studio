@@ -20,7 +20,7 @@ In [import settings](import-start.md), select the folder with `Steam_appid.txt` 
 ## Other resources
 
 - For a [map](import-maps.md), find `model/dungeon/map/0300/001/col_ground.ism2`. **Whole map** collects sections `001` and `003`. A gap at `002` is valid.
-- For [audio](import-media.md), open **Sound banks** and enter `282900/data/SOUND.xwb#5541`. In the tested copy this is a single channel lasting 3.72 seconds.
+- For [audio](import-media.md), open **Audio and video** and enter `282900/data/SOUND.xwb#5541`. In the tested copy this is a single channel lasting 3.72 seconds.
 - For the [gallery](import-gallery.md), compare `database/stgallery.gbin` in `data/SYSTEM00000.pac` with thumbnails in `data/GAME00000.pac`.
 
 ## Heroes and forms

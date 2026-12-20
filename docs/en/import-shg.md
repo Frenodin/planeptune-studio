@@ -20,7 +20,7 @@ In [settings](import-start.md), choose the folder with `Steam_appid.txt` contain
 ## Maps, sound and tables
 
 - For a [map](import-maps.md), select `model/dungeon/map/0300/001/col_ground.ism2`. The five sections run from `001` through `005`.
-- For an [audio track](import-media.md), use **Sound banks** and `571530/data/SND/JP_EVENT.xwb#2959`. Expect 2.99 seconds.
+- For an [audio track](import-media.md), use **Audio and video** and `571530/data/SND/JP_EVENT.xwb#2959`. Expect 2.99 seconds.
 - To verify the language, find `database/stgallery.gbin`. The base English [gallery table](import-gallery.md) has 45 entries. Row `5` reads `History Destroyed`.
 
 ## Heroes and forms

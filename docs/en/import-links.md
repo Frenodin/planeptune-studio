@@ -29,7 +29,7 @@ Check the purpose, number and evidence at the bottom. A sound near a model may f
 - For **HDD parts**, check the owner and form. Under **Data tables**, look for character and item tables in the first five PC sources.
 - For **Animations** and **Audio**, switch back to **All links** if the confirmed list is empty. To leave a single material’s texture filter, change category and return to textures.
 
-**Copy ID** here copies the file address. For an embedded material, it returns the model address. File links are disabled in **Sound banks / Audio and video** mode. Click **All files** to return.
+**Copy ID** here copies the file address. For an embedded material, it returns the model address. File links are disabled in **Audio and video** mode. Click **All files** to return.
 
 ## Where the information comes from
 

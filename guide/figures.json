@@ -427,6 +427,12 @@
       "after": 2,
       "ru": "Одинаковый номер 2744 в разных архивах. Выбран model/chara/051/sound/004.acb.",
       "en": "Several archives contain entry 2744. The selection is model/chara/051/sound/004.acb."
+    },
+    {
+      "src": "riders-track",
+      "after": 3,
+      "ru": "У ролика №10 выбрана вторая дорожка без картинки. Проверьте путь внизу перед импортом.",
+      "en": "Movie 10 with its second soundtrack selected for audio-only import. Check the path at the bottom."
     }
   ],
   "story-commands": [
