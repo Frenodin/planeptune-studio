@@ -130,6 +130,9 @@ def single(view,images):
 
 def other(source,archive,name,index):
     game=source.game
+    if game in (12,21) and "/collision." in name.lower():
+        from donor_collision import model
+        return model(source,archive,name,index)
     if game==14 and "@model/" in name:
         from donor_inner_pssg import model
         return model(source,archive,name,index)

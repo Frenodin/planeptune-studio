@@ -384,6 +384,11 @@ namespace Svs.ModManager {
                     Kind=Group.Animations;HasCurves=true;Include(Group.Tables);Include(Group.Characters);
                     Icon="\uE768";Role=L("Движение портрета","Portrait motion");
                 }
+                if(IsGxCollision(game+1,path)){
+                    Kind=Group.Models;Include(Group.Maps);Include(Group.Tables);
+                    Icon="\uE707";Role=ext==".cms"?L("Коллизии карты · CMS","Map collisions · CMS"):
+                        L("Параметры коллизий","Collision presets");
+                }
                 if((game==3 || game==20) && ext==".mpd"){
                     Picture=true;Kind=Group.Textures;Include(Group.Maps);Include(Group.Tables);
                     Icon="\uE707";Role=L("Карта маршрутов · MPD","Route map · MPD");

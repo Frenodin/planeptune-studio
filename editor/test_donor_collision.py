@@ -1,0 +1,60 @@
+"""CMS and its neighboring collision file must agree before the preview opens."""
+from types import SimpleNamespace
+import struct
+import unittest
+
+import donor_collision as collision
+
+
+def preset(records):
+    out = struct.pack("<4I", 110, 0x150964AA, len(records)+1, len(records))
+    for label, slot, mask in records:
+        out += struct.pack("<6I", 0x86608BFF, slot+1, 110, slot, 0, len(label))
+        out += label+struct.pack("<3I", 0, mask, 0)
+    return out
+
+
+def section(game, labels, records):
+    points = struct.pack("<16f", 0,0,0,0, 1,0,0,0, 1,1,0,0, 0,1,0,0)
+    faces = struct.pack("<6I", 0,1,2, 0,2,3)
+    header = struct.pack("<14I", 56,120,144,152,160,160,176,4,6,0,192,2,200,200+sum(map(len,labels)))
+    data = header+points+faces+bytes(48)+struct.pack("<2I",3,3)+b"".join(labels)+struct.pack("<2I",*map(len,labels))
+    kind = "bin" if game==12 else "collision"
+    names = ("001/MAP/collision."+kind+"#0", "001/MAP/collision.cms#1")
+    return SimpleNamespace(game=game, resolve=lambda a,n,i,k:(1,i,k[0]),
+        table=lambda i:(None,[(0,0,kind,0x150964AA),(0,0,"cms",0)]),
+        name=lambda i,j:names[j], read=lambda i,j,k:data if j else preset(records))
+
+
+class GxSectionTests(unittest.TestCase):
+    def test_virtual_stars_matches_labels_not_slot_and_keeps_unused_preset(self):
+        a,b = b"Col_Ground",b"Col_Wall"
+        s = section(12,[a,b],[(b,0,3),(a,1,5),(b"absent",2,1)])
+        c = collision.Collision(s,"a",s.name(1,1),1)
+        self.assertEqual([x[-1]["mask"] for x in c.parts],[5,3])
+        rows = list(c.rows())
+        self.assertEqual(rows[0]["link"],s.name(1,0))
+        self.assertEqual(rows[3]["kind"],"CMS_UNUSED")
+        self.assertEqual(rows[3]["text"],"absent")
+        mesh = collision.model(s,"a",s.name(1,1)+"@layer/1",1)
+        self.assertEqual(len(mesh["meshes"][0]["parts"]),1)
+        self.assertEqual(len(c.mesh()["meshes"][0]["parts"]),2)
+
+    def test_repeated_viir_label_uses_slot_and_links_back(self):
+        a = b"Col_Area"
+        s = section(21,[a,a],[(a,1,5),(a,0,1)])
+        c = collision.Collision(s,"a",s.name(1,0),0)
+        self.assertEqual([x[-1]["mask"] for x in c.parts],[1,5])
+        self.assertEqual(next(c.rows())["link"],s.name(1,1))
+        for end in ("-1","2","1.5","3/2",""):
+            with self.assertRaises(ValueError):
+                collision.model(s,"a",s.name(1,0)+"@layer/"+end,0)
+
+    def test_mismatch_and_truncation(self):
+        a = b"Col_Area"
+        s = section(12,[a,b"Col_Wall"],[(a,0,1)])
+        with self.assertRaises(ValueError):
+            collision.Collision(s,"a",s.name(1,0),0)
+        with self.assertRaises(ValueError):
+            collision.presets(preset([(a,0,1)])[:-1])
+        self.assertFalse(collision.supported(21,s.name(1,0)))

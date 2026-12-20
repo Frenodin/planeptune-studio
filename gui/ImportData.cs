@@ -27,6 +27,11 @@ namespace Svs.ModManager {
                 kind=="camera"?L("Камера","Camera"):kind=="node"?L("Узел","Node"):
                 kind=="CO3_ATLAS"?L("Атлас","Atlas"):kind=="CO3_FRAME"?L("Кадр","Frame"):kind=="CO3_POLYGON"?L("Полигон","Polygon"):
                 kind=="PrefabVariant"?L("Вариант префаба","Prefab variant"):
+                kind=="CMS"?L("Файлы коллизий","Collision files"):
+                kind=="CMS_GROUP"?L("Слой коллизий","Collision layer"):
+                kind=="CMS_UNUSED"?L("Параметры без слоя","Unassigned presets"):
+                kind=="CMS_FACES"?L("Треугольники","Triangles"):
+                kind=="CMS_XYZ"?L("Вершины","Vertices"):
                 kind=="CAT_MODEL"?L("Модель TMD2","TMD2 model"):
                 kind=="PS3_MODEL"?L("Модель PSSG","PSSG model"):kind=="PS3_IMAGE"?L("Текстура PSSG","PSSG texture"):
                 kind=="PS3_MOTION"?L("Движение PSSG","PSSG motion"):kind=="empty"?L("Пустая сцена","Empty scene"):
@@ -67,6 +72,10 @@ namespace Svs.ModManager {
         static bool GxMaterial(string path){
             return System.Text.RegularExpressions.Regex.IsMatch(path,@"(?:\.(?:mdcx?|sskkx?)|-(?:3322f6e4|c457b87e)\.bin)$");
         }
+        static bool IsGxCollision(int game,string path){
+            return (game==12 || game==21) && (path.EndsWith("/collision.cms") ||
+                path.EndsWith(game==12?"/collision.bin":"/collision.collision"));
+        }
         bool CanReadData(Row row){
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
@@ -95,6 +104,7 @@ namespace Svs.ModManager {
             if(game==11)return CanLocateMedia(game,row) || row.IsLegacyMap || path.EndsWith(".anm") || path.EndsWith(".bin") || path.EndsWith(".txt") || path.EndsWith(".code");
             if((game==12 || game==21) && (path.EndsWith(".xwb") || path.EndsWith(".xsb") ||
                 path.EndsWith(".xgs") || path.EndsWith(".usm")))return true;
+            if(IsGxCollision(game,path))return true;
             if((game==4 || game==21) && path.EndsWith(".mpd"))return true;
             if((game==12 || game==21) && System.Text.RegularExpressions.Regex.IsMatch(path,
                 @"(?:\.(?:bls|bsp|rsc|rss|coj|mik|mip|hfp|psb|vsb|spk|olf|key)|-(?:318c2802|466fded3|9b2871cd|f320276c|365db194|49fc98bc|306b709c)\.(?:bin|raw))$"))return true;
@@ -156,7 +166,7 @@ namespace Svs.ModManager {
             Func<DataLine,bool> isVariant=r=>r!=null && (game==6 || game==7 || game==18 || game==19) &&
                 r.kind=="PrefabVariant" && r.link!=null && r.link.StartsWith("unity/"+row.Index+"/prefab/",StringComparison.Ordinal);
             Func<DataLine,bool> innerModel=r=>r!=null && (game==14 && (r.kind=="PS3_MODEL" || r.kind=="PS3_MOTION") ||
-                game==10 && r.kind=="CAT_MODEL" || isVariant(r));
+                game==10 && r.kind=="CAT_MODEL" || (game==12 || game==21) && r.kind=="CMS_GROUP" || isVariant(r));
             Func<DataLine,bool> isMip=r=>r!=null && (game==12 || game==21) && r.kind=="SSKK_MIP";
             Func<DataLine,bool> isFxImage=r=>r!=null && (game==8 || game==9) && r.kind=="BR_IMAGE";
             Func<DataLine,bool> isTexture=r=>isGlyph(r) || isMip(r) || isFxImage(r) || game==14 && r!=null && r.kind=="PS3_IMAGE" || r!=null && r.kind=="CL3" && (game<=5 || game>=15 && game<=17) &&
@@ -209,9 +219,10 @@ namespace Svs.ModManager {
                     try{using(var view=new PackageInspector(this,row,game)){view.Show(dialog,item.link);}}
                     catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(innerModel(item)){
-                    var child=new Row{Name=isVariant(item)?item.link:row.Name+"@model/"+item.key+(game==10?".tmd2":".pssg"),Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
+                    var child=new Row{Name=isVariant(item)?item.link:item.kind=="CMS_GROUP"?row.Name+"@layer/"+item.key:
+                        row.Name+"@model/"+item.key+(game==10?".tmd2":".pssg"),Archive=row.Archive,Index=row.Index,Role=item.TypeName,Kind=Group.Models};
                     try{
-                        if(item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL" || isVariant(item))OpenIndexedModel(dialog,game,child);
+                        if(item.kind=="PS3_MODEL" || item.kind=="CAT_MODEL" || item.kind=="CMS_GROUP" || isVariant(item))OpenIndexedModel(dialog,game,child);
                         else using(var curves=new CurveInspector(this,child,game,dialog))curves.Show();
                     }catch(Exception ex){status.Text=ex.GetBaseException().Message;}
                 }else if(isTexture(item))showTexture(item);
