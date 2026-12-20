@@ -51,6 +51,9 @@ def read(root, cli, game, archive, name, index):
         if game == 20:from super_rpg import data_rows
         else:from viir_data import data_rows
         lines = data_rows(source, archive, name, index)
+    elif game==14 and name.lower().split("#")[0].endswith(".pssg"):
+        from donor_legacy_model import data_rows
+        lines=data_rows(source,archive,name,index)
     elif game == 11 and name.lower().split("#")[0].endswith(".mdl"):
         from noire_mdl import node_rows
         lines = node_rows(source, archive, name)

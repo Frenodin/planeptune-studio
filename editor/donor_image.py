@@ -22,6 +22,10 @@ def preview(root, cli, game, archive, name, index):
 def indexed_image(source, game, archive, name, index, level, info, layer=0):
     if source.game!=game or not 0<=level<16 or not 0<=layer<4096:
         raise ValueError("Image identity")
+    if game==14 and "@texture/" in name:
+        from donor_legacy_model import image
+        if layer:raise ValueError("Material layer")
+        return image(source,archive,name,index,level,info)
     if game in (8,9,10,11) or game==14 and name.partition("#")[0].lower().endswith(".pssg"):
         from donor_legacy_image import image
         return image(source,archive,name,index,level,info,layer)

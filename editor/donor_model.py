@@ -278,22 +278,7 @@ def other(source,archive,name,index):
             except (StopIteration,KeyError,ValueError):pass
         return single(dict(vertices=p,normals=n,uv=uv,parts=parts),images)
     if game==14:
-        from ps3_mesh import pssg
-        from classic_world import pssg as static_pssg
-        key,=(k for k,p in source.archives.items() if p.name==archive)
-        table=source.table(key)
-        check(table[path][:2]==(ordinal,index),"PSSG ID")
-        folder=path.rsplit("/",1)[0].lower()+"/"
-        tex=next((k for k in table if k.lower() in (folder+"tex.pssg",folder+"tex001.pssg")),None)
-        if key=="obj_chara" and folder.startswith("3d/weapon/") and path.lower().endswith(".pssg"):
-            stem=path.rsplit("/",1)[-1][5:-5]
-            if stem.isdigit():
-                tex=next((k for k in table if k.lower()==folder+f"{int(stem):04}_b/tex001.pssg"),None)
-        if not path.lower().startswith("3d/unit/") or not tex:
-            from ps3_mesh import tree
-            images={v[1]["id"]:v for v in tree(source.read(key,tex))["TEXTURE"]} if tex else {}
-            return pack(*static_pssg(source,path,[path],images,archive=key,preview=True)[:2])
-        view,images=pssg(source.read(key,path),source.read(key,tex),preview=True)
-        return single(view,{k:png(images[k+"_c"]) for k in view["parts"] if k+"_c" in images})
+        from donor_legacy_model import model
+        return model(source,archive,name,index)
     raise ValueError("Unsupported model")
 

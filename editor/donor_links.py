@@ -13,6 +13,9 @@ def slots(view):
 def read(root, cli, game, archive, name, index):
     from donor_model import ism_layout
     from rebirth_build import open_donor
+    if game==14:
+        from donor_legacy_model import slots as indexed_slots
+        return indexed_slots(open_donor(dict(game=game, folder=root), Path(cli).parent),archive,name,index)
     if game in (12,20,21):
         if game==12:from virtual_preview import slots as indexed_slots
         elif game==20:from super_rpg import slots as indexed_slots

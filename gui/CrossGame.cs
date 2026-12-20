@@ -276,7 +276,7 @@ namespace Svs.ModManager {
                 bool surface=game==13 && ext==".pssg" && Bytes!="262" && leaf!="collision.pssg" &&
                     leaf!="locate.pssg" && leaf!="locator.pssg" && leaf!="newmodel02.pssg" && leaf!="newmodel03.pssg";
                 bool model=game==19 && IsSpine(this) || game==20 && ext==".mdlx" || ext==".ism2" || ext==".tmd2" || ext==".tmd0" || ext==".mdl" ||
-                    (ext==".pssg" && Path.GetFileName(path).StartsWith("model")) ||
+                    (ext==".pssg" && (leaf.StartsWith("model") || leaf=="newmodel01.pssg" || leaf=="odel01.pssg" || leaf=="collision.pssg")) ||
                     (ext==".prefab" && path.Contains("/model/")) ||
                     (game==12 && System.Text.RegularExpressions.Regex.IsMatch(path,@"^wep/([ng]\d\d)/[^/]+/[^/]+/\1wep\d\d_\d\d(?:_[lr])?\.uasset$")) ||
                     (game==12 && ext==".uasset" && System.Text.RegularExpressions.Regex.IsMatch(path,@"^pl/[ng]\d\d/[^/]+/[^/]+/[ng]\d\d(?:cos|hair|face)\d\d_\d\d(?:_base00|_nreye00)?\.uasset$")) ||
