@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw
 
 from donor_structured import record
-from donor_unity_data import _pc_bundle, _switch_bundle
+from donor_unity_data import _pc_bundle, _switch_bundle, local_items
 
 
 def _check(test, reason):
@@ -160,11 +160,7 @@ def _children(obj):
 
 
 def local_addresses(catalog):
-    # Resolving PPtrs can register CAB dependencies. Enumerate the snapshot
-    # of this bundle's original files, never a mutating environment index.
-    for block in catalog.files:
-        if not block.is_dependency:
-            yield from block.container.items()
+    yield from local_items(catalog.files)
 
 
 class Catalog:

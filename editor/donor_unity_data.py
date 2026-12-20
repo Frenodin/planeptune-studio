@@ -51,12 +51,23 @@ def _pc_bundle(source, ident):
     return _load(path.read_bytes())
 
 
+def local_items(files):
+    """Read only the CABs present before resolving asset pointers.
+
+    Iterating Environment.container can load another CAB while UnityPy walks
+    its registry. Dependencies must not replace the selected local address.
+    """
+    for block in tuple(files):
+        if not block.is_dependency:
+            yield from block.container.items()
+
+
 def _asset(source, name):
     """The catalog resolves a GUID in Riders and a full address in Game Maker."""
     ident = source.ids[name]
     env = _pc_bundle(source, source.links[ident][0])
     address = source.container_key(name)
-    refs = [p for k,p in env.container.items() if k == address and p.m_FileID == 0]
+    refs = [p for k,p in local_items(env.assets) if k == address and p.m_FileID == 0]
     require(refs, "Unity address")
     return [p.deref() for p in refs]
 

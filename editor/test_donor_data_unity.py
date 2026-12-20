@@ -16,6 +16,23 @@ def utf(value):
 
 
 class UnityDataTests(unittest.TestCase):
+    def test_asset_keeps_local_cab_when_pointer_registers_another_file(self):
+        from unittest.mock import patch
+        from donor_unity_data import _asset
+        registry = {}
+        class Local:
+            is_dependency = False
+            @property
+            def container(self):
+                registry["attached"] = SimpleNamespace(is_dependency=False, container={"cue": None})
+                return {"cue": SimpleNamespace(m_FileID=0, deref=lambda: "local sound bank")}
+        registry["local"] = Local()
+        registry["dep"] = SimpleNamespace(is_dependency=True, container={"cue": None})
+        src = SimpleNamespace(ids={"Sound": 2},links={2:[3]},container_key=lambda _: "cue")
+        with patch("donor_unity_data._pc_bundle",return_value=SimpleNamespace(assets=registry.values())):
+            self.assertEqual(_asset(src,"Sound"),["local sound bank"])
+        self.assertIn("attached",registry)
+
     def test_scenario_with_bom_double_cr_and_real_offsets(self):
         for sep in ("\t", ";"):
             prefix = ("\ufeffeSTART"+sep+"\r\r\n").encode("utf-8")
