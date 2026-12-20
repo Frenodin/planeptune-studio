@@ -656,9 +656,11 @@ namespace Svs.ModManager {
                 var packet=new {game=game,svs=svsRoot,person=Player.id,options=options};
                 string encoded=Convert.ToBase64String(Encoding.UTF8.GetBytes(
                     new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(packet))).Replace('+','-').Replace('/','_');
-                string label=Player.name+" · "+slot.SelectedItem+" · "+motion.SelectedItem;
+                var worn=outfit?E<ComboBox>("Costume").SelectedItem as OutfitPart:null;
+                string displayedMesh=worn!=null && !String.IsNullOrEmpty(worn.mesh)?worn.mesh:Player.forms[form];
+                string label=Player.name+" · "+slot.SelectedItem+" · "+motion.SelectedItem+(worn!=null?" · "+worn.ToString():"");
                 var record=new CatalogRecord{kind="resource",name=label,en=label,
-                    prefab=new GameAsset{asset="@motion/"+encoded,PreviewCaption=label,bundle=Player.forms[form],pathID=motion.SelectedItem.ToString()}};
+                    prefab=new GameAsset{asset="@motion/"+encoded,PreviewCaption=label,bundle=displayedMesh,pathID=motion.SelectedItem.ToString()}};
                 ModelPreview.ShowSource(w,pythonExe,Path.Combine(scripts,"rebirth_preview.py"),SourcePath(game),record,cli);
             };
             var outfits=E<ComboBox>("Costume");
@@ -671,11 +673,19 @@ namespace Svs.ModManager {
                     L("Ctrl+M · воспроизвести на карте после экспорта","Ctrl+M · play on the field after export");
             };
             motion.SelectionChanged+=delegate{updateOrigin();};
-            outfits.SelectionChanged+=delegate{
+            outfits.SelectionChanged+=delegate(object sender,SelectionChangedEventArgs args){
                 if(Player==null || slot.SelectedIndex<0 || gear.Visibility!=Visibility.Visible ||
                    Player.forms.Keys.ElementAt(slot.SelectedIndex)!="normal" || Player.clips==null)return;
                 var selected=outfits.SelectedItem as OutfitPart;
                 var codes=(selected==null?null:selected.clips)??Player.clips["normal"];
+                // Follow the item only while the search box still points at
+                // the previous mesh. Keep user queries and clip searches intact.
+                var old=args.RemovedItems.OfType<OutfitPart>().FirstOrDefault();
+                string previous=old==null?Player.forms["normal"]:old.mesh;
+                string current=selected==null?Player.forms["normal"]:selected.mesh;
+                if(!choosingClip && sourceRows==null && (title.SelectedIndex<5 || title.SelectedIndex>=14 && title.SelectedIndex<=16) &&
+                   !String.IsNullOrEmpty(current) && String.Equals(previous,query.Text,StringComparison.OrdinalIgnoreCase))
+                    query.Text=current;
                 var last=motion.SelectedItem as string;
                 motion.ItemsSource=new[]{L("Из SvS","SvS")}.Concat(codes).ToArray();
                 motion.SelectedIndex=Array.IndexOf(codes,last)+1;
