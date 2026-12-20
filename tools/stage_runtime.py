@@ -16,6 +16,7 @@ IMPORT_MODULES = (
     "donor_legacy_data", "donor_legacy_image", "donor_action_data",
     "donor_embedded_media", "donor_movie", "donor_switch_media", "donor_sound_names",
     "donor_legacy_model", "donor_legacy_pssg", "donor_legacy_tmd", "donor_legacy_noire", "donor_legacy_anm",
+    "donor_switch_index",
     "donor_unity_preview", "donor_unity_skin", "donor_unity_motion_names",
     "donor_ue_core", "donor_ue_material", "donor_ue_mesh", "donor_ue_model",
     "donor_ue_preview", "donor_ue_texture", "donor_ue_world",

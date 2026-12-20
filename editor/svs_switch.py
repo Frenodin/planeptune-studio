@@ -151,7 +151,10 @@ class Switch:
             self.pos=payload(f,self.path.stat().st_size)
         self.blocks=[]
         self.data={}
-        self.scan()
+        from donor_switch_index import load,save
+        if not load(self):
+            self.scan()
+            save(self)
 
     def stream(self):
         f=self.path.open("rb")
