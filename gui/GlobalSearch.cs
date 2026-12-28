@@ -94,14 +94,14 @@ namespace Svs.ModManager {
             }else{
                 string folder=SourcePath(g);
                 if(String.IsNullOrEmpty(folder))throw new DirectoryNotFoundException(L("Путь не задан","Path not set"));
-                var direct=SearchIndex(g,Path.GetFullPath(folder),product,numeric?number.ToString():clean,numeric,cancel);
+                var direct=g==VitaIndex+1?null:SearchIndex(g,Path.GetFullPath(folder),product,numeric?number.ToString():clean,numeric,cancel);
                 if(direct!=null)return direct;
                 var entries=ReadIndex(Path.GetFullPath(folder),g-1,cancel,new Quiet());
                 string idText=numeric?number.ToString():null;
                 if(!numeric && entries.Length>0 && entries[0].Role==null)ClassifyRows(entries,g-1,cancel);
                 foreach(var row in entries){
                     cancel.ThrowIfCancellationRequested();batch.scanned++;
-                    if(!(numeric?row.Index==idText:match(row.Name)||match(row.Id)||match(row.Archive)||match(row.Hero)||match(row.Role)))continue;
+                    if(!(numeric?row.Index==idText:match(row.Name)||match(row.Id)||match(row.Archive)||match(row.Hero)||match(row.Role)||match(row.ModelSearch)))continue;
                     if(batch.total++<200)batch.entries.Add(new SearchHit{source=g,Product=product,File=row.Name,Path=row.Archive,Id=row.Id});
                 }
             }

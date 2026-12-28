@@ -103,6 +103,7 @@ namespace Svs.ModManager {
         }
         Row[] ReadIndex(string folder,int game,CancellationToken token,IProgress<Tuple<int,int,string>> reporter,Action<string> onStamp=null){
             Validate(folder,game);
+            if(game==VitaIndex)return ReadResources(folder,token,game);
             string file=IndexFile(game);
             string stamp=null;
             try{

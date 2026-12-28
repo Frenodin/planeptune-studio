@@ -21,6 +21,7 @@ namespace Svs.ModManager {
         // paths is the TOC record number, while Row.Index is the asset ID.
         static bool CanLocateMedia(int game,Row row){
             if(row==null || game<6 || game==20)return false;
+            if(game==VitaIndex+1)return row.VitaStatus=="media";
             string path=KeyPath(row);
             if(game==6 || game==7)return path.EndsWith(".acb.bytes") || path.EndsWith(".cpk");
             if(game==18 || game==19)return path.EndsWith(".cpk");
@@ -28,6 +29,8 @@ namespace Svs.ModManager {
         }
 
         static Row ResolveMedia(int game,Row row,ILookup<string,Row> lookup){
+            if(game==VitaIndex+1)return row.Offset==null?lookup[row.Name].FirstOrDefault():
+                lookup[row.Archive].FirstOrDefault(r=>r.Index==row.Index && r.Name==row.Name);
             string path=KeyPath(row), archive=path;
             string member=null, number=null;
             if(game==6 || game==7){

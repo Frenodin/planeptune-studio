@@ -393,6 +393,14 @@
       "en": "The Leanbox forest platform. Switch scenes at the top or inspect the original texture on the right."
     }
   ],
+  "import-pp": [
+    {
+      "src": "pp-addons",
+      "after": 2,
+      "ru": "Фильтр DLC показывает шесть дополнений. Справа видны идентификатор комплекта Нептун и размер его IFO.",
+      "en": "The DLC filter lists six add-ons. The panel on the right shows the ID and IFO size of Neptune’s set."
+    }
+  ],
   "import-viir": [
     {
       "src": "viir-neptune",

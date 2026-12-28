@@ -151,7 +151,7 @@ namespace Svs.ModManager {
                 if(busy)return;
                 busy=true;foreach(var box in choices)box.SelectedIndex=0;busy=false;apply();
             });
-            gameList.ItemsSource=new[]{"Neptunia Sisters VS Sisters · PC"}.Concat(CrossGame.SourceTitles()).ToArray();
+            gameList.ItemsSource=new[]{"Neptunia Sisters VS Sisters · PC"}.Concat(CrossGame.SourceTitles().Where((name,i)=>i!=CrossGame.VitaIndex)).ToArray();
             dialog.Closed+=delegate{closed=true;};
             gameList.SelectionChanged+=async delegate{
                 int n=gameList.SelectedIndex;

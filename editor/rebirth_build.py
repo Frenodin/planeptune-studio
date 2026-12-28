@@ -249,6 +249,11 @@ def verify(folder,form):
 
 
 def open_donor(request,bin_dir,strict=False):
+    if request["game"]==22:
+        if strict:
+            raise ValueError("Producing Perfection: character transfer unavailable")
+        from producing_perfection import ProducingPerfection
+        return ProducingPerfection(request["folder"])
     if request["game"]==21:
         from viir import VIIR
         source=VIIR(request["folder"],bin_dir/"svs-mod-manager.exe")

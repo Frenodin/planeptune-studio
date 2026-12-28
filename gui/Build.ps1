@@ -98,6 +98,7 @@ try {
     $sources += Join-Path $PSScriptRoot 'SettingsPage.cs'
     $sources += Join-Path $PSScriptRoot 'LibraryTransfer.cs'
     $sources += Join-Path $PSScriptRoot 'CrossGame.cs'
+    $sources += Join-Path $PSScriptRoot 'ImportVita.cs'
     $sources += Join-Path $PSScriptRoot 'TexturePreview.cs'
     $sources += Join-Path $PSScriptRoot 'VersionView.cs'
     $sources += Join-Path $PSScriptRoot 'PerformancePage.cs'

@@ -220,5 +220,11 @@
     "ru": "Switch · Unlimited",
     "en": "Switch · Unlimited",
     "group": "games"
+  },
+  {
+    "slug": "import-pp",
+    "ru": "PS Vita · Producing Perfection",
+    "en": "PS Vita · Producing Perfection",
+    "group": "games"
   }
 ]

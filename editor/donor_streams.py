@@ -124,6 +124,9 @@ def from_disc(s,k):
 
 
 def entries(s,root,g,only=None):
+    if g==22:
+        yield from s.media(only)
+        return
     if g==20:
         from super_rpg import media
         yield from media(s,only)
@@ -259,11 +262,12 @@ def movie(s,r,dest,label,ext):
 
 def transfer(root,cli,g,archive,name,index,dest,track):
     from rebirth_build import open_donor
-    check(g in range(6,22),"Source")
+    check(g in range(6,23),"Source")
     source=open_donor(dict(game=g,folder=root),cli.parent)
     if archive=="@banks":
         from donor_sound_names import labels
         rows=[r.record() for r in entries(source,root,g)]
+        if g==22:return dict(clips=rows,labels={})
         return dict(clips=rows,labels=labels(source.root if g==21 else root,rows))
     return extract(source,root,g,archive,name,index,dest,track)
 

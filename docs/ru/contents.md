@@ -177,6 +177,7 @@
 - [PS5 · ReVerse](import-reverse.md)
 - [Switch · Sisters VS Sisters](import-switch.md)
 - [Switch · Unlimited](import-unlimited.md)
+- [PS Vita · Producing Perfection](import-pp.md)
 
 ## Скрипты Lua
 

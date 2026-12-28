@@ -209,6 +209,7 @@ namespace Svs.ModManager {
             Remember(true);
             var next=current.Copy();
             next.Scope=mode;next.Archive=archive;
+            if(timer.IsEnabled)next.Query=query.Text;
             ViewState previous;
             Restore(lastView.TryGetValue(next.Key,out previous)?previous.Copy():next);
         }
@@ -285,7 +286,8 @@ namespace Svs.ModManager {
             hint.Text="";
             if(row==null){QueueImages();return;}
             E<ScrollViewer>("PreviewScroll").ScrollToHome();
-            if(row.Picture){hint.Text=L("Загружается изображение…","Loading image…");RestorePreview(row);}
+            if(row.VitaStatus!=null && !row.Picture && row.VitaStatus!="media")VitaSelection(row,hint);
+            else if(row.Picture){hint.Text=L("Загружается изображение…","Loading image…");RestorePreview(row);}
             else if(B("Spine").Visibility==Visibility.Visible)hint.Text=L("Откройте анимацию, чтобы выбрать движение и внешний вид персонажа.","Open the animation to choose a clip and a skin.");
             else if(B("Curves").Visibility==Visibility.Visible)hint.Text=L("Двойной щелчок откроет график движения, кадры и ключи.","Double-click to inspect curves, frames and key values.");
             else if(row.MorphTable)hint.Text=L("Здесь хранятся названия и веса мимики. Откройте таблицу двойным щелчком.","This bundle contains expression names and weights. Double-click to view the table.");
@@ -311,7 +313,7 @@ namespace Svs.ModManager {
             Fact(sourceRows!=null?L("Банк","Bank"):row.Dlc?"DLC":L("Основная игра","Base game"),row.Archive);
             var columns=((GridView)list.View).Columns;
             Fact(columns[2].Header.ToString(),row.Size);
-            Fact(columns[3].Header.ToString(),row.Packed);
+            if(!String.IsNullOrEmpty(row.Packed))Fact(columns[3].Header.ToString(),row.Packed);
             if(row.Offset!=null && row.Offset!=row.Stored)Fact(L("Смещение","Offset"),row.Offset);
             QueueImages();
         }

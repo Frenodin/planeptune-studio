@@ -24,6 +24,8 @@ def preview(root, cli, game, archive, name, index):
 def indexed_image(source, game, archive, name, index, level, info, layer=0):
     if source.game!=game or not 0<=level<16 or not 0<=layer<4096:
         raise ValueError("Image identity")
+    if game==22:
+        return source.image(archive,name,index,level,info,layer)
     if is_portrait(game,name):
         from donor_motion_portrait import image
         return image(source,archive,name,index,level,info,layer)

@@ -12,7 +12,7 @@ using System.Windows.Threading;
 
 namespace Svs.ModManager {
     internal sealed partial class CrossGame {
-        static readonly string[] apps = { "282900","351710","353270","460120","571530","GMR","Riders","ActionU","MegaTag","1836860","Noire","VirtualStars","4GO","BLUS30701","BLUS30901","BLUS31150","PPSA02721","0100A9001C042000","01005A901EE3E000","SuperNeptuniaRPG","VIIR" };
+        static readonly string[] apps = { "282900","351710","353270","460120","571530","GMR","Riders","ActionU","MegaTag","1836860","Noire","VirtualStars","4GO","BLUS30701","BLUS30901","BLUS31150","PPSA02721","0100A9001C042000","01005A901EE3E000","SuperNeptuniaRPG","VIIR",VitaId };
         readonly Window w;
         bool converting;
         readonly string cli,pythonExe,gmrScript;
@@ -501,6 +501,7 @@ namespace Svs.ModManager {
         T E<T>(string id) where T:DependencyObject{return (T)w.FindName("Cross"+id);}
         Button B(string id){return E<Button>(id);}
         public static void Validate(string path,int game){
+            if(game==VitaIndex){ValidateVita(path);return;}
             if(game==19){
                 var root=Path.Combine(path,"SuperNeptuniaRPG_Data");
                 var info=new FileInfo(Path.Combine(root,"app.info"));
@@ -1414,8 +1415,8 @@ namespace Svs.ModManager {
                 B("World").Visibility=row!=null && sourceRows==null && title.SelectedIndex<5 &&
                     System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"^model/(?:dungeon/)?map/\d{4}/\d{3}/(model\d+|col_ground|col_camera)\.ism2$",System.Text.RegularExpressions.RegexOptions.IgnoreCase)?
                     Visibility.Visible:Visibility.Collapsed;
-                B("Package").Visibility=CanOpenPackage(row)?Visibility.Visible:Visibility.Collapsed;
-                B("Data").Visibility=CanReadData(row)?Visibility.Visible:Visibility.Collapsed;
+                B("Package").Visibility=title.SelectedIndex!=VitaIndex && CanOpenPackage(row)?Visibility.Visible:Visibility.Collapsed;
+                B("Data").Visibility=title.SelectedIndex!=VitaIndex && CanReadData(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Data").Content=row!=null && row.MorphTable?L("Открыть мимику","View expressions"):
                     row!=null && row.NodesOnly?L("Открыть узлы","View nodes"):L("Открыть данные","View data");
                 B("Cell").Visibility=row!=null && !row.Dlc?B("World").Visibility:Visibility.Collapsed;
@@ -1474,12 +1475,12 @@ namespace Svs.ModManager {
             if(groupSort==1)filtered=filtered.OrderBy(r=>r.CategoryLabel,StringComparer.CurrentCultureIgnoreCase);
             if(groupSort==2)filtered=filtered.OrderByDescending(r=>r.CategoryLabel,StringComparer.CurrentCultureIgnoreCase);
             var view=selectedArchive==null && term.Length==0 && group==Group.All && mode==0 && groupSort==0 ? rows : filtered.ToArray();
-            info.Text=L("Записей ","Records ")+view.Length+" / "+rows.Length+(sourceRows!=null?L("   ·   Банков ","   ·   Banks ")+rows.Select(x=>x.Archive).Distinct().Count(): (title.SelectedIndex>=7?L("   ·   Файлов ","   ·   Files "):title.SelectedIndex>=5?L("   ·   Пакетов Unity ","   ·   Unity bundles "):L("   ·   Архивов ","   ·   Archives "))+progress.Maximum);
+            info.Text=L("Записей ","Records ")+view.Length+" / "+rows.Length+(sourceRows!=null?L("   ·   Банков ","   ·   Banks ")+rows.Select(x=>x.Archive).Distinct().Count(): (title.SelectedIndex==VitaIndex?L("   ·   Источников ","   ·   Sources "):title.SelectedIndex>=7?L("   ·   Файлов ","   ·   Files "):title.SelectedIndex>=5?L("   ·   Пакетов Unity ","   ·   Unity bundles "):L("   ·   Архивов ","   ·   Archives "))+progress.Maximum);
             return view;
         }
         static bool Regular(string path){return (File.GetAttributes(path)&FileAttributes.ReparsePoint)==0;}
         internal static string[] SourceTitles(){
-            return new[]{"Re;Birth1","Re;Birth2","Re;Birth3","Megadimension Neptunia VII","Superdimension Neptune VS Sega Hard Girls","Neptunia Game Maker REvolution","Neptunia Riders VS Dogoos",ActionU,MegaTag,Ninja,Noire,Stars,FourTitle}.Concat(PsTitles).Concat(new[]{"Super Neptunia RPG","Megadimension Neptunia VIIR"}).ToArray();
+            return new[]{"Re;Birth1","Re;Birth2","Re;Birth3","Megadimension Neptunia VII","Superdimension Neptune VS Sega Hard Girls","Neptunia Game Maker REvolution","Neptunia Riders VS Dogoos",ActionU,MegaTag,Ninja,Noire,Stars,FourTitle}.Concat(PsTitles).Concat(new[]{"Super Neptunia RPG","Megadimension Neptunia VIIR","Producing Perfection · PS Vita"}).ToArray();
         }
         static IEnumerable<string> Archives(string folder,CancellationToken token){
             token.ThrowIfCancellationRequested();
@@ -1492,7 +1493,8 @@ namespace Svs.ModManager {
         Row[] ReadResources(string folder,CancellationToken token,int game){
             bool riders=game==6;
             string product=SourceTitles()[game];
-            string script=game==5?gmrScript:Path.Combine(Path.GetDirectoryName(gmrScript),riders?"riders.py":game==19?"super_rpg.py":game==20?"viir.py":game>=13?"ps3_disc.py":game==12?"four_go.py":game==11?"virtual_stars.py":game==10?"noire.py":game==9?"ninja_wars.py":game==8?"megatag.py":"action_u.py");
+            var vita=game==VitaIndex?new System.Web.Script.Serialization.JavaScriptSerializer():null;
+            string script=game==5?gmrScript:Path.Combine(Path.GetDirectoryName(gmrScript),riders?"riders.py":game==VitaIndex?"producing_perfection.py":game==19?"super_rpg.py":game==20?"viir.py":game>=13?"ps3_disc.py":game==12?"four_go.py":game==11?"virtual_stars.py":game==10?"noire.py":game==9?"ninja_wars.py":game==8?"megatag.py":"action_u.py");
             var rows=new List<Row>();
             var start=EditorRuntime.Command(pythonExe,script,StatusScreen.Argument(folder)+(game>=11?" "+StatusScreen.Argument(cli):"")+(game>=13 && game<19?" "+(game+1):""));
             using(var p=Process.Start(start))
@@ -1502,6 +1504,7 @@ namespace Svs.ModManager {
                 while((line=p.StandardOutput.ReadLine())!=null){
                     token.ThrowIfCancellationRequested();
                     string[] v=line.Split('\t');
+                    if(vita!=null){rows.Add(VitaRow(line,vita));continue;}
                     if(v.Length!=6)throw new InvalidDataException(product);
                     string name=v[1];
                     if(game>=7){
@@ -1635,11 +1638,14 @@ namespace Svs.ModManager {
             query.Text=browserTarget.Query;
             picker.ItemsSource=null;picker.IsEnabled=false;
             E<DockPanel>("PeopleBar").Visibility=Visibility.Visible;
-            E<TextBlock>("Forms").Text=L("По умолчанию выбрана Нептун","Default character · Neptune");
+            var heroes=game==VitaIndex?Visibility.Collapsed:Visibility.Visible;
+            B("Wizard").Visibility=B("Neptune").Visibility=B("People").Visibility=picker.Visibility=heroes;
+            if(game==VitaIndex)B("Banks").Visibility=Visibility.Collapsed;
+            E<TextBlock>("Forms").Text=game==VitaIndex?VitaId:L("По умолчанию выбрана Нептун","Default character · Neptune");
             B("People").IsEnabled=false;
             var columns=((GridView)list.View).Columns;
             columns[2].Header=game>=5 && game<=6?L("В пакете","Bundle size"):L("Размер","Size");
-            columns[3].Header=game>=19?L("Смещение","Offset"):game==17?L("Блоки","Blocks"):game>=13?L("В архиве","Stored"):game>=7?L("Смещение","Offset"):game>=5?L("Зависимости","Dependencies"):L("В архиве","Stored");
+            columns[3].Header=game==VitaIndex?L("Язык","Language"):game>=19?L("Смещение","Offset"):game==17?L("Блоки","Blocks"):game>=13?L("В архиве","Stored"):game>=7?L("Смещение","Offset"):game>=5?L("Зависимости","Dependencies"):L("В архиве","Stored");
             E<TextBlock>("Hint").Text=game>=4?L("Имя, путь или ID","Name, path or ID"):L("Путь, архив или ID","Path, archive or ID");
             B("Neptune").Content=game==9?"HDD · 3D":L("Нептун · 3D","Neptune · 3D");
             B("Wizard").ToolTip=game==20?L("Обычная форма, HDD и NEXT. Выберите в списке героя, затем форму и движение.",
@@ -1675,6 +1681,7 @@ namespace Svs.ModManager {
                     var all=await Task.Run(()=> {
                         string stamp=null;
                         var index=ReadIndex(Path.GetFullPath(folder),game,request.Token,reporter,s=>stamp=s);
+                        if(game==VitaIndex)return index;
                         ClassifyRows(index,game,request.Token);
                         try{
                             var links=ReadSets(folder,game,stamp,request.Token);
@@ -1685,7 +1692,8 @@ namespace Svs.ModManager {
                         return index;
                     });
                     if(active!=request)return;
-                    B("People").IsEnabled=B("Wizard").IsEnabled=B("Neptune").IsEnabled=true;rows=all;
+                    B("People").IsEnabled=B("Wizard").IsEnabled=B("Neptune").IsEnabled=game!=VitaIndex;rows=all;
+                    if(game==VitaIndex)VitaSummary(all);
                     if(game==18)progress.Maximum=all.Length;
                     else if(game<5 || game>=7)progress.Maximum=all.Select(r=>r.Archive).Distinct().Count();
                     else if(game>=5)progress.Maximum=all.Count(r=>r.Name.EndsWith(".bundle",StringComparison.OrdinalIgnoreCase));
