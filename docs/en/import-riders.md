@@ -23,7 +23,7 @@ In [settings](import-start.md), choose the folder with `NeptuniaRidersVSDogoos.e
 
 1. Enter `#3288` in the [file browser](import-browser.md). Check for `/Map/1110/020/Division/FinalizeScene.unity` under `HIGH` and click [Whole map](import-maps.md).
 2. Start with the middle section, `020`. Choose **Map objects** and click **View section in 3D**. Compare it with sections `010` and `030`. Their source addresses have IDs `#3420` and `#4037`.
-3. Check the layout. Sections `010`, `020` and `030` have 18, 81 and 101 markers respectively. The three sections contain 331 placed objects in total. Importing the map does not transfer riding physics to SvS.
+3. Check the layout. Sections `010`, `020` and `030` showed 18, 81 and 101 markers in an earlier Studio check. The corresponding Locator.asset files contain 18, 80 and 101 entries. Check what your Studio version counts in section 020. The three scenes reference 109, 111 and 111 distinct meshes respectively. Importing the map does not transfer riding physics to SvS.
 
 In [Audio and video](import-media.md), find `shared_gimmickvideo_002.usm`. In the tested copy this is entry `#4` in `MOVIE_000.CPK`. It is a standalone movie. To replace a movie in SvS, assign it to the target entry separately.
 

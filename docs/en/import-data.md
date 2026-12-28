@@ -26,6 +26,16 @@ The arrow takes you to the table file. Enter the target row number separately. I
 
 General GBIN and GSTR reading, plus DAT and `main.cl3` files under script and skill paths, is available for the three Re;Birth games, VII, Sega Hard Girls, mk2, Victory and ReVerse. Another layout with the same extension may be unsupported.
 
+## Inspect MA layers and SSA animation
+
+In a build from `main`, open [Re;Birth2](import-rebirth2.md) and switch to the file list.
+
+1. Search for `.ma` and click **MA layers**. To inspect the contents, return to the entry and click **View data**.
+2. If the table includes an **MA track** row, select it and click **Open tracks**. Compare the first and last frames. The preview uses 30 frames per second. The original timing may differ.
+3. Static layers may have no tracks. To check animation, search for `.ssa` and select **SSA animation**. In the track viewer, select a frame and open it with **SSA frame**.
+
+The layer preview needs its linked images. If you see only data, check whether those images are available from the same edition.
+
 ## When a file opens as data instead of 3D
 
 | Source and search text | What to check |

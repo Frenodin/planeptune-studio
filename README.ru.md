@@ -19,6 +19,8 @@ Windows 10 или 11 x64, .NET Framework 4.8 и сборка Steam `11797782`. �
 
 [Что нового](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.2) · [Решение проблем](https://frenodin.github.io/planeptune-studio/ru/errors.html)
 
+В ветке `main` можно проверить файлы и дополнения [Producing Perfection для PS Vita](docs/ru/import-pp.md). В установщике Beta.2 этого источника ещё нет.
+
 ---
 
 [Скриншоты](docs/repository/Gallery.ru.md) · <a name="материалы-для-авторов-модов"></a><a name="сборка"></a>[Сборка и SDK](docs/repository/Building.ru.md) · [Сообщить об ошибке](https://github.com/Frenodin/planeptune-studio/issues)

@@ -1,6 +1,6 @@
 # Hyperdimension Neptunia: Producing Perfection · PS Vita
 
-The local **Tamsoft Preview** build includes source 22 for the `PCSE00400` edition. Use it to identify your game, check add-ons and see which files Studio can preview. The published Studio 0.1 Beta.2 still has the 21 sources listed in the [compatibility table](import-support.md).
+A build from the `main` branch includes source 22 for the `PCSE00400` edition. Use it to identify your game, check add-ons and see which files Studio can preview. The published Studio 0.1 Beta.2 still has the 21 sources listed in the [compatibility table](import-support.md).
 
 ## Connect your game
 
@@ -80,7 +80,7 @@ Transferring characters or costumes from Producing Perfection to SvS remains una
 
 ## What the three other Tamsoft games tell us
 
-The local **Tamsoft Preview** build can check familiar layouts in readable files. The following PC games were used as controls. You do not need to install them to inspect Producing Perfection.
+A build from the `main` branch can check familiar layouts in readable files. The following PC games were used as controls. You do not need to install them to inspect Producing Perfection.
 
 | Reference game | Sample files | What to look for |
 | --- | --- | --- |
@@ -94,3 +94,17 @@ The local **Tamsoft Preview** build can check familiar layouts in readable files
 2. Check **Matched textures** on the model. A missing texture reference or multiple matches leave the surface neutral. For a loose model under `tmd`, check the sibling `tex` folder for a bank with the same stem. Open the bank to switch layers and available mip levels. Very large BC7 atlases have a half-size preview.
 3. Open a clip. Cameras expose position, target and lens curves. **Graph only** indicates a repeated joint ID or a key beyond the declared timeline. When the transform key count is zero, Studio shows the clip metadata without playback.
 4. If only SFO records are readable, that matches the PCSE00400 copy tested here. Similar PC formats cannot establish what is inside `gdoll.cpk`. This check does not enable export to SvS.
+
+## What still needs testing
+
+Studio read the game metadata and six add-on records in the tested copy. None of the 113 entries produced a preview. The following items are planned.
+
+1. Identify unnamed CAT and FNM entries in CPK archives. Compare TOC and ITOC results and reject truncated data.
+2. Add an on-demand content check that detects changes even when the file size stays the same.
+3. Report discovery, structure validation, preview and transfer to SvS separately.
+4. Group duplicate manual pages while keeping all 51 paths accessible. The tested copy has 34 distinct pages.
+5. Link voice variants by role and language folder. Check the eight ACB/AWB pairs and standalone ACB files.
+6. Keep the DLC title and version from SFO visible when the IFO file is missing or unreadable. Report content availability separately.
+7. Test search, gaps, ambiguous matches and repeat scans on sample folders in English and Russian.
+
+Verifying the actual models and animations inside `gdoll.cpk` requires a readable archive from this edition. The PC comparisons do not establish that PS Vita assets can be transferred to SvS.
