@@ -1284,6 +1284,7 @@ namespace Svs.ModManager {
             B("Spine").Click+=delegate{
                 var row=list.SelectedItem as Row;
                 if(IsMotionPortrait(row,title.SelectedIndex+1))ShowMotionPortrait(row);
+                else if(IsSpriteAnimation(row,title.SelectedIndex+1) || IsSpriteLayout(row,title.SelectedIndex+1))ShowSprite(row,w);
                 else ShowSpine(row);
             };
             B("Curves").Content=L("Дорожки движения","Motion tracks");
@@ -1381,8 +1382,10 @@ namespace Svs.ModManager {
                 var row=list.SelectedItem as Row;
                 SaveRow(row);
                 bool portrait=IsMotionPortrait(row,title.SelectedIndex+1);
-                B("Spine").Content=portrait?L("Движение портрета","Portrait motion"):L("Анимация Spine","Spine animation");
-                B("Spine").Visibility=sourceRows==null && (portrait || title.SelectedIndex==19 && IsSpine(row))?Visibility.Visible:Visibility.Collapsed;
+                bool sprite=IsSpriteAnimation(row,title.SelectedIndex+1),layout=IsSpriteLayout(row,title.SelectedIndex+1);
+                B("Spine").Content=sprite?L("Анимация SSA","SSA animation"):layout?L("Слои MA","MA layers"):
+                    portrait?L("Движение портрета","Portrait motion"):L("Анимация Spine","Spine animation");
+                B("Spine").Visibility=sourceRows==null && (sprite || layout || portrait || title.SelectedIndex==19 && IsSpine(row))?Visibility.Visible:Visibility.Collapsed;
                 B("Curves").Visibility=CanReadCurves(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Clip").Visibility=row!=null && !row.Dlc && (title.SelectedIndex<5 || title.SelectedIndex>=14 && title.SelectedIndex<=16) && sourceRows==null &&
                     System.Text.RegularExpressions.Regex.IsMatch(KeyPath(row),title.SelectedIndex==14?

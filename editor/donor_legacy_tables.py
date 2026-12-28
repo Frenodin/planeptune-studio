@@ -5,12 +5,18 @@ import struct
 from donor_gbin import require
 
 
-def tables(raw, name, game):
+def tables(raw, name, game, source=None, archive=None):
     from donor_data_vii import events, itom
     from viir_data import anm_rows, lip_rows
+    original = name
     name = name.partition("#")[0].lower()
     ext = name.rsplit(".",1)[-1]
-    readers = dict(lip=lip_rows, anm=anm_rows, mpb=itom, acf=acf, amb=amb, ssa=ssa, ma=ma)
+    if ext == "ssa":
+        return ssa(raw, source, archive, original)
+    if ext == "ma" and source is not None:
+        from donor_ma import Scene
+        return Scene(raw, source, archive, original).rows()
+    readers = dict(lip=lip_rows, anm=anm_rows, mpb=itom, acf=acf, amb=amb, ma=ma)
     if ext in readers:
         return readers[ext](raw)
     if game in (1,2,3,5) and re.fullmatch(r"(?:ver[0-9]{3}/)?dlc[0-9]{3}\.txt",name):
@@ -199,15 +205,23 @@ def sprite_parts(raw):
     require(part+1==parts,"SSA parts")
 
 
-def ssa(raw):
+def ssa(raw, source=None, archive=None, name=None):
+    slots = set()
+    sprite = False
     for i,(part,pos,tag,params,buf) in enumerate(sprite_parts(raw)):
         if not i:
             frames,_,parts,fps,scale = struct.unpack_from("<5I",raw,12)
             yield record("SSA","H",0,"SSAD",f"{frames}   ·   {fps} Hz   ·   {parts} × PART   ·   {scale}")
+        if tag=="PART":
+            sprite = buf == bytes(4)
+        elif tag=="PCID" and sprite and len(buf)==4:
+            slots.add(struct.unpack("<I",buf)[0])
         if tag=="NAME":
             value = label(buf)
         elif tag=="UDAT" and buf:
-            value = "   ".join(m.group().decode("ascii") for m in re.finditer(rb"[\x20-\x7e]{4,}",buf))
+            from donor_sprite_timeline import events
+            value = "\n".join(f"#{frame}   ·   {frame/fps:.6g} s   {text}"
+                              for frame,text in events(buf,frames))
         else:
             require(len(buf)%4==0,"SSA integers")
             values=struct.unpack("<"+str(len(buf)//4)+"i",buf)
@@ -221,3 +235,6 @@ def ssa(raw):
         title = f"#{part}   {tag}"
         yield record("SSA",i,pos,title+("   "+value if tag=="NAME" else ""),
                      f"{title}   ·   0x{pos:X}   {prefix}\n{value}")
+    if source is not None and slots:
+        from donor_sprite_assets import image_rows
+        yield from image_rows(source, archive, name, slots)

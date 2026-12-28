@@ -85,19 +85,28 @@ class Reader:
                 self.add(p,title,f"{code}   ·   0x{code:08X}")
 
     def mik(self):
+        self.feet,self.motion_values=[],[]
         for group,key,fmt in (("A",0xe4e4dc91,"3IfI2f"),("B",0xba2350ac,"2If")):
             n=self.count()
             require(n==self.count(),"MIK count")
             for i in range(n):
                 p=self.pos
                 values=self.node(key,fmt)
+                (self.feet if group=="A" else self.motion_values).append(values)
                 self.add(p,f"{group}[{i}]   ·   {values[0]}",f"0x{key:08X}   ·   {fmt}",show(values))
-        self.add(self.pos,"MIK   ·   2I 4f",show(self.take("2I4f")))
+        p=self.pos
+        self.center=self.take("2I4f")
+        self.add(p,"MIK   ·   2I 4f",show(self.center))
 
     def mip(self):
+        self.transitions,self.filters=[],[]
         def pair(i):
             p=self.pos
-            kind,a,b,*params=self.node(0x5dd98d30,"3i3f")
+            # The middle word of the parameter block is a flag. Reading
+            # it as float would turn an enabled setting into 1.4e-45.
+            entry=self.node(0x5dd98d30,"3ifIf")
+            self.transitions.append(entry)
+            kind,a,b,*params=entry
             self.add(p,f"[{i}]   {a} → {b}",f"{kind}   ·   {a}   ·   {b}",show(params))
 
         pair(0)
@@ -108,7 +117,9 @@ class Reader:
             self.node(0xc9eec7e7)
             name=self.string()
             n=self.count()
-            self.add(p,name,f"{n} × uint32",show(self.take(f"{n}I")))
+            ids=self.take(f"{n}I")
+            self.filters.append((name,ids))
+            self.add(p,name,f"{n} × uint32",show(ids))
 
     def rsc(self):
         with self.array() as n:

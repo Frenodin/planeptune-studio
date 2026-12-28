@@ -24,7 +24,7 @@ class RebirthTests(unittest.TestCase):
             rigid(header,equipment=True)
         with patch("rebirth_ism.parse",return_value={"checked":True}) as checked:
             self.assertTrue(rigid(header,equipment=True)["checked"])
-            checked.assert_called_once_with(header,equipment=True)
+            checked.assert_called_once_with(header,equipment=True,vii=False)
 
     def test_vii_source_spines_and_manual_remapping(self):
         from donor_motion import channel_lookup

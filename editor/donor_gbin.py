@@ -186,17 +186,18 @@ def profile(db, path, game):
         if width == stride and t.get(0) == 2 and t.get(2) == 2 and t.get(script) == 0:
             return "skill", 0, {0:"ID", 8 if game == 4 else 4:title,
                                 script:tr("Сценарий", "Script"), width-(8 if game == 4 else 4):desc}
-    if re.fullmatch(r"stquest\d*", stem) and width == 204 and t.get(4) == 5 and all(
+    if re.fullmatch(r"stquest(?:\d*|_)", stem) and width == 204 and t.get(4) == 5 and all(
             t.get(p) == 0 for p in (0, *range(8, 76, 4))):
         return "quest", 0, {0:"ID", 4:title, 192:tr("Регион", "Region"),
                             196:tr("Заказчик", "Client"), 200:desc}
     if stem == "dbquest" and width == 136 and t.get(0) == 2 and t.get(8) == 5:
         return "quest", 0, {0:"ID", 8:title, 128:desc}
-    if (stem, width) in (("stmotionportrait",36), ("dbmotionportrait",40)):
+    if (re.sub(r"\d+$", "", stem), width) in (("stmotionportrait",36), ("dbmotionportrait",40)):
         pose = 6 if width == 36 else 4
         if t.get(0) == t.get(pose) == 2:
             return "portrait", 0, {0:tr("Портрет", "Portrait"), pose:tr("Выражение", "Expression")}
-    return db.kind, None, {}
+    from donor_gbin_profiles import profile as extended_profile
+    return extended_profile(db, path, game) or (db.kind, None, {})
 
 
 def quest_names(path, game, related, encoding):
@@ -221,13 +222,31 @@ def table(data, name, game, *, related=None, paths=None, archive=""):
     encoding = encoding_for(game, path, archive)
     db = Gbin(data, encoding)
     kind, id_at, names = profile(db, path, game)
+    if kind.startswith("GBIN_"):
+        from donor_gbin_profiles import rows
+        yield from rows(db, path, game, kind, id_at, names, folder, archive, paths, related)
+        return
     references = quest_names(folder, game, related, encoding) if kind == "quest" and db.stride == 204 else {}
+    equipment = None
+    if (game == 1 and kind == "player" and db.stride == 1288 and
+            all(db.types.get(k) == 0 for k in (172, 184, 188, 192))):
+        from donor_gbin_links import Companions
+        equipment = Companions(game, folder, archive, paths, related, encoding)
     for ordinal, pos in enumerate(db.positions()):
         ident = db.value(pos, id_at) if id_at is not None else ordinal
         group, link = kind, ""
         texts, lines = db.fields(pos, names)
         info = []
-        if kind == "skill":
+        if equipment is not None:
+            for off, label in ((172, tr("Оружие", "Weapon")), (184, tr("Костюм", "Costume")),
+                               (188, tr("Аксессуар", "Accessory")), (192, "HDD")):
+                code = db.value(pos, off)
+                if code:
+                    item, dest = equipment.item(code)
+                    if dest:
+                        info.append(f"+{off:03}   →   {label}   #{code}   {item}")
+                        link = link or dest
+        elif kind == "skill":
             if game != 4:
                 pair = db.value(pos, 2)
                 if pair:

@@ -638,7 +638,7 @@ def data_rows(source, archive, name, index):
     if part.name.endswith(".sfo.backup"):
         return sfo(part.raw)
     if part.name.endswith(".ssa.bak"):
-        return ssa(part.raw)
+        return ssa(part.raw,source,archive,name)
     if part.name.endswith(".mgp2"):
         return _Mesh(part).rows()
     if part.name.endswith(".ti"):

@@ -108,6 +108,39 @@ def labels(root,rows):
     return {key:" · ".join(dict.fromkeys(names)) for key,names in titles.items() if names}
 
 
+def dialogue_waves(root, lines):
+    """Keep the original dialogue and speaker link, then expose verified XACT cues."""
+    from donor_media import bank
+    sheet = root / "data/SOUND.xsb"
+    audio = root / "data/SOUND.xwb"
+    matches = defaultdict(set)
+    try:
+        if (not all(p.resolve(strict=True).is_relative_to(root) for p in (sheet, audio))
+                or sheet.stat().st_size > 16 << 20):
+            raise ValueError("XACT source")
+        mono = {i for i, (samples, fmt, _, size, *_) in enumerate(bank(audio))
+                if samples and size and (fmt >> 2) & 7 == 1 and 8000 <= (fmt >> 5) & 0x3ffff <= 96000}
+        for owner, track, title in cues(sheet.read_bytes()):
+            if owner == "sound" and track in mono and re.fullmatch(r"[0-9]{8}e?", title):
+                matches[title].add(track)
+    except (OSError, ValueError, IndexError, struct.error):
+        matches.clear()
+    for row in lines:
+        yield row
+        if not row.get("voiceId") or row["kind"] != "dialogue":
+            continue
+        for suffix in ("", "e"):
+            cue = str(row["voiceId"]) + suffix
+            ids = matches.get(cue, ())
+            if len(ids) != 1:
+                continue
+            track, = ids
+            path = "data/SOUND.xwb"
+            yield dict(key=str(track), kind="SE_WAVE", offset=row["offset"]+28,
+                       text=f"#{row['key']}   ·   {cue}   →   {path}  #{track}",
+                       fields=f"{path}  #{track}\nXACT   {cue}", link=path)
+
+
 def inferred_roles(game,rows,titles):
     """Search hints for mixed Re;Birth banks. Leave authored cue names intact.
 

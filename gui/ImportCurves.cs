@@ -32,6 +32,7 @@ namespace Svs.ModManager {
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
             string path=KeyPath(row);
+            if(IsSpriteAnimation(row,game))return true;
             if(LipTracks(game,path))return true;
             if((game<=3 || game==5 || game==11 || game==16 || game==17) && path.EndsWith(".amb") ||
                (game==4 || game==11 || game==14) && path.EndsWith(".env") ||
@@ -146,6 +147,10 @@ namespace Svs.ModManager {
                 Find<Button>("ShowOnModel").Click+=delegate{
                     if(data==null)return;
                     Stop();
+                    if(IsSpriteAnimation(source,game)){
+                        owner.ShowSprite(source,dialog,(int)frame.Value);
+                        return;
+                    }
                     if(String.IsNullOrEmpty(data.model)){
                         var chosen=owner.ModelForMotion(game);
                         if(chosen==null)return;
@@ -221,7 +226,11 @@ namespace Svs.ModManager {
                     var show=Find<Button>("ShowOnModel");
                     var pin=Find<TextBlock>("PoseModel");
                     pin.Visibility=Visibility.Collapsed;
-                    if(!String.IsNullOrEmpty(data.model))show.Visibility=Visibility.Visible;
+                    if(IsSpriteAnimation(source,game)){
+                        show.Content=L("Кадр SSA","SSA frame");
+                        show.Visibility=Visibility.Visible;
+                    }
+                    else if(!String.IsNullOrEmpty(data.model))show.Visibility=Visibility.Visible;
                     else if((UnityGame(game) || game==13) && data.channels.Length>0){
                         var chosen=owner.ModelForMotion(game);
                         pin.Text=chosen==null?L("Сначала выберите модель этой игры и нажмите «Для анимации».",

@@ -52,18 +52,26 @@ def _kind(raw, member):
     return "CL3"
 
 
+def _entry(raw, files, item, row):
+    if item.name.lower().endswith(".bin"):
+        from donor_scope import clip_number
+        if clip_number(raw, files, int(row["key"])) is not None:
+            return "SCOPE_DATA"
+    return _kind(raw, item)
+
+
 def rows(raw, files, links, game):
     """Keep the original file rows. Expand one more directory for nested FX."""
     require(game in GAMES, "CL3 source")
     for item, row in zip(files, members(raw, files, links)):
-        row["kind"] = _kind(raw, item)
+        row["kind"] = _entry(raw, files, item, row)
         yield row
         if not item.name.lower().endswith(".cl3") or not item.length:
             continue
         chunk = raw[item.offset:item.offset+item.length]
         sub, edges = directory(chunk, game)
         for child, line in zip(sub, members(chunk, sub, edges)):
-            line["kind"] = _kind(chunk, child)
+            line["kind"] = _entry(chunk, sub, child, line)
             line["key"] = row["key"]+"."+line["key"]
             line["text"] = item.name+" / "+line["text"]
             line["offset"] += item.offset

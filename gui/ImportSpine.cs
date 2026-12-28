@@ -23,6 +23,32 @@ namespace Svs.ModManager {
                 || (row.Name.StartsWith("effects/",StringComparison.Ordinal) && row.Name.EndsWith(".json",StringComparison.Ordinal)));
         }
 
+        static bool IsSpriteAnimation(Row row,int game) {
+            if(row==null || String.IsNullOrEmpty(row.Name))return false;
+            string path=KeyPath(row);
+            return (game>=1 && game<=3 || game==5 || game==11 || game>=15 && game<=17) &&
+                path.EndsWith(".ssa",StringComparison.Ordinal) || game==3 && path.EndsWith(".ssa.bak",StringComparison.Ordinal);
+        }
+
+        static bool IsSpriteLayout(Row row,int game) {
+            return row!=null && !String.IsNullOrEmpty(row.Name) && (game>=1 && game<=3 ||
+                game==5 || game==11 || game>=14 && game<=17) && KeyPath(row).EndsWith(".ma",StringComparison.Ordinal);
+        }
+
+        void ShowSprite(Row row,Window host,int first=-1) {
+            int game=title.SelectedIndex+1;
+            bool layout=IsSpriteLayout(row,game);
+            if(!layout && !IsSpriteAnimation(row,game))return;
+            try {
+                string script=Path.Combine(Path.GetDirectoryName(gmrScript),"donor_sprite_playback.py");
+                var args=new[]{SourcePath(game),cli,game.ToString(),row.Archive,row.Name,row.Index};
+                var start=EditorRuntime.Command(pythonExe,script,String.Join(" ",args.Select(StatusScreen.Argument)),true);
+                using(var dialog=new SpineWindow(host,row,start,false,layout?"MA":"SSA",first))dialog.Show();
+            } catch(Exception error) {
+                MessageBox.Show(host,error.Message,layout?L("Слои MA","MA layers"):L("Анимация SSA","SSA animation"),MessageBoxButton.OK,MessageBoxImage.Warning);
+            }
+        }
+
         static bool IsMotionPortrait(Row row,int game) {
             if(row==null || String.IsNullOrEmpty(row.Name))return false;
             if(game==8)return System.Text.RegularExpressions.Regex.IsMatch(row.Name,
@@ -67,6 +93,9 @@ namespace Svs.ModManager {
             public int start {get;set;}
             public int pages {get;set;}
             public int bones {get;set;}
+            public int vertices {get;set;}
+            public int quads {get;set;}
+            public int[] missing {get;set;}
             public bool partial {get;set;}
             public string error {get;set;}
             internal BitmapImage[] pictures;
@@ -77,6 +106,8 @@ namespace Svs.ModManager {
         sealed class SpineWindow:IDisposable {
             readonly ProcessStartInfo start;
             readonly bool portrait;
+            readonly bool sprite,layout;
+            int initialFrame;
             readonly Window dialog;
             readonly ComboBox variants=new ComboBox(), rate=new ComboBox();
             readonly ListBox motions=new ListBox();
@@ -124,11 +155,13 @@ namespace Svs.ModManager {
                 return new TextBlock{Text=text,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,6)};
             }
 
-            internal SpineWindow(Window owner,Row row,ProcessStartInfo info,bool isPortrait=false) {
+            internal SpineWindow(Window owner,Row row,ProcessStartInfo info,bool isPortrait=false,string format=null,int first=-1) {
                 start=info;
                 portrait=isPortrait;
+                sprite=format=="SSA";layout=format=="MA";initialFrame=first;
                 string name=Path.GetFileNameWithoutExtension(row.Name);
-                string headingText=portrait?L("Движение портрета","Portrait motion"):L("Анимация Spine","Spine animation");
+                string headingText=sprite?L("Анимация SSA","SSA animation"):layout?L("Слои MA","MA layers"):
+                    portrait?L("Движение портрета","Portrait motion"):L("Анимация Spine","Spine animation");
                 dialog=new Window{Owner=owner,Title=headingText+" · "+name,
                     Width=900,Height=670,MinWidth=650,MinHeight=420,MaxWidth=SystemParameters.WorkArea.Width,
                     MaxHeight=SystemParameters.WorkArea.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,
@@ -146,20 +179,22 @@ namespace Svs.ModManager {
                 heading.Children.Add(header);
                 DockTo(panel,heading,Dock.Top);
                 var sidebar=new DockPanel{Width=242,Margin=new Thickness(0,0,14,0)};
-                DockTo(sidebar,LabelFor(L("Вариант","Skin")),Dock.Top);
+                string variantTitle=sprite?L("Вариант атласа","Atlas candidate"):layout?L("Вид","View"):L("Вариант","Skin");
+                string listTitle=sprite?L("Части","Parts"):layout?L("Слои и сетки","Layers and meshes"):L("Движения","Motions");
+                DockTo(sidebar,LabelFor(variantTitle),Dock.Top);
                 variants.Margin=new Thickness(0,0,0,14);
                 variants.Height=30;
                 variants.IsEnabled=false;
-                Identify(variants,"SpineSkin",L("Вариант","Skin"));
+                Identify(variants,"SpineSkin",variantTitle);
                 DockTo(sidebar,variants,Dock.Top);
-                DockTo(sidebar,LabelFor(L("Движения","Motions")),Dock.Top);
+                DockTo(sidebar,LabelFor(listTitle),Dock.Top);
                 query.Height=30;
                 query.Margin=new Thickness(0,0,0,6);
                 query.VerticalContentAlignment=VerticalAlignment.Center;
-                query.ToolTip=L("Поиск по названию движения","Find a motion by name");
+                query.ToolTip=sprite || layout?L("Поиск по названию","Find by name"):L("Поиск по названию движения","Find a motion by name");
                 Identify(query,"SpineQuery",(string)query.ToolTip);
                 DockTo(sidebar,query,Dock.Top);
-                Identify(motions,"SpineMotions",L("Движения","Motions"));
+                Identify(motions,"SpineMotions",listTitle);
                 sidebar.Children.Add(motions);
                 DockTo(panel,sidebar,Dock.Left);
                 var main=new DockPanel();
@@ -182,8 +217,10 @@ namespace Svs.ModManager {
                 seek.Margin=new Thickness(0,8,0,0);
                 Identify(seek,"SpineSeek",L("Номер кадра","Frame number"));
                 DockTo(main,seek,Dock.Bottom);
+                if(layout)footer.Visibility=seek.Visibility=Visibility.Collapsed;
                 status.Margin=new Thickness(0,8,0,0);
-                status.Text=portrait?L("Чтение слоёв и сеток портрета…","Reading portrait layers and meshes…"):
+                status.Text=sprite || layout?L("Чтение частей и изображений…","Reading parts and images…"):
+                    portrait?L("Чтение слоёв и сеток портрета…","Reading portrait layers and meshes…"):
                     L("Чтение скелета и атласов…","Reading skeleton and atlases…");
                 AutomationProperties.SetAutomationId(status,"SpineStatus");
                 DockTo(main,status,Dock.Bottom);
@@ -234,7 +271,7 @@ namespace Svs.ModManager {
             }
             void UpdateButton(){toggle.Content=playing?L("Пауза","Pause"):L("Пуск","Play");}
             void Play(bool enabled) {
-                if(total!=0 && !failed) {
+                if(total>1 && !failed) {
                     playing=enabled;
                     UpdateButton();
                     ResetClock();
@@ -306,7 +343,7 @@ namespace Svs.ModManager {
                     if(batch.error!=null)throw new InvalidDataException(batch.error);
                     if(batch.frames==null || batch.frames.Length<1 || batch.frames.Length>count || batch.start!=first ||
                        batch.total<first+batch.frames.Length || batch.fps<1 || batch.fps>120 || batch.clips==null || batch.skins==null)
-                        throw new InvalidDataException(portrait?"MotionPortrait · frames":"Spine · frames");
+                        throw new InvalidDataException(sprite?"SSA · frames":layout?"MA · layers":portrait?"MotionPortrait · frames":"Spine · frames");
                     batch.pictures=batch.frames.Select(raw=>{
                         using(var bytes=new MemoryStream(Convert.FromBase64String(raw))){
                             var pic=new BitmapImage();
@@ -353,6 +390,16 @@ namespace Svs.ModManager {
                             if(portrait)details+=batch.partial?
                                 L("   ·   Часть каналов не совпала с сеткой","   ·   Some controls have no matching mesh"):
                                 L("   ·   Сетки и прозрачность слоёв","   ·   Meshes and layer opacity");
+                            if(layout)details=L("Сеток ","Meshes ")+batch.bones+"   ·   "+L("Вершин ","Vertices ")+batch.vertices+
+                                "   ·   "+L("Граней ","Faces ")+batch.quads+"   ·   "+L("Страниц ","Pages ")+batch.pages+
+                                (batch.partial?L("   ·   Есть отсутствующие страницы","   ·   Some pages are missing"):"");
+                            if(sprite){
+                                details=L("Частей ","Parts ")+batch.bones+"   ·   "+L("Страниц ","Pages ")+batch.pages+"   ·   "+fps+" fps";
+                                if(batch.missing!=null && batch.missing.Length>0)
+                                    details+=L("   ·   Отсутствуют PCID ","   ·   Missing PCID ")+String.Join(", ",batch.missing);
+                                else if(batch.partial)details+=L("   ·   Часть областей выходит за атлас","   ·   Some regions extend beyond the atlas");
+                                if(initialFrame>=0){frame=Math.Min(total-1,initialFrame);initialFrame=-1;playing=false;}
+                            }
                             seek.IsEnabled=previous.IsEnabled=next.IsEnabled=toggle.IsEnabled=total>1;
                             if(total<2)playing=false;
                             UpdateButton();

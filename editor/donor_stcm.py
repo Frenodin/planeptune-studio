@@ -62,6 +62,8 @@ def event_table(raw, start, game, related, encoding, title):
     names = {0:"ID"} if talk else {}
     if classic:
         names.update({20:tr("Имя", "Name"), 32:tr("Текст", "Text")})
+        if game == 1:
+            names[28] = tr("Голос", "Voice ID")
     elif pair:
         names.update({pair[0]:tr("Имя", "Name"), pair[1]:tr("Текст", "Text")})
     for i, pos in enumerate(db.positions()):
@@ -73,9 +75,12 @@ def event_table(raw, start, game, related, encoding, title):
             if speaker:
                 texts.insert(0, speaker)
         lines.insert(0, f"{title}   ·   {db.kind}   [{i}]   ·   {db.stride} B")
-        yield dict(key=str(ident), kind="dialogue" if talk else db.kind,
+        row = dict(key=str(ident), kind="dialogue" if talk else db.kind,
                    offset=start+pos, text="\n".join(texts) or f"{db.kind}   #{ident}",
                    fields="\n".join(lines), link=link)
+        if game == 1 and classic:
+            row["voiceId"] = db.value(pos, 28)
+        yield row
 
 
 class Script:

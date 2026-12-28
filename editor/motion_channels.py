@@ -80,6 +80,14 @@ def read(root,cli,game,archive,name,index,member=None):
         from vita_tamsoft import describe
         source=open_donor(dict(game=game,folder=root),Path(cli).parent)
         return describe(source,archive,name,index,member)
+    import donor_sprite_timeline as sprites
+    if game in (1,2,3,5,11,15,16,17) and name.partition("#")[0].lower().endswith(".ma"):
+        from donor_ma_motion import describe as inspect
+        source=open_donor(dict(game=game,folder=root),Path(cli).parent)
+        return inspect(source,archive,name,index,member)
+    if sprites.supported(game, name):
+        source=open_donor(dict(game=game,folder=root),Path(cli).parent)
+        return sprites.describe(sprites.read(source,archive,name,index),member)
     if donor_lip.supported(game,name):
         source=open_donor(dict(game=game,folder=root),Path(cli).parent)
         return donor_lip.inspect_samples(source,archive,name,index,member)

@@ -54,7 +54,7 @@ def indexed_data(source, archive, name, index):
             return selected
     if game in (1,2,3,4,5,14,15,16,17):
         from donor_legacy_tables import tables
-        selected = tables(raw,name,game)
+        selected = tables(raw,name,game,source,archive)
         if selected is not None:
             return selected
     if game >= 14 and re.search(r"(?:motionportrait|skill)\d*\.gbin#", name, re.I):
@@ -85,6 +85,7 @@ def read(root, cli, game, archive, name, index):
     if classic:
         from donor_ism_diagnostics import supported as is_mesh_data
         from donor_battle_parts import supported as is_effect
+        from donor_scope import supported as is_scope
         from donor_auxiliary import matches as is_auxiliary
     if game==14:from donor_ps3_assets import supported as is_ps3_asset
     if game==11:from donor_noire_extra import supported as is_noire_extra
@@ -112,6 +113,9 @@ def read(root, cli, game, archive, name, index):
     elif classic and is_effect(game,name):
         from donor_battle_parts import data_rows
         lines=data_rows(source,archive,name,index)
+    elif classic and is_scope(game,name):
+        from donor_scope import data_rows
+        lines=data_rows(source,archive,name,index)
     elif game==14 and is_ps3_asset(name):
         from donor_ps3_assets import data_rows
         lines=data_rows(source,archive,name,index)
@@ -121,7 +125,7 @@ def read(root, cli, game, archive, name, index):
     elif game==11 and name.lower().partition("#")[0].endswith((".env",".mpb",".amb",".ma",".ssa")):
         from donor_legacy_data import indexed
         from donor_legacy_tables import tables
-        lines=tables(indexed(source,archive,name,index)[0],name,game)
+        lines=tables(indexed(source,archive,name,index)[0],name,game,source,archive)
     elif (game in (12,21) and name.lower().endswith((".usm",".xwb",".xsb",".xgs")) or
           game==13 and name.lower().endswith((".acb",".awb",".acf",".usm"))):
         from donor_loose_media import data_rows
@@ -174,6 +178,9 @@ def read(root, cli, game, archive, name, index):
         lines=data_rows(source,archive,name,index)
     else:
         lines = indexed_data(source, archive, name, index)
+    if game == 1 and re.fullmatch(r"event/script/[0-9]+/main\.cl3", name, re.I):
+        from donor_sound_names import dialogue_waves
+        lines = dialogue_waves(source.root, lines)
     size = 0
     records = []
     for row in lines:

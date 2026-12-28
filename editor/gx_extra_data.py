@@ -11,7 +11,7 @@ PLAIN={0x9b2871cd,0x365db194}
 
 
 def handles(source,i,j,kind):
-    if kind in KINDS:
+    if kind in KINDS or kind in ("tik","tip"):
         return True
     if kind not in ("bin","raw"):
         return False
@@ -79,6 +79,9 @@ def data_rows(source,i,j,kind):
         from gx_effect_data import archive_rows
         return archive_rows(source,i,j,kind)
     raw=source.read(i,j,"" if kind=="bin" else kind)
+    if kind in ("mik","mip","tik","tip"):
+        from gx_motion_settings import data_rows as settings_rows
+        return settings_rows(source,i,j,kind,raw)
     if kind in ("psb","vsb","spk"):
         from gx_shader_data import data_rows as shader_rows
         return shader_rows(raw,kind)
