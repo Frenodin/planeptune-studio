@@ -397,14 +397,20 @@
     {
       "src": "pp-addons",
       "after": 2,
-      "ru": "Фильтр DLC показывает шесть дополнений. Справа видны идентификатор комплекта Нептун и размер его IFO.",
-      "en": "The DLC filter lists six add-ons. The panel on the right shows the ID and IFO size of Neptune’s set."
+      "ru": "Ветка «Дополнения» показывает шесть DLC. Выбран комплект Нептун. Размер IFO указан в свойствах ниже.",
+      "en": "Add-ons lists all six DLC records. Neptune’s set is selected. Scroll through its properties to find the IFO size."
     },
     {
       "src": "pp-check",
       "after": 3,
       "ru": "Поиск gdoll показывает путь к архиву и причину, по которой его содержимое недоступно.",
       "en": "Searching for gdoll shows the archive path and why its contents are unavailable."
+    },
+    {
+      "src": "pp-audio",
+      "after": 4,
+      "ru": "В разделе английской озвучки выделен vo_live.acb. Справа можно перейти к одноимённому файлу AWB.",
+      "en": "The English voice list has vo_live.acb selected. Use Go to AWB in the right pane to open its companion record."
     }
   ],
   "import-viir": [

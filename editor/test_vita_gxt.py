@@ -21,7 +21,68 @@ def solid(rgb565):
     return pack("<HHI", rgb565, 0, 0)
 
 
+def indexed(images, indices, p4, p8):
+    raw = bytearray(gxt(*images))
+    raw.extend(b"".join(p4 + p8))
+    pack_into("<3I", raw, 16, len(raw) - 32 - 32 * len(images), len(p4), len(p8))
+    for i, index in enumerate(indices):
+        pack_into("<I", raw, 40 + i * 32, index)
+    return raw
+
+
 class GxtTests(unittest.TestCase):
+    def test_packed_channels(self):
+        for fmt, pixel, expect in (
+            (0x02000000, 0x4321, (17, 34, 51, 68)),
+            (0x02001000, 0x4321, (51, 34, 17, 68)),
+            (0x02002000, 0x4321, (68, 51, 34, 17)),
+            (0x02003000, 0x4321, (34, 51, 68, 17)),
+            (0x02004000, 0x0321, (17, 34, 51, 255)),
+            (0x04000000, 0x801f, (255, 0, 0, 255)),
+            (0x04001000, 0x03e0, (0, 255, 0, 0)),
+            (0x04002000, 0xf801, (255, 0, 0, 255)),
+            (0x04003000, 0x003e, (255, 0, 0, 0)),
+            (0x04006000, 0xf800, (255, 0, 0, 255)),
+            (0x07002000, 0x3412, (18, 18, 18, 52)),
+            (0x07003000, 0x3412, (52, 52, 52, 18)),
+        ):
+            with self.subTest(tag=hex(fmt)):
+                data = bytes(16) + pack("<H", pixel) + bytes(14)
+                raw = gxt((1, 2, fmt, data))
+                self.assertEqual(decode(raw).getpixel((0, 1)), expect)
+        self.assertEqual(decode(gxt((1, 1, 0x0C007000, b"\1\2\3\4"))).getpixel((0, 0)),
+                         (2, 3, 4, 255))
+
+    def test_two_palette_banks(self):
+        pal = bytes(v for i in range(256) for v in (i, 25, 45, 255-i))
+        raw = indexed([(3, 2, 0x94000000, b"\x21\xf3\x54\xf6"),
+                       (2, 1, 0x95001000, b"\xfc\xff")],
+                      [1, 0], [bytes(64), pal[:64]], [pal])
+        self.assertEqual(probe(raw)["palette"], 1)
+        self.assertEqual(decode(raw).getchannel("R").tobytes(), bytes(range(1, 7)))
+        self.assertEqual(decode(raw).getpixel((2, 1)), (6, 25, 45, 249))
+        meta = {}
+        image = decode(raw, layer=1, info=meta)
+        self.assertEqual(meta["palette"], 0)
+        self.assertEqual(image.getpixel((0, 0)), (45, 25, 252, 3))
+        self.assertEqual(image.getpixel((1, 0)), (45, 25, 255, 0))
+
+    def test_p4_swizzled_levels(self):
+        pal = bytes(v for i in range(16) for v in (i, 25, 45, 0))
+        data = b"\x10\x32\x54\x76\x98\xfa"
+        raw = indexed([(4, 2, 0x94004000, data, 0, 3)], [0], [pal], [])
+        self.assertEqual(decode(raw).getchannel("R").tobytes(), bytes((0, 2, 4, 6, 1, 3, 5, 7)))
+        self.assertEqual(decode(raw, 1).getchannel("R").tobytes(), bytes((8, 9)))
+        self.assertEqual(decode(raw, 2).getpixel((0, 0)), (10, 25, 45, 255))
+
+    def test_invalid_palettes(self):
+        raw = indexed([(2, 1, 0x94000000, b"\x00")], [0], [bytes(64)], [])
+        for offset, value in ((40, 1), (40, 0xffffffff), (20, 0), (20, 2), (24, 0xffffffff), (36, 2)):
+            bad = raw.copy()
+            pack_into("<I", bad, offset, value)
+            with self.subTest(offset=offset, value=value), self.assertRaises(ValueError):
+                probe(bad)
+
     def test_linear_swizzles(self):
         for swizzle, rgba in enumerate(((1, 2, 3, 4), (3, 2, 1, 4), (4, 3, 2, 1), (2, 3, 4, 1))):
             with self.subTest(swizzle=swizzle):

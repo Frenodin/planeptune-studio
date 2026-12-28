@@ -1467,7 +1467,7 @@ namespace Svs.ModManager {
             string term=query.Text.Trim().Replace('\\','/');
             int n;bool numeric=int.TryParse(term.TrimStart('#'),out n);
             string index=n.ToString();
-            var filtered=rows.Where(r=>VitaMatch(r) && (selectedArchive==null || selectedArchive==r.Archive) && r.Matches(group) && (mode==0||r.Dlc==(mode==2)) &&
+            var filtered=rows.Where(r=>VitaMatch(r) && InBranch(r,selectedArchive) && r.Matches(group) && (mode==0||r.Dlc==(mode==2)) &&
                 (term.Length==0 || (numeric?r.Index==index:
                 r.Role.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0 || r.CategoryLabel.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0 || r.Name.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0 ||
                 (r.ModelSearch!=null && r.ModelSearch.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0) ||
@@ -1491,13 +1491,14 @@ namespace Svs.ModManager {
             foreach(string sub in Directory.EnumerateDirectories(folder))
                 foreach(string f in Archives(sub,token))yield return f;
         }
-        Row[] ReadResources(string folder,CancellationToken token,int game){
+        Row[] ReadResources(string folder,CancellationToken token,int game,bool historyScan=false){
             bool riders=game==6;
             string product=SourceTitles()[game];
             var vita=game==VitaIndex?new System.Web.Script.Serialization.JavaScriptSerializer():null;
             string script=game==5?gmrScript:Path.Combine(Path.GetDirectoryName(gmrScript),riders?"riders.py":game==VitaIndex?"producing_perfection.py":game==19?"super_rpg.py":game==20?"viir.py":game>=13?"ps3_disc.py":game==12?"four_go.py":game==11?"virtual_stars.py":game==10?"noire.py":game==9?"ninja_wars.py":game==8?"megatag.py":"action_u.py");
             var rows=new List<Row>();
-            var start=EditorRuntime.Command(pythonExe,script,StatusScreen.Argument(folder)+(game>=11?" "+StatusScreen.Argument(cli):"")+(game>=13 && game<19?" "+(game+1):""));
+            var start=EditorRuntime.Command(pythonExe,script,StatusScreen.Argument(folder)+(game>=11?" "+StatusScreen.Argument(cli):"")+(game>=13 && game<19?" "+(game+1):"")+
+                (game==VitaIndex && historyScan?" --history "+StatusScreen.Argument(Path.Combine(Path.GetDirectoryName(EditorText.Preference),"VitaScans-v1")):""));
             using(var p=Process.Start(start))
             using(token.Register(delegate {try{if(!p.HasExited)p.Kill();}catch(InvalidOperationException){}catch(System.ComponentModel.Win32Exception){}})){
                 var error=p.StandardError.ReadToEndAsync();

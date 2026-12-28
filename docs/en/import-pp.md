@@ -1,12 +1,14 @@
 # Hyperdimension Neptunia: Producing Perfection · PS Vita
 
-The preview build adds source 22 for the `PCSE00400` edition. Use it to identify your game, check add-ons and see which files Studio can preview. The published Studio 0.1 Beta.2 still has the 21 sources listed in the [compatibility table](import-support.md).
+The local **PS Vita Preview 3** build includes source 22 for the `PCSE00400` edition. Use it to identify your game, check add-ons and see which files Studio can preview. The published Studio 0.1 Beta.2 still has the 21 sources listed in the [compatibility table](import-support.md).
 
 ## Connect your game
 
 1. Open **Settings → General → Paths**. For **Producing Perfection · PS Vita**, select the folder containing both `app` and `addcont`. For a base game on its own, you can select `app/PCSE00400` with its `romdata` folder and `sce_sys/param.sfo` file.
 2. Select **Apply**. Open [Import from other games](import-start.md), select **Producing Perfection · PS Vita** and click **Refresh**.
-3. Select record `#0` in the full list and check `TITLE_ID` and `CONTENT_ID` on the right. The tested copy identifies itself as **Hyperdimension Neptunia PP** with `APP_VER` set to `01.00` and `VERSION` set to `01.01`.
+3. Select record `#0` in the full list and check **Edition ID** and `CONTENT_ID` on the right. The tested copy identifies itself as **Hyperdimension Neptunia PP** with `APP_VER` set to `01.00` and `VERSION` set to `01.01`.
+
+Select **Edition** to see SFO metadata. Scroll down in the right pane for the app version, system version, parental control level and additional fields. Numeric attributes are displayed as recorded.
 
 ## Find a costume or stage item
 
@@ -22,6 +24,8 @@ Select **DLC** and **All categories**. Type `Politan` to find **Stage Item Polit
 | Stage Item Politan | NEPPOBJ000000001 | 176 B |
 
 The list shows the size of the `param.sfo` metadata file. **IFO** in the details panel gives the size of a separate add-on file. **Missing IFO** means it is missing or empty. For an invalid record, check that the add-on ID matches the folder. If DLC is missing from the list, check that `addcont/PCSE00400` and `app/PCSE00400` share the same root.
+
+Expand **Add-ons** and click **Neptune** to select her costume set. Select **Items** to see Nep Doll and Stage Item Politan. The DLC descriptions confirm these names. The original IFO contents could not be read.
 
 ## Check which files can be opened
 
@@ -40,14 +44,35 @@ The tested copy produced 113 entries, including 107 base game entries and six DL
 
 Select **Unknown header** and type `gdoll`. The details panel shows the path and size of `romdata/cpk/gdoll.cpk`. A possible PFS protection notice appears when both PFS metadata and signature mismatches are present. This does not establish file corruption. Each file is checked separately, so readable assets in the same folder remain available. Search for `sound/en/` to locate English voice banks by path.
 
+## Find concert assets and voices
+
+Select **Producing Perfection · PS Vita** in the source tree. Clear the query and select **All results**. The tree groups files by name, location and DLC description. Groups overlap. For example, English concert voices appear under both Concerts and Audio. Do not add counts across branches.
+
+1. Select **Concerts**. The tested folder has nine entries. Two are song files and five are voice or effects files. The others are the `LiveFile.fnm` table and the **Stage Item Politan** add-on record. This count does not tell you how many songs are in the game.
+2. Expand **Audio → English voices**. Six files appear from `romdata/sound/en/`. Select `vo_live.acb` and click **Go to AWB** in the right pane. Check that the selected file is `romdata/sound/en/vo_live.awb`. Use the arrow above the tree or **Alt+Left** to return.
+3. Select **Audio → Default voices**. The six entries use the same names under `romdata/sound/`. The folder name alone does not establish the spoken language.
+
+An external pair must share a filename stem, directory and archive. Eight pairs were found, covering `bgm`, `song` and three voice banks per folder. There is no separate AWB beside `se_adv`, `se_common` or `se_live`. This alone does not indicate an incomplete installation. Jumping to a companion selects its record. Playback requires a readable bank and a supported track.
+
+## Compare two scans
+
+On the first scan Studio saves a summary outside the game, under `VitaScans-v1` in the editor settings directory. The folder path identifies the source. Opening the catalogue or clicking **Refresh** compares the current scan with the last one and replaces the previous summary. Switching languages preserves the baseline.
+
+1. After refreshing, select the game root, **Base and DLC** and all categories. Clear the query.
+2. Select **Newly available**. This filter includes newly recognized entries such as archives or tables. The details pane lists the new capability. A preview candidate still needs to pass playback or display checks.
+3. **Added or changed** also includes new records with an unknown format and resources that lost access. The summary shows how many entries disappeared. Select the edition record to see up to 12 missing names. An unchanged scan should return empty results for both filters.
+
+Studio compares paths, archives, statuses, sizes and selected properties. It can miss changes that leave these values intact. To keep independent JSON reports, developers can use `producing_perfection.py <folder> --check` and `producing_perfection.py <folder> --compare <previous.json>`. Comparison accepts PCSE00400 reports.
+
 ## Inspect recognized assets
 
 These actions were tested with purpose-built samples. The contents of the original PCSE00400 archives remain unverified.
 
-- **Archives.** Select the CPK branch. A TOC provides paths, while an ITOC uses numbers such as `id/000017`. Studio supports plain UTF directories and CRILAYLA compression. Select **View data** for a CAT to see sections and sizes. Recognized nested resources appear in the main list.
+- **Archives.** Select the CPK branch. A TOC provides paths, while an ITOC uses numbers such as `id/000017`. Studio supports plain UTF directories and CRILAYLA compression. Sample coverage includes CAT v1 and v3, multi-group FNM and IFO with several IDs. Select **View data** for a CAT to see sections and sizes. Recognized nested resources appear in the main list.
 - **Tables.** Search FNM entries for names and paths. Open a compatible IFO from the add-on record. Only validated Tamsoft layouts are accepted. Individual decoded resources are limited to 64 MiB with a cumulative inspection budget of 512 MiB per scan.
-- **Images.** Double-click a GXT image. Select other surfaces or mip levels in the texture viewer when available. GXT v3 support covers linear and selected swizzled layouts, BC1–BC3 and selected uncompressed formats. Palettes, PVRTC, tiled layouts and cube maps remain unsupported. Standard PNG, JPEG, BMP and DDS images are also supported.
-- **Meshes.** Click **View in 3D** for a compatible TMD0. Use **View data** to inspect bones and parent relationships. The preview uses a neutral material. Automatic character texture binding is unavailable.
+- **Images.** Double-click a GXT image. Select other surfaces or mip levels in the texture viewer when available. GXT v3 support covers linear and selected swizzled layouts, BC1–BC3 and selected uncompressed formats. P4 and P8 palettes, 4444, 1555 and two-channel LA and AL are supported. PVRTC, tiled layouts and cube maps remain unsupported. Standard PNG, JPEG, BMP and DDS images are also supported.
+- **Meshes.** Click **View in 3D** for a compatible TMD0. Use **View data** to inspect bones and parent relationships. For a named mesh `actor.tmd`, Studio looks for `actor.slot0.gxt` or another supported image extension for slot 0 in the same archive and directory. A single-slot mesh can also match `actor_c` or `actor`. If several candidates match at the same priority, the slot remains neutral. This is a preview convention. The game's own naming rules remain unconfirmed.
+- **SvS skeleton.** Check the candidate count and list of missing required joints. The bone record's `svsTarget` field suggests a target name in SvS. Known Tamsoft IDs map to names prefixed with `Character1_`. A matching name does not verify bind poses or skin weights.
 - **Animation.** Select a TMO0 or TMO1 and open **Motion tracks**. **On model** requires a unique match for the complete set of joint IDs. Models from the same archive take priority. Ambiguous matches leave the graph available without 3D playback. The test clips use 60 frames per second.
 - **Media.** Select **Audio and video** for recognized clips. Finding an AFS2 bank or video header does not guarantee playback.
 

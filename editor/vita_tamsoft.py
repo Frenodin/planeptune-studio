@@ -7,19 +7,37 @@ from action_u import directory, require, words
 
 def cat(raw):
     from itertools import islice
-    entries = list(islice(directory(io.BytesIO(raw), len(raw)), 50001))
+    # The extended directory reader also checks the 32/256 alignment tags.
+    # An empty placeholder does not represent a browsable archive.
+    entries = list(islice(directory(io.BytesIO(raw), len(raw), ninja=True), 50001))
     require(0 < len(entries) <= 50000, "CAT size")
+    # Child paths use tag#slot, so a repeated section kind would alias
+    # distinct members in the browser and in a comparison report.
+    require(len({(kind, slot) for kind, slot, _, _ in entries}) == len(entries), "CAT duplicate slot")
     return entries
 
 
 def table(raw, ext):
     from donor_action_data import filenames, dlc_info
     if ext == ".fnm":
-        # Match the grouped 32-byte key / 64-byte path layout and consume the entire table.
+        # Validate all group spans before materializing any rows. An empty
+        # group is valid, an entirely empty table cannot be displayed.
         require(len(raw) <= 12 << 20, "FNM size")
+        groups, version, width, slot = words(raw, 0, 4)
+        require(0 < groups <= 64 and (version, width, slot) == (0, 32, 64), "FNM layout")
+        end = 16
+        for _ in range(groups):
+            count, = words(raw, end + width)
+            end += width + 4 + count * (4 * width + 3 * slot + 4)
+            require(end <= len(raw), "FNM group bounds")
+        require(end == len(raw), "FNM trailing data")
         rows = list(filenames(raw, SimpleNamespace(_structured_paths={})))
     else:
         require(ext == ".ifo" and len(raw) <= 2 << 20, "IFO size")
+        # dlc_info repeats the full ID list in each description. Limit
+        # expansion even for a small table with two large counts.
+        ids, _, descriptions, _ = words(raw, 0, 4)
+        require(ids * descriptions <= 65536, "IFO expanded ID count")
         rows = list(dlc_info(raw))
     require(0 < len(rows) <= 50000, "table count")
     return rows
@@ -65,6 +83,7 @@ def inspect(row, raw):
     elif raw.startswith(b"tmd0"):
         view = mesh(raw)
         row.ids = tuple(view["ids"])
+        row.slots = tuple(view["parts"])
         row.details.update(Bones=str(len(row.ids)), Vertices=str(len(view["vertices"])),
                            Materials=str(len(view["parts"])), Layout="TMD0")
         row.status = "model"
@@ -105,7 +124,8 @@ def model(source, archive, name, index):
         row = source.assets[int(row.details["Rig"])]
     require(row.status == "model", "TMD0 match")
     view = mesh(source.payload(row))
-    result = single(view, {})
+    from vita_bindings import textures
+    result = single(view, textures(source, row))
     if anim is not None:
         ids = view["ids"]
         require(set(ids) == set(anim.ids), "TMO joint mismatch")
@@ -146,8 +166,10 @@ def data_rows(source, archive, name, index):
         view = mesh(source.payload(row))
         import numpy as np
         vertex_counts = np.bincount(view["joints"][view["weights"]>0], minlength=len(view["ids"]))
+        from vita_bindings import skeleton
+        targets, _ = skeleton(view["ids"])
         for i,code in enumerate(view["ids"]):
-            yield record(i, "Bone", 0, f"0x{code:08X}", fields(dict(parent=view["parents"][i],
+            yield record(i, "Bone", 0, f"0x{code:08X}", fields(dict(svsTarget=targets.get(code, ""), parent=view["parents"][i],
                          bind=view["rest"][i].tolist(), influences=int(vertex_counts[i]))))
     elif row.status == "cat":
         for tag, slot, offset, length in cat(source.payload(row)):

@@ -26,6 +26,7 @@ namespace Svs.ModManager {
         }
         sealed class Branch {
             internal int Game, Scope;
+            internal string VitaKey;
         }
         readonly Dictionary<string,ViewState> lastView=new Dictionary<string,ViewState>();
         readonly List<ViewState> history=new List<ViewState>();
@@ -61,7 +62,7 @@ namespace Svs.ModManager {
                     var tag=node.Tag as Branch;
                     if(tag==null)return;
                     if(title.SelectedIndex!=tag.Game){title.SelectedIndex=tag.Game;return;}
-                    if(rows!=null)ChangeBranch(tag.Scope,null);
+                    if(rows!=null)ChangeBranch(tag.Scope,tag.VitaKey);
                 }else if(change.NewValue is Package){
                     var pack=(Package)change.NewValue;
                     ChangeBranch(pack.Scope,pack.Name);
@@ -149,6 +150,7 @@ namespace Svs.ModManager {
                 currentRoot.IsExpanded=true;
                 bool media=sourceRows!=null;
                 scope.IsEnabled=scopeAvailable=!media && (title.SelectedIndex<11 || rows.Any(r=>r.Dlc));
+                if(!media && title.SelectedIndex==VitaIndex)BuildVitaTree();
                 var packages=rows.GroupBy(r=>new{r.Archive,r.Dlc})
                     .Select(g=>new Package{Name=g.Key.Archive,Scope=media?0:g.Key.Dlc?2:1,Count=g.Count(),
                         Label=Path.GetFileName(g.Key.Archive)??g.Key.Archive})
@@ -181,12 +183,21 @@ namespace Svs.ModManager {
             try{
                 TreeViewItem chosen=currentRoot;
                 foreach(TreeViewItem child in currentRoot.Items){
-                    if(((Branch)child.Tag).Scope!=current.Scope)continue;
+                    var branch=(Branch)child.Tag;
+                    if(branch.Scope!=current.Scope)continue;
+                    if(branch.VitaKey!=null){
+                        if(branch.VitaKey==selectedArchive){chosen=child;break;}
+                        if(!child.Items.Cast<Package>().Any(x=>x.Name==selectedArchive))continue;
+                    }else if(selectedArchive!=null && selectedArchive.StartsWith(VitaPrefix,StringComparison.Ordinal))continue;
                     chosen=child;
                     if(selectedArchive!=null){
                         child.IsExpanded=true;
                         var item=child.Items.Cast<Package>().FirstOrDefault(p=>p.Name==selectedArchive);
-                        if(item==tree.SelectedItem && item!=null)return;
+                        if(item==tree.SelectedItem && item!=null){
+                            var selected=child.ItemContainerGenerator.ContainerFromItem(item) as TreeViewItem;
+                            if(selected!=null)selected.BringIntoView();
+                            return;
+                        }
                         child.BringIntoView();
                         tree.UpdateLayout();
                         var leaf=item==null?null:child.ItemContainerGenerator.ContainerFromItem(item) as TreeViewItem;
@@ -198,7 +209,7 @@ namespace Svs.ModManager {
                                 leaf=child.ItemContainerGenerator.ContainerFromItem(item) as TreeViewItem;
                             }
                         }
-                        if(leaf!=null)chosen=leaf;
+                        if(leaf!=null){chosen=leaf;break;}
                     }
                 }
                 chosen.IsSelected=true;
@@ -217,7 +228,7 @@ namespace Svs.ModManager {
         void Restore(ViewState next){
             navigating=true;
             try{
-                if(next.Archive!=null && !rows.Any(r=>r.Archive==next.Archive))next.Archive=null;
+                if(next.Archive!=null && !rows.Any(r=>InBranch(r,next.Archive)))next.Archive=null;
                 if(!scopeAvailable)next.Scope=0;
                 current=next;
                 selectedArchive=next.Archive;
@@ -258,7 +269,8 @@ namespace Svs.ModManager {
             current.Path=selected==null?null:selected.Name;
             if(selected!=null)list.ScrollIntoView(selected);
             ShowSelection(selected);
-            if(selectedArchive!=null)info.Text+="    ·    "+selectedArchive;
+            if(selectedArchive!=null)info.Text+="    ·    "+(selectedArchive.StartsWith(VitaPrefix,StringComparison.Ordinal)?
+                VitaName(selectedArchive.Substring(VitaPrefix.Length)):selectedArchive);
             E<TextBlock>("LibraryLabel").ToolTip=selectedArchive;
         }
         void Fact(string caption,string value){
@@ -308,6 +320,7 @@ namespace Svs.ModManager {
                     (Path.HasExtension(row.Name.Split('#')[0])?
                     Path.GetExtension(row.Name.Split('#')[0]).TrimStart('.').ToUpperInvariant():L("без расширения","unidentified data"))+".";
             else hint.Text=L("Доступны свойства файла","File properties available");
+            if(row.VitaStatus!=null)VitaFacts(row);
             Fact(L("Категория","Category"),row.CategoryLabel+"  ·  "+row.Role);
             Fact("ID",row.Id);
             Fact(L("Путь в игре","Game path"),row.Name);

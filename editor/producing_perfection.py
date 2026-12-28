@@ -10,6 +10,8 @@ from pathlib import Path
 from vita_sfo import parse_sfo
 import vita_cpk
 import vita_tamsoft
+import vita_catalog
+import vita_bindings
 import vita_gxt
 
 FORMAT_ERRORS = (ValueError, KeyError, TypeError, IndexError, struct.error, OverflowError)
@@ -39,8 +41,8 @@ def metadata(root, directory, dlc=False):
     if (info.get("TITLE_ID") != TITLE_ID or info.get("CONTENT_ID") != expected
             or info.get("CATEGORY") != ("ac" if dlc else "gd")):
         raise ValueError("Expected Producing Perfection (PS Vita, PCSE00400)")
-    return {k: " ".join(str(info[k]).split()) for k in ("TITLE", "TITLE_ID", "CONTENT_ID", "APP_VER", "VERSION")
-            if k in info and isinstance(info[k], str)}
+    return {k: " ".join(str(v).split())[:512] for k, v in info.items()
+            if isinstance(v, (int, str)) and re.fullmatch(r"[A-Z0-9_]{1,48}", k)}
 
 
 @dataclass
@@ -55,6 +57,8 @@ class Asset:
     dlc: bool = False
     ids: tuple = ()
     packed: tuple = ()
+    slots: tuple = ()
+    bindings: dict = None
 
     def row(self, index):
         return [index, self.name, self.archive, self.size, self.offset, int(self.dlc), self.status, self.details]
@@ -151,6 +155,8 @@ class ProducingPerfection:
                 except OSError:
                     row.status = "io"
         vita_tamsoft.link(self.assets)
+        vita_catalog.catalogue(self.assets)
+        vita_bindings.prepare(self.assets)
 
     def selected(self, archive, name, index):
         if not 0 <= index < len(self.assets):
@@ -325,6 +331,8 @@ class ProducingPerfection:
         return dict(title=TITLE_ID, pfs_metadata=self.pfs, total=len(self.assets),
                     statuses=dict(counts), preview_candidates=counts["image"]+counts["media"]+counts["model"]+counts["motion"],
                     dlc=sum(r.dlc for r in self.assets), linked_clips=sum("Rig" in r.details for r in self.assets),
+                    audio_pairs=sum("Peer" in r.details for r in self.assets)//2,
+                    groups=dict(Counter(g for r in self.assets for g in r.details["Groups"].split())),
                     entries=[dict(index=i, archive=r.archive, name=r.name, size=r.size,
                                   status=r.status, details=r.details) for i,r in enumerate(self.assets)])
 
@@ -363,10 +371,17 @@ class ProducingPerfection:
 if __name__ == "__main__":
     try:
         source = ProducingPerfection(sys.argv[1])
-        if "--check" in sys.argv[2:]:
-            print(json.dumps(source.report()))
+        args = sys.argv[2:]
+        if "--history" in args:
+            vita_catalog.remember(source, args[args.index("--history")+1])
+        if "--check" in args or "--compare" in args:
+            report = source.report()
+            if "--compare" in args:
+                before = json.loads(Path(args[args.index("--compare")+1]).read_text(encoding="utf-8-sig"))
+                report["changes"] = vita_catalog.compare(before, report)
+            print(json.dumps(report))
             raise SystemExit
         for i, asset in enumerate(source.assets):
             print(json.dumps(asset.row(i), ensure_ascii=True))
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, IndexError, KeyError, TypeError) as error:
         sys.exit(str(error))
