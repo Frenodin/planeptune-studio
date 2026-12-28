@@ -6,7 +6,7 @@ import unittest
 
 from producing_perfection import ProducingPerfection, TITLE_ID
 from test_producing_perfection import write_sfo
-from vita_tamsoft import cat, data_rows, table
+from vita_tamsoft import cat, cat_labels, data_rows, table
 
 
 def grouped(*groups):
@@ -32,6 +32,15 @@ def archive(version=3, align=32, key=5):
     return (head.ljust(256, b"\0") + first.ljust(256, b"\0")
             + b"one".ljust(256, b"\0") + b"three".ljust(256, b"\0")
             + second.ljust(256, b"\0") + b"last")
+
+
+def named_archive(extra=64):
+    names = (pack("<4I", 2, 0, 32, extra) + pack("<32s32s", b"", b"SECOND")
+             + (pack("<64s64s", b"first note", b"second note") if extra else b""))
+    raw = bytearray(archive(key=11)[:-4] + names)
+    pack_into("<I", raw, 24, 256 + len(names))
+    pack_into("<I", raw, 1024 + 24, len(names))
+    return raw
 
 
 class VitaTableTests(unittest.TestCase):
@@ -96,6 +105,54 @@ class VitaTableTests(unittest.TestCase):
             with self.subTest(offset=off), self.assertRaises(ValueError):
                 cat(bad)
 
+    def test_ninja_placeholder(self):
+        for tag in (1, 3, 5):
+            raw = bytearray(pack("<7I", 1, 1, 0, 256, 256, tag, 1).ljust(256, b"\0")
+                            + pack("<7I", 0, 1, tag, 256, 0, 256, 0))
+            self.assertEqual(cat(raw), [])
+            for offset in (8, 28, 255, 264, 280):
+                bad = raw.copy()
+                bad[offset] ^= 1
+                with self.assertRaises(ValueError):
+                    cat(bad)
+
+    def test_parallel_labels(self):
+        for width in (0, 64):
+            raw = named_archive(width)
+            result = cat_labels(raw, cat(raw))
+            self.assertEqual(result[(1, 0)], ("", "first note" if width else ""))
+            self.assertEqual(result[(1, 1)], ("SECOND", "second note" if width else ""))
+            self.assertEqual(len(result), 2)
+            for offset in (1280, 1284, 1288, 1292):
+                bad = raw.copy()
+                bad[offset] ^= 1
+                self.assertEqual(cat_labels(bad, cat(bad)), {})
+        self.assertEqual(cat_labels(archive(), cat(archive())), {})
+
+    def test_unique_catalogue_paths(self):
+        data = grouped((b"Assets", [(b"one", b"cos/File.cat")]))
+        name = "romdata/cos/file.cat"
+        self.assertEqual(table(data, ".fnm", [name])[0]["link"], name)
+        for paths in ([name, "cos/File.cat"], [name, name], ["File.cat"], ["../cos/File.cat"]):
+            self.assertNotIn("link", table(data, ".fnm", paths)[0])
+
+    def test_named_cat_records(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            app = root / "app" / TITLE_ID
+            write_sfo(app)
+            rom = app / "romdata"
+            rom.mkdir()
+            (rom / "map.cat").write_bytes(named_archive())
+            source = ProducingPerfection(root)
+            values = list(data_rows(source, "romdata", "romdata/map.cat", 1))
+            self.assertEqual(values[0]["text"], "first note")
+            self.assertEqual(values[1]["text"], "SECOND")
+            self.assertIn("second note", values[1]["fields"])
+            self.assertEqual(values[1]["link"], "romdata/map.cat/1#1")
+            source.assets.append(source.assets[3])
+            self.assertNotIn("link",list(data_rows(source, "romdata", "romdata/map.cat", 1))[1])
+
     def test_browsing_and_companion_isolation(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -120,6 +177,7 @@ class VitaTableTests(unittest.TestCase):
                         data_rows(source, row.archive, row.name, i))
             self.assertEqual(len(found["romdata/scene.cat"]), 3)
             self.assertEqual(found["romdata/list.fnm"][0]["key"], "scene")
+            self.assertEqual(found["romdata/list.fnm"][0]["link"], "romdata/scene.cat")
             self.assertEqual(found["NEPPCOS000000001"][0]["text"], "Example")
             self.assertEqual(next(r for r in source.assets if r.name.endswith("bad.cat")).status,
                              "unsupported")

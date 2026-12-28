@@ -1,6 +1,6 @@
 # Hyperdimension Neptunia: Producing Perfection · PS Vita
 
-The local **PS Vita Preview 3** build includes source 22 for the `PCSE00400` edition. Use it to identify your game, check add-ons and see which files Studio can preview. The published Studio 0.1 Beta.2 still has the 21 sources listed in the [compatibility table](import-support.md).
+The local **Tamsoft Preview** build includes source 22 for the `PCSE00400` edition. Use it to identify your game, check add-ons and see which files Studio can preview. The published Studio 0.1 Beta.2 still has the 21 sources listed in the [compatibility table](import-support.md).
 
 ## Connect your game
 
@@ -77,3 +77,20 @@ These actions were tested with purpose-built samples. The contents of the origin
 - **Media.** Select **Audio and video** for recognized clips. Finding an AFS2 bank or video header does not guarantee playback.
 
 Transferring characters or costumes from Producing Perfection to SvS remains unavailable. Studio reads the source folder without modifying it.
+
+## What the three other Tamsoft games tell us
+
+The local **Tamsoft Preview** build can check familiar layouts in readable files. The following PC games were used as controls. You do not need to install them to inspect Producing Perfection.
+
+| Reference game | Sample files | What to look for |
+| --- | --- | --- |
+| Neptunia U · Action Unleashed | `cos/n00c00.cat`, `chara/n00h00.cat` | Look for BODY, HEAD or HAIR in the CAT directory. When exactly one model and one bank in that directory share a label, material indices refer to slots in the bank. |
+| MegaTagmension Blanc + Neptune VS Zombies | `data/enemy3/en33_00.cat`, `data/enemy3/en33_mot.cat` | The body has 45 joints and two UV sets. The first set places the diffuse texture. The weapon is a separate mesh. |
+| Neptunia x SENRAN KAGURA · Ninja Wars | `pl000_face00_00.tmd2`, the matching LDS and `pl000_face.tmo2` | The face matched 82 joint IDs in a 101-frame clip. A TMD2 file can begin with `tmd0`. Header fields determine the layout. |
+
+### Checking readable assets in the PS Vita source
+
+1. In a CAT directory, open the row with the matching label. If the label is blank, use the section number and entry number. Labels apply within one directory. Two BODY entries from different archives do not form a pair.
+2. Check **Matched textures** on the model. A missing texture reference or multiple matches leave the surface neutral. For a loose model under `tmd`, check the sibling `tex` folder for a bank with the same stem. Open the bank to switch layers and available mip levels. Very large BC7 atlases have a half-size preview.
+3. Open a clip. Cameras expose position, target and lens curves. **Graph only** indicates a repeated joint ID or a key beyond the declared timeline. When the transform key count is zero, Studio shows the clip metadata without playback.
+4. If only SFO records are readable, that matches the PCSE00400 copy tested here. Similar PC formats cannot establish what is inside `gdoll.cpk`. This check does not enable export to SvS.

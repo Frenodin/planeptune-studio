@@ -1,76 +1,25 @@
 """Only admit verified layouts. A shared file extension does not establish a Tamsoft version."""
-import io
 from pathlib import PurePosixPath
-from types import SimpleNamespace
-from action_u import directory, require, words
-
-
-def cat(raw):
-    from itertools import islice
-    # The extended directory reader also checks the 32/256 alignment tags.
-    # An empty placeholder does not represent a browsable archive.
-    entries = list(islice(directory(io.BytesIO(raw), len(raw), ninja=True), 50001))
-    require(0 < len(entries) <= 50000, "CAT size")
-    # Child paths use tag#slot, so a repeated section kind would alias
-    # distinct members in the browser and in a comparison report.
-    require(len({(kind, slot) for kind, slot, _, _ in entries}) == len(entries), "CAT duplicate slot")
-    return entries
-
-
-def table(raw, ext):
-    from donor_action_data import filenames, dlc_info
-    if ext == ".fnm":
-        # Validate all group spans before materializing any rows. An empty
-        # group is valid, an entirely empty table cannot be displayed.
-        require(len(raw) <= 12 << 20, "FNM size")
-        groups, version, width, slot = words(raw, 0, 4)
-        require(0 < groups <= 64 and (version, width, slot) == (0, 32, 64), "FNM layout")
-        end = 16
-        for _ in range(groups):
-            count, = words(raw, end + width)
-            end += width + 4 + count * (4 * width + 3 * slot + 4)
-            require(end <= len(raw), "FNM group bounds")
-        require(end == len(raw), "FNM trailing data")
-        rows = list(filenames(raw, SimpleNamespace(_structured_paths={})))
-    else:
-        require(ext == ".ifo" and len(raw) <= 2 << 20, "IFO size")
-        # dlc_info repeats the full ID list in each description. Limit
-        # expansion even for a small table with two large counts.
-        ids, _, descriptions, _ = words(raw, 0, 4)
-        require(ids * descriptions <= 65536, "IFO expanded ID count")
-        rows = list(dlc_info(raw))
-    require(0 < len(rows) <= 50000, "table count")
-    return rows
-
-
-def mesh(raw):
-    from action_u_mesh import decode
-    import numpy as np
-    # Guard the allocations and repeated draw work in the existing PC-layout reader.
-    require(raw[:8] == b"tmd0\0\0\xe7\x08", "TMD0 variant")
-    commands = words(raw, 52)[0]
-    idx, draws, _, faces, vertices = words(raw, 80, 5)
-    require(0 < commands <= 65536 and 0 < draws <= 4096 and 0 < faces <= 600000
-            and 0 < vertices <= 300000 and idx + draws*8 <= len(raw), "TMD0 limits")
-    require(sum(words(raw, idx + i*8)[0] & 65535 for i in range(draws)) == faces, "TMD0 ranges")
-    try:
-        view = decode(raw)
-    except np.linalg.LinAlgError as error:
-        raise ValueError("TMD0 bind") from error
-    require(len(set(view["ids"])) == len(view["ids"]) and np.isfinite(view["rest"]).all()
-            and np.abs(view["vertices"]).max() < 1e6 and len(view["parts"]) <= 256, "TMD0 skeleton")
-    return view
+from action_u import require
+from tamsoft_tables import cat, cat_labels, cat_rows, table
+from tamsoft_assets import mesh
 
 
 def clip(raw):
     from donor_legacy_motion import Clip
     result = Clip(raw)
-    require(not result.camera and len(set(result.ids)) == result.count and
-            0 < result.last and result.count*(result.last+1) <= 460800 and
-            0 < result.tracks[:,:,1].astype("int64").sum() <= 250000, "TMO limits")
+    require(0 < result.last and result.count*(result.last+1) <= 460800 and
+            0 < result.tracks[:,:,1].astype("int64").sum() <= 460800, "TMO limits")
+    result.graph_only = ""
+    if not result.camera and len(set(result.ids)) != result.count:
+        result.graph_only = "duplicate"
     for j in range(result.count):
         for _, times, _, _ in result.curves(j):
-            require(times[-1] <= result.last, "TMO key time")
+            # Keep raw keys for inspection but never extend or play a
+            # mismatched timeline on a character automatically.
+            require(times[-1] <= result.last+8, "TMO key time")
+            if times[-1] > result.last:
+                result.graph_only = "tail"
     return result
 
 
@@ -85,10 +34,24 @@ def inspect(row, raw):
         row.ids = tuple(view["ids"])
         row.slots = tuple(view["parts"])
         row.details.update(Bones=str(len(row.ids)), Vertices=str(len(view["vertices"])),
-                           Materials=str(len(view["parts"])), Layout="TMD0")
+                           Materials=str(len(view["parts"])), Layout=view["layout"])
+        if view.get("geometryOnly"):
+            row.details["Geometry only"] = "1"
+        if view.get("reduced"):
+            row.details["Reduced weights"] = str(view["reduced"])
         row.status = "model"
     elif raw.startswith((b"tmo0", b"tmo1")):
+        from tamsoft_assets import unkeyed
+        summary = unkeyed(raw)
+        if summary:
+            row.details.update(summary)
+            row.status = "table"
+            return
         anim = clip(raw)
+        if anim.graph_only:
+            row.details["Graph only"] = anim.graph_only
+        if anim.camera:
+            row.details["Camera"] = "1"
         row.ids = tuple(anim.ids)
         row.details.update(Tracks=str(anim.count), Frames=str(anim.last+1), Layout=raw[:4].decode().upper())
         row.status = "motion"
@@ -98,12 +61,12 @@ def link(assets):
     models = {}
     local = {}
     for i, row in enumerate(assets):
-        if row.status == "model":
+        if row.status == "model" and row.ids:
             key = frozenset(row.ids)
             models.setdefault(key, []).append(i)
             local.setdefault((row.archive, key), []).append(i)
     for row in assets:
-        if row.status == "motion":
+        if row.status == "motion" and "Camera" not in row.details and "Graph only" not in row.details:
             key = frozenset(row.ids)
             options = local.get((row.archive, key), models.get(key, ()))
             if len(options) == 1:
@@ -132,7 +95,7 @@ def model(source, archive, name, index):
         bind = view["rest"]
         lookup = {i:anim.ids.index(code) for i,code in enumerate(ids)}
         identity = np.broadcast_to(np.eye(4), (anim.last+1, 4, 4))
-        skin = _skin((bind,np.linalg.inv(bind),view["parents"]),anim,lookup,identity,.01)
+        skin = _skin((bind,np.linalg.inv(bind),view["parents"]),anim,lookup,identity,1.0 if view["layout"] == "TMD2" else .01)
         matrices = np.stack(skin,axis=1)[:,:,:3,:]
         require(np.isfinite(matrices).all() and abs(matrices).max()<1e9, "TMO matrices")
         imported = dict(frames=anim.last+1, step=1/60, bones=len(skin), influences=4,
@@ -158,13 +121,23 @@ def describe(source, archive, name, index, member=None):
 def data_rows(source, archive, name, index):
     from donor_structured import fields, record
     row = source.selected(archive, name, index)
-    if row.status == "table":
-        yield from table(source.payload(row), PurePosixPath(name).suffix.lower())
+    if row.status == "table" and row.details.get("Keys") == "0":
+        from tamsoft_assets import unkeyed
+        summary = unkeyed(source.payload(row))
+        require(summary, "TMO metadata")
+        yield record(0, summary["Layout"], 0, name, fields(summary))
+    elif row.status == "table":
+        yield from table(source.payload(row), PurePosixPath(name).suffix.lower(),
+                         (entry.name for entry in source.assets if not entry.dlc))
     elif row.status == "sfo" and row.dlc and "IFO rows" in row.details:
         yield from table(source.companion(row), ".ifo")
     elif row.status == "model":
         view = mesh(source.payload(row))
         import numpy as np
+        if not view["ids"]:
+            for i, (slot, faces) in enumerate(view["parts"].items()):
+                yield record(i, "Material", 0, str(slot), fields(dict(triangles=len(faces))))
+            return
         vertex_counts = np.bincount(view["joints"][view["weights"]>0], minlength=len(view["ids"]))
         from vita_bindings import skeleton
         targets, _ = skeleton(view["ids"])
@@ -172,7 +145,6 @@ def data_rows(source, archive, name, index):
             yield record(i, "Bone", 0, f"0x{code:08X}", fields(dict(svsTarget=targets.get(code, ""), parent=view["parents"][i],
                          bind=view["rest"][i].tolist(), influences=int(vertex_counts[i]))))
     elif row.status == "cat":
-        for tag, slot, offset, length in cat(source.payload(row)):
-            yield record(f"{tag}/{slot}", "CAT", offset, f"{tag} · #{slot}", fields(dict(size=length, offset=offset)))
+        yield from cat_rows(source, row, source.payload(row))
     else:
         raise ValueError("Vita table identity")

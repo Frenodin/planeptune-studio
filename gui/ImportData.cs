@@ -279,7 +279,7 @@ namespace Svs.ModManager {
                 bool cue=item!=null && item.kind=="SE_WAVE";
                 if(!cue && member==null && item!=null && !String.IsNullOrEmpty(item.link) && !isRegistry(item) && !isTexture(item) && !innerModel(item)){
                     var targetKey=item.link.Split('#')[0].Replace('\\','/').ToLowerInvariant();
-                    bool numbered=(game==8 || game==9 || game==10 || game==11 || game==12 || game==14 || game==17 || game==21) && item.link.IndexOf('#')>=0;
+                    bool numbered=(game==8 || game==9 || game==10 || game==11 || game==12 || game==14 || game==17 || game==21 || game==22) && item.link.IndexOf('#')>=0;
                     var matches=rows.Where(r=>numbered?String.Equals(r.Name,item.link,StringComparison.OrdinalIgnoreCase):
                         KeyPath(r)==targetKey && (r.Archive==row.Archive || !r.Dlc))
                         .OrderByDescending(r=>r.Archive==row.Archive).Take(2).ToArray();

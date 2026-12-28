@@ -13,6 +13,7 @@ import vita_tamsoft
 import vita_catalog
 import vita_bindings
 import vita_gxt
+import tamsoft_assets
 
 FORMAT_ERRORS = (ValueError, KeyError, TypeError, IndexError, struct.error, OverflowError)
 
@@ -94,7 +95,9 @@ def track_ext(stream, start, size):
     return ".hca" if header == b"HCA\0" else ".adx" if header.startswith(b"\x80\0") else None
 
 
-def inferred(head):
+def inferred(head, size=None):
+    if tamsoft_assets.bank_header(head, len(head) if size is None else size):
+        return ".lds"
     for suffix in (".png", ".dds", ".jpg", ".gxt", ".awb", ".usm"):
         if head.startswith(MAGIC[suffix]):
             return suffix
@@ -186,7 +189,8 @@ class ProducingPerfection:
 
     def inspect(self, row, head, raw=None):
         ext = Path(row.name).suffix.lower()
-        row.status = kind(row.name, head)
+        bank = ext in (".gxt", ".lds") and tamsoft_assets.bank_header(head, row.size)
+        row.status = "file" if bank else kind(row.name, head)
         if not row.size:
             row.status = "empty"
             return
@@ -218,7 +222,7 @@ class ProducingPerfection:
                 if row.packed:
                     row.status = "unsupported"
                 return
-            if ext not in (".fnm", ".ifo", ".cat", ".gxt") and ext not in IMAGE and head[:4] not in (
+            if not bank and ext not in (".fnm", ".ifo", ".cat", ".gxt") and ext not in IMAGE and head[:4] not in (
                     b"tmd0", b"tmo0", b"tmo1"):
                 return
             if raw is None:
@@ -228,6 +232,10 @@ class ProducingPerfection:
                 raw = self.payload(row)
             if ext == ".cat":
                 members = vita_tamsoft.cat(raw)
+                if not members:
+                    row.details["CAT"] = "0"
+                    return
+                labels = vita_tamsoft.cat_labels(raw, members)
                 if len(self.assets)+len(members)>200000:
                     raise ValueError("CAT size")
                 row.status = "cat"
@@ -239,8 +247,13 @@ class ProducingPerfection:
                     child = Asset(row.archive, name, length, row.path, "file",
                                   {"CAT":f"{tag}/{slot}", **({"CRILAYLA":str(packed[1])} if packed else {})},
                                   row.offset+pos, packed=packed)
+                    if (tag, slot) in labels and labels[tag, slot][0]:
+                        child.details["CAT name"] = labels[tag, slot][0]
                     self.assets.append(child)
                     self.inspect(child, part[:16], part)
+            elif bank:
+                row.details.update(tamsoft_assets.bank_info(raw))
+                row.status = "image"
             elif ext == ".gxt":
                 row.details.update({k:str(v) for k,v in vita_gxt.probe(raw).items()})
                 row.status = "image"
@@ -283,7 +296,7 @@ class ProducingPerfection:
                 row.size, row.packed = size, (pos, stored, size, 0)
                 head = raw[:16]
             if table == "ITOC":
-                row.name += inferred(head)
+                row.name += inferred(head, row.size)
             self.inspect(row, head, raw)
         except OSError:
             row.status = "io"
@@ -342,6 +355,8 @@ class ProducingPerfection:
         if row.status != "image":
             raise ValueError("Vita image identity")
         raw = self.payload(row)
+        if row.details.get("Layout") == "DDS bank":
+            return tamsoft_assets.bank_image(raw, level, info, layer)
         if name.lower().endswith(".gxt"):
             return vita_gxt.decode(raw, level=level, info=info, layer=layer)
         if layer:

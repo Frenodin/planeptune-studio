@@ -129,13 +129,18 @@ def portrait_draws(data,view,mouth=False):
     return slot,result
 
 
-def labels(ids):
-    from action_u_mesh import joint_labels
-    names=joint_labels()
+def joint_labels():
+    from action_u_mesh import joint_labels as base_labels
+    names=base_labels()
     for side,extra in (("R",(1598390681,675459343,2974539957,1585965998,696310584,2961803906)),
                        ("L",(2157291642,4153579756,1855703382,2170012237,4132500187,1868145505))):
         for i,k in enumerate(extra):
             names[k]=side+("_ring_" if i<3 else "_pinkey_")+f"{i%3+1:02}"
+    return names
+
+
+def labels(ids):
+    names=joint_labels()
     require(len(ids)>8 and ids[8]==165002967 and names.keys()<=set(ids),"Ninja Wars skeleton")
     return [names.get(key,f"NW_{key:08x}") for key in ids]
 

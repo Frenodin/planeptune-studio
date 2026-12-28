@@ -43,7 +43,9 @@ namespace Svs.ModManager {
                 picture || ext==".gxt" || ext==".png" || ext==".dds" || ext==".jpg" || ext==".bmp"?Group.Textures:
                 ext==".sfo" || ext==".fnm"?Group.Tables:Group.Other;
             string label;
-            fields.TryGetValue("TITLE",out label);
+            if(!fields.TryGetValue("TITLE",out label)) fields.TryGetValue("CAT name",out label);
+            string layout;
+            fields.TryGetValue("Layout",out layout);
             Group subject=dlc && key.StartsWith("NEPPCOS") && key!="NEPPCOS000000020"?Group.Outfits:dlc?Group.Items:kind;
             string role=status=="unreadable"?L("Неизвестный заголовок","Unknown header"):
                 status=="unsupported"?L("Неизвестная структура","Unsupported layout"):
@@ -52,7 +54,8 @@ namespace Svs.ModManager {
                 status=="limit"?L("Превышен лимит","Limit exceeded"):
                 status=="packed"?L("Неизвестное сжатие","Unsupported compression"):
                 status=="table"?L("Таблица","Table"):status=="cat"?L("Каталог CAT","CAT index"):
-                status=="model"?L("Модель TMD0","TMD0 mesh"):
+                status=="model"?L("Модель "+layout,layout+" mesh"):
+                status=="motion" && fields.ContainsKey("Camera")?L("Камера","Camera"):
                 status=="motion"?L("Движение","Motion"):
                 status=="invalid"?L("Ошибка формата","Invalid data"):
                 status=="missing"?L("Нет IFO","Missing IFO"):
@@ -160,6 +163,14 @@ namespace Svs.ModManager {
                     case "Removed files":key=L("Исчезли при проверке (до 12)","Missing since last scan (up to 12)");break;
                     case "SvS matches":key=L("Возможные связи костей SvS","Candidate SvS joints");break;
                     case "SvS missing":key=L("Не найдены обязательные кости","Missing required joints");break;
+                    case "CAT name":key=L("Имя в CAT","CAT name");break;
+                    case "Graph only":key=L("Только график","Graph only");v=v=="tail"?L("Ключи за концом клипа","Keys beyond clip end"):L("Повтор ID кости","Duplicate joint ID");break;
+                    case "Large atlas":key=L("Большие атласы","Large atlases");v=L("Предпросмотр 1/2","Half-size preview");break;
+                    case "Camera":key=L("Каналы камеры","Camera channels");v=L("Да","Yes");break;
+                    case "Geometry only":key=L("Предпросмотр","Preview");v=L("Только геометрия","Geometry only");break;
+                    case "Reduced weights":key=L("Вершины с сокращёнными весами","Vertices with reduced weights");break;
+                    case "Keys":key=L("Ключи движения","Transform keys");break;
+                    case "Slots":key=L("Слоты текстур","Texture slots");break;
                     case "Diffuse":key=L("Подобрано текстур","Matched textures");break;
                     case "Diffuse files":key=L("Слот и текстура","Slot and texture");break;
                     case "Ambiguous slots":key=L("Несколько текстур для слота","Ambiguous slots");break;

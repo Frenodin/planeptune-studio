@@ -13,7 +13,7 @@ _CODES = {"DXT1":1, "DXT3":2, "DXT5":3, "BC6H":6, "BC6HS":6, "BC7":7, "BC7 sRGB"
 _AXES = ("+X","-X","+Y","-Y","+Z","-Z")
 
 
-def _surface(raw, start, w, h, codec, levels, level, info, layer=0, faces=1, depth=1):
+def _surface(raw, start, w, h, codec, levels, level, info, layer=0, faces=1, depth=1, *, probe=False):
     require(0<w<=16384 and 0<h<=16384 and w*h<=64<<20 and
             0<=level<levels<=max(w,h).bit_length() and 0<depth<=256 and
             0<=layer<faces*depth and (faces==1 or depth==1), "Surface bounds")
@@ -32,6 +32,8 @@ def _surface(raw, start, w, h, codec, levels, level, info, layer=0, faces=1, dep
             start==0 and 0<padding<=2048 and not any(raw[stop:]) or
             start==128 and block==1 and padding==8 and levels>1 and
             stop%16==8 and raw[stop-8:stop]==raw[stop:], "Surface extent")
+    if probe:
+        return
     if info is not None:
         info.update(levels=levels,codec=codec)
         if faces==6:info.update(faces=6,face=layer)
@@ -105,12 +107,27 @@ def bank(raw,level=0,info=None,layer=0):
     require(len(raw)>=16,"GXT / LDS header")
     if raw[:4]==b"GXT\0":
         return native_gxt(raw,level,info,layer)
+    require(layer>=0,"GXT / LDS layer")
+    entries=bank_entries(raw)
+    count=len(entries)
+    n=0
+    selected=None
+    for k,(chunk,header) in enumerate(entries):
+        faces,depth=header[-2:]
+        if n<=layer<n+faces*depth:selected=(chunk,layer-n,k,faces,depth)
+        n+=faces*depth
+    require(selected and n<=4096,"GXT / LDS surface")
+    return _bank_layer(selected,count,n,level,info,layer)
+
+
+def bank_entries(raw, *, validate=False):
+    """Preserve material slot order, even when two slots share an offset."""
+    require(len(raw)>=16,"GXT / LDS header")
     base,count,size=unpack_from("<3I",raw)
-    require(size==len(raw) and 0<count<=4096 and 12+4*count==base<size and layer>=0,"GXT / LDS size")
+    require(size==len(raw) and 0<count<=4096 and 12+4*count==base<size,"GXT / LDS size")
     offsets=unpack_from("<%dI"%count,raw,12)+(size-base,)
     require(offsets[0]==0, "GXT / LDS start")
-    selected=None
-    n=0
+    entries=[]
     data=memoryview(raw)
     require(all(a<=b for a,b in zip(offsets,offsets[1:])),"GXT / LDS order")
     for k,a in enumerate(offsets[:-1]):
@@ -118,10 +135,18 @@ def bank(raw,level=0,info=None,layer=0):
         b=offsets[bisect_right(offsets,a)] if a<size-base else a
         require(a+128<=b<=size-base, "GXT / LDS offset")
         chunk=data[base+a:base+b]
-        faces,depth=_header(chunk)[-2:]
-        if n<=layer<n+faces*depth:selected=(chunk,layer-n,k,faces,depth)
-        n+=faces*depth
-    require(selected and n<=4096,"GXT / LDS surface")
+        header=_header(chunk)
+        if validate:
+            start,w,h,codec,levels,faces,depth=header
+            require(w*h<=24<<20 or
+                    (codec=="BC7" and levels==faces==depth==1 and w%8==h%8==0 and w*h<=40<<20),
+                    "DDS preview size")
+            _surface(chunk,start,w,h,codec,levels,0,None,0,faces,depth,probe=True)
+        entries.append((chunk,header))
+    return entries
+
+
+def _bank_layer(selected,count,n,level,info,layer):
     chunk,sub,k,faces,depth=selected
     img=dds(chunk,level,info,sub)
     if info is not None:

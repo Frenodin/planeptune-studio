@@ -321,6 +321,12 @@ def _bind(source,rig):
         b=f.read(n)
     ninja=source.game==10
     check(len(b)==n and b.startswith(b"tmd0"),"TMD rig data")
+    return bind_bytes(b, ninja, rig.ids)
+
+
+def bind_bytes(b, ninja, ids):
+    """Use the same validated palette expansion for in-memory CPK/CAT members."""
+    n = len(b)
     w=words(b,0,52 if ninja else 40)
     if ninja:
         inv_at,tree,count=w[42],w[43],w[46]
@@ -334,11 +340,11 @@ def _bind(source,rig):
         check(nv and repeat==count,"TMD0 rig count")
         stride,tail=divmod(max(w[26:33])+4-start,nv)
         check(not tail and 20<=stride<=36,"TMD0 rig stride")
-    check(0<nv<=250000 and start+stride*nv<=n and 0<count==len(rig.ids)<=512 and
+    check(0<nv<=250000 and start+stride*nv<=n and 0<count==len(ids)<=512 and
           tree+24*count<=n and inv_at+64*count<=n,"TMD rig bounds")
     sk=np.ndarray((count,6),"<u4",b,tree)
     parents=sk[:,4].view("<i4").tolist()
-    check(tuple(sk[:,0])==rig.ids and all(-1<=p<i for i,p in enumerate(parents)),"TMD rig parents")
+    check(tuple(sk[:,0])==ids and all(-1<=p<i for i,p in enumerate(parents)),"TMD rig parents")
     inv=np.ndarray((count,4,4),"<f4",b,inv_at,(64,4,16)).astype(float)
     if not ninja:inv[:,:3,3]*=.01
     check(np.isfinite(inv).all() and np.allclose(inv[:,3],[0,0,0,1]),"TMD bind pose")
