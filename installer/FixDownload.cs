@@ -11,9 +11,9 @@ namespace Studio.Setup {
     internal static class FixDownload {
         // Keep this release and the supported DLL in FixRequirement in sync.
         internal const string Name = FixRequirement.SetupName;
-        internal const string Source = "https://github.com/Frenodin/neptunia-svs-fix/releases/download/v1.0.1/" + Name;
-        internal const long Bytes = 71474176;
-        const string Expected = "9E32AD0955E8094082F81758EF82766D0087DF23E3B1CC6E9E9C208AABFA222C";
+        internal const string Source = FixRequirement.Releases + "download/v" + FixRequirement.Current + "/" + Name;
+        internal const long Bytes = 71474688;
+        const string Expected = "7A8B3E68848AA6CB277B8EA9D0396F3DA045F6C1F2759E5C2219B83A794C40D3";
 
         internal static bool Missing(string game) {
             try {

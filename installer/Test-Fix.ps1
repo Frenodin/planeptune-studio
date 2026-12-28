@@ -1,4 +1,4 @@
-param([string]$File,[string]$GamePath,[string]$Stand)
+param([string]$File,[string]$GamePath,[string]$Stand,[string]$CurrentPlugin)
 $ErrorActionPreference='Stop'
 $asm=[Reflection.Assembly]::LoadFile((Get-Item $File).FullName)
 function Test-Detection($folder,$expected){
@@ -23,6 +23,16 @@ try{
         Set-Content "$temp/$part" 'test'
     }
     Test-Detection $temp 'Install SvS Fix'
+    if($CurrentPlugin){
+        foreach($relative in 'SvsFix.dll','SvsFix/SvsFix.dll'){
+            $target=Join-Path $plugins $relative
+            Copy-Item -LiteralPath $CurrentPlugin -Destination $target
+            Test-Detection $temp '1.0.2'
+            [IO.File]::AppendAllText($target,'modified')
+            Test-Detection $temp 'Unrecognized SvS Fix'
+            Remove-Item -LiteralPath $target
+        }
+    }
     Set-Content "$plugins/SvsFix.dll" 'unknown'
     Test-Detection $temp 'Unrecognized SvS Fix'
     Copy-Item "$Stand/BepInEx/plugins/SvsFix.dll" "$plugins/SvsFix.dll" -Force

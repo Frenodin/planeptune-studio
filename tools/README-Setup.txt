@@ -3,7 +3,8 @@ Planeptune Studio 0.1 Beta.2 for Windows x64
 1. Close Studio and the game. Back up your projects.
 2. Use your own Steam copy of Neptunia: Sisters VS Sisters, build 11797782.
    The installer checks for SVS Fix by Frenodin, which includes BepInEx IL2CPP.
-   https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1
+   For a new installation choose Install. To update an existing copy choose Repair / update.
+   https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2
 3. Run Planeptune Studio Setup 0.1 Beta.2.exe and select the game folder.
    Choose a separate empty folder for a new installation.
    To update Studio, select its existing top-level folder containing UserData.
@@ -18,7 +19,8 @@ Planeptune Studio 0.1 Beta.2 для Windows x64
 1. Закройте Studio и игру. Сохраните резервные копии проектов.
 2. Нужна ваша копия Neptunia: Sisters VS Sisters из Steam, сборка 11797782.
    Установщик проверит наличие SVS Fix от Frenodin. В его комплект входит BepInEx IL2CPP.
-   https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1
+   При первой установке фикса нажмите «Установить», для обновления — «Восстановить».
+   https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2
 3. Запустите Planeptune Studio Setup 0.1 Beta.2.exe и укажите папку игры.
    При первой установке выберите отдельную пустую папку.
    Для обновления выберите корневую папку Studio, в которой находится UserData.

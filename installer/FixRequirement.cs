@@ -6,8 +6,10 @@ using System.Security.Cryptography;
 namespace Svs.ModManager {
     public static class FixRequirement {
         public const string GameExe="neptunia-sisters-vs-sisters.exe";
-        public const string Release="https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1";
-        public const string SetupName="SVS-Fix-1.0.1-Setup-x64.exe";
+        public const string Current="1.0.2";
+        public const string Releases="https://github.com/Frenodin/neptunia-svs-fix/releases/";
+        public const string Release=Releases+"tag/v"+Current;
+        public const string SetupName="SVS-Fix-"+Current+"-Setup-x64.exe";
         static readonly string[] Loader={"winhttp.dll","doorstop_config.ini",@"dotnet\coreclr.dll",@"BepInEx\core\BepInEx.Unity.IL2CPP.dll"};
         public static string Guide(bool en){
             return (en?"Use Frenodin's SVS Fix for Neptunia: Sisters VS Sisters. BepInEx IL2CPP is included.":
@@ -29,7 +31,8 @@ namespace Svs.ModManager {
                     if(version!=null)return en?"Two copies of SvS Fix detected. Keep one active copy.":"Обнаружены две копии SvS Fix. Оставьте одну активную копию.";
                     using(var file=File.OpenRead(path))using(var sha=SHA256.Create()){
                         var digest=BitConverter.ToString(sha.ComputeHash(file)).Replace("-","");
-                        if(digest=="CB1C9BB2DF6E8B1589337E39D31B3CFFB9576B6BE0E1D7CE5CE25E20FEB22632")version="1.0.0";
+                        if(digest=="42A1A20AA5C7E8CFFE34EE55CAEE8E7FEA9A1B600801A4063F562E785A203CC9")version=Current;
+                        else if(digest=="CB1C9BB2DF6E8B1589337E39D31B3CFFB9576B6BE0E1D7CE5CE25E20FEB22632")version="1.0.0";
                         else if(digest=="631A7AEABA253B930A8FC1E6976C0DFF085512C6334311551668B75F8A42125C")version="0.16.12";
                         else return (en?"Unrecognized SvS Fix. Check the source of this file before installing Frenodin's version.\n":"Неизвестный SvS Fix. Проверьте происхождение файла перед установкой версии Frenodin.\n")+path;
                     }
