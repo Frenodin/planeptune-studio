@@ -32,7 +32,9 @@ BepInEx/core/BepInEx.Unity.IL2CPP.dll
 - If all four are missing, check the game root again and follow [installation](install.md).
 - If only some are missing, run Frenodin's installer for that same root. If another loader conflicts, identify what installed it first and restore a matching set through that tool or your own backup. Avoid replacing individual DLLs from unrelated archives.
 - If all four exist, check the plugin itself. Studio Beta.2 expects exactly one active copy at `BepInEx/plugins/SvsFix.dll` or `BepInEx/plugins/SvsFix/SvsFix.dll`. Keep backup copies outside `plugins`. If the origin is unknown, check the file against a trusted release first.
-- Beta.2 checks SHA-256 and recognizes plugins **1.0.2**, **1.0.0** and **0.16.12**. Fix Setup 1.0.1 shipped the 1.0.0 DLL. If an older Studio rejects the new plugin, update Studio to [Beta.2](install.md). Click **Check again** in Setup or **Check SvS Fix** in the first mod wizard.
+- **Earlier build of SVS Fix 1.0.2** or **Outdated SVS Fix**. Download the [revised installer](install.md) and choose **Repair / update**. Two builds share version 1.0.2. Studio accepts only Revised. The expected `SvsFix.dll` SHA-256 is `8d7e0956984020f5a26e1fd9fe8bc2d623465fb015e580575afc17ea737cecdd`.
+- **Loader mismatch**. Studio checks the three DLLs above against the Revised package. Close the game and run the fix installer to repair the loader. Custom settings in a nonempty `doorstop_config.ini` are fine. Click **Check again** after repair.
+- If Studio still reports an unknown DLL, check the Studio installer itself for **Revised**. Update Studio in the folder containing `UserData`.
 
 If the catalog works but stand preparation asks for `BepInEx/interop/Assembly-CSharp.dll`, let the correctly installed loader complete its first game launch. Then close the client and repeat [stand preparation](stand.md).
 

@@ -4,7 +4,7 @@
 
 <p align="center"><a href="https://github.com/Frenodin/planeptune-studio/releases/download/v0.1-beta.2/Planeptune-Studio-0.1-Beta.2-Editor.zip"><strong>Скачать для Windows</strong></a> &nbsp; · &nbsp; <a href="https://frenodin.github.io/planeptune-studio/ru/">Wiki</a> &nbsp; · &nbsp; <a href="README.md">English</a></p>
 
-<p align="center">При первой установке начните с <a href="https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2">SVS Fix 1.0.2 от Frenodin</a>. BepInEx уже в комплекте.</p>
+<p align="center">При первой установке начните с <a href="https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2">SVS Fix 1.0.2 (Revised) от Frenodin</a>. BepInEx уже в комплекте.</p>
 
 [![Тёмный единорог в окне 3D-редактора карты](docs/screenshots/02-Dark-Unicorn.png)](docs/repository/Gallery.ru.md)
 

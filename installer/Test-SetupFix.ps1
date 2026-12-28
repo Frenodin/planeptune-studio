@@ -3,7 +3,7 @@
 # The release link is user-initiated. This smoke test stays offline.
 param([Parameter(Mandatory)][string]$File,[Parameter(Mandatory)][string]$Fix,[Parameter(Mandatory)][string]$Case)
 $ErrorActionPreference='Stop'
-if((Get-FileHash -LiteralPath $Fix).Hash -ne '7A8B3E68848AA6CB277B8EA9D0396F3DA045F6C1F2759E5C2219B83A794C40D3') {throw 'Expected SVS Fix Setup 1.0.2'}
+if((Get-FileHash -LiteralPath $Fix).Hash -ne '5B609A6DF98AF8856EA831280CDE623E1997288A1B1B3B04089741EF2E5222CA') {throw 'Expected SVS Fix Setup 1.0.2'}
 $casePath=[IO.Directory]::CreateDirectory($Case).FullName
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
 function Get-AppWindow($app){
@@ -54,7 +54,7 @@ try{
     }
     if(Test-Path "$game/BepInEx"){throw 'Unexpected installation'}
     $readLock=[IO.File]::OpenRead($Fix)
-    if((Get-FileHash -InputStream $readLock).Hash -ne '7A8B3E68848AA6CB277B8EA9D0396F3DA045F6C1F2759E5C2219B83A794C40D3'){throw 'Installer changed'}
+    if((Get-FileHash -InputStream $readLock).Hash -ne '5B609A6DF98AF8856EA831280CDE623E1997288A1B1B3B04089741EF2E5222CA'){throw 'Installer changed'}
     $wizard=Start-Process -WindowStyle Hidden -FilePath $Fix -WorkingDirectory (Split-Path $Fix -Parent) -PassThru
     $dialog=Get-AppWindow $wizard
     Set-Field $dialog 'Folder' $game
@@ -70,7 +70,7 @@ try{
         if([DateTime]::UtcNow -gt $limit){throw 'SvS Fix timeout'}
     }until((Find-Element $dialog 'Primary').Current.IsEnabled)
     if((Find-Element $dialog 'Primary').Current.Name -notin 'Close','Закрыть'){throw (Find-Element $dialog 'Feedback').Current.Name}
-    if((Get-FileHash -LiteralPath "$game/BepInEx/plugins/SvsFix/SvsFix.dll").Hash -ne '42A1A20AA5C7E8CFFE34EE55CAEE8E7FEA9A1B600801A4063F562E785A203CC9'){throw 'Plugin mismatch'}
+    if((Get-FileHash -LiteralPath "$game/BepInEx/plugins/SvsFix/SvsFix.dll").Hash -ne '8D7E0956984020F5A26E1FD9FE8BC2D623465FB015E580575AFC17EA737CECDD'){throw 'Plugin mismatch'}
     $null=$wizard.CloseMainWindow()
     if(!$wizard.WaitForExit(6000)){throw 'Fix wizard still running'}
     Invoke-Control $view 'Retry'

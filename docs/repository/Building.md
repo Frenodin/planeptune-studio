@@ -27,7 +27,7 @@ This tests and builds the Rust manager and Lua worker, compiles the WPF desktop 
 
 The desktop app needs a Python runtime, Unity animation player, game integration plugins and SDK packages. The current build reuses these from a local [Planeptune Studio 0.1 Beta.1](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1) installation. Building the desktop binaries alone does not produce a standalone distribution.
 
-1. Keep the Beta.1 version directory for its original dependencies. After an upgrade it remains alongside `UserData`. A fresh Beta.1 installation needs the [previous SVS Fix](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1). Use Studio **Beta.2** with [SVS Fix 1.0.2](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2). Close the game and editor.
+1. Keep the Beta.1 version directory for its original dependencies. After an upgrade it remains alongside `UserData`. A fresh Beta.1 installation needs the [previous SVS Fix](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1). Use Studio **Beta.2** with [SVS Fix 1.0.2 (Revised)](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2). Close the game and editor.
 2. Locate the installed version directory containing both `Planeptune Studio.exe` and `SHA256SUMS.txt`. Replace the example path below.
 3. Build and launch the development copy.
 

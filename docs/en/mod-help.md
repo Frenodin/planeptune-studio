@@ -9,7 +9,7 @@ If Studio opens, jump straight to the symptom. [Missing edit](mod-help.md#s2) ·
 **SvS** stands for *Neptunia: Sisters VS Sisters*. For this Studio release, use Steam build `11797782` on Windows 10 or 11 x64 with .NET Framework 4.8. Close the game and back up your projects, mods and saves.
 
 1. Browse the local files of the game in Steam. Look for `neptunia-sisters-vs-sisters.exe`. The containing folder is your game source.
-2. If you haven't configured the loader, download [SVS Fix by Frenodin](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2). Select the game folder in `SVS-Fix-1.0.2-Setup-x64.exe`. It includes BepInEx IL2CPP. To upgrade from 1.0.1, click **Repair / update**.
+2. Download [Frenodin’s SVS Fix 1.0.2 (Revised)](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2). Select the game folder. Choose **Install** or **Repair / update**, even if you previously installed 1.0.2. BepInEx IL2CPP is included.
 3. Download `Planeptune-Studio-0.1-Beta.2-Editor.zip` from the [Studio release](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.2). Extract it and run `Planeptune Studio Setup 0.1 Beta.2.exe`. Keep the same game source. For a first installation, select an empty Studio destination outside the game folder. Click **Check again**, **Install**, then **Open**.
 4. Open **Game editor**. If the catalog can find `200502`, [start a project](make-mod.md#s2).
 

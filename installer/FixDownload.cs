@@ -12,8 +12,8 @@ namespace Studio.Setup {
         // Keep this release and the supported DLL in FixRequirement in sync.
         internal const string Name = FixRequirement.SetupName;
         internal const string Source = FixRequirement.Releases + "download/v" + FixRequirement.Current + "/" + Name;
-        internal const long Bytes = 71474688;
-        const string Expected = "7A8B3E68848AA6CB277B8EA9D0396F3DA045F6C1F2759E5C2219B83A794C40D3";
+        internal const long Bytes = 75000320;
+        const string Expected = "5B609A6DF98AF8856EA831280CDE623E1997288A1B1B3B04089741EF2E5222CA";
 
         internal static bool Missing(string game) {
             try {

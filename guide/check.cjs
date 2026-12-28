@@ -20,6 +20,13 @@ for(const name of ['Planeptune.png','guide.css','guide.js']){
  check(source.equals(fs.readFileSync(path.join(root,'wiki',name))),'Rebuild the guide to update '+name)
  versions.set(name,'v='+require('node:crypto').createHash('sha256').update(source).digest('hex').slice(0,12))
 }
+const images=list('wiki/media')
+for(const f of images){
+ const data=fs.readFileSync(path.join(root,f))
+ const ok=f.endsWith('.gif')?data.subarray(0,4).toString()==='GIF8'&&data[data.length-1]===59:f.endsWith('.png')&&data.readUInt32BE(0)===0x89504e47
+ check(ok,'Bad image '+f)
+ versions.set(f,'v='+require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,12))
+}
 function inspect(f){
  const s=read(f)
  check(!/[\uFFFD\u0000]|(?:^|\W)[a-z]:[\\/](?:Users[\\/]|CODEX-WORK|CLAUDE-WORK)|file:\/{2}|localhost:\d+|127\.0\.0\.1:\d+/i.test(s),f+' contains a machine path or bad character')
@@ -62,9 +69,9 @@ for(const [file,s] of files){
   if(/^mailto:/.test(url))continue
   const [pathQuery,hash]=url.split('#')
   const [name,query]=pathQuery.split('?')
-  const version=versions.get(path.posix.basename(name))
-  if(version||query!==undefined)check(query===version,file+' unexpected or outdated query '+url)
   const dest=name?path.posix.normalize(path.posix.join(path.posix.dirname(file),decodeURIComponent(name))):file
+  const version=versions.get(dest)??versions.get(path.posix.basename(name))
+  if(version||query!==undefined)check(query===version,file+' unexpected or outdated query '+url)
   const link=dest+'#'+(hash||'')
   if(links.has(link))continue
   links.add(link)
@@ -103,13 +110,7 @@ check(look.parts.length===2&&look.parts.every((p,i)=>p.slot===['LOC_T08','LOC_T0
 check(look.transition.ms===1200&&look.transition.count===10&&JSON.stringify(look.transition.keys)==='[[30,22,-18,70,95,90],[70,10,12,120,155,240]]','Uni keyframes')
 const uni=combat.forms['6']
 check(uni.entry.level===9&&uni.entry.threshold===70&&uni.entry.fee===15&&uni.hdd.rates[0]===115&&uni.hdd.skills[8]===6043&&uni.hdd.skills[11]===6051,'Uni combat settings')
-const images=list('wiki/media')
 for(const f of [...images,...list('wiki/examples')])check(links.has(f+'#'),'Unreferenced file '+f)
-for(const f of images){
- const data=fs.readFileSync(path.join(root,f))
- const ok=f.endsWith('.gif')?data.subarray(0,4).toString()==='GIF8'&&data[data.length-1]===59:f.endsWith('.png')&&data.readUInt32BE(0)===0x89504e47
- check(ok,'Bad image '+f)
-}
 check((read('sitemap.xml').match(/<url>/g)||[]).length===2*slugs.length,'sitemap count')
 console.log(links.size,'distinct local link targets,',images.length,'media files,',samples.size,'downloads')
 if(problems.length){console.error(problems.slice(0,70).join('\n'),'\nTotal issues:',problems.length);process.exitCode=1}

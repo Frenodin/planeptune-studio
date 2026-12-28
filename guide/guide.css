@@ -42,7 +42,6 @@ header{
 .brand,.tools,.gh,.mini,.menu,#locale,.search-trigger,.version,.crumb,.pager a,footer,footer a,aside .extras a,.copy,.drawer-head,.drawer-shortcuts,.drawer-bottom,.top-links,.top-links a{display:flex;align-items:center}
 .brand{font-family:var(--display);font-size:1.235rem;font-weight:650;letter-spacing:-.043em;gap:9px;white-space:nowrap}
 .brand img{width:32px;height:32px;object-fit:contain}
-.brand img,.start img{border-radius:50%}
 .top .brand:hover{color:var(--ink)}
 .tools,.top-links,.menu,.search-trigger{font-size:.91rem;line-height:1.3}
 .tools{gap:8px;color:var(--ink);margin-right:-12px;padding-left:17px;border-left:1px solid var(--edge);max-height:21px}

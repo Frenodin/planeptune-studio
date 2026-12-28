@@ -50,6 +50,7 @@ function measure(file){
  if(allFiles.has(file))return allFiles.get(file)
  const bytes=fs.readFileSync(path.join(root,'wiki','media',file))
  const val=file.endsWith('.gif')?[bytes.readUInt16LE(6),bytes.readUInt16LE(8)]:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)]
+ val.push(versionOf(bytes))
  allFiles.set(file,val)
  return val
 }
@@ -63,9 +64,11 @@ if(path.resolve(guide,'examples')!==path.resolve(root,'wiki/examples')){
 }
 const layout=require('./layout.cjs')
 // Load matching presentation files when a browser has an earlier release cached.
+function versionOf(source){
+ return '?v='+require('node:crypto').createHash('sha256').update(source).digest('hex').slice(0,12)
+}
 function asset(name){
- const source=fs.readFileSync(path.join(guide,name))
- return name+'?v='+require('node:crypto').createHash('sha256').update(source).digest('hex').slice(0,12)
+ return name+versionOf(fs.readFileSync(path.join(guide,name)))
 }
 const css=asset('guide.css'),js=asset('guide.js'),logo=asset('Planeptune.png')
 const theme="<script>try{if((localStorage.getItem('ps-guide-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark')document.documentElement.classList.add('dark')}catch{}</script>"
@@ -82,11 +85,12 @@ for(const lang of langs){
  function picture(item,first){
   const base=(item.shared?'':lang+'/')+item.src
   const path='../wiki/media/'+base
-  const [w,h]=measure(base+'.png')
-  if(item.gif)measure(base+'.gif')
+  const [w,h,version]=measure(base+'.png')
+  const poster=path+'.png'+version
+  const animation=item.gif?path+'.gif'+measure(base+'.gif')[2]:''
   const caption=esc(item[lang])
-  const ctrl=item.gif?`<button class="play" data-poster="${path}.png" data-gif="${path}.gif" aria-pressed="false">${svg('Play',15)}${svg('Square',14)}<span>${t.demo}</span></button>`:''
-  const image=`<figure class="screen"><button type="button" class="enlarge" aria-label="${t.expand} · ${caption}"><img width="${w}" height="${h}" loading="${first?'eager':'lazy'}" decoding="async" src="${path}.png" alt="${caption}"><span class="max">${svg('Maximize2',17)}</span></button><figcaption>${ctrl}<span>${caption}</span></figcaption></figure>`
+  const ctrl=item.gif?`<button class="play" data-poster="${poster}" data-gif="${animation}" aria-pressed="false">${svg('Play',15)}${svg('Square',14)}<span>${t.demo}</span></button>`:''
+  const image=`<figure class="screen"><button type="button" class="enlarge" aria-label="${t.expand} · ${caption}"><img width="${w}" height="${h}" loading="${first?'eager':'lazy'}" decoding="async" src="${poster}" alt="${caption}"><span class="max">${svg('Maximize2',17)}</span></button><figcaption>${ctrl}<span>${caption}</span></figcaption></figure>`
   if(!item.fold)return image
   return `<details class="walk-photo"><summary>${svg('Image',18)}<span>${caption}</span>${svg('ChevronDown',16)}</summary>${image}</details>`
  }

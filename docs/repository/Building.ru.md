@@ -25,7 +25,7 @@
 
 ### Запуск локальной сборки
 
-1. Для сборки сохраните каталог версии Beta.1 с исходными зависимостями. Если вы обновили Studio, он остаётся рядом с `UserData`. Для установки Beta.1 с нуля нужна [прежняя версия SVS Fix](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1). С [SVS Fix 1.0.2](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2) используйте Studio **Beta.2**. Закройте игру и редактор.
+1. Для сборки сохраните каталог версии Beta.1 с исходными зависимостями. Если вы обновили Studio, он остаётся рядом с `UserData`. Для установки Beta.1 с нуля нужна [прежняя версия SVS Fix](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1). С [SVS Fix 1.0.2 (Revised)](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2) используйте Studio **Beta.2**. Закройте игру и редактор.
 2. Найдите папку установленной версии, в которой рядом лежат `Planeptune Studio.exe` и `SHA256SUMS.txt`. Подставьте этот путь вместо примера.
 3. Соберите и запустите локальную копию.
 
