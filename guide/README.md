@@ -1,6 +1,6 @@
 # Planeptune Studio Wiki
 
-The [English](https://frenodin.github.io/planeptune-studio/en/) and [Russian](https://frenodin.github.io/planeptune-studio/ru/) guides follow the Windows release tagged `v0.1-beta.1`.
+The [English](https://frenodin.github.io/planeptune-studio/en/) and [Russian](https://frenodin.github.io/planeptune-studio/ru/) guides follow the Windows release tagged `v0.1-beta.2`.
 
 ## Edit an article
 

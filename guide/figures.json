@@ -1620,6 +1620,12 @@
   ],
   "install": [
     {
+      "src": "setup-beta2",
+      "after": 2,
+      "ru": "Верхняя строка предназначена для игры. Внизу укажите папку Studio. Кнопка установки станет активной после проверки SVS Fix.",
+      "en": "Choose the game folder above and the Studio folder below. Install becomes available once the SVS Fix check passes."
+    },
+    {
       "src": "select-game",
       "after": 3,
       "ru": "Где указать основную игру после установки. Выберите папку с EXE в первой строке. Поля путей в примере оставлены пустыми.",

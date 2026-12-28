@@ -9,8 +9,8 @@
 **SvS** здесь означает *Neptunia: Sisters VS Sisters*. Для студии нужна версия Steam на Windows 10 или 11 x64, сборка `11797782` и .NET Framework 4.8. Закройте игру и сохраните копии проектов, модов и сохранений.
 
 1. В Steam откройте локальные файлы игры. В нужной папке лежит `neptunia-sisters-vs-sisters.exe`. Это источник игры.
-2. Если загрузчик ещё не настроен, скачайте [SVS Fix от Frenodin](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1) и выберите эту папку в `SVS-Fix-1.0.1-Setup-x64.exe`. BepInEx IL2CPP уже в комплекте. Установщик 1.0.1 может показать плагин 1.0.0. Если проверка прошла, переустановка не нужна.
-3. В [выпуске Studio](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1) скачайте `Planeptune-Studio-0.1-Beta.1-Editor.zip`. Распакуйте и откройте `Planeptune Studio Setup 0.1 Beta.exe`. Для игры выберите тот же источник, для самой Studio при первой установке — отдельную пустую папку вне игры. Нажмите **Проверить**, затем **Установить** и **Открыть**.
+2. Если загрузчик ещё не настроен, скачайте [SVS Fix от Frenodin](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2) и выберите эту папку в `SVS-Fix-1.0.2-Setup-x64.exe`. BepInEx IL2CPP уже в комплекте. Для обновления с 1.0.1 нажмите **Восстановить**.
+3. В [выпуске Studio](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.2) скачайте `Planeptune-Studio-0.1-Beta.2-Editor.zip`. Распакуйте и откройте `Planeptune Studio Setup 0.1 Beta.2.exe`. Для игры выберите тот же источник, для самой Studio при первой установке — отдельную пустую папку вне игры. Нажмите **Проверить**, затем **Установить** и **Открыть**.
 4. Откройте **Редактор игры**. Если можете найти `200502`, переходите [к проекту](make-mod.md#s2).
 
 **The existing loader installation is incomplete.** Проверьте папку игры и четыре непустых файла — `winhttp.dll`, `doorstop_config.ini`, `dotnet/coreclr.dll` и `BepInEx/core/BepInEx.Unity.IL2CPP.dll`. При частичной установке разберите [конфликт загрузчиков](errors.md#s2). Не подменяйте отдельные DLL наугад.

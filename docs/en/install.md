@@ -8,18 +8,18 @@ The packaged release needs **64-bit Windows 10 or 11**, **.NET Framework 4.8**, 
 
 | File | Purpose |
 | --- | --- |
-| [SVS-Fix-1.0.1-Setup-x64.exe](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1) | Prepares the game folder. Includes BepInEx Unity IL2CPP and the SVS Fix plugin |
-| [Planeptune-Studio-0.1-Beta.1-Editor.zip](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1) | Contains the Studio installer. Choose the editor ZIP under Assets on the release page |
+| [SVS-Fix-1.0.2-Setup-x64.exe](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2) | Prepares the game folder. Includes BepInEx Unity IL2CPP and the SVS Fix plugin |
+| [Planeptune-Studio-0.1-Beta.2-Editor.zip](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.2) | Contains the Studio installer. Choose the editor ZIP under Assets on the release page |
 
-**SvS** stands for *Sisters VS Sisters*. Check that the fix comes from `Frenodin` in the `neptunia-svs-fix` repository. The installer reports **1.0.1** while the installed plugin reports **1.0.0**. A green check in Studio means you can keep your existing loader.
+**SvS** stands for *Sisters VS Sisters*. Check the owner `Frenodin` and the repository `neptunia-svs-fix`. Studio Beta.2 recognizes SVS Fix **1.0.2**. If Studio Beta.1 reports an unknown DLL after you update the fix, run Studio Beta.2 Setup from the ZIP above.
 
 ## Use two separate folders
 
 1. Close the game and Studio. [Back up](recovery.md) mods, projects and saves. Use Steam’s option to browse the game’s local files.
-2. Look for `neptunia-sisters-vs-sisters.exe` at the top of the folder. Select that folder in SVS Fix Setup. If Setup identifies a conflicting file, pause and [resolve the conflict](errors.md).
-3. Extract the editor ZIP to a separate directory. Run `Planeptune Studio Setup 0.1 Beta.exe`. The Beta.1 archive still uses this executable name.
+2. Select the folder containing `neptunia-sisters-vs-sisters.exe` in SVS Fix Setup. Choose **Install** for a new copy or **Repair / update** to upgrade from 1.0.1. If setup reports a conflicting file, [resolve it](errors.md) first.
+3. Extract the editor ZIP to a separate directory. Run `Planeptune Studio Setup 0.1 Beta.2.exe`.
 4. Select the same game folder as in step 2. For a first installation, choose a new or empty local folder you can write to, such as `D:\Tools\Planeptune Studio`. The full path must be at most 155 characters. A drive root is invalid. The game and Studio folders must be separate, with neither inside the other.
-5. If you still need the fix, **Open Frenodin’s SVS Fix on GitHub** opens the release page. After installing it, return to Studio Setup and click **Check again**.
+5. Check the version below the game path. If needed, click **Open Frenodin’s SVS Fix on GitHub**, install it separately, then click **Check again**. Use the sidebar to jump to either path or open the guide and the fix release. Narrow windows hide the sidebar.
 6. Click **Install**, wait for verification and select **Open**. For later launches, use `Planeptune Studio.exe` in the installation root or its shortcut.
 
 ## What you should see

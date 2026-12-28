@@ -7,7 +7,7 @@ function prepare({tr,lang,other,nav,t,repo,version,svg,esc,logo}){
  const all=tr('Все статьи','All articles'),practice=tr('Практика','Practice')
  const brand=`<a class="brand" href="index.html" aria-label="Planeptune Studio · ${tr('На главную','Home')}"><img src="../wiki/${logo}" width="32" height="32" alt=""><span>Planeptune Studio</span></a>`
  const git=`<a class="gh" href="${repo}" target="_blank" rel="noopener noreferrer">GitHub ${svg('ArrowUpRight',15)}</a>`
- const release=`<a class="version" href="${repo}/releases/tag/v0.1-beta.1" target="_blank" rel="noopener noreferrer">${version} ${svg('ArrowUpRight',13)}</a>`
+ const release=`<a class="version" href="${repo}/releases/tag/v0.1-beta.2" target="_blank" rel="noopener noreferrer">${version} ${svg('ArrowUpRight',13)}</a>`
  const menu=`<button class="menu" title="${t.toc}" aria-label="${t.toc}" aria-haspopup="dialog" aria-controls="sections" aria-expanded="false">${svg('Menu',21)}<span>${tr('Разделы','Sections')}</span>${svg('ChevronDown',14)}</button>`
  const search=`<button id="search" class="search-trigger" aria-haspopup="dialog" aria-label="${t.search}" title="${t.search}">${svg('Search',19)}</button>`
  const links=`<div class="top-links"><a href="exercises.html">${practice}</a><a href="errors.html">${tr('Помощь','Help')}</a></div>`

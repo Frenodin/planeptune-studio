@@ -5,7 +5,7 @@ const drafts=process.argv[3]?path.resolve(process.argv[3]):root
 const partial=process.env.GUIDE_PREVIEW==='1'
 const repo='https://github.com/Frenodin/planeptune-studio'
 const publicURL='https://frenodin.github.io/planeptune-studio'
-const version='0.1 Beta.1'
+const version='0.1 Beta.2'
 const langs=['ru','en']
 const read=file=>fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')
 const json=name=>JSON.parse(read(path.join(guide,name)))

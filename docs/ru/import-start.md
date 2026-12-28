@@ -2,7 +2,7 @@
 
 В Planeptune Studio можно открыть ресурсы 21 издания Neptunia и использовать часть из них в модах для **Sisters VS Sisters на PC**. Начните с одной установленной игры. Для знакомства с каталогом достаточно открыть модель или послушать звук, без запуска SvS и установки мода.
 
-В сборке из ветки `main` появились [Super Neptunia RPG](import-super-rpg.md) и [Megadimension VIIR](import-viir.md). В `v0.1-beta.1` этих двух пунктов ещё нет.
+В Beta.2 появились [Super Neptunia RPG](import-super-rpg.md) и [Megadimension VIIR](import-viir.md). В `v0.1-beta.1` этих двух пунктов ещё нет.
 
 ## Подключить источник
 

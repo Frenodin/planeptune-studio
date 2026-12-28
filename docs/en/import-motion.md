@@ -42,7 +42,7 @@ The internal `.svsanim` clip is checked before export. Limits include 2–3,600 
 
 ## Inspect lip sync frame by frame
 
-In a build from `main`, open **Import from other games** and select Re;Birth1. Find `voice/battle/lip/00010101.lip` and click **View data**. The first six of its 55 rows describe the file. The remaining 49 are mouth samples. You can inspect them without the voice recording.
+In Beta.2, open **Import from other games** and select Re;Birth1. Find `voice/battle/lip/00010101.lip` and click **View data**. The first six of its 55 rows describe the file. The remaining 49 are mouth samples. You can inspect them without the voice recording.
 
 1. Return to the entry and click **Motion tracks**. Select **Label SLT**. The first value is 1. The source row below the chart shows the timecode `00:00:00` and the label `SLT`.
 2. Click **Play** or click a point on the chart. Switch to **Label A** to find frames marked with that vowel. A high step indicates that the selected label is active. A low step means a different label is active. The height of the step does not measure loudness.

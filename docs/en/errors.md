@@ -18,7 +18,7 @@ First identify where the message appears. Setup checks the game folder and loade
 
 ## Incomplete loader installation
 
-SvS here means **Neptunia: Sisters VS Sisters**. Use [Frenodin's SVS Fix 1.0.1](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1), file `SVS-Fix-1.0.1-Setup-x64.exe`. It includes BepInEx IL2CPP. Verify the author and full game title.
+SvS here means **Neptunia: Sisters VS Sisters**. Use [Frenodin's SVS Fix 1.0.2](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2), file `SVS-Fix-1.0.2-Setup-x64.exe`. It includes BepInEx IL2CPP. Verify the author and full game title.
 
 Close the game. Back up your mods and configuration. The following four paths under the game directory must each point to a nonempty file.
 
@@ -31,8 +31,8 @@ BepInEx/core/BepInEx.Unity.IL2CPP.dll
 
 - If all four are missing, check the game root again and follow [installation](install.md).
 - If only some are missing, run Frenodin's installer for that same root. If another loader conflicts, identify what installed it first and restore a matching set through that tool or your own backup. Avoid replacing individual DLLs from unrelated archives.
-- If all four exist, check the plugin itself. Studio Beta.1 expects exactly one active copy at `BepInEx/plugins/SvsFix.dll` or `BepInEx/plugins/SvsFix/SvsFix.dll`. Keep backup copies outside `plugins`. If the origin is unknown, check the file against a trusted release first.
-- The Beta.1 check recognizes plugin fingerprints for **1.0.0** and **0.16.12**. **1.0.1** is the Setup release number. Click **Check again** in Studio Setup or **Check SvS Fix** in the first mod wizard.
+- If all four exist, check the plugin itself. Studio Beta.2 expects exactly one active copy at `BepInEx/plugins/SvsFix.dll` or `BepInEx/plugins/SvsFix/SvsFix.dll`. Keep backup copies outside `plugins`. If the origin is unknown, check the file against a trusted release first.
+- Beta.2 checks SHA-256 and recognizes plugins **1.0.2**, **1.0.0** and **0.16.12**. Fix Setup 1.0.1 shipped the 1.0.0 DLL. If an older Studio rejects the new plugin, update Studio to [Beta.2](install.md). Click **Check again** in Setup or **Check SvS Fix** in the first mod wizard.
 
 If the catalog works but stand preparation asks for `BepInEx/interop/Assembly-CSharp.dll`, let the correctly installed loader complete its first game launch. Then close the client and repeat [stand preparation](stand.md).
 
@@ -40,7 +40,7 @@ If the catalog works but stand preparation asks for `BepInEx/interop/Assembly-CS
 
 One example is `event_talk__platform_pc_assets_all.bundle`. Notice the double underscore between `talk` and `platform`. The filename alone cannot identify its version. Beta.1 accounts for known original Steam **11797782** files and supported versions of the Russian translation. Another translation, a mod replacing text or a new build can change the result.
 
-1. Confirm **0.1 Beta.1** is running after the update. Select the correct [installation](settings.md) and allow the first reindex to finish.
+1. Confirm **0.1 Beta.2** is running after the update. Select the correct [installation](settings.md) and allow the first reindex to finish.
 2. Record the bundle name and digest from the message. If the SHA-256 is missing, open PowerShell in the game root. The following commands only read the file.
 
 ```powershell

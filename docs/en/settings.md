@@ -36,7 +36,7 @@ Choose an existing directory. A single workspace root with a different subfolder
 | .svsmod library | An empty directory for a new library or an existing folder containing `library.json`. To relocate files, use the [library tool](storage.md). |
 | Default export folder | The output folder for built packages. Keep it outside the game, stand and library. |
 | FFmpeg and FFprobe folder | One local directory containing both `ffmpeg.exe` and `ffprobe.exe` for [media processing](story-movies.md). Leave it blank if you do not need these tools. |
-| Import from other games | Each of the 19 sources has its own root and validation rules. Choose the [edition](import-start.md) and its directory. |
+| Import from other games | Each of the 21 sources has its own root and validation rules. Choose the [edition](import-start.md) and its directory. |
 
 If changing the path opens an empty library, select the directory containing the previous `library.json` and restart. Changing a path alone does not move files. Preferences live in `manager-settings.json`. If Studio cannot read it, [back up the file](recovery.md) first.
 
