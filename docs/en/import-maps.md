@@ -1,6 +1,6 @@
 # Importing a map
 
-A section is a part of a map with its own coordinate system. Select one section file in the browser and click **Whole map** to collect the other available sections into a project. All 21 editions have this import path. Opening a single 3D model may show just one piece of scenery.
+A section is a part of a map with its own coordinate system. Select one section file in the browser and click **Whole map** to collect the other available sections into a project. This import path covers 21 editions. It is unavailable for PS Vita. Opening a single 3D model may show just one piece of scenery.
 
 ## Collect two sections from Game Maker
 

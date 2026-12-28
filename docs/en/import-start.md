@@ -2,7 +2,7 @@
 
 Planeptune Studio can browse assets from 21 Neptunia releases and use selected assets in mods for **Sisters VS Sisters on PC**. Start with one installed game. You can inspect a model or listen to a clip without starting SvS or installing a mod.
 
-Beta.2 adds [Super Neptunia RPG](import-super-rpg.md) and [Megadimension VIIR](import-viir.md). These two choices are absent from `v0.1-beta.1`.
+In 0.2 Beta, source 22 lets you check the edition and add-ons for [Producing Perfection on PS Vita](import-pp.md). Version 0.1 Beta.2 added [Super Neptunia RPG](import-super-rpg.md) and [Megadimension VIIR](import-viir.md).
 
 ## Connect a source
 

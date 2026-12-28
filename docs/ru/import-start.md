@@ -2,7 +2,7 @@
 
 В Planeptune Studio можно открыть ресурсы 21 издания Neptunia и использовать часть из них в модах для **Sisters VS Sisters на PC**. Начните с одной установленной игры. Для знакомства с каталогом достаточно открыть модель или послушать звук, без запуска SvS и установки мода.
 
-В Beta.2 появились [Super Neptunia RPG](import-super-rpg.md) и [Megadimension VIIR](import-viir.md). В `v0.1-beta.1` этих двух пунктов ещё нет.
+В 0.2 Beta появился отдельный источник №22 для [Producing Perfection на PS Vita](import-pp.md). Он позволяет проверить издание и дополнения. В 0.1 Beta.2 добавлены [Super Neptunia RPG](import-super-rpg.md) и [Megadimension VIIR](import-viir.md).
 
 ## Подключить источник
 

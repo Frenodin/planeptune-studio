@@ -36,7 +36,7 @@ namespace Studio.Setup {
                 cancel.ThrowIfCancellationRequested();
                 if (!Allowed(url)) throw new WebException("GitHub redirect");
                 var request = WebRequest.CreateHttp(url);
-                request.UserAgent = "PlaneptuneStudio/0.1-beta";
+                request.UserAgent = "PlaneptuneStudio/0.2-beta";
                 request.AllowAutoRedirect = false;
                 request.Timeout = request.ReadWriteTimeout = 30000;
                 using (cancel.Register(request.Abort))

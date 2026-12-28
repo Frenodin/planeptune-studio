@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{64}$')][string]$Index,
     [Parameter(Mandatory)][ValidateRange(64,2048)][int]$Megabytes,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$Pin,
-    [Parameter(Mandatory)][ValidateSet('Planeptune Studio Setup 0.1 Beta.2.exe')][string]$Name
+    [Parameter(Mandatory)][ValidateSet('Planeptune Studio Setup 0.2 Beta.exe')][string]$Name
 )
 $ErrorActionPreference='Stop'
 $src=Split-Path $PSScriptRoot

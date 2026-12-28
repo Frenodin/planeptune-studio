@@ -1,8 +1,8 @@
 # Compatibility by game and platform
 
-Studio 0.1 Beta.2 opens 21 editions. Version `v0.1-beta.1` covers the 19 sources that predate Super Neptunia RPG and VIIR support. The mod installation target is **Neptunia Sisters VS Sisters on PC**. The Switch edition connects separately as a source. Select a game below for its folder checks, character example, map and media.
+Studio 0.2 Beta lists 22 sources. Version `v0.1-beta.1` covers the 19 sources that predate Super Neptunia RPG and VIIR support. The mod installation target is **Neptunia Sisters VS Sisters on PC**. The Switch edition connects separately as a source. Select a game below for its folder checks, character example, map and media.
 
-**Build from `main`.** [Producing Perfection for PS Vita](import-pp.md) is source 22 for inspecting files and add-ons. Its results are separate from the Beta.2 totals below.
+**Source 22.** [Producing Perfection for PS Vita](import-pp.md) supports edition and add-on checks. The tables below cover the 21 sources from Beta.2. Hero and map transfer from Producing Perfection remains unavailable.
 
 ## How to read the numbers
 

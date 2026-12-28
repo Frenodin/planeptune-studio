@@ -1,6 +1,6 @@
 # Planeptune Studio
 
-A Windows editor and mod manager for **Neptunia: Sisters VS Sisters**. New to **0.1 Beta.2**? Start with [installing Studio](install.md), pick a task below or download [files for nine exercises](exercises.md).
+A Windows editor and mod manager for **Neptunia: Sisters VS Sisters**. New to **0.2 Beta**? Start with [installing Studio](install.md), pick a task below or download [files for nine exercises](exercises.md).
 
 ## What do you want to do?
 

@@ -5,7 +5,7 @@ const drafts=process.argv[3]?path.resolve(process.argv[3]):root
 const partial=process.env.GUIDE_PREVIEW==='1'
 const repo='https://github.com/Frenodin/planeptune-studio'
 const publicURL='https://frenodin.github.io/planeptune-studio'
-const version='0.1 Beta.2'
+const version='0.2 Beta'
 const langs=['ru','en']
 const read=file=>fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')
 const json=name=>JSON.parse(read(path.join(guide,name)))
@@ -148,7 +148,7 @@ ${langs.map(l=>`<link rel="alternate" hreflang="${l}" href="${htmlUrl(l,p)}">`).
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)} · Planeptune Studio"><meta property="og:description" content="${esc(intro)}">
 <meta property="og:image" content="${publicURL}/wiki/${p.slug!=='index'&&figures.length?'media/'+(figures[0].shared?'':lang+'/')+figures[0].src+'.png':logo}">
 <link rel="icon" type="image/png" href="../wiki/${logo}">${theme}<link rel="stylesheet" href="../wiki/${css}">
-<script defer src="../wiki/${js}"></script></head>
+<script defer src="../wiki/${js}"></script>${p.slug==='import-riders'?'<link rel="stylesheet" href="../wiki/riders/atlas.css"><script defer src="../wiki/riders/records.js"></script><script defer src="../wiki/riders/atlas.js"></script>':''}</head>
 <body class="${p.slug==='index'?'home':'reader'}"><a class="skip" href="#content">${tr('К содержанию','Skip to content')}</a>${page}
 ${dialogs}</body></html>`)
  }

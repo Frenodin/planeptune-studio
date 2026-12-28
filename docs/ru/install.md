@@ -9,9 +9,10 @@
 | Файл | Назначение |
 | --- | --- |
 | [SVS-Fix-1.0.2-Setup-x64.exe](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2) | Подготавливает папку игры. Включает BepInEx Unity IL2CPP и плагин SVS Fix |
-| [Planeptune-Studio-0.1-Beta.2-Editor.zip](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.2) | Содержит установщик Studio. На странице выпуска выберите архив редактора среди Assets |
+| [Planeptune-Studio-Setup-0.2-Beta.exe](https://github.com/Frenodin/planeptune-studio/releases/download/v0.2-beta/Planeptune-Studio-Setup-0.2-Beta.exe) | Установщик Studio для Windows x64 |
+| [Planeptune-Studio-0.2-Beta-Editor.zip](https://github.com/Frenodin/planeptune-studio/releases/download/v0.2-beta/Planeptune-Studio-0.2-Beta-Editor.zip) | Тот же установщик с инструкцией на русском и английском языках |
 
-**SvS** означает *Sisters VS Sisters*. Скачайте оба файла заново, если устанавливали раннюю сборку 1.0.2 или Beta.2. Имена файлов остались прежними. В заголовке выпуска фикса найдите **Revised**, а в верхней строке установщика Studio — **0.1 Beta.2 · Revised**.
+**SvS** означает *Sisters VS Sisters*. Для установки Studio выберите один файл. **Planeptune-Studio-Setup-0.2-Beta.exe** можно запустить сразу. В ZIP лежат тот же установщик и инструкция. Если у вас ранняя сборка SVS Fix 1.0.2, обновите её до **Revised**.
 
 SHA-256 установщика SVS Fix — `5b609a6df98af8856ea831280cde623e1997288a1b1b3b04089741ef2e5222ca`. Суммы установщика Studio и его ZIP указаны на странице выпуска Studio.
 
@@ -19,7 +20,7 @@ SHA-256 установщика SVS Fix — `5b609a6df98af8856ea831280cde623e1997
 
 1. Закройте игру и Studio. Сохраните [резервную копию](recovery.md) модов, проектов и сохранений. Найдите папку игры в Steam через просмотр локальных файлов.
 2. В SVS Fix выберите папку с `neptunia-sisters-vs-sisters.exe`. При первой установке нажмите **Установить**. Если фикс уже установлен, включая первую сборку 1.0.2, нажмите **Обновить / восстановить**. Если указан посторонний файл, сначала [разберите конфликт](errors.md).
-3. Извлеките ZIP редактора в отдельную папку. Запустите `Planeptune Studio Setup 0.1 Beta.2.exe`.
+3. Запустите установщик Studio. Если скачали ZIP, распакуйте его и откройте `Planeptune Studio Setup 0.2 Beta.exe`.
 4. В поле игры укажите тот же каталог, что на шаге 2. При первой установке **Studio** выберите новую или пустую локальную папку с правом записи, например `D:\Tools\Planeptune Studio`. Длина пути до 155 символов. Корень диска не подойдёт. Папки игры и Studio нельзя вкладывать друг в друга.
 5. Проверьте версию под папкой игры. При необходимости нажмите **Открыть SVS Fix от Frenodin на GitHub**, установите фикс отдельно и нажмите **Проверить**. В боковой панели можно перейти к каждому пути, открыть инструкцию и выпуск фикса. При сужении окна панель скрывается.
 6. Нажмите **Установить**, дождитесь окончания проверки и выберите **Открыть**. В дальнейшем используйте `Planeptune Studio.exe` в корне установки или ярлык.

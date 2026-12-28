@@ -1,6 +1,6 @@
 # Hyperdimension Neptunia: Producing Perfection · PS Vita
 
-A build from the `main` branch includes source 22 for the `PCSE00400` edition. Use it to identify your game, check add-ons and see which files Studio can preview. The published Studio 0.1 Beta.2 still has the 21 sources listed in the [compatibility table](import-support.md).
+In Studio 0.2 Beta, open source 22 to identify the `PCSE00400` edition, check add-ons and see which files Studio can preview. [Compare with other games](import-support.md).
 
 ## Connect your game
 
@@ -80,7 +80,7 @@ Transferring characters or costumes from Producing Perfection to SvS remains una
 
 ## What the three other Tamsoft games tell us
 
-A build from the `main` branch can check familiar layouts in readable files. The following PC games were used as controls. You do not need to install them to inspect Producing Perfection.
+Studio 0.2 Beta can check familiar layouts in readable files. The following PC games were used as controls. You do not need to install them to inspect Producing Perfection.
 
 | Reference game | Sample files | What to look for |
 | --- | --- | --- |

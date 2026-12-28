@@ -916,14 +916,77 @@
   ],
   "import-riders": [
     {
-      "src": "riders",
+      "src": "riders-pc-070",
+      "after": 0,
+      "ru": "Две жёлтые линии сходятся на Узумэ. Соперники взяли её на прицел. Голубое кольцо показывает, откуда она может собрать слайну.",
+      "en": "Two yellow lines converge on Uzume as rivals target her. The blue circle marks her collection range.",
+      "shared": true
+    },
+    {
+      "src": "riders-pc-440",
       "after": 2,
+      "ru": "Выбор напарницы. У Узумэ сильнее ближний удар, а Нептун может достать соперника с большей дистанции.",
+      "en": "Choosing a partner. Uzume hits harder up close, while Neptune has longer melee reach.",
+      "shared": true,
+      "inline": true
+    },
+    {
+      "src": "riders-pc-040",
+      "after": 3,
+      "ru": "В повороте голубое кольцо расширяется. Ведите его краем через группу слайну.",
+      "en": "The blue ring expands in a drift. Sweep its edge across a group of Dogoos.",
+      "shared": true,
+      "inline": true
+    },
+    {
+      "src": "riders-pc-331",
+      "after": 3,
+      "ru": "После заезда игра отдельно отмечает одиночную победу и время. Здесь звезда получена за время.",
+      "en": "Solo and time goals are tracked separately. The star here is for beating the time target.",
+      "shared": true,
+      "inline": true
+    },
+    {
+      "src": "riders-pc-510",
+      "after": 4,
+      "ru": "Розовые слайну с крылышками закручиваются в воронку. На экране появляется подсказка о Tornado Boost.",
+      "en": "The winged pink Dogoos spiral into a funnel. The prompt confirms Tornado Boost is ready.",
+      "shared": true,
+      "inline": true
+    },
+    {
+      "src": "riders-pc-240",
+      "after": 5,
+      "ru": "Pegasus Slot. Игровой автомат виден издалека, в центре пещеры.",
+      "en": "Pegasus Slot. The giant slot machine marks the middle of the cavern.",
+      "shared": true,
+      "inline": true
+    },
+    {
+      "src": "riders-pc-410",
+      "after": 6,
+      "ru": "В обменнике выбран красный корпус Near-Future Style RD Body за 2 000 BP.",
+      "en": "The Point Exchange shows the red Near-Future Style RD Body for 2,000 BP.",
+      "shared": true,
+      "inline": true
+    },
+    {
+      "src": "riders-pc-421",
+      "after": 6,
+      "ru": "В меню персонажа можно снять штатный аксессуар, сохранив сам костюм.",
+      "en": "The character menu lets you remove a preset accessory without changing the outfit.",
+      "shared": true,
+      "inline": true
+    },
+    {
+      "src": "riders",
+      "after": 11,
       "ru": "Узумэ в обычной форме. Перед проверкой клипа сравните положение рук и оружия.",
       "en": "Uzume in base form. Check her arms and weapon before testing the clip."
     },
     {
       "src": "riders-empty-slot",
-      "after": 7,
+      "after": 15,
       "ru": "Выберите «Отдельно» у каждой части, чтобы проверить, какой из них назначен материал.",
       "en": "Use Solo beside each part to check which part has a material assignment.",
       "fold": true

@@ -92,7 +92,7 @@ namespace Studio.Setup {
             }
         }
         void Labels(){
-            win.Title=L("Установка Planeptune Studio 0.1 Beta.2","Planeptune Studio 0.1 Beta.2 Setup");
+            win.Title=L("Установка Planeptune Studio 0.2 Beta","Planeptune Studio 0.2 Beta Setup");
             B("Language").Content=L("English","Русский");
             Text("Overview").Text=L("Установка","Setup");
             Text("NavGame").Text=L("Папка игры","Game folder");
@@ -102,7 +102,7 @@ namespace Studio.Setup {
             Text("NavFix").Text="SVS Fix "+FixRequirement.Current;
             B("Guide").ToolTip=GuideUrl();
             B("FixPage").ToolTip=FixRequirement.Release;
-            Text("Edition").Text="0.1 Beta.2 · Revised";
+            Text("Edition").Text="0.2 Beta";
             Text("Stage").Text=L("Выбор папок","Folders");
             Text("Subtitle").Text=L("Редактор игры и менеджер модов для Neptunia: Sisters VS Sisters",
                 "Game editor and mod manager for Neptunia: Sisters VS Sisters");

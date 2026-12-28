@@ -6,7 +6,7 @@ Use the importer to audition a track, preview a movie and save the selected reso
 
 In **Settings → General → Folders → FFmpeg and FFprobe folder**, select a local folder containing both `ffmpeg.exe` and `ffprobe.exe`. Verify the path and apply your changes. Restart the manager if an already open editor cannot see the tools. Bink 2 has an additional requirement below.
 
-In Beta.2, **Audio and video** opens the media list for all 21 editions. Older builds called it **Sound banks** for Re;Birth, VII and Sega Hard Girls. Click once and wait for the bank tree on the left. Choose **All files** to return to the file list.
+For the 21 editions listed below, **Audio and video** opens the media library. For [Producing Perfection](import-pp.md), use the Audio category in the file browser. Older builds called it **Sound banks** for Re;Birth, VII and Sega Hard Girls. Click once and wait for the bank tree on the left. Choose **All files** to return to the file list.
 
 1. Search for a cue name, a filename or an address with a number. The tested copies have 217,790 entries labelled by XACT banks and ACB cue sheets. When no name is available, check the path, number and duration.
 2. Select a row. Look for **Preview** and the volume slider on the right. A bank with several tracks offers a list once Studio has read it. Turn the volume down before auditioning a sound effect.

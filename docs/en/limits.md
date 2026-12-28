@@ -1,6 +1,6 @@
-# Limits of 0.1 Beta.2
+# Limits of 0.2 Beta
 
-This guide covers [v0.1-beta.2](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.2), **Neptunia: Sisters VS Sisters on Windows** and Steam build **11797782**. After a version change, check compatibility before writing files.
+This guide covers [v0.2-beta](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.2-beta), **Neptunia: Sisters VS Sisters on Windows** and Steam build **11797782**. After a version change, check compatibility before writing files.
 
 ## What support means
 

@@ -28,7 +28,7 @@ General GBIN and GSTR reading, plus DAT and `main.cl3` files under script and sk
 
 ## Inspect MA layers and SSA animation
 
-In a build from `main`, open [Re;Birth2](import-rebirth2.md) and switch to the file list.
+In Studio 0.2 Beta, open [Re;Birth2](import-rebirth2.md) and switch to the file list.
 
 1. Search for `.ma` and click **MA layers**. To inspect the contents, return to the entry and click **View data**.
 2. If the table includes an **MA track** row, select it and click **Open tracks**. Compare the first and last frames. The preview uses 30 frames per second. The original timing may differ.

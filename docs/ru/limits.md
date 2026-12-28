@@ -1,6 +1,6 @@
-# Границы версии 0.1 Beta.2
+# Границы версии 0.2 Beta
 
-Документация относится к выпуску [v0.1-beta.2](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.2), к игре **Neptunia: Sisters VS Sisters на Windows** и к проверенной сборке Steam **11797782**. При смене версии проверьте совместимость до записи файлов.
+Документация относится к выпуску [v0.2-beta](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.2-beta), к игре **Neptunia: Sisters VS Sisters на Windows** и к проверенной сборке Steam **11797782**. При смене версии проверьте совместимость до записи файлов.
 
 ## Что означает поддержка
 

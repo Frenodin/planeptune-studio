@@ -1,6 +1,6 @@
 # Mod manager command line
 
-Planeptune Studio 0.1 Beta.2 ships with `svs-mod-manager.exe` version `0.10.0`. Use it to verify archives, inspect dependencies and read profile state. Start by checking the three packages from [your first mod](first-mod.md). These checks require no game or test client.
+Planeptune Studio 0.2 Beta ships with `svs-mod-manager.exe` version `0.10.0`. Use it to verify archives, inspect dependencies and read profile state. Start by checking the three packages from [your first mod](first-mod.md). These checks require no game or test client.
 
 ## Check the executable and paths
 

@@ -10,7 +10,7 @@ If Studio opens, jump straight to the symptom. [Missing edit](mod-help.md#s2) ·
 
 1. Browse the local files of the game in Steam. Look for `neptunia-sisters-vs-sisters.exe`. The containing folder is your game source.
 2. Download [Frenodin’s SVS Fix 1.0.2 (Revised)](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2). Select the game folder. Choose **Install** or **Repair / update**, even if you previously installed 1.0.2. BepInEx IL2CPP is included.
-3. Download `Planeptune-Studio-0.1-Beta.2-Editor.zip` from the [Studio release](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.2). Extract it and run `Planeptune Studio Setup 0.1 Beta.2.exe`. Keep the same game source. For a first installation, select an empty Studio destination outside the game folder. Click **Check again**, **Install**, then **Open**.
+3. Download `Planeptune-Studio-0.2-Beta-Editor.zip` from the [Studio release](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.2-beta). Extract it and run `Planeptune Studio Setup 0.2 Beta.exe`. Keep the same game source. For a first installation, select an empty Studio destination outside the game folder. Click **Check again**, **Install**, then **Open**.
 4. Open **Game editor**. If the catalog can find `200502`, [start a project](make-mod.md#s2).
 
 **The existing loader installation is incomplete.** Check the game folder for four nonempty files, `winhttp.dll`, `doorstop_config.ini`, `dotnet/coreclr.dll` and `BepInEx/core/BepInEx.Unity.IL2CPP.dll`. For a partial install, [identify the loader conflict](errors.md#s2). Avoid mixing DLLs from different distributions.
