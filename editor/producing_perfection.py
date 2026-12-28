@@ -3,10 +3,16 @@ import json
 import re
 import struct
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
 from vita_sfo import parse_sfo
+import vita_cpk
+import vita_tamsoft
+import vita_gxt
+
+FORMAT_ERRORS = (ValueError, KeyError, TypeError, IndexError, struct.error, OverflowError)
 
 TITLE_ID = "PCSE00400"
 CONTENT_PREFIX = "UP1063-PCSE00400_00-"
@@ -47,6 +53,8 @@ class Asset:
     details: dict
     offset: int = 0
     dlc: bool = False
+    ids: tuple = ()
+    packed: tuple = ()
 
     def row(self, index):
         return [index, self.name, self.archive, self.size, self.offset, int(self.dlc), self.status, self.details]
@@ -82,28 +90,20 @@ def track_ext(stream, start, size):
     return ".hca" if header == b"HCA\0" else ".adx" if header.startswith(b"\x80\0") else None
 
 
-def catalogue_cpk(path, size, archive):
-    from donor_streams import cpk_directory
-    with path.open("rb") as stream:
-        def read(pos, n):
-            data = read_at(stream, pos, n)
-            # cpk_directory reads a 16-byte chunk header, then the whole UTF table.
-            if n != 16:
-                if n < 32 or data[:4] != b"@UTF":
-                    raise ValueError("Not an open UTF table")
-                rows, strings, binary = struct.unpack_from(">III", data, 8)
-                columns, stride, count = struct.unpack_from(">HHI", data, 24)
-                if (columns > 256 or count > 150000 or columns * count > 2000000
-                        or not 24 <= rows <= rows + stride * count <= strings <= binary <= n - 8):
-                    raise ValueError("Invalid UTF bounds")
-            return data
-        for index, name, offset, stored, decoded in cpk_directory(read, size):
-            if index >= 150000 or not name or any(ord(c) < 32 for c in name):
-                raise ValueError("CPK member")
-            status = kind(name, read(offset, min(16, stored))) if stored == decoded else "packed"
-            if name.lower().endswith(".awb") and status == "media":
-                status = "file"  # only standalone AWB banks have direct stream offsets
-            yield Asset(archive, name, stored, path, status, {"CPK": str(index), "ExtractSize": str(decoded)}, offset)
+def inferred(head):
+    for suffix in (".png", ".dds", ".jpg", ".gxt", ".awb", ".usm"):
+        if head.startswith(MAGIC[suffix]):
+            return suffix
+    return ""
+
+
+def safe_files(base):
+    for entry in sorted(base.iterdir()):
+        if regular(entry):
+            if entry.is_dir():
+                yield from safe_files(entry)
+            elif entry.is_file():
+                yield entry
 
 
 class ProducingPerfection:
@@ -126,43 +126,169 @@ class ProducingPerfection:
         if not contained(self.root, rom) or not rom.is_dir():
             raise ValueError("PCSE00400/romdata")
         sfo = app / "sce_sys/param.sfo"
+        pfs = app / "sce_pfs"
+        self.pfs = contained(self.root, pfs) and all(regular(pfs / name) and (pfs / name).is_file()
+                                                    for name in ("files.db", "unicv.db"))
+        info["PFS"] = "1" if self.pfs else "0"
+        self.budget = 512 << 20
         self.assets = [Asset(TITLE_ID, "sce_sys/param.sfo", sfo.stat().st_size, sfo, "sfo", info)]
         self.assets.extend(self.addons())
         for base in (rom, app / "sce_sys"):
             if not contained(self.root, base) or not base.is_dir():
                 continue
-            for path in sorted(base.rglob("*")):
+            for path in safe_files(base):
                 if base != rom and path.suffix.lower() not in IMAGE:
                     continue
                 if not contained(self.root, path) or not path.is_file():
                     continue
                 name = path.relative_to(app).as_posix()
-                size = 0
-                try:
-                    size = path.stat().st_size
-                    with path.open("rb") as f:
-                        status = kind(name, f.read(16))
-                except OSError:
-                    status = "invalid"
-                row = Asset(str(Path(name).parent.as_posix()), name, size, path, status, {})
+                row = Asset(Path(name).parent.as_posix(), name, 0, path, "file", {})
                 self.assets.append(row)
-                if status in ("unreadable", "invalid"):
-                    continue
                 try:
-                    if path.suffix.lower() == ".cpk":
-                        members = list(catalogue_cpk(path, size, name))
-                        row.status = "cpk"
-                        row.details["TOC"] = str(len(members))
-                        self.assets.extend(members)
-                    elif path.suffix.lower() == ".awb":
-                        from donor_streams import awb
-                        with path.open("rb") as f:
-                            tracks = list(awb(f, size))
-                            row.details["AFS2"] = str(len(tracks))
-                            if not any(track_ext(f, start, length) for _, start, length in tracks):
-                                row.status = "file"
-                except (ValueError, KeyError, TypeError, IndexError, OSError, struct.error, OverflowError):
+                    row.size = path.stat().st_size
+                    with path.open("rb") as stream:
+                        self.inspect(row, stream.read(16))
+                except OSError:
+                    row.status = "io"
+        vita_tamsoft.link(self.assets)
+
+    def selected(self, archive, name, index):
+        if not 0 <= index < len(self.assets):
+            raise ValueError("Vita index")
+        row = self.assets[index]
+        if (row.archive != archive or row.name != name or not contained(self.root, row.path)):
+            raise ValueError("Vita identity")
+        return row
+
+    def payload(self, row):
+        if not contained(self.root, row.path) or row.size > vita_cpk.LIMIT:
+            raise ValueError("Vita member bounds")
+        with row.path.open("rb") as stream:
+            if row.packed:
+                pos, stored, length, inner = row.packed
+                raw = vita_cpk.decompress(read_at(stream, pos, stored), length)
+                if inner+row.size > len(raw):
+                    raise ValueError("Vita CAT member")
+                return raw[inner:inner+row.size]
+            return read_at(stream, row.offset, row.size)
+
+    def reserve(self, size):
+        if size > vita_cpk.LIMIT or size > self.budget:
+            return False
+        self.budget -= size
+        return True
+
+    def inspect(self, row, head, raw=None):
+        ext = Path(row.name).suffix.lower()
+        row.status = kind(row.name, head)
+        if not row.size:
+            row.status = "empty"
+            return
+        if row.status in ("unreadable", "invalid"):
+            return
+        try:
+            if ext == ".cpk" and not row.offset:
+                with row.path.open("rb") as stream:
+                    members = list(vita_cpk.directory(stream, row.size))
+                    if not members or len(self.assets)+len(members)>200000:
+                        raise ValueError("CPK member count")
+                    row.status = "cpk"
+                    row.details[members[0][0]] = str(len(members))
+                    for member in members:
+                        self.member(row, stream, member)
+                return
+            if ext == ".awb":
+                if row.offset:
+                    row.status = "file"
+                    return
+                from donor_streams import awb
+                with row.path.open("rb") as stream:
+                    tracks = list(awb(stream, row.size))
+                    row.details["AFS2"] = str(len(tracks))
+                    if not any(track_ext(stream, pos, n) for _, pos, n in tracks):
+                        row.status = "file"
+                return
+            if row.status == "media":
+                if row.packed:
+                    row.status = "unsupported"
+                return
+            if ext not in (".fnm", ".ifo", ".cat", ".gxt") and ext not in IMAGE and head[:4] not in (
+                    b"tmd0", b"tmo0", b"tmo1"):
+                return
+            if raw is None:
+                if not self.reserve(row.size):
+                    row.status = "limit"
+                    return
+                raw = self.payload(row)
+            if ext == ".cat":
+                members = vita_tamsoft.cat(raw)
+                if len(self.assets)+len(members)>200000:
+                    raise ValueError("CAT size")
+                row.status = "cat"
+                row.details["CAT"] = str(len(members))
+                for tag, slot, pos, length in members:
+                    part = raw[pos:pos+length]
+                    name = f"{row.name}/{tag}#{slot}" + inferred(part)
+                    packed = (*row.packed[:3], pos) if row.packed else ()
+                    child = Asset(row.archive, name, length, row.path, "file",
+                                  {"CAT":f"{tag}/{slot}", **({"CRILAYLA":str(packed[1])} if packed else {})},
+                                  row.offset+pos, packed=packed)
+                    self.assets.append(child)
+                    self.inspect(child, part[:16], part)
+            elif ext == ".gxt":
+                row.details.update({k:str(v) for k,v in vita_gxt.probe(raw).items()})
+                row.status = "image"
+            elif ext in IMAGE:
+                from donor_image import decode
+                from PIL import Image
+                try:
+                    img = decode(raw, self.game, row.name, info={})
+                    row.details.update(width=str(img.width), height=str(img.height))
+                except (Image.DecompressionBombError, SyntaxError, NotImplementedError, OSError):
                     row.status = "invalid"
+            else:
+                vita_tamsoft.inspect(row, raw)
+        except vita_gxt.UnsupportedGXT:
+            row.status = "unsupported"
+        except OSError:
+            row.status = "io"
+        except FORMAT_ERRORS:
+            row.status = "unsupported" if ext in (".fnm", ".ifo", ".cat") else "invalid"
+
+    def member(self, parent, stream, member):
+        table, ident, name, pos, stored, size = member
+        if len(self.assets) >= 200000:
+            parent.status = "limit"
+            return
+        row = Asset(parent.name, name, stored, parent.path, "packed",
+                    {"CPK":str(ident), "ExtractSize":str(size)}, pos)
+        self.assets.append(row)
+        try:
+            head = read_at(stream, pos, min(stored, 16))
+            raw = None
+            if size != stored:
+                if not head.startswith(b"CRILAYLA"):
+                    return
+                if stored > vita_cpk.LIMIT or not self.reserve(size):
+                    row.status = "limit"
+                    return
+                raw = vita_cpk.decompress(read_at(stream, pos, stored), size)
+                row.details["CRILAYLA"] = str(stored)
+                row.size, row.packed = size, (pos, stored, size, 0)
+                head = raw[:16]
+            if table == "ITOC":
+                row.name += inferred(head)
+            self.inspect(row, head, raw)
+        except OSError:
+            row.status = "io"
+        except FORMAT_ERRORS:
+            row.status = "invalid"
+
+    def companion(self, row):
+        path = row.path.parent.parent / (row.archive + ".ifo")
+        if not row.dlc or not contained(self.root, path) or path.stat().st_size > 2 << 20:
+            raise ValueError("Vita IFO bounds")
+        return path.read_bytes()
 
     def addons(self):
         base = self.root / "addcont" / TITLE_ID
@@ -175,25 +301,44 @@ class ProducingPerfection:
             path = directory / "sce_sys/param.sfo"
             try:
                 info = metadata(self.root, directory, True)
-            except (ValueError, OSError):
-                yield Asset(directory.name, "sce_sys/param.sfo", 0, path, "invalid", {}, dlc=True)
+            except (ValueError, OSError) as exc:
+                status = "io" if isinstance(exc, OSError) else "invalid"
+                yield Asset(directory.name, "sce_sys/param.sfo", 0, path, status, {}, dlc=True)
                 continue
             package = directory / (directory.name + ".ifo")
-            present = regular(package) and package.is_file() and package.stat().st_size > 0
-            info["IFO"] = str(package.stat().st_size) if present else "0"
-            yield Asset(directory.name, "sce_sys/param.sfo", path.stat().st_size, path,
-                        "sfo" if present else "missing", info, dlc=True)
+            row = Asset(directory.name, "sce_sys/param.sfo", path.stat().st_size, path, "sfo", info, dlc=True)
+            try:
+                size = package.stat().st_size if regular(package) and package.is_file() else 0
+                info["IFO"] = str(size)
+                if not size:
+                    row.status = "missing"
+                else:
+                    info["IFO rows"] = str(len(vita_tamsoft.table(self.companion(row), ".ifo")))
+            except FORMAT_ERRORS:
+                info["IFO status"] = "unsupported"
+            except OSError:
+                info["IFO status"] = "io"
+            yield row
+
+    def report(self):
+        counts = Counter(r.status for r in self.assets)
+        return dict(title=TITLE_ID, pfs_metadata=self.pfs, total=len(self.assets),
+                    statuses=dict(counts), preview_candidates=counts["image"]+counts["media"]+counts["model"]+counts["motion"],
+                    dlc=sum(r.dlc for r in self.assets), linked_clips=sum("Rig" in r.details for r in self.assets),
+                    entries=[dict(index=i, archive=r.archive, name=r.name, size=r.size,
+                                  status=r.status, details=r.details) for i,r in enumerate(self.assets)])
 
     def image(self, archive, name, index, level, info, layer):
         from donor_image import decode
-        if not 0 <= index < len(self.assets) or layer:
-            raise ValueError("Vita image index")
-        row = self.assets[index]
-        if (row.archive != archive or row.name != name or row.status != "image"
-                or row.size > 64 << 20 or not contained(self.root, row.path)):
+        row = self.selected(archive, name, index)
+        if row.status != "image":
             raise ValueError("Vita image identity")
-        with row.path.open("rb") as f:
-            return decode(read_at(f, row.offset, row.size), self.game, name, level=level, info=info)
+        raw = self.payload(row)
+        if name.lower().endswith(".gxt"):
+            return vita_gxt.decode(raw, level=level, info=info, layer=layer)
+        if layer:
+            raise ValueError("Vita layer")
+        return decode(raw, self.game, name, level=level, info=info)
 
     def media(self, only=None):
         from donor_streams import Entry, awb
@@ -217,7 +362,11 @@ class ProducingPerfection:
 
 if __name__ == "__main__":
     try:
-        for i, asset in enumerate(ProducingPerfection(sys.argv[1]).assets):
+        source = ProducingPerfection(sys.argv[1])
+        if "--check" in sys.argv[2:]:
+            print(json.dumps(source.report()))
+            raise SystemExit
+        for i, asset in enumerate(source.assets):
             print(json.dumps(asset.row(i), ensure_ascii=True))
     except (OSError, ValueError) as error:
         sys.exit(str(error))

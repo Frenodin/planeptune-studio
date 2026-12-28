@@ -895,6 +895,7 @@ namespace Svs.ModManager {
                     new[]{GearId("Costume"),GearId("Accessory"),GearId("Weapon")}:null);
                 ModelPreview.ShowSource(w,python,Path.Combine(scripts,"rebirth_preview.py"),SourcePath(game+1),hero,cli);
             };
+            InitVitaFilter();
             B("Scan").Content=L("Обновить","Refresh");B("Back").Content=L("← Назад","← Back");
             B("Stop").Content=L("Отмена","Cancel");B("Copy").Content=L("Копировать ID","Copy ID");
             B("Back").Click+=delegate {w.Close();};
@@ -1346,7 +1347,7 @@ namespace Svs.ModManager {
                 var button=B("Spine").Visibility==Visibility.Visible?B("Spine"):
                     B("Curves").Visibility==Visibility.Visible?B("Curves"):
                     package && row.Picture?B("Picture"):
-                    package && modelButton.Visibility==Visibility.Visible?modelButton:
+                    (package || row.VitaStatus=="model") && modelButton.Visibility==Visibility.Visible?modelButton:
                     package && !row.NodesOnly?B("Package"):
                     B("ToMedia").Visibility==Visibility.Visible?B("ToMedia"):
                     B("Data").Visibility==Visibility.Visible?B("Data"):
@@ -1416,7 +1417,7 @@ namespace Svs.ModManager {
                     System.Text.RegularExpressions.Regex.IsMatch(row.Name,@"^model/(?:dungeon/)?map/\d{4}/\d{3}/(model\d+|col_ground|col_camera)\.ism2$",System.Text.RegularExpressions.RegexOptions.IgnoreCase)?
                     Visibility.Visible:Visibility.Collapsed;
                 B("Package").Visibility=title.SelectedIndex!=VitaIndex && CanOpenPackage(row)?Visibility.Visible:Visibility.Collapsed;
-                B("Data").Visibility=title.SelectedIndex!=VitaIndex && CanReadData(row)?Visibility.Visible:Visibility.Collapsed;
+                B("Data").Visibility=CanReadData(row)?Visibility.Visible:Visibility.Collapsed;
                 B("Data").Content=row!=null && row.MorphTable?L("Открыть мимику","View expressions"):
                     row!=null && row.NodesOnly?L("Открыть узлы","View nodes"):L("Открыть данные","View data");
                 B("Cell").Visibility=row!=null && !row.Dlc?B("World").Visibility:Visibility.Collapsed;
@@ -1466,7 +1467,7 @@ namespace Svs.ModManager {
             string term=query.Text.Trim().Replace('\\','/');
             int n;bool numeric=int.TryParse(term.TrimStart('#'),out n);
             string index=n.ToString();
-            var filtered=rows.Where(r=>(selectedArchive==null || selectedArchive==r.Archive) && r.Matches(group) && (mode==0||r.Dlc==(mode==2)) &&
+            var filtered=rows.Where(r=>VitaMatch(r) && (selectedArchive==null || selectedArchive==r.Archive) && r.Matches(group) && (mode==0||r.Dlc==(mode==2)) &&
                 (term.Length==0 || (numeric?r.Index==index:
                 r.Role.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0 || r.CategoryLabel.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0 || r.Name.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0 ||
                 (r.ModelSearch!=null && r.ModelSearch.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0) ||
@@ -1474,7 +1475,7 @@ namespace Svs.ModManager {
                 (r.Id.Length==term.Length && String.Equals(r.Id.Replace('\\','/'),term,StringComparison.OrdinalIgnoreCase)) || r.Archive.IndexOf(term,StringComparison.OrdinalIgnoreCase)>=0)));
             if(groupSort==1)filtered=filtered.OrderBy(r=>r.CategoryLabel,StringComparer.CurrentCultureIgnoreCase);
             if(groupSort==2)filtered=filtered.OrderByDescending(r=>r.CategoryLabel,StringComparer.CurrentCultureIgnoreCase);
-            var view=selectedArchive==null && term.Length==0 && group==Group.All && mode==0 && groupSort==0 ? rows : filtered.ToArray();
+            var view=vitaFilter.SelectedIndex<=0 && selectedArchive==null && term.Length==0 && group==Group.All && mode==0 && groupSort==0 ? rows : filtered.ToArray();
             info.Text=L("Записей ","Records ")+view.Length+" / "+rows.Length+(sourceRows!=null?L("   ·   Банков ","   ·   Banks ")+rows.Select(x=>x.Archive).Distinct().Count(): (title.SelectedIndex==VitaIndex?L("   ·   Источников ","   ·   Sources "):title.SelectedIndex>=7?L("   ·   Файлов ","   ·   Files "):title.SelectedIndex>=5?L("   ·   Пакетов Unity ","   ·   Unity bundles "):L("   ·   Архивов ","   ·   Archives "))+progress.Maximum);
             return view;
         }
@@ -1641,6 +1642,8 @@ namespace Svs.ModManager {
             var heroes=game==VitaIndex?Visibility.Collapsed:Visibility.Visible;
             B("Wizard").Visibility=B("Neptune").Visibility=B("People").Visibility=picker.Visibility=heroes;
             if(game==VitaIndex)B("Banks").Visibility=Visibility.Collapsed;
+            vitaFilter.Visibility=game==VitaIndex?Visibility.Visible:Visibility.Collapsed;
+            vitaFilter.SelectedIndex=0;
             E<TextBlock>("Forms").Text=game==VitaIndex?VitaId:L("По умолчанию выбрана Нептун","Default character · Neptune");
             B("People").IsEnabled=false;
             var columns=((GridView)list.View).Columns;

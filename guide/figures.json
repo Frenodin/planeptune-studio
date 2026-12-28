@@ -399,6 +399,12 @@
       "after": 2,
       "ru": "Фильтр DLC показывает шесть дополнений. Справа видны идентификатор комплекта Нептун и размер его IFO.",
       "en": "The DLC filter lists six add-ons. The panel on the right shows the ID and IFO size of Neptune’s set."
+    },
+    {
+      "src": "pp-check",
+      "after": 3,
+      "ru": "Поиск gdoll показывает путь к архиву и причину, по которой его содержимое недоступно.",
+      "en": "Searching for gdoll shows the archive path and why its contents are unavailable."
     }
   ],
   "import-viir": [

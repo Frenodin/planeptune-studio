@@ -89,9 +89,12 @@ def read(root, cli, game, archive, name, index):
     if game==14:from donor_ps3_assets import supported as is_ps3_asset
     if game==11:from donor_noire_extra import supported as is_noire_extra
     if game in (12,21):from donor_collision import supported as is_collision
-    require(1 <= game <= 21, "Source")
+    require(1 <= game <= 22, "Source")
     source = open_donor(dict(game=game, folder=root), Path(cli).parent)
-    if game in (12,21) and is_collision(game,name):
+    if game==22:
+        from vita_tamsoft import data_rows
+        lines=data_rows(source,archive,name,index)
+    elif game in (12,21) and is_collision(game,name):
         from donor_collision import Collision
         lines=Collision(source,archive,name,index).rows()
     elif game==21 and name.partition("#")[0].lower().endswith(".collision"):

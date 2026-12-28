@@ -36,7 +36,7 @@ namespace Svs.ModManager {
             if((game<=3 || game==5 || game==11 || game==16 || game==17) && path.EndsWith(".amb") ||
                (game==4 || game==11 || game==14) && path.EndsWith(".env") ||
                game==21 && path.EndsWith(".envelope"))return true;
-            if(game>=8 && game<=10 || game==14)return row.HasCurves;
+            if(game>=8 && game<=10 || game==14 || game==VitaIndex+1)return row.HasCurves;
             if(game==11)return KeyPath(row).EndsWith(".anm") && row.Bytes!="96";
             if(game==21 && row.HasCurves && path.EndsWith(".key"))return true;
             if(game==12 && path.EndsWith(".bsp"))return true;

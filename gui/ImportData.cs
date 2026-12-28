@@ -104,6 +104,8 @@ namespace Svs.ModManager {
         bool CanReadData(Row row){
             int game=title.SelectedIndex+1;
             if(row==null || sourceRows!=null)return false;
+            if(game==VitaIndex+1)return row.VitaStatus=="table" || row.VitaStatus=="cat" ||
+                row.VitaStatus=="model" || (row.VitaFields!=null && row.VitaFields.ContainsKey("IFO rows"));
             if(row.NodesOnly || row.Picture && KeyPath(row).EndsWith(".ffu"))return true;
             string path=KeyPath(row);
             if((game<=5 || game==17) && (path=="sehashindex.dat" || path=="sehashlist.dat" || path=="wavnamelist.dat" ||

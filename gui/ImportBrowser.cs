@@ -132,6 +132,7 @@ namespace Svs.ModManager {
             }else Restore(target);
         }
         void MediaChanged(){
+            if(title.SelectedIndex==VitaIndex)vitaFilter.Visibility=sourceRows==null?Visibility.Visible:Visibility.Collapsed;
             Remember(bankTarget==null);
             BuildArchives();
             ViewState last;

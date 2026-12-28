@@ -76,6 +76,10 @@ def read(root,cli,game,archive,name,index,member=None):
     from rebirth_build import open_donor
     from donor_sample_channels import supported
     import donor_lip
+    if game == 22:
+        from vita_tamsoft import describe
+        source=open_donor(dict(game=game,folder=root),Path(cli).parent)
+        return describe(source,archive,name,index,member)
     if donor_lip.supported(game,name):
         source=open_donor(dict(game=game,folder=root),Path(cli).parent)
         return donor_lip.inspect_samples(source,archive,name,index,member)

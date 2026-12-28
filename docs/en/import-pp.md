@@ -25,8 +25,30 @@ The list shows the size of the `param.sfo` metadata file. **IFO** in the details
 
 ## Check which files can be opened
 
-Clear the search, switch to **Base game** and type `gdoll`. Studio finds `romdata/cpk/gdoll.cpk` in the tested copy. Its header is unreadable, so Studio shows the path and file size only. Search for `sound/en/` to locate the English voice files by path.
+Click **Refresh** to rescan the source. There is no need to reset your settings after adding new files. Clear the query, select the entire source in the tree, include the base game and DLC, and select all categories. Open **All results** under the game selector. The result filter works alongside search and category filters.
 
-The tested folder produced 113 records, including 107 base game entries and six DLC entries. Studio read seven metadata files. Of the 106 entries with file properties only, 92 had unrecognized headers and 14 were listed without decoding. No image or media preview was available in this copy.
+| Filter | What it shows | Tested copy |
+| --- | --- | ---: |
+| Metadata | Game and add-on records | 7 |
+| Archives and tables | Readable CPK and CAT directories, FNM and IFO tables | 0 |
+| Preview candidates | Images, models, motions and potential media clips | 0 |
+| Unknown header | File signature differs from the one expected for the extension | 92 |
+| Unsupported | Unrecognized layout or compression, or no viewer for that format | 14 |
+| Errors and limits | Empty files, read errors, invalid data, size limits or missing IFO | 0 |
 
-For readable data, Studio can list named CPK entries, preview standard PNG, JPEG, BMP and DDS images, and identify media files and AFS2 tracks. Recognizing a header does not guarantee playback. CPK indexing, PNG decoding and track detection were tested with separate synthetic samples. Transferring characters, models or costumes from this edition to SvS is currently unavailable. Studio reads the source folder without modifying it.
+The tested copy produced 113 entries, including 107 base game entries and six DLC records. Of the 14 unsupported entries, ten FNM files and one CAT file failed layout checks. Two TXT files and one DAT file have properties only. All six DLC descriptions were readable, but the companion IFO layout was unrecognized.
+
+Select **Unknown header** and type `gdoll`. The details panel shows the path and size of `romdata/cpk/gdoll.cpk`. A possible PFS protection notice appears when both PFS metadata and signature mismatches are present. This does not establish file corruption. Each file is checked separately, so readable assets in the same folder remain available. Search for `sound/en/` to locate English voice banks by path.
+
+## Inspect recognized assets
+
+These actions were tested with purpose-built samples. The contents of the original PCSE00400 archives remain unverified.
+
+- **Archives.** Select the CPK branch. A TOC provides paths, while an ITOC uses numbers such as `id/000017`. Studio supports plain UTF directories and CRILAYLA compression. Select **View data** for a CAT to see sections and sizes. Recognized nested resources appear in the main list.
+- **Tables.** Search FNM entries for names and paths. Open a compatible IFO from the add-on record. Only validated Tamsoft layouts are accepted. Individual decoded resources are limited to 64 MiB with a cumulative inspection budget of 512 MiB per scan.
+- **Images.** Double-click a GXT image. Select other surfaces or mip levels in the texture viewer when available. GXT v3 support covers linear and selected swizzled layouts, BC1–BC3 and selected uncompressed formats. Palettes, PVRTC, tiled layouts and cube maps remain unsupported. Standard PNG, JPEG, BMP and DDS images are also supported.
+- **Meshes.** Click **View in 3D** for a compatible TMD0. Use **View data** to inspect bones and parent relationships. The preview uses a neutral material. Automatic character texture binding is unavailable.
+- **Animation.** Select a TMO0 or TMO1 and open **Motion tracks**. **On model** requires a unique match for the complete set of joint IDs. Models from the same archive take priority. Ambiguous matches leave the graph available without 3D playback. The test clips use 60 frames per second.
+- **Media.** Select **Audio and video** for recognized clips. Finding an AFS2 bank or video header does not guarantee playback.
+
+Transferring characters or costumes from Producing Perfection to SvS remains unavailable. Studio reads the source folder without modifying it.
