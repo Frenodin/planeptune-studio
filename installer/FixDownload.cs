@@ -12,8 +12,8 @@ namespace Studio.Setup {
         // Keep this release and the supported DLL in FixRequirement in sync.
         internal const string Name = FixRequirement.SetupName;
         internal const string Source = FixRequirement.Releases + "download/v" + FixRequirement.Current + "/" + Name;
-        internal const long Bytes = 75000320;
-        const string Expected = "5B609A6DF98AF8856EA831280CDE623E1997288A1B1B3B04089741EF2E5222CA";
+        internal const long Bytes = 84304384;
+        const string Expected = "B27A3ECE44CAE7DEAFD0942AB0A044A56BF8BC83E651CDBD89C2D2C3BD6561D9";
 
         internal static bool Missing(string game) {
             try {
@@ -36,7 +36,7 @@ namespace Studio.Setup {
                 cancel.ThrowIfCancellationRequested();
                 if (!Allowed(url)) throw new WebException("GitHub redirect");
                 var request = WebRequest.CreateHttp(url);
-                request.UserAgent = "PlaneptuneStudio/0.2-beta";
+                request.UserAgent = "PlaneptuneStudio/0.2-beta.1";
                 request.AllowAutoRedirect = false;
                 request.Timeout = request.ReadWriteTimeout = 30000;
                 using (cancel.Register(request.Abort))

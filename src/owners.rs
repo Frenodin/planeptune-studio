@@ -121,6 +121,7 @@ fn svsfix_path(key: &str) -> bool {
     matches!(
         key,
         PLUGIN
+            | "bepinex/svs-native/svs_floor.dll"
             | "winhttp.dll"
             | "doorstop_config.ini"
             | ".doorstop_version"
@@ -283,6 +284,8 @@ mod tests {
         assert!(svsfix_path(
             &path_key("BepInEx/plugins/SvsFix/SvsFix.dll").unwrap()
         ));
+        assert!(svsfix_path("bepinex/svs-native/svs_floor.dll"));
+        assert!(!svsfix_path("bepinex/svs-native/other.dll"));
         assert!(!svsfix_path("bepinex/plugins/svsfix.dll"));
         assert!(translation_path("dlc/2111701/aa/main.json"));
         assert!(!translation_path("dlc/name/aa/main.json"));

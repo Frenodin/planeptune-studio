@@ -8,7 +8,7 @@ function Test-Detection($folder,$expected){
     if(!$found -or !$found.StartsWith($expected)){throw "$expected vs $found"}
     $found
 }
-Test-Detection $GamePath '1.0.2'
+Test-Detection $GamePath '1.0.3'
 if($Stand){Test-Detection $Stand 'Outdated SVS Fix'}
 $temp=[IO.Directory]::CreateTempSubdirectory("studio-fix-check-").FullName
 try{
@@ -19,13 +19,15 @@ try{
     Set-Content "$temp/winhttp.dll" 'test'
     $partial=Test-Detection $temp 'Incomplete loader'
     if($partial -notmatch 'doorstop_config.ini' -or $partial -notmatch 'coreclr.dll' -or $partial -notmatch 'BepInEx.Unity.IL2CPP.dll'){throw $partial}
-    foreach($part in 'doorstop_config.ini','dotnet/coreclr.dll','BepInEx/core/BepInEx.Unity.IL2CPP.dll'){
-        Set-Content "$temp/$part" 'test'
-    }
-    Test-Detection $temp 'Install SvS Fix'
-    foreach($part in 'winhttp.dll','dotnet/coreclr.dll','BepInEx/core/BepInEx.Unity.IL2CPP.dll'){
+    $components=@('winhttp.dll','dotnet/coreclr.dll','BepInEx/core/BepInEx.Unity.IL2CPP.dll',
+        'BepInEx/core/BepInEx.Core.dll','BepInEx/core/Il2CppInterop.Runtime.dll',
+        'BepInEx/core/Il2CppInterop.HarmonySupport.dll','BepInEx/core/0Harmony.dll',
+        'BepInEx/core/BepInEx.Preloader.Core.dll','BepInEx/svs-native/svs_floor.dll')
+    $null=New-Item -ItemType Directory -Path "$temp/BepInEx/svs-native"
+    foreach($part in $components + @('doorstop_config.ini')){
         Copy-Item -LiteralPath "$GamePath/$part" -Destination "$temp/$part" -Force
     }
+    Test-Detection $temp 'Install SvS Fix'
     if($PreviousPlugin){
         Copy-Item -LiteralPath $PreviousPlugin -Destination "$plugins/SvsFix.dll"
         Test-Detection $temp 'Earlier build of SVS Fix 1.0.2'
@@ -39,8 +41,11 @@ try{
         foreach($relative in 'SvsFix.dll','SvsFix/SvsFix.dll'){
             $target=Join-Path $plugins $relative
             Copy-Item -LiteralPath $CurrentPlugin -Destination $target
-            Test-Detection $temp '1.0.2'
-            foreach($part in 'winhttp.dll','dotnet/coreclr.dll','BepInEx/core/BepInEx.Unity.IL2CPP.dll'){
+            Test-Detection $temp '1.0.3'
+            Set-Content "$temp/doorstop_config.ini" "[General]`nenabled = false"
+            Test-Detection $temp 'Check Doorstop settings'
+            Copy-Item -LiteralPath "$GamePath/doorstop_config.ini" -Destination "$temp/doorstop_config.ini" -Force
+            foreach($part in $components){
                 Set-Content "$temp/$part" 'wrong component'
                 Test-Detection $temp 'Loader mismatch'
                 Copy-Item -LiteralPath "$GamePath/$part" -Destination "$temp/$part" -Force

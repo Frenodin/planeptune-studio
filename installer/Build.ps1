@@ -31,7 +31,7 @@ try{
     $launcher=(Get-FileHash $app).Hash.ToLowerInvariant()
     "namespace Studio.Setup {internal static class Build {public const string Digest=""$sha"",Pin=""$Pin"",Files=""$list"",Launcher=""$launcher"";public const int Megabytes=$mb;}}"|Set-Content "$work\Build.cs" -Encoding ascii
     $dist=New-Item -ItemType Directory -Path "$work\Output"
-    $name='Planeptune Studio Setup 0.2 Beta.exe'
+    $name='Planeptune Studio Setup 0.2 Beta.1.exe'
     $setup=Join-Path $dist.FullName $name
     & "$framework/csc.exe" @common "/out:$setup" "/resource:$($zip.FullName),Studio.zip" "/resource:$app,Launcher.exe" "/resource:$ico,Logo.ico" "/resource:$PSScriptRoot\Setup.xaml,Setup.xaml" "$PSScriptRoot\Install.cs" "$PSScriptRoot\..\StudioVersion.cs" "$PSScriptRoot\Setup.cs" "$PSScriptRoot\FixRequirement.cs" "$work\Build.cs"
     if($LASTEXITCODE){throw 'Installer'}

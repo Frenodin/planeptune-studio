@@ -392,6 +392,7 @@ namespace Svs.ModManager
                 } catch (Exception ex) { Error(ex.GetBaseException().Message); }
             };
             ((Button)owner.FindName("OpenSettings")).Click += delegate { Open(); };
+            UI<Button>("EditFix").Click += delegate { OpenFixOptions(); };
             UI<Button>("SettingsCancel").Click += delegate { Close(); };
             UI<Button>("SettingsBack").Click += delegate { Close(); };
             UI<Button>("SettingsReset").Click += delegate {

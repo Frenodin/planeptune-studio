@@ -32,7 +32,7 @@ try {
     @'
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity name="SVS.ModManager" version="0.2.0.0" processorArchitecture="amd64" type="win32" />
+  <assemblyIdentity name="SVS.ModManager" version="0.2.0.1" processorArchitecture="amd64" type="win32" />
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false" /></requestedPrivileges></security>
   </trustInfo>
@@ -96,6 +96,8 @@ try {
         ForEach-Object { Join-Path $PSScriptRoot $_ }
     $sources += Join-Path $PSScriptRoot '../StudioVersion.cs'
     $sources += Join-Path $PSScriptRoot 'SettingsPage.cs'
+    $sources += Join-Path $PSScriptRoot 'FixConfig.cs'
+    $sources += Join-Path $PSScriptRoot 'FixOptions.cs'
     $sources += Join-Path $PSScriptRoot 'LibraryTransfer.cs'
     $sources += Join-Path $PSScriptRoot 'CrossGame.cs'
     $sources += Join-Path $PSScriptRoot 'ImportVita.cs'

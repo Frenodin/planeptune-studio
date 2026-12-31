@@ -92,7 +92,7 @@ namespace Studio.Setup {
             }
         }
         void Labels(){
-            win.Title=L("Установка Planeptune Studio 0.2 Beta","Planeptune Studio 0.2 Beta Setup");
+            win.Title=L("Установка Planeptune Studio 0.2 Beta.1","Planeptune Studio 0.2 Beta.1 Setup");
             B("Language").Content=L("English","Русский");
             Text("Overview").Text=L("Установка","Setup");
             Text("NavGame").Text=L("Папка игры","Game folder");
@@ -102,7 +102,7 @@ namespace Studio.Setup {
             Text("NavFix").Text="SVS Fix "+FixRequirement.Current;
             B("Guide").ToolTip=GuideUrl();
             B("FixPage").ToolTip=FixRequirement.Release;
-            Text("Edition").Text="0.2 Beta";
+            Text("Edition").Text="0.2 Beta.1";
             Text("Stage").Text=L("Выбор папок","Folders");
             Text("Subtitle").Text=L("Редактор игры и менеджер модов для Neptunia: Sisters VS Sisters",
                 "Game editor and mod manager for Neptunia: Sisters VS Sisters");
@@ -125,7 +125,7 @@ namespace Studio.Setup {
             B("InstallFix").Visibility=valid?Visibility.Collapsed:Visibility.Visible;
             Find<StackPanel>("FixHelp").Visibility=valid?Visibility.Collapsed:Visibility.Visible;
             var tone=valid?Color.FromRgb(17,117,73):Color.FromRgb(160,63,18);
-            Text("Fix").Text=reason??("SVS Fix "+version+" (Revised)"+L(" установлен"," installed"));
+            Text("Fix").Text=reason??("SVS Fix "+version+L(" установлен"," installed"));
             Text("Fix").Foreground=new SolidColorBrush(tone);
             Find<Border>("Signal").Background=new SolidColorBrush(Color.FromArgb(25,tone.R,tone.G,tone.B));
             var icon=Find<System.Windows.Shapes.Path>("StatusIcon");

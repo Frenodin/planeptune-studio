@@ -4,7 +4,7 @@ Make a mod without writing code. Change the **Beam Saber MK-2** from **750 to 60
 
 ## Before you begin
 
-You'll need **Planeptune Studio 0.2 Beta** with a working catalog and the Windows Steam version of *Neptunia: Sisters VS Sisters*, build `11797782`. If you're setting up Studio for the first time, [start here](mod-help.md#s1). You can leave the test client for later.
+You'll need **Planeptune Studio 0.2 Beta.1** with a working catalog and the Windows Steam version of *Neptunia: Sisters VS Sisters*, build `11797782`. If you're setting up Studio for the first time, [start here](mod-help.md#s1). You can leave the test client for later.
 
 <!-- shot:saber-result -->
 

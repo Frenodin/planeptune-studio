@@ -11,6 +11,18 @@ Open **Settings** from the manager or the editor. Start with **General** if Stud
 
 To reset one folder, use the curved arrow on that row. The check mark validates the path. An automatic path and a manually entered path may resolve to the same location. A path supplied on the command line is locked until you restart without that argument.
 
+## SVS Fix 1.0.3 in the manager and editor
+
+Open **Settings → General → SVS Fix 1.0.3 · F11 menu, camera and graphics…**. Check the path in the dialog. Studio edits `BepInEx/config/local.svsfix.cfg` in the selected game installation. Existing stands have separate copies. If the file is missing, [install the Fix](install.md), start the game once, wait for the main menu and exit.
+
+1. To enlarge the text, select **English** and **125%**. Studio has its own language selector. The F11 menu supports eight sizes from 60 to 150%.
+2. Enable **Smooth character movement** to unlock follow camera smoothing and physics step sampling. Compare motion along a familiar route during exploration.
+3. To check hair movement, enable outfit and HDD part adjustments. Compare movement in the same outfit before and after the change.
+4. Turn on floor reflections to enable the GPU projection switch. Compare the same reflective floor with the switch on and off.
+5. Close the game and choose **Save to SVS Fix**. This saves independently of **Apply** in General settings. Next time you launch the game, press **F11** to check the scale.
+
+For a disabled control, check its parent switch and Fix version. Studio edits only recognized entries. If another program changed the file, reopen the dialog. Saving changes leaves a `.bak` backup next to the configuration file. To revert, close the game and Studio, keep a separate copy of the current file and restore the backup as `local.svsfix.cfg`.
+
 ## Give an installation a name
 
 Suppose you have two PC installations of SvS to compare. Call them **Main** and **Translation check**.

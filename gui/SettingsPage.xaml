@@ -32,6 +32,8 @@
                             </ComboBox>
                             <TextBlock Text="{DynamicResource Text.StudioTheme}" VerticalAlignment="Center" Style="{StaticResource Heading}"/>
                         </DockPanel>
+                        <Button x:Name="EditFix" HorizontalAlignment="Left" Margin="0,0,0,12"
+                                Content="{DynamicResource Text.FixControls}" AutomationProperties.AutomationId="EditFix"/>
                         <TextBlock Text="{DynamicResource Text.Paths}" Style="{StaticResource Heading}" Margin="0,6,0,4"/>
                         <StackPanel x:Name="SettingsPaths"/>
                         <TextBlock x:Name="CliPath" TextWrapping="Wrap" Style="{StaticResource Subtle}" Margin="0,8,0,0"/>

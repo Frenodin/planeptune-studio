@@ -77,7 +77,7 @@ def prepare():
         for name in (GAME_EXE, "baselib.dll", "GameAssembly.dll", "UnityPlayer.dll",
                      "UnityCrashHandler64.exe", "doorstop_config.ini", "winhttp.dll",
                      "steam_appid.txt", ".svs-audit-clone", ".svs-test-stand",
-                     "BepInEx/plugins/SvsFix.dll", "BepInEx/plugins/SvsStandSaves.dll"):
+                     "BepInEx/plugins/SvsFix.dll", "BepInEx/svs-native/svs_floor.dll", "BepInEx/plugins/SvsStandSaves.dll"):
             (stage / name).parent.mkdir(exist_ok=True, parents=True)
             shutil.copy2(SOURCE / name, stage / name)
         (stage / MARKER).write_text(BUILD, encoding="ascii")

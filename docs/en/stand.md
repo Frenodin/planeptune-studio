@@ -2,6 +2,8 @@
 
 The shared editor stand is a separate copy of the SvS client with a starting save for repeatable runs. Allow roughly one game's worth of storage. You can browse the catalog, author projects and scripts and build packages before preparing a stand. Prepare one when you are ready for a client test.
 
+**After upgrading to SVS Fix 1.0.3**, use a new empty directory if the existing stand has a different Fix version. Studio verifies the plugin and copies `BepInEx/svs-native/svs_floor.dll` with the loader. Keep your previous stand until you have tested its replacement. [Fix settings](settings.md) target the main game directory.
+
 ## Which folder to use
 
 | Task | Path |

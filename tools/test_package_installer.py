@@ -114,7 +114,7 @@ class PublicBuildTests(unittest.TestCase):
             package.verify_version(data + b"0.1 Beta.1", "stale")
         updated = package.update_docs(b"0.1 Beta.1\nPlaneptune Studio Setup 0.1 Beta.exe")
         self.assertIn(package.SETUP.encode(), updated)
-        self.assertNotIn(b"Beta.1", updated)
+        self.assertEqual(updated.splitlines(), [package.VERSION.encode(), package.SETUP.encode()])
 
     def test_repeatable_indexed_zip(self):
         first, second = self.root / "one.zip", self.root / "two.zip"

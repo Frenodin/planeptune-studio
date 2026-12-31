@@ -18,23 +18,26 @@ First identify where the message appears. Setup checks the game folder and loade
 
 ## Incomplete loader installation
 
-SvS here means **Neptunia: Sisters VS Sisters**. Use [Frenodin's SVS Fix 1.0.2](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2), file `SVS-Fix-1.0.2-Setup-x64.exe`. It includes BepInEx IL2CPP. Verify the author and full game title.
+SvS here means **Neptunia: Sisters VS Sisters**. Use [Frenodin's SVS Fix 1.0.3](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.3), file `SVS-Fix-1.0.3-Setup-x64.exe`. It includes BepInEx IL2CPP. Verify the author and full game title.
 
-Close the game. Back up your mods and configuration. The following four paths under the game directory must each point to a nonempty file.
+Close the game and back up your mods and configuration. Studio checks the loader and the floor module under the game directory.
 
 ```text
 winhttp.dll
-doorstop_config.ini
-dotnet/coreclr.dll
-BepInEx/core/BepInEx.Unity.IL2CPP.dll
+dotnet\coreclr.dll
+BepInEx\core\BepInEx.Unity.IL2CPP.dll
+BepInEx\core\BepInEx.Core.dll
+BepInEx\core\Il2CppInterop.Runtime.dll
+BepInEx\core\Il2CppInterop.HarmonySupport.dll
+BepInEx\core\0Harmony.dll
+BepInEx\core\BepInEx.Preloader.Core.dll
+BepInEx\svs-native\svs_floor.dll
 ```
 
-- If all four are missing, check the game root again and follow [installation](install.md).
-- If only some are missing, run Frenodin's installer for that same root. If another loader conflicts, identify what installed it first and restore a matching set through that tool or your own backup. Avoid replacing individual DLLs from unrelated archives.
-- If all four exist, check the plugin itself. Studio 0.2 Beta expects exactly one active copy at `BepInEx/plugins/SvsFix.dll` or `BepInEx/plugins/SvsFix/SvsFix.dll`. Keep backup copies outside `plugins`. If the origin is unknown, check the file against a trusted release first.
-- **Earlier build of SVS Fix 1.0.2** or **Outdated SVS Fix**. Download the [revised installer](install.md) and choose **Repair / update**. Two builds share version 1.0.2. Studio accepts only Revised. The expected `SvsFix.dll` SHA-256 is `8d7e0956984020f5a26e1fd9fe8bc2d623465fb015e580575afc17ea737cecdd`.
-- **Loader mismatch**. Studio checks the three DLLs above against the Revised package. Close the game and run the fix installer to repair the loader. Custom settings in a nonempty `doorstop_config.ini` are fine. Click **Check again** after repair.
-- If Studio still reports an unknown DLL, check the Studio installer itself for **Revised**. Update Studio in the folder containing `UserData`.
+- Keep exactly one plugin at `BepInEx/plugins/SvsFix/SvsFix.dll` or `BepInEx/plugins/SvsFix.dll`. Keep backups outside `plugins`. Identify the source of any unrecognized file first.
+- For an earlier version or loader mismatch, open [SVS Fix 1.0.3 Setup](install.md) and choose **Repair / update** for the same folder. This also applies to both builds of the previous release. Check for conflicts with other loaders before replacing files.
+- In `doorstop_config.ini`, check that the loader is enabled, targets BepInEx Unity IL2CPP and uses `dotnet/coreclr.dll` and the `dotnet` directory. Use Fix Setup to repair the configuration and run the check again in Studio.
+- The SHA-256 of `SvsFix.dll` is `750367f9da2cae488f28547f8d92181f00ec51e292f2f70d9737694c4c417bce`. If it matches and Studio expects an older version, update Studio in the folder containing `UserData`.
 
 If the catalog works but stand preparation asks for `BepInEx/interop/Assembly-CSharp.dll`, let the correctly installed loader complete its first game launch. Then close the client and repeat [stand preparation](stand.md).
 
@@ -42,7 +45,7 @@ If the catalog works but stand preparation asks for `BepInEx/interop/Assembly-CS
 
 One example is `event_talk__platform_pc_assets_all.bundle`. Notice the double underscore between `talk` and `platform`. The filename alone cannot identify its version. Beta.1 accounts for known original Steam **11797782** files and supported versions of the Russian translation. Another translation, a mod replacing text or a new build can change the result.
 
-1. Confirm **0.2 Beta** is running after the update. Select the correct [installation](settings.md) and allow the first reindex to finish.
+1. Confirm **0.2 Beta.1** is running after the update. Select the correct [installation](settings.md) and allow the first reindex to finish.
 2. Record the bundle name and digest from the message. If the SHA-256 is missing, open PowerShell in the game root. The following commands only read the file.
 
 ```powershell

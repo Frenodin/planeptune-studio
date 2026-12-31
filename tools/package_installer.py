@@ -11,8 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import stage_runtime as runtime
 
 ROOT = runtime.ROOT
-VERSION = "0.2 Beta"
-FILE_VERSION = "0.2.0.0"
+VERSION = "0.2 Beta.1"
+FILE_VERSION = "0.2.0.1"
 SETUP = f"Planeptune Studio Setup {VERSION}.exe"
 ARCHIVE = f"Planeptune-Studio-{VERSION.replace(' ', '-')}-Editor.zip"
 GUI = "Planeptune Studio.exe"
@@ -25,7 +25,7 @@ def verify_version(data, name):
     def contains(text):
         return any(text.encode(enc) in data for enc in ("utf-8", "utf-16le"))
     if not contains(VERSION) or not contains(FILE_VERSION) or any(
-            contains(old) for old in ("0.1 Beta.2", "0.1.0.2", "0.1 Beta.1", "0.1.0.1", "Local build", "Локальная сборка")):
+            contains(old) for old in ("0.1 Beta.2", "0.1.0.2", "0.2.0.0", "0.1 Beta.1", "0.1.0.1", "Local build", "Локальная сборка")):
         raise ValueError(f"Incorrect or obsolete release metadata: {name}")
 
 

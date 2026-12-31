@@ -12,7 +12,39 @@ def plugin():
     if sha(file)!=REDIRECT:raise ValueError("SvsStandSaves.dll · SHA-256")
     return file
 
+# Same verified binaries as installer/FixRequirement.cs. Keep user configuration separate.
+FIX_PLUGIN = "BepInEx/plugins/SvsFix/SvsFix.dll"
+FIX_FLAT = "BepInEx/plugins/SvsFix.dll"
+FIX_NATIVE = "BepInEx/svs-native/svs_floor.dll"
+FIX_HASH = "750367f9da2cae488f28547f8d92181f00ec51e292f2f70d9737694c4c417bce"
+FIX_COMPONENTS = {
+    "winhttp.dll": "0f39399eba05dea9419781187ae2a6b0555afcdf1859f1319b6213be7729013b",
+    "dotnet/coreclr.dll": "fe0ae2120e2b298e1c40f8fda3845aa44d3da6afe3037af4f982b0dd63e4356e",
+    "BepInEx/core/BepInEx.Unity.IL2CPP.dll": "e46b8d51d34f09317897ad0797302055e193c5fdad7dd2cac8710c41c28a76b7",
+    "BepInEx/core/BepInEx.Core.dll": "8c3ff9591881426eb4a271cdd1969eec5b7e3f29f164ee070fbddaed18a465af",
+    "BepInEx/core/Il2CppInterop.Runtime.dll": "7603cb8859c78492266cc10a80b6c47d580f6fb61131f50b2d0b3a3caa771491",
+    "BepInEx/core/Il2CppInterop.HarmonySupport.dll": "05f6d8bc198a42dd3b35986ec39106fa1e820db4566105f3557b585675cb3953",
+    "BepInEx/core/0Harmony.dll": "6c898933b52149e8bcf6722305c7e4d94add47c9e53b364096f91721624c0877",
+    "BepInEx/core/BepInEx.Preloader.Core.dll": "fb95e1cd0204f7d3335eab98af516f87383fb2aca9ed2c637465ed1c967c1774",
+    "BepInEx/svs-native/svs_floor.dll": "85dd3c838f51446c5fc73aa2600115d0ec873eadd551111f0518aa6273cc0265"
+}
+
+
+def fix_source(root):
+    candidates = [root / name for name in (FIX_PLUGIN, FIX_FLAT) if (root / name).is_file()]
+    if len(candidates) != 1:
+        raise ValueError("SVS Fix 1.0.3 · SvsFix.dll × " + str(len(candidates)))
+    plugin_path = candidates[0]
+    for path, expected in [(plugin_path, FIX_HASH)] + [(root / rel, pin) for rel, pin in FIX_COMPONENTS.items()]:
+        if not path.is_file() or not path.resolve().is_relative_to(root.resolve()) or sha(path).lower() != expected:
+            raise ValueError("SVS Fix 1.0.3 · " + str(path.relative_to(root)) + " · " +
+                             tr("Проверьте версию. Для старого стенда выберите новую пустую папку.",
+                                "Check the version. For an older stand, choose a new empty folder."))
+    return plugin_path
+
+
 def checked(source):
+    fix_source(source)
     build=json.loads((MOD/"SDK/1.0.0/Core/supported-build.json").read_text("utf-8-sig"))
     if sha(source/"GameAssembly.dll")!=build["gameAssembly"] or sha(source/DATA/"il2cpp_data/Metadata/global-metadata.dat")!=build["metadata"]:
         raise ValueError("Steam "+BUILD)
@@ -20,8 +52,15 @@ def checked(source):
                  "winhttp.dll","doorstop_config.ini","dotnet/coreclr.dll"):
         if not (source/name).is_file():
             raise ValueError(tr("Для стенда нужна локальная установка SvS с BepInEx IL2CPP","A local SvS installation with BepInEx IL2CPP is required")+" · "+name)
-    config=(source/"doorstop_config.ini").read_text("utf-8-sig").lower().replace(" ","")
-    if "enabled=true" not in config or "bepinex.unity.il2cpp.dll" not in config:raise ValueError("doorstop_config.ini")
+    import configparser
+    config=configparser.ConfigParser(interpolation=None)
+    config.read(source/"doorstop_config.ini",encoding="utf-8-sig")
+    required={("General","enabled"):"true",("General","target_assembly"):"bepinex/core/bepinex.unity.il2cpp.dll",
+              ("Il2Cpp","coreclr_path"):"dotnet/coreclr.dll",("Il2Cpp","corlib_dir"):"dotnet"}
+    for (section,key),expected in required.items():
+        name=next((x for x in config.sections() if x.lower()==section.lower()),section)
+        if config.get(name,key,fallback="").strip().lower().replace(chr(92),"/").removeprefix("./")!=expected:
+            raise ValueError("doorstop_config.ini · "+key)
 
 def save_fixture(root,selected,game):
     import re
@@ -91,8 +130,8 @@ def setup(game,dest,selected=None):
         if not f.is_file() and name.startswith("BepInEx/config"):continue
         if not f.resolve(strict=True).is_relative_to(game):raise ValueError(f)
         files[Path(name)]=f
-    fix=game/"BepInEx/plugins/SvsFix/SvsFix.dll"
-    if fix.is_file():files[Path("BepInEx/plugins/SvsFix.dll")]=fix
+    files[Path(FIX_FLAT)] = fix_source(game)
+    files[Path(FIX_NATIVE)] = game / FIX_NATIVE
     files[Path("BepInEx/plugins/SvsStandSaves.dll")]=plugin()
     size=sum(p.stat().st_size for k,p in files.items() if not resume or not (dest/k).is_file() or (dest/k).stat().st_size!=p.stat().st_size)
     dest.parent.mkdir(parents=True,exist_ok=True)

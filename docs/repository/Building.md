@@ -27,7 +27,7 @@ This tests and builds the Rust manager and Lua worker, compiles the WPF desktop 
 
 The desktop app needs a Python runtime, Unity animation player, game integration plugins and SDK packages. The current build reuses these from a local [Planeptune Studio 0.1 Beta.1](https://github.com/Frenodin/planeptune-studio/releases/tag/v0.1-beta.1) installation. Building the desktop binaries alone does not produce a standalone distribution.
 
-1. Keep the Beta.1 version directory for its original dependencies. After an upgrade it remains alongside `UserData`. A fresh Beta.1 installation needs the [previous SVS Fix](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1). Use Studio **0.2 Beta** with [SVS Fix 1.0.2 (Revised)](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.2). Close the game and editor.
+1. Keep the Beta.1 version directory for its original dependencies. After an upgrade it remains alongside `UserData`. A fresh Beta.1 installation needs the [previous SVS Fix](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.1). Use Studio **0.2 Beta.1** with [SVS Fix 1.0.3](https://github.com/Frenodin/neptunia-svs-fix/releases/tag/v1.0.3). Close the game and editor.
 2. Locate the installed version directory containing both `Planeptune Studio.exe` and `SHA256SUMS.txt`. Replace the example path below.
 3. Build and launch the development copy.
 
@@ -43,9 +43,9 @@ The staging script checks the beta manifest and hashes the runtime files it copi
 
 To compile the in-game C# plugins separately, see [runtime-sdk](../../runtime-sdk/README.md). These require a prepared local game client. The Unity helpers target Unity 2021.2.5f1. Publisher packaging, signing and some integration tests depend on separate development resources. No release signing keys are included.
 
-## Build the 0.2 Beta installer
+## Build the 0.2 Beta.1 installer
 
-Open PowerShell at the root of a clean 0.2 Beta source tree on Windows x64. Install .NET Framework 4.8 and put PowerShell, Python, Rust with Cargo and LLVM-MinGW on PATH. The verification build used PowerShell 7.7.0 with Roslyn 5.9.0.0, Python 3.12.16 with zlib 1.4, Rust 1.100.0 targeting `x86_64-pc-windows-gnu` and LLVM-MinGW 20261117. Keep the line endings specified by `.gitattributes`. Cargo needs the dependencies in both Cargo.lock files.
+Open PowerShell at the root of a clean 0.2 Beta.1 source tree on Windows x64. Install .NET Framework 4.8 and put PowerShell, Python, Rust with Cargo and LLVM-MinGW on PATH. The verification build used PowerShell 7.7.0 with Roslyn 5.9.0.0, Python 3.12.16 with zlib 1.4, Rust 1.100.0 targeting `x86_64-pc-windows-gnu` and LLVM-MinGW 20261117. Keep the line endings specified by `.gitattributes`. Cargo needs the dependencies in both Cargo.lock files.
 
 Use the original 0.1 Beta.1 version directory containing `SHA256SUMS.txt`, typically `v-69598817d761fb15`. To compile the adapter, use your own prepared build 11797782 client with `dotnet`, `BepInEx/core` and `BepInEx/interop`. The compiler reads assembly metadata. Keep the game closed.
 
@@ -55,7 +55,7 @@ $client = Read-Host 'Prepared client directory'
 ./tools/Build-Heroes.ps1 -RuntimeFrom $runtime -Client $client
 python -I -S -B tools/test_package_installer.py
 ./Build.ps1 -Installer -RuntimeFrom $runtime
-Get-FileHash -LiteralPath 'build/Installer/Planeptune-Studio-0.2-Beta-Editor.zip' -Algorithm SHA256
+Get-FileHash -LiteralPath 'build/Installer/Planeptune-Studio-0.2-Beta.1-Editor.zip' -Algorithm SHA256
 ```
 
 If you already have the verified `StudioHeroes.dll` 1.17.1, skip the client prompt and adapter build. Pass its path to `./Build.ps1` with `-HeroesDll`. Its required SHA-256 is `d3182f7681c7f967f0abaf5a6d620de1ebea3444c0a7737860125425eb700063`. This check also applies to ordinary `-RuntimeFrom` builds.
